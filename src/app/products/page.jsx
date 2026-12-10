@@ -38,7 +38,7 @@ export default async function ProductsPage() {
         offers: {
           '@type': 'Offer',
           price: prod.price,
-          priceCurrency: 'INR',
+          priceCurrency: 'QAR',
           availability: 'https://schema.org/InStock',
         },
         aggregateRating: {
