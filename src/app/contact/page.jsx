@@ -4,14 +4,14 @@ import companyInfo from '../../data/companyInfo'
 export const metadata = {
   title: 'Contact Us | Prestige Computers (PCS Doha) — Showroom & B2B Inquiries',
   description:
-    'Contact Prestige Computers (PCS Doha) at Al-Mirqab Mall, Doha, Qatar for retail laptops, custom gaming PCs, workstations, and B2B equipment rentals. Call +974 4145 3868 or WhatsApp +974 6691 9155.',
+    'Contact Prestige Computers (PCS Doha) at Al-Mirqab Mall, Doha, Qatar for retail laptops, custom gaming PCs, workstations, and business quotes. Call +974 4145 3868 or WhatsApp +974 6691 9155.',
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
     title: 'Contact Us | Prestige Computers (PCS Doha)',
     description:
-      'Have questions, need a quote, or want to rent or purchase computer equipment? Connect with our Doha team via phone, WhatsApp, email, or visit our showroom.',
+      'Have questions or need a quote? Connect with our Doha team via phone, WhatsApp, email, or visit our showroom.',
     url: 'https://pcsdoha.net/contact',
     images: ['/banner/contct.png'],
   },
@@ -23,7 +23,7 @@ export default function ContactPage() {
     '@type': 'ContactPage',
     name: 'Contact Prestige Computers (PCS Doha)',
     description:
-      'Reach out to Prestige Computers for laptop sales, computer rentals, and expert technical support in Doha, Qatar.',
+    'Reach out to Prestige Computers for laptop sales, business quotes, and technical support in Doha, Qatar.',
     url: 'https://pcsdoha.net/contact',
     mainEntity: {
       '@type': 'LocalBusiness',

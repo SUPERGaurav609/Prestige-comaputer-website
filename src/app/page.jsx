@@ -1,9 +1,9 @@
 import Home from '../components/home/Home'
 
 export const metadata = {
-  title: 'Prestige Computers | Buy & Rent Laptops, Desktops, Gaming PCs Doha Qatar',
+  title: 'Prestige Computers | Laptops, Desktops, Gaming PCs Doha Qatar',
   description:
-    'Prestige Computers (PCS Doha) at Al-Mirqab Mall. Brand-new systems, certified pre-owned devices, custom gaming rigs, workstations, and computer rentals in Qatar.',
+    'Prestige Computers (PCS Doha) at Al-Mirqab Mall. Brand-new systems, certified pre-owned devices, custom gaming rigs and workstations in Qatar.',
   alternates: {
     canonical: '/',
   },

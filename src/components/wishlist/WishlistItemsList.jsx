@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
-import { getProducts, getProductImageUrl } from '../../services/productApi'
+import { getProducts, getProductImageUrl, isProductReadyForSale } from '../../services/productApi'
 
 /* ── Icons ── */
 function TrashIcon({ className = 'w-4 h-4' }) {
@@ -26,7 +26,7 @@ function CartIcon({ className = 'w-4 h-4' }) {
 
 function HeartSolidIcon({ className = 'w-5 h-5' }) {
   return (
-    <svg viewBox="0 0 24 24" fill="#e11414" stroke="#e11414" strokeWidth="1" className={className}>
+    <svg viewBox="0 0 24 24" fill="var(--action-red)" stroke="var(--action-red)" strokeWidth="1" className={className}>
       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
     </svg>
   )
@@ -42,21 +42,10 @@ function MoreDotsIcon({ className = 'w-4 h-4' }) {
   )
 }
 
-/* Build spec chips from product.specs */
-function buildSpecChips(specs = {}) {
-  const chips = []
-  if (specs.cpu || specs.processor) chips.push(specs.cpu || specs.processor)
-  if (specs.ram) chips.push(specs.ram)
-  if (specs.storage) chips.push(specs.storage)
-  if (specs.display) chips.push(specs.display)
-  if (specs.graphics) chips.push(specs.graphics)
-  return chips.filter(Boolean).slice(0, 4)
-}
-
 /* Skeleton card */
 function SkeletonCard() {
   return (
-    <div className="bg-white rounded-2xl border border-gray-150 p-4 sm:p-5 shadow-xs animate-pulse flex flex-col md:flex-row md:items-center gap-4">
+    <div className="bg-white rounded-2xl border border-gray-150 p-4 sm:p-5 shadow-xs  flex flex-col md:flex-row md:items-center gap-4">
       <div className="flex items-center gap-3.5 flex-1">
         <div className="w-5 h-5 rounded-full bg-gray-200 shrink-0" />
         <div className="w-24 h-20 sm:w-28 sm:h-24 bg-gray-100 rounded-xl shrink-0" />
@@ -116,14 +105,16 @@ export default function WishlistItemsList() {
   }, [fetchWishlistProducts])
 
   const handleAddToCart = (product) => {
+    if (!isProductReadyForSale(product)) return
     const id = product.slug || product._id
     addToCart({
+      ...product,
       id,
       _id: product._id,
       name: product.name || product.title,
       price: product.price,
       image: product.image || product.images?.[0] || '',
-      specs: product.specs,
+      stockCode: product.sku,
       quantity: 1,
     })
     setAddedItem(id)
@@ -136,7 +127,7 @@ export default function WishlistItemsList() {
       <div className="flex items-center justify-between pb-4 border-b border-gray-150 mb-4 sm:mb-6">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
           {isArabic ? 'قائمة الرغبات' : 'My Wishlist'}{' '}
-          <span className="text-[#dc1414] font-semibold text-lg sm:text-xl">
+          <span className="text-action-red font-semibold text-lg sm:text-xl">
             ({wishlistIds.length} {isArabic ? 'عنصر' : wishlistIds.length === 1 ? 'Item' : 'Items'})
           </span>
         </h2>
@@ -145,7 +136,7 @@ export default function WishlistItemsList() {
           <button
             type="button"
             onClick={clearWishlist}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#dc1414] hover:text-[#b91c1c] hover:bg-red-50/80 px-2.5 py-1.5 rounded-lg border border-red-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-action-red hover:text-action-red hover:bg-red-50/80 px-2.5 py-1.5 rounded-lg border border-red-200 transition-colors cursor-pointer"
           >
             <TrashIcon className="w-4 h-4 shrink-0" />
             <span>{isArabic ? 'مسح القائمة' : 'Clear Wishlist'}</span>
@@ -165,7 +156,7 @@ export default function WishlistItemsList() {
       {/* Empty State */}
       {!loading && wishlistIds.length === 0 && (
         <div className="bg-white rounded-2xl border border-dashed border-gray-250 p-8 sm:p-12 text-center shadow-xs">
-          <div className="w-16 h-16 rounded-full bg-red-50 text-[#dc1414] flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-full bg-red-50 text-action-red flex items-center justify-center mx-auto mb-4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-8 h-8">
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
             </svg>
@@ -181,7 +172,7 @@ export default function WishlistItemsList() {
           <div className="mt-5">
             <Link
               href="/products"
-              className="px-5 py-2.5 rounded-xl bg-[#dc1414] hover:bg-[#b91c1c] text-white text-sm font-semibold shadow-xs transition-colors inline-block"
+              className="min-h-11 px-5 py-2.5 rounded-xl bg-action-red hover:bg-charcoal text-white text-sm font-semibold shadow-xs transition-colors inline-flex items-center"
             >
               {isArabic ? 'استكشف المنتجات' : 'Explore Products'}
             </Link>
@@ -196,33 +187,15 @@ export default function WishlistItemsList() {
             const prodId = product.slug || String(product._id)
             const title = product.name || product.title || 'Product'
             const price = Number(product.price) || 0
-            const originalPrice = Number(product.originalPrice) || Number(product.comparePrice) || null
-            const discount = product.discount || (
-              originalPrice && originalPrice > price
-                ? `${Math.round(((originalPrice - price) / originalPrice) * 100)}% OFF`
-                : ''
-            )
             const rawImg = product.image || product.images?.[0] || ''
             const imgUrl = getProductImageUrl(rawImg)
-            const specChips = buildSpecChips(product.specs || {})
             const isAdded = addedItem === prodId
-
-            // Badge color based on badge/tag
-            const badge = product.badge || product.tags?.[0] || ''
-            const badgeColorMap = {
-              Bestseller: 'bg-[#ff7a00] text-white',
-              'Hot Deal': 'bg-[#dc1414] text-white',
-              'New Arrival': 'bg-[#16a34a] text-white',
-              Gaming: 'bg-[#7c3aed] text-white',
-              Popular: 'bg-[#ea580c] text-white',
-              Featured: 'bg-[#0284c7] text-white',
-            }
-            const badgeColor = badgeColorMap[badge] || 'bg-gray-600 text-white'
+            const canPurchase = isProductReadyForSale(product)
 
             return (
               <article
                 key={prodId}
-                className="bg-white rounded-2xl border border-gray-150 p-4 sm:p-5 shadow-xs hover:shadow-md transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="bg-white rounded-2xl border border-gray-150 p-4 sm:p-5 shadow-xs hover:shadow-sm transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 {/* Left: Heart + Image + Info */}
                 <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
@@ -235,7 +208,7 @@ export default function WishlistItemsList() {
                     }}
                     aria-label={`Remove ${title} from wishlist`}
                     title="Remove from wishlist"
-                    className="p-1 rounded-full hover:scale-110 active:scale-95 transition-transform shrink-0 cursor-pointer"
+                    className="p-1 rounded-full   transition-transform shrink-0 cursor-pointer"
                   >
                     <HeartSolidIcon className="w-5 h-5" />
                   </button>
@@ -243,7 +216,7 @@ export default function WishlistItemsList() {
                   {/* Product Image */}
                   <Link
                     href={`/products/${prodId}`}
-                    className="w-24 h-20 sm:w-28 sm:h-24 bg-gray-50/80 rounded-xl border border-gray-100 flex items-center justify-center p-2 shrink-0 hover:border-[#dc1414]/40 transition-colors overflow-hidden"
+                    className="w-24 h-20 sm:w-28 sm:h-24 bg-gray-50/80 rounded-xl border border-gray-100 flex items-center justify-center p-2 shrink-0 hover:border-action-red/40 transition-colors overflow-hidden"
                   >
                     {imgUrl ? (
                       <img
@@ -262,29 +235,11 @@ export default function WishlistItemsList() {
 
                   {/* Product Details */}
                   <div className="min-w-0">
-                    {badge && (
-                      <span className={`inline-block text-[10.5px] font-semibold px-2 py-0.5 rounded-full mb-1 ${badgeColor}`}>
-                        {badge}
-                      </span>
-                    )}
-
                     <Link href={`/products/${prodId}`} className="block">
-                      <h3 className="text-[15px] sm:text-[16px] font-bold text-gray-900 truncate hover:text-[#dc1414] transition-colors">
+                      <h3 className="text-[15px] sm:text-[16px] font-bold text-gray-900 truncate hover:text-action-red transition-colors">
                         {title}
                       </h3>
                     </Link>
-
-                    {/* Spec chips */}
-                    {specChips.length > 0 && (
-                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-gray-600 font-medium">
-                        {specChips.map((chip, i) => (
-                          <span key={i} className="inline-flex items-center gap-1 shrink-0">
-                            <span className="w-1 h-1 rounded-full bg-gray-400 inline-block" />
-                            {chip}
-                          </span>
-                        ))}
-                      </div>
-                    )}
 
                     {/* Brand */}
                     {product.brand && (
@@ -297,31 +252,22 @@ export default function WishlistItemsList() {
                 <div className="flex items-center justify-between md:justify-end gap-3 sm:gap-4 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-gray-100">
                   {/* Pricing */}
                   <div className="text-left md:text-right">
-                    <div className="text-lg sm:text-xl font-black text-[#dc1414] leading-tight">
+                    <div className="text-lg sm:text-xl font-black text-action-red leading-tight">
                       {formatCurrency(price, isArabic)}
                     </div>
-                    {originalPrice && originalPrice > price && (
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-[11.5px] text-gray-400 line-through">
-                          {formatCurrency(originalPrice, isArabic)}
-                        </span>
-                        {discount && (
-                          <span className="text-[10px] font-bold text-[#dc1414] bg-red-50 border border-red-100 px-1.5 rounded">
-                            {discount}
-                          </span>
-                        )}
-                      </div>
-                    )}
                   </div>
 
                   {/* Add to Cart */}
                   <button
                     type="button"
+                    disabled={!canPurchase}
                     onClick={() => handleAddToCart(product)}
-                    className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white shadow-xs transition-all cursor-pointer ${
+                    className={`min-h-11 inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-xs transition-all cursor-pointer disabled:cursor-not-allowed disabled:bg-soft-grey disabled:text-muted-text disabled:border disabled:border-border ${
                       isAdded
-                        ? 'bg-emerald-600'
-                        : 'bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.98]'
+                        ? 'bg-soft-grey text-charcoal border border-border'
+                        : canPurchase
+                          ? 'bg-action-red text-white hover:bg-charcoal'
+                          : 'bg-soft-grey text-muted-text border border-border'
                     }`}
                   >
                     <CartIcon className="w-4 h-4 shrink-0" />
@@ -333,6 +279,7 @@ export default function WishlistItemsList() {
                         : isArabic
                         ? 'أضف إلى السلة'
                         : 'Add to Cart'}
+                      {!canPurchase && (isArabic ? ' (التفاصيل مطلوبة)' : ' (Details required)')}
                     </span>
                   </button>
 
@@ -340,7 +287,7 @@ export default function WishlistItemsList() {
                   <button
                     type="button"
                     aria-label="More options"
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gray-200 flex items-center justify-center text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors shrink-0 cursor-pointer"
+                    className="min-h-11 min-w-11 rounded-xl border border-gray-200 flex items-center justify-center text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors shrink-0 cursor-pointer"
                   >
                     <MoreDotsIcon className="w-4 h-4" />
                   </button>
@@ -362,7 +309,7 @@ export default function WishlistItemsList() {
           <button
             type="button"
             onClick={clearWishlist}
-            className="mt-4 px-4 py-2 rounded-lg border border-red-200 text-[#dc1414] text-sm font-semibold hover:bg-red-50 transition-colors cursor-pointer"
+            className="mt-4 px-4 py-2 rounded-lg border border-red-200 text-action-red text-sm font-semibold hover:bg-red-50 transition-colors cursor-pointer"
           >
             {isArabic ? 'مسح القائمة' : 'Clear Wishlist'}
           </button>

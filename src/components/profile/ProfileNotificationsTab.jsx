@@ -10,7 +10,6 @@ export default function ProfileNotificationsTab() {
   const [prefs, setPrefs] = useState({
     orderUpdates: true,
     whatsappAlerts: true,
-    rentalReminders: true,
     promotionalOffers: false,
     priceDropAlerts: true,
   })
@@ -20,7 +19,6 @@ export default function ProfileNotificationsTab() {
       setPrefs({
         orderUpdates: currentUser.notificationPreferences.orderUpdates !== false,
         whatsappAlerts: currentUser.notificationPreferences.whatsappAlerts !== false,
-        rentalReminders: currentUser.notificationPreferences.rentalReminders !== false,
         promotionalOffers: !!currentUser.notificationPreferences.promotionalOffers,
         priceDropAlerts: currentUser.notificationPreferences.priceDropAlerts !== false,
       })
@@ -45,10 +43,10 @@ export default function ProfileNotificationsTab() {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-7 shadow-2xs flex flex-col gap-6">
-      <div className="pb-4 border-b border-[#f3f4f6]">
+    <div className="bg-white rounded-2xl border border-border p-5 sm:p-7 shadow-2xs flex flex-col gap-6">
+      <div className="pb-4 border-b border-border">
         <div className="flex items-center justify-between">
-          <h2 className="text-[18px] font-bold text-[#111827]">
+          <h2 className="text-[18px] font-bold text-charcoal">
             Notification Preferences
           </h2>
           {toastMessage && (
@@ -60,18 +58,18 @@ export default function ProfileNotificationsTab() {
             </span>
           )}
         </div>
-        <p className="text-[12.5px] text-[#6b7280] mt-0.5">
-          Choose how you want Prestige Computers to communicate with you about your orders and rentals.
+        <p className="text-[12.5px] text-muted-text mt-0.5">
+          Choose how you want Prestige Computers to communicate with you about your orders and products.
         </p>
       </div>
 
       <div className="flex flex-col divide-y divide-[#f3f4f6]">
         <div className="py-3.5 flex items-center justify-between gap-4">
           <div>
-            <span className="text-[13.5px] font-bold text-[#111827] block">
+            <span className="text-[13.5px] font-bold text-charcoal block">
               Order &amp; Shipping Updates
             </span>
-            <span className="text-[12px] text-[#6b7280]">
+            <span className="text-[12px] text-muted-text">
               Receive real-time tracking emails and SMS when items are packed, dispatched, and out for delivery.
             </span>
           </div>
@@ -82,16 +80,16 @@ export default function ProfileNotificationsTab() {
               prefs.orderUpdates ? 'bg-[#16a34a]' : 'bg-[#d1d5db]'
             }`}
           >
-            <div className={`w-5 h-5 rounded-full bg-white shadow-md absolute top-0.5 transition-transform ${prefs.orderUpdates ? 'right-0.5' : 'left-0.5'}`} />
+            <div className={`w-5 h-5 rounded-full bg-white shadow-sm absolute top-0.5 transition-transform ${prefs.orderUpdates ? 'right-0.5' : 'left-0.5'}`} />
           </button>
         </div>
 
         <div className="py-3.5 flex items-center justify-between gap-4">
           <div>
-            <span className="text-[13.5px] font-bold text-[#111827] block">
+            <span className="text-[13.5px] font-bold text-charcoal block">
               WhatsApp Notifications
             </span>
-            <span className="text-[12px] text-[#6b7280]">
+            <span className="text-[12px] text-muted-text">
               Get delivery status, tracking links and invoice copies directly on your WhatsApp number.
             </span>
           </div>
@@ -102,36 +100,16 @@ export default function ProfileNotificationsTab() {
               prefs.whatsappAlerts ? 'bg-[#16a34a]' : 'bg-[#d1d5db]'
             }`}
           >
-            <div className={`w-5 h-5 rounded-full bg-white shadow-md absolute top-0.5 transition-transform ${prefs.whatsappAlerts ? 'right-0.5' : 'left-0.5'}`} />
+            <div className={`w-5 h-5 rounded-full bg-white shadow-sm absolute top-0.5 transition-transform ${prefs.whatsappAlerts ? 'right-0.5' : 'left-0.5'}`} />
           </button>
         </div>
 
         <div className="py-3.5 flex items-center justify-between gap-4">
           <div>
-            <span className="text-[13.5px] font-bold text-[#111827] block">
-              Rental Tenure &amp; Due Date Reminders
-            </span>
-            <span className="text-[12px] text-[#6b7280]">
-              Alerts for upcoming monthly rental lease renewals and scheduled maintenance checkups.
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => toggle('rentalReminders')}
-            className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer shrink-0 ${
-              prefs.rentalReminders ? 'bg-[#16a34a]' : 'bg-[#d1d5db]'
-            }`}
-          >
-            <div className={`w-5 h-5 rounded-full bg-white shadow-md absolute top-0.5 transition-transform ${prefs.rentalReminders ? 'right-0.5' : 'left-0.5'}`} />
-          </button>
-        </div>
-
-        <div className="py-3.5 flex items-center justify-between gap-4">
-          <div>
-            <span className="text-[13.5px] font-bold text-[#111827] block">
+            <span className="text-[13.5px] font-bold text-charcoal block">
               Promotional Offers &amp; Hardware Launches
             </span>
-            <span className="text-[12px] text-[#6b7280]">
+            <span className="text-[12px] text-muted-text">
               Early bird discounts on new graphics cards, Intel/AMD CPUs, and gaming gear.
             </span>
           </div>
@@ -142,16 +120,16 @@ export default function ProfileNotificationsTab() {
               prefs.promotionalOffers ? 'bg-[#16a34a]' : 'bg-[#d1d5db]'
             }`}
           >
-            <div className={`w-5 h-5 rounded-full bg-white shadow-md absolute top-0.5 transition-transform ${prefs.promotionalOffers ? 'right-0.5' : 'left-0.5'}`} />
+            <div className={`w-5 h-5 rounded-full bg-white shadow-sm absolute top-0.5 transition-transform ${prefs.promotionalOffers ? 'right-0.5' : 'left-0.5'}`} />
           </button>
         </div>
 
         <div className="py-3.5 flex items-center justify-between gap-4">
           <div>
-            <span className="text-[13.5px] font-bold text-[#111827] block">
+            <span className="text-[13.5px] font-bold text-charcoal block">
               Price Drop &amp; Stock Alerts
             </span>
-            <span className="text-[12px] text-[#6b7280]">
+            <span className="text-[12px] text-muted-text">
               Notifications when items on your wishlist go on sale or restock.
             </span>
           </div>
@@ -162,7 +140,7 @@ export default function ProfileNotificationsTab() {
               prefs.priceDropAlerts ? 'bg-[#16a34a]' : 'bg-[#d1d5db]'
             }`}
           >
-            <div className={`w-5 h-5 rounded-full bg-white shadow-md absolute top-0.5 transition-transform ${prefs.priceDropAlerts ? 'right-0.5' : 'left-0.5'}`} />
+            <div className={`w-5 h-5 rounded-full bg-white shadow-sm absolute top-0.5 transition-transform ${prefs.priceDropAlerts ? 'right-0.5' : 'left-0.5'}`} />
           </button>
         </div>
       </div>

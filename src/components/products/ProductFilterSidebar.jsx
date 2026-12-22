@@ -20,7 +20,7 @@ function ChevronIcon({ isOpen }) {
       fill="none"
       stroke="currentColor"
       strokeWidth="2.2"
-      className={`w-4 h-4 text-[#6b7280] transition-transform duration-200 ${
+      className={`w-4 h-4 text-muted-text transition-transform duration-200 ${
         isOpen ? 'rotate-180' : ''
       }`}
       aria-hidden="true"
@@ -126,29 +126,29 @@ export default function ProductFilterSidebar({
 
   return (
     <aside
-      className="w-full bg-white rounded-2xl border border-[#e5e7eb] p-4 sm:p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
+      className="w-full bg-white rounded-2xl border border-border p-4 sm:p-5 shadow-sm"
       aria-label="Filter products"
     >
       {/* Header: Funnel + Title + Clear All */}
-      <div className="flex items-center justify-between pb-3.5 border-b border-[#f3f4f6]">
+      <div className="flex items-center justify-between pb-3.5 border-b border-border">
         <div className="flex items-center gap-2">
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.2"
-            className="w-4 h-4 text-[#dc1414]"
+            className="w-4 h-4 text-action-red"
             aria-hidden="true"
           >
             <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
           </svg>
-          <h2 className="text-[16px] font-bold text-[#111827]">{isRtl ? 'تصفية النتائج' : 'Filters'}</h2>
+          <h2 className="text-[16px] font-bold text-charcoal">{isRtl ? 'تصفية النتائج' : 'Filters'}</h2>
         </div>
 
         <button
           type="button"
           onClick={onClearAll}
-          className="text-[12.5px] font-semibold text-[#dc1414] hover:text-[#b91c1c] hover:underline cursor-pointer transition-colors"
+          className="text-[12.5px] font-semibold text-action-red hover:text-action-red hover:underline cursor-pointer transition-colors"
         >
           {isRtl ? 'مسح الكل' : 'Clear All'}
         </button>
@@ -162,8 +162,8 @@ export default function ProductFilterSidebar({
             onClick={() => toggleSection('condition')}
             className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
           >
-            <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#dc1414] transition-colors flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#dc1414] animate-pulse"></span>
+            <span className="text-[13.5px] font-bold text-charcoal group-hover:text-action-red transition-colors flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-action-red "></span>
               {isRtl ? 'أقسام ومنتجات المتجر' : 'Store Division / Condition'}
             </span>
             <ChevronIcon isOpen={openSections.condition} />
@@ -173,7 +173,7 @@ export default function ProductFilterSidebar({
             <div className="mt-3 space-y-1.5">
               {[
                 { id: 'all', label: 'All Catalog', labelAr: 'جميع المعروضات', badge: null },
-                { id: 'gaming', label: 'Gaming Division', labelAr: 'قسم الألعاب (جيمنج)', badge: 'HOT', color: 'bg-purple-100 text-purple-700' },
+                { id: 'gaming', label: 'Gaming Division', labelAr: 'قسم الألعاب (جيمنج)', badge: null, color: 'bg-soft-grey text-muted-text' },
                 { id: 'business', label: 'Business & Enterprise', labelAr: 'أجهزة الأعمال والشركات', badge: 'PRO', color: 'bg-blue-100 text-blue-700' },
                 { id: 'pre-owned', label: 'Genuine Pre-Owned', labelAr: 'مستعمل مضمون (فحص كامل)', badge: 'SAVE', color: 'bg-emerald-100 text-emerald-700' },
                 { id: 'brand-new', label: 'Brand New In-Box', labelAr: 'أجهزة جديدة بالكرتون', badge: 'NEW', color: 'bg-red-100 text-red-700' },
@@ -186,8 +186,8 @@ export default function ProductFilterSidebar({
                     onClick={() => onSelectCondition && onSelectCondition(pill.id)}
                     className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[12.5px] font-medium transition-all text-left rtl:text-right cursor-pointer ${
                       isSelected
-                        ? 'bg-[#dc1414] text-white shadow-xs font-semibold'
-                        : 'bg-gray-50/80 text-[#374151] hover:bg-gray-100 hover:text-black'
+                        ? 'bg-action-red text-white shadow-xs font-semibold'
+                        : 'bg-gray-50/80 text-charcoal hover:bg-gray-100 hover:text-black'
                     }`}
                   >
                     <span>{isRtl ? pill.labelAr : pill.label}</span>
@@ -210,7 +210,7 @@ export default function ProductFilterSidebar({
             onClick={() => toggleSection('category')}
             className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
           >
-            <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#dc1414] transition-colors">
+            <span className="text-[13.5px] font-bold text-charcoal group-hover:text-action-red transition-colors">
               {isRtl ? 'التصنيف' : 'Category'}
             </span>
             <ChevronIcon isOpen={openSections.category} />
@@ -224,7 +224,7 @@ export default function ProductFilterSidebar({
                 return (
                   <label
                     key={cat.id}
-                    className="flex items-center justify-between text-[12.5px] text-[#374151] hover:text-[#111827] cursor-pointer group select-none"
+                    className="min-h-11 flex items-center justify-between text-[12.5px] text-charcoal hover:text-charcoal cursor-pointer group select-none"
                   >
                     <div className="flex items-center gap-2.5">
                       <input
@@ -233,11 +233,11 @@ export default function ProductFilterSidebar({
                         onChange={() =>
                           onSelectCategory(isChecked ? 'all' : cat.id)
                         }
-                        className="w-4 h-4 rounded border-[#d1d5db] text-[#dc1414] focus:ring-[#dc1414] cursor-pointer accent-[#dc1414]"
+                        className="w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
                       />
                       <span>{catLabel}</span>
                     </div>
-                    <span className="text-[#9ca3af] text-[11.5px]">
+                    <span className="text-muted-text text-[11.5px]">
                       ({cat.count})
                     </span>
                   </label>
@@ -248,7 +248,7 @@ export default function ProductFilterSidebar({
                 <button
                   type="button"
                   onClick={() => setShowMoreCategories((prev) => !prev)}
-                  className="mt-1.5 text-[12px] font-semibold text-[#dc1414] hover:underline cursor-pointer block"
+                  className="mt-1.5 text-[12px] font-semibold text-action-red hover:underline cursor-pointer block"
                 >
                   {showMoreCategories ? (isRtl ? '- عرض أقل' : '- Show Less') : (isRtl ? '+ عرض المزيد' : '+ Show More')}
                 </button>
@@ -264,7 +264,7 @@ export default function ProductFilterSidebar({
             onClick={() => toggleSection('price')}
             className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
           >
-            <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#dc1414] transition-colors">
+            <span className="text-[13.5px] font-bold text-charcoal group-hover:text-action-red transition-colors">
               {isRtl ? 'نطاق السعر' : 'Price Range'}
             </span>
             <ChevronIcon isOpen={openSections.price} />
@@ -273,9 +273,9 @@ export default function ProductFilterSidebar({
           {openSections.price && (
             <div className="mt-3">
               {/* Range Track Graphic */}
-              <div className="relative w-full h-1.5 bg-[#e5e7eb] rounded-full my-4">
+              <div className="relative w-full h-1.5 bg-soft-grey rounded-full my-4">
                 <div
-                  className="absolute top-0 bottom-0 bg-[#dc1414] rounded-full"
+                  className="absolute top-0 bottom-0 bg-action-red rounded-full"
                   style={{
                     left: `${Math.max(0, ((priceRange[0] - 10000) / 190000) * 100)}%`,
                     right: `${Math.max(0, ((200000 - priceRange[1]) / 190000) * 100)}%`,
@@ -283,14 +283,14 @@ export default function ProductFilterSidebar({
                 />
                 {/* Left Dot */}
                 <span
-                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#dc1414] border-2 border-white shadow-sm -ml-2 cursor-pointer"
+                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-action-red border-2 border-white shadow-sm -ml-2 cursor-pointer"
                   style={{
                     left: `${Math.max(0, ((priceRange[0] - 10000) / 190000) * 100)}%`,
                   }}
                 />
                 {/* Right Dot */}
                 <span
-                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#dc1414] border-2 border-white shadow-sm -ml-2 cursor-pointer"
+                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-action-red border-2 border-white shadow-sm -ml-2 cursor-pointer"
                   style={{
                     left: `${100 - Math.max(0, ((200000 - priceRange[1]) / 190000) * 100)}%`,
                   }}
@@ -299,7 +299,7 @@ export default function ProductFilterSidebar({
 
               {/* Price Input Boxes Row */}
               <div className="flex items-center gap-2">
-                <div className="flex-1 bg-[#f9fafb] border border-[#e5e7eb] rounded-lg px-2.5 py-1.5 text-[12px] font-medium text-[#111827] flex items-center">
+                <div className="flex-1 bg-soft-grey border border-border rounded-lg px-2.5 py-1.5 text-[12px] font-medium text-charcoal flex items-center">
                   <span>{isRtl ? 'ر.ق' : 'QAR'}</span>
                   <input
                     type="number"
@@ -311,9 +311,9 @@ export default function ProductFilterSidebar({
                   />
                 </div>
 
-                <span className="text-[#9ca3af] text-[12px]">—</span>
+                <span className="text-muted-text text-[12px]">—</span>
 
-                <div className="flex-1 bg-[#f9fafb] border border-[#e5e7eb] rounded-lg px-2.5 py-1.5 text-[12px] font-medium text-[#111827] flex items-center">
+                <div className="flex-1 bg-soft-grey border border-border rounded-lg px-2.5 py-1.5 text-[12px] font-medium text-charcoal flex items-center">
                   <span>{isRtl ? 'ر.ق' : 'QAR'}</span>
                   <input
                     type="number"
@@ -328,7 +328,7 @@ export default function ProductFilterSidebar({
                 <button
                   type="button"
                   aria-label="Apply price filter"
-                  className="w-7 h-7 rounded-lg bg-[#f3f4f6] hover:bg-[#dc1414] hover:text-white text-[#4b5563] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  className="w-7 h-7 rounded-lg bg-soft-grey hover:bg-action-red hover:text-white text-muted-text flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5" aria-hidden="true">
                     <path d="m9 18 6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -346,7 +346,7 @@ export default function ProductFilterSidebar({
             onClick={() => toggleSection('brand')}
             className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
           >
-            <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#dc1414] transition-colors">
+            <span className="text-[13.5px] font-bold text-charcoal group-hover:text-action-red transition-colors">
               {isRtl ? 'الماركة' : 'Brand'}
             </span>
             <ChevronIcon isOpen={openSections.brand} />
@@ -359,92 +359,20 @@ export default function ProductFilterSidebar({
                 return (
                   <label
                     key={brand.id}
-                    className="flex items-center justify-between text-[12.5px] text-[#374151] hover:text-[#111827] cursor-pointer select-none"
+                    className="min-h-11 flex items-center justify-between text-[12.5px] text-charcoal hover:text-charcoal cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-2.5">
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => onToggleBrand(brand.id)}
-                        className="w-4 h-4 rounded border-[#d1d5db] text-[#dc1414] focus:ring-[#dc1414] cursor-pointer accent-[#dc1414]"
+                        className="w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
                       />
                       <span>{brand.label}</span>
                     </div>
-                    <span className="text-[#9ca3af] text-[11.5px]">
+                    <span className="text-muted-text text-[11.5px]">
                       ({brand.count})
                     </span>
-                  </label>
-                )
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* SECTION 4: Processor */}
-        <div className="py-3.5">
-          <button
-            type="button"
-            onClick={() => toggleSection('processor')}
-            className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
-          >
-            <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#dc1414] transition-colors">
-              {isRtl ? 'المعالج' : 'Processor'}
-            </span>
-            <ChevronIcon isOpen={openSections.processor} />
-          </button>
-
-          {openSections.processor && (
-            <div className="mt-3 space-y-2">
-              {PROCESSOR_FILTERS.map((proc) => {
-                const isChecked = selectedProcessors.includes(proc.id)
-                return (
-                  <label
-                    key={proc.id}
-                    className="flex items-center gap-2.5 text-[12.5px] text-[#374151] hover:text-[#111827] cursor-pointer select-none"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => onToggleProcessor(proc.id)}
-                      className="w-4 h-4 rounded border-[#d1d5db] text-[#dc1414] focus:ring-[#dc1414] cursor-pointer accent-[#dc1414]"
-                    />
-                    <span>{proc.label}</span>
-                  </label>
-                )
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* SECTION 5: RAM */}
-        <div className="py-3.5">
-          <button
-            type="button"
-            onClick={() => toggleSection('ram')}
-            className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
-          >
-            <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#dc1414] transition-colors">
-              {isRtl ? 'الذاكرة العشوائية (RAM)' : 'RAM'}
-            </span>
-            <ChevronIcon isOpen={openSections.ram} />
-          </button>
-
-          {openSections.ram && (
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {RAM_FILTERS.map((ram) => {
-                const isChecked = selectedRam.includes(ram)
-                return (
-                  <label
-                    key={ram}
-                    className="flex items-center gap-2 text-[12px] text-[#374151] hover:text-[#111827] cursor-pointer select-none"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => onToggleRam(ram)}
-                      className="w-3.5 h-3.5 rounded border-[#d1d5db] text-[#dc1414] focus:ring-[#dc1414] cursor-pointer accent-[#dc1414]"
-                    />
-                    <span>{ram}</span>
                   </label>
                 )
               })}
@@ -465,14 +393,14 @@ export default function ProductFilterSidebar({
                 onClick={() => toggleSection(key)}
                 className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
               >
-                <span className="text-[13.5px] font-bold text-[#111827] group-hover:text-[#dc1414] transition-colors">
+                <span className="text-[13.5px] font-bold text-charcoal group-hover:text-action-red transition-colors">
                   {isRtl ? titleAr : title}
                 </span>
                 <ChevronIcon isOpen={openSections[key]} />
               </button>
 
               {openSections[key] && (
-                <div className="mt-2.5 text-[12px] text-[#6b7280]">
+                <div className="mt-2.5 text-[12px] text-muted-text">
                   {key === 'storage' && (
                     <div className="space-y-1.5">
                       <div>• 512 GB SSD</div>

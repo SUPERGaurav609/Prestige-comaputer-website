@@ -1,11 +1,8 @@
 import './globals.css'
 import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
-import RegisterModal from '../components/auth/RegisterModal'
-import LoginModal from '../components/auth/LoginModal'
 import CartToastNotification from '../components/common/CartToastNotification'
 import RouteTransitionLoader from '../components/common/RouteTransitionLoader'
-import GlobalRentalModal from '../components/rentals/GlobalRentalModal'
 import { StoreProvider } from '../context/StoreContext'
 import { LanguageProvider } from '../context/LanguageContext'
 
@@ -16,13 +13,12 @@ export const metadata = {
     template: '%s | Prestige Computers',
   },
   description:
-    'Prestige Computers (PCS Doha) at Al-Mirqab Mall, Doha. Brand-new systems, certified genuine pre-owned devices, custom gaming PCs, workstations, and B2B equipment rentals.',
+    'Prestige Computers (PCS Doha) at Al-Mirqab Mall, Doha. Brand-new systems, certified genuine pre-owned devices, custom gaming PCs, workstations and B2B equipment.',
   keywords: [
     'buy laptop qatar',
     'computer store doha',
     'custom gaming pc qatar',
     'workstations doha',
-    'laptop rental doha',
     'prestige computers qatar',
     'pcs doha',
     'al mirqab mall computers',
@@ -36,7 +32,7 @@ export const metadata = {
   openGraph: {
     title: 'Prestige Computers (PCS Doha) — Computer Retailer & IT Solutions',
     description:
-      'Explore certified laptops, custom gaming rigs, workstations, and flexible rental plans in Doha, Qatar.',
+      'Explore certified laptops, custom gaming rigs and workstations in Doha, Qatar.',
     url: 'https://pcsdoha.net',
     siteName: 'Prestige Computers',
     images: [
@@ -52,7 +48,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Prestige Computers — Buy & Rent High-Performance Computers',
+    title: 'Prestige Computers — High-Performance Computers',
     description:
       'Brand-new systems, certified pre-owned devices, and custom PC builds at Al-Mirqab Mall, Doha, Qatar.',
     images: ['/banner/product.png'],
@@ -89,7 +85,7 @@ export default function RootLayout({ children }) {
     logo: 'https://pcsdoha.net/logo.png',
     image: 'https://pcsdoha.net/banner/product.png',
     description:
-      'Qatar-based computer and IT equipment supplier established in 2020 at Al-Mirqab Mall, Doha. Brand-new systems, certified pre-owned devices, custom PCs, and B2B leasing.',
+      'Qatar-based computer and IT equipment supplier established in 2020 at Al-Mirqab Mall, Doha. Brand-new systems, certified pre-owned devices, custom PCs, and B2B product quotations.',
     telephone: '+974 4145 3868',
     email: 'info@pcsdoha.net',
     priceRange: '$$',
@@ -137,7 +133,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className="min-h-screen bg-white text-[#111827] font-sans antialiased overflow-x-clip"
+        className="min-h-screen bg-white text-charcoal font-sans antialiased overflow-x-clip"
         suppressHydrationWarning
       >
         <script
@@ -150,10 +146,7 @@ export default function RootLayout({ children }) {
             <Navbar />
             <main>{children}</main>
             <Footer />
-            <RegisterModal />
-            <LoginModal />
             <CartToastNotification />
-            <GlobalRentalModal />
           </LanguageProvider>
         </StoreProvider>
       </body>

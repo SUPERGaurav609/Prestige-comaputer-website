@@ -94,7 +94,7 @@ export default function NewsletterBanner() {
             {/* Right Side: Email Input + Subscribe Button */}
             <div className="w-full lg:w-[460px] xl:w-[500px] shrink-0">
               {subscribed ? (
-                <div className="bg-white rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-[0_6px_22px_rgba(0,0,0,0.22)]">
+                <div className="bg-white rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
                   <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#15803d]">
                     <svg
                       viewBox="0 0 20 20"
@@ -113,7 +113,7 @@ export default function NewsletterBanner() {
                   <button
                     type="button"
                     onClick={() => setSubscribed(false)}
-                    className="text-[12px] font-semibold text-[#dc1414] hover:underline shrink-0 cursor-pointer"
+                    className="text-[12px] font-semibold text-action-red hover:underline shrink-0 cursor-pointer"
                   >
                     {isRtl ? 'تغيير' : 'Change'}
                   </button>
@@ -122,7 +122,7 @@ export default function NewsletterBanner() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="bg-white rounded-xl p-1 flex items-center shadow-[0_6px_22px_rgba(0,0,0,0.22)] focus-within:ring-2 focus-within:ring-white/60 transition-shadow"
+                  className="bg-white rounded-xl p-1 flex items-center shadow-sm focus-within:ring-2 focus-within:ring-white/60 transition-shadow"
                 >
                   <label htmlFor="newsletter-email" className="sr-only">
                     {t('enterEmail')}
@@ -136,11 +136,11 @@ export default function NewsletterBanner() {
                       if (error) setError('')
                     }}
                     placeholder={t('enterEmail')}
-                    className="flex-1 min-w-0 bg-transparent px-3.5 sm:px-4 py-2.5 text-[13.5px] text-[#111827] placeholder:text-[#6b7280] focus:outline-none"
+                    className="flex-1 min-w-0 bg-transparent px-3.5 sm:px-4 py-2.5 text-[13.5px] text-charcoal placeholder:text-muted-text focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#dc1414] to-[#a9080b] hover:from-[#e61919] hover:to-[#bd0e12] active:scale-[0.99] text-white text-[13.5px] font-semibold px-5 sm:px-6 py-2.5 rounded-lg shadow-[0_2px_8px_rgba(169,8,11,0.35)] transition-all shrink-0 cursor-pointer group"
+                    className="inline-flex items-center justify-center gap-2 bg-action-red  text-white text-[13.5px] font-semibold px-5 sm:px-6 py-2.5 rounded-lg shadow-sm transition-all shrink-0 cursor-pointer group"
                   >
                     <span>{t('subscribe')}</span>
                     <svg

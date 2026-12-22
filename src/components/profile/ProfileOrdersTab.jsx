@@ -17,9 +17,9 @@ function getStatusStyle(status = 'Pending') {
     case 'Shipped':
     case 'Out for Delivery':
     case 'Processing':
-      return { label: status, color: 'bg-[#fef3c7] text-[#b45309] border-[#fde68a]' }
+      return { label: status, color: 'bg-[#fef3c7] text-action-red border-[#fde68a]' }
     case 'Cancelled':
-      return { label: 'Cancelled', color: 'bg-[#fee2e2] text-[#b91c1c] border-[#fecaca]' }
+      return { label: 'Cancelled', color: 'bg-soft-grey text-action-red border-border' }
     default:
       return { label: status || 'Confirmed', color: 'bg-[#e0f2fe] text-[#0369a1] border-[#bae6fd]' }
   }
@@ -64,12 +64,12 @@ export default function ProfileOrdersTab() {
   return (
     <div className="flex flex-col gap-5">
       {/* Top Filter Bar */}
-      <div className="bg-white rounded-2xl border border-[#e5e7eb] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div>
-          <h2 className="text-[18px] font-bold text-[#111827]">
+          <h2 className="text-[18px] font-bold text-charcoal">
             Order History
           </h2>
-          <p className="text-[12.5px] text-[#6b7280]">
+          <p className="text-[12.5px] text-muted-text">
             Track status, view invoices and manage reorders.
           </p>
         </div>
@@ -87,8 +87,8 @@ export default function ProfileOrdersTab() {
               onClick={() => setFilter(tab.id)}
               className={`px-3.5 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer whitespace-nowrap ${
                 filter === tab.id
-                  ? 'bg-[#dc1414] text-white shadow-xs'
-                  : 'bg-[#f3f4f6] text-[#4b5563] hover:text-[#111827]'
+                  ? 'bg-action-red text-white shadow-xs'
+                  : 'bg-soft-grey text-muted-text hover:text-charcoal'
               }`}
             >
               {tab.label}
@@ -99,23 +99,23 @@ export default function ProfileOrdersTab() {
 
       {/* Orders List */}
       {loading ? (
-        <div className="bg-white rounded-2xl border border-[#e5e7eb] p-12 text-center text-[#6b7280]">
-          <p className="text-[14px] font-medium animate-pulse">Loading your orders from database...</p>
+        <div className="bg-white rounded-2xl border border-border p-12 text-center text-muted-text">
+          <p className="text-[14px] font-medium ">Loading your orders from database...</p>
         </div>
       ) : filteredOrders.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-[#e5e7eb] p-12 text-center text-[#6b7280] flex flex-col items-center">
+        <div className="bg-white rounded-2xl border border-border p-12 text-center text-muted-text flex flex-col items-center">
           <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mb-3">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-6 h-6">
               <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
           </div>
-          <p className="text-[15px] font-bold text-[#111827]">No orders found</p>
-          <p className="text-[12.5px] text-[#6b7280] mt-1">
+          <p className="text-[15px] font-bold text-charcoal">No orders found</p>
+          <p className="text-[12.5px] text-muted-text mt-1">
             {filter !== 'all' ? 'No orders match this status filter.' : "You haven't placed any orders yet."}
           </p>
           <Link
             href="/products"
-            className="mt-4 px-4 py-2 rounded-xl bg-[#dc1414] text-white text-[12.5px] font-bold hover:bg-[#b91c1c] transition-colors"
+            className="mt-4 px-4 py-2 rounded-xl bg-action-red text-white text-[12.5px] font-bold hover:bg-action-red transition-colors"
           >
             Explore Catalog &rarr;
           </Link>
@@ -136,15 +136,15 @@ export default function ProfileOrdersTab() {
             return (
               <div
                 key={order._id || order.orderNumber}
-                className="bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-6 shadow-2xs flex flex-col gap-4 hover:border-[#dc1414]/30 transition-colors"
+                className="bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-2xs flex flex-col gap-4 hover:border-action-red/30 transition-colors"
               >
                 {/* Top Bar: Order ID, Date, Status */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-[#f3f4f6]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-border">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-[14.5px] font-extrabold text-[#111827]">
+                    <span className="text-[14.5px] font-extrabold text-charcoal">
                       Order #{order.orderNumber}
                     </span>
-                    <span className="text-[12px] text-[#6b7280]">
+                    <span className="text-[12px] text-muted-text">
                       Placed on {dateStr}
                     </span>
                     <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusConfig.color}`}>
@@ -153,8 +153,8 @@ export default function ProfileOrdersTab() {
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <span className="text-[11px] text-[#6b7280] block">Total Amount</span>
-                    <span className="text-[16px] font-black text-[#dc1414]">
+                    <span className="text-[11px] text-muted-text block">Total Amount</span>
+                    <span className="text-[16px] font-black text-action-red">
                       {formatCurrency(order.totalPrice, isArabic)}
                     </span>
                   </div>
@@ -164,15 +164,15 @@ export default function ProfileOrdersTab() {
                 {order.courier && order.trackingNumber && (
                   <div className="bg-[#fefce8] border border-[#fef08a] rounded-xl p-3 sm:p-4 my-1">
                     <div className="flex items-center justify-between flex-wrap gap-2 text-[12px]">
-                      <span className="font-bold text-[#854d0e]">
+                      <span className="font-bold text-action-red">
                         Logistics: {order.courier}
                       </span>
-                      <span className="font-mono text-[#a16207]">
+                      <span className="font-mono text-action-red">
                         AWB: {order.trackingNumber}
                       </span>
                       <Link
                         href={`/track-order?id=${order.orderNumber}`}
-                        className="text-[11.5px] font-bold text-[#dc1414] hover:underline"
+                        className="text-[11.5px] font-bold text-action-red hover:underline"
                       >
                         Track Live &rarr;
                       </Link>
@@ -188,7 +188,7 @@ export default function ProfileOrdersTab() {
                     return (
                       <div key={idx} className="py-2.5 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-14 h-12 bg-[#f8fafc] rounded-xl border border-[#e5e7eb] flex items-center justify-center p-1 shrink-0 overflow-hidden">
+                          <div className="w-14 h-12 bg-soft-grey rounded-xl border border-border flex items-center justify-center p-1 shrink-0 overflow-hidden">
                             {it.image ? (
                               <img
                                 src={getProductImageUrl(it.image)}
@@ -200,21 +200,21 @@ export default function ProfileOrdersTab() {
                             )}
                           </div>
                           <div className="flex flex-col min-w-0">
-                            <span className="text-[13.5px] font-bold text-[#111827] truncate">
+                            <span className="text-[13.5px] font-bold text-charcoal truncate">
                               {itemName}
                             </span>
                             {itemSpecs && (
-                              <span className="text-[11.5px] text-[#6b7280] truncate">
+                              <span className="text-[11.5px] text-muted-text truncate">
                                 {itemSpecs}
                               </span>
                             )}
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-[13.5px] font-bold text-[#111827] block">
+                          <span className="text-[13.5px] font-bold text-charcoal block">
                             {formatCurrency(it.price * (it.quantity || 1), isArabic)}
                           </span>
-                          <span className="text-[11px] text-[#6b7280]">Qty: {it.quantity || 1}</span>
+                          <span className="text-[11px] text-muted-text">Qty: {it.quantity || 1}</span>
                         </div>
                       </div>
                     )
@@ -222,17 +222,17 @@ export default function ProfileOrdersTab() {
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#f3f4f6]">
+                <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border">
                   <Link
                     href={`/track-order?id=${order.orderNumber}`}
-                    className="px-3.5 py-1.5 rounded-lg border border-[#d1d5db] text-[#374151] hover:text-[#dc1414] hover:border-[#dc1414] text-[12px] font-bold transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg border border-border text-charcoal hover:text-action-red hover:border-action-red text-[12px] font-bold transition-colors cursor-pointer"
                   >
                     Track Status
                   </Link>
 
                   <Link
                     href="/products"
-                    className="px-4 py-1.5 rounded-lg bg-[#dc1414] hover:bg-[#b91c1c] text-white text-[12px] font-bold transition-colors cursor-pointer"
+                    className="px-4 py-1.5 rounded-lg bg-action-red hover:bg-charcoal text-white text-[12px] font-bold transition-colors cursor-pointer"
                   >
                     Buy Again
                   </Link>

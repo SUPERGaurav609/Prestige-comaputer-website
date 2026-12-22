@@ -117,8 +117,7 @@ function ProgressBar() {
           width: `${progress}%`,
           transition: progress === 100 ? 'width 0.15s ease-out' : 'width 0.08s linear',
           height: '100%',
-          background: 'linear-gradient(90deg, #dc1414, #ef4444)',
-          boxShadow: '0 0 8px rgba(220,20,20,0.6)',
+          background: 'var(--action-red)',
           borderRadius: '0 2px 2px 0',
         }}
       />

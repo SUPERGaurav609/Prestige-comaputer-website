@@ -5,12 +5,12 @@ import Link from 'next/link'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
-import { getProductImageUrl, getProducts } from '../../services/productApi'
+import { getProductImageUrl, getProducts, isProductReadyForSale } from '../../services/productApi'
 
 function HeartToggleIcon({ active = false, className = 'w-4 h-4' }) {
   if (active) {
     return (
-      <svg viewBox="0 0 24 24" fill="#dc1414" stroke="#dc1414" strokeWidth="1" className={className}>
+      <svg viewBox="0 0 24 24" fill="var(--action-red)" stroke="var(--action-red)" strokeWidth="1" className={className}>
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
       </svg>
     )
@@ -83,7 +83,7 @@ export default function WishlistRecommendations() {
     const filtered = products.filter((p) => {
       const pid = String(p._id || p.id || p.slug)
       const pslug = String(p.slug || '')
-      return !wishlistSet.has(pid) && (!pslug || !wishlistSet.has(pslug))
+      return isProductReadyForSale(p) && !wishlistSet.has(pid) && (!pslug || !wishlistSet.has(pslug))
     })
 
     return filtered.length > 0 ? filtered : products
@@ -110,18 +110,18 @@ export default function WishlistRecommendations() {
         <h2 className="text-xl sm:text-2xl font-black italic tracking-tight text-gray-900">
           {isArabic ? (
             <>
-              قد يعجبك <span className="text-[#dc1414]">أيضاً</span>
+              قد يعجبك <span className="text-action-red">أيضاً</span>
             </>
           ) : (
             <>
-              You Might <span className="text-[#dc1414]">Also Like</span>
+              You Might <span className="text-action-red">Also Like</span>
             </>
           )}
         </h2>
 
         <Link
           href="/products"
-          className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#dc1414] hover:text-[#b91c1c] transition-colors"
+          className="min-h-11 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-action-red hover:text-action-red transition-colors"
         >
           <span>{isArabic ? 'عرض المزيد' : 'View More'}</span>
           <span aria-hidden="true" className="rtl:rotate-180 inline-block">&rarr;</span>
@@ -135,7 +135,7 @@ export default function WishlistRecommendations() {
           type="button"
           onClick={() => handleScroll('left')}
           aria-label="Scroll left"
-          className="absolute -left-3 sm:-left-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-600 hover:text-gray-900 hover:scale-105 transition-all cursor-pointer hidden md:flex"
+          className="absolute -left-3 sm:-left-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center text-gray-600 hover:text-gray-900  transition-all cursor-pointer hidden md:flex"
         >
           <ChevronLeftIcon className="w-4 h-4" />
         </button>
@@ -149,7 +149,7 @@ export default function WishlistRecommendations() {
             Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={`skel-${idx}`}
-                className="w-[240px] sm:w-[260px] md:w-[275px] shrink-0 bg-white rounded-2xl border border-gray-150 p-4 shadow-xs animate-pulse flex flex-col justify-between"
+                className="w-[240px] sm:w-[260px] md:w-[275px] shrink-0 bg-white rounded-2xl border border-gray-150 p-4 shadow-xs  flex flex-col justify-between"
               >
                 <div className="w-full h-32 bg-gray-100 rounded-xl mb-3" />
                 <div className="h-4 bg-gray-100 rounded w-3/4 mb-2" />
@@ -162,17 +162,6 @@ export default function WishlistRecommendations() {
               const prodId = item.slug || item._id || item.id
               const title = item.name || item.title || 'Product'
               const price = Number(item.price) || 0
-              const originalPrice =
-                Number(item.originalPrice) ||
-                Number(item.comparePrice) ||
-                (item.discount ? Math.round(price * 1.15) : null)
-
-              let discountText = item.discount || ''
-              if (!discountText && originalPrice && originalPrice > price) {
-                const pct = Math.round(((originalPrice - price) / originalPrice) * 100)
-                if (pct > 0) discountText = `${pct}% OFF`
-              }
-
               const rawImg =
                 item.image ||
                 (typeof item.images?.[0] === 'string'
@@ -185,7 +174,7 @@ export default function WishlistRecommendations() {
               return (
                 <div
                   key={prodId}
-                  className="w-[240px] sm:w-[260px] md:w-[275px] shrink-0 bg-white rounded-2xl border border-gray-150 p-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+                  className="w-[240px] sm:w-[260px] md:w-[275px] shrink-0 bg-white rounded-2xl border border-gray-150 p-4 shadow-xs hover:shadow-sm transition-all flex flex-col justify-between group"
                 >
                   {/* Visual + Wishlist Button */}
                   <div className="relative w-full h-32 bg-gray-50/80 rounded-xl border border-gray-100 flex items-center justify-center p-3 overflow-hidden">
@@ -197,7 +186,7 @@ export default function WishlistRecommendations() {
                         toggleWishlist(prodId)
                       }}
                       aria-label={`Toggle wishlist for ${title}`}
-                      className="absolute top-2 right-2 p-1.5 rounded-full bg-white/90 text-gray-400 hover:text-[#dc1414] shadow-xs hover:scale-110 active:scale-95 transition-all cursor-pointer z-10"
+                      className="absolute top-2 right-2 p-1.5 rounded-full bg-white/90 text-gray-400 hover:text-action-red shadow-xs   transition-all cursor-pointer z-10"
                     >
                       <HeartToggleIcon active={isWishlisted} className="w-4 h-4" />
                     </button>
@@ -210,7 +199,7 @@ export default function WishlistRecommendations() {
                         <img
                           src={imgUrl}
                           alt={title}
-                          className="w-full h-full max-h-[90px] object-contain transition-transform duration-300 group-hover:scale-105"
+                          className="w-full h-full max-h-[90px] object-contain transition-transform duration-300 "
                           loading="lazy"
                         />
                       ) : (
@@ -233,7 +222,7 @@ export default function WishlistRecommendations() {
                     <div>
                       <Link href={`/products/${prodId}`}>
                         <h3
-                          className="text-[13.5px] font-bold text-gray-900 group-hover:text-[#dc1414] transition-colors line-clamp-1"
+                          className="text-[13.5px] font-bold text-gray-900 group-hover:text-action-red transition-colors line-clamp-1"
                           title={title}
                         >
                           {title}
@@ -242,19 +231,9 @@ export default function WishlistRecommendations() {
 
                       {/* Pricing */}
                       <div className="mt-2 flex items-baseline gap-2 flex-wrap">
-                        <span className="text-[16px] font-black text-[#dc1414]">
+                        <span className="text-[16px] font-black text-action-red">
                           {formatCurrency(price, isArabic)}
                         </span>
-                        {originalPrice && originalPrice > price && (
-                          <span className="text-[12px] text-gray-400 line-through">
-                            {formatCurrency(originalPrice, isArabic)}
-                          </span>
-                        )}
-                        {discountText && (
-                          <span className="text-[10px] font-bold text-[#dc1414] bg-red-50 border border-red-100 px-1.5 py-0.2 rounded">
-                            {discountText}
-                          </span>
-                        )}
                       </div>
                     </div>
 
@@ -264,16 +243,16 @@ export default function WishlistRecommendations() {
                         type="button"
                         onClick={() => {
                           addToCart({
+                            ...item,
                             id: prodId,
-                            _id: item._id,
                             name: title,
                             price: price,
                             image: rawImg,
-                            specs: item.specs,
+                            stockCode: item.sku,
                             quantity: 1,
                           })
                         }}
-                        className="w-full py-1.5 px-3 rounded-lg bg-gray-50 hover:bg-[#dc1414] text-gray-700 hover:text-white border border-gray-200 hover:border-[#dc1414] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs active:scale-98"
+                        className="w-full py-1.5 px-3 rounded-lg bg-gray-50 hover:bg-action-red text-gray-700 hover:text-white border border-gray-200 hover:border-action-red text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs "
                       >
                         <CartPlusIcon className="w-3.5 h-3.5" />
                         <span>{isArabic ? 'أضف إلى السلة' : 'Add to Cart'}</span>
@@ -291,7 +270,7 @@ export default function WishlistRecommendations() {
           type="button"
           onClick={() => handleScroll('right')}
           aria-label="Scroll right"
-          className="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center text-gray-600 hover:text-gray-900 hover:scale-105 transition-all cursor-pointer hidden md:flex"
+          className="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center text-gray-600 hover:text-gray-900  transition-all cursor-pointer hidden md:flex"
         >
           <ChevronRightIcon className="w-4 h-4" />
         </button>

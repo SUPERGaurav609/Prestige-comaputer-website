@@ -9,7 +9,7 @@ export default function ProductsHeroBanner() {
     <section className="w-full pt-4 pb-2" aria-label="Products Catalog Banner">
       <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
         <div
-          className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[240px] lg:min-h-[260px] flex items-center shadow-[0_12px_36px_rgba(0,0,0,0.35)]"
+          className="relative w-full rounded-2xl sm:rounded-2xl overflow-hidden min-h-[220px] sm:min-h-[240px] lg:min-h-[260px] flex items-center shadow-sm"
           style={{
             backgroundImage: "url('/banner/product.png')",
             backgroundSize: 'cover',
@@ -33,15 +33,15 @@ export default function ProductsHeroBanner() {
               <span className="text-[11px] sm:text-[12px] font-bold text-white tracking-[0.16em] uppercase">
                 {isRtl ? 'استكشف تشكيلتنا الكاملة' : 'EXPLORE OUR COMPLETE RANGE'}
               </span>
-              <span className="h-[2px] w-7 bg-[#dc1414] rounded-full" aria-hidden="true" />
+              <span className="h-[2px] w-7 bg-action-red rounded-full" aria-hidden="true" />
             </div>
 
             {/* Main Headline */}
             <h1 className="mt-2 text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold text-white tracking-[-0.025em] leading-[1.08]">
               {isRtl ? (
-                <>جميع <span className="text-[#e61919]">المنتجات</span></>
+                <>جميع <span className="text-action-red">المنتجات</span></>
               ) : (
-                <>All <span className="text-[#e61919]">Products</span></>
+                <>All <span className="text-action-red">Products</span></>
               )}
             </h1>
 
@@ -56,7 +56,7 @@ export default function ProductsHeroBanner() {
             <div className="mt-4 sm:mt-5 flex items-center flex-wrap gap-2 sm:gap-2.5">
               {/* 1. Wide Range */}
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 text-[11px] sm:text-[12px] text-white font-medium shadow-xs">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-[#ff4d4d]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 text-action-red" aria-hidden="true">
                   <rect x="3" y="3" width="7" height="7" rx="1.5" />
                   <rect x="14" y="3" width="7" height="7" rx="1.5" />
                   <rect x="14" y="14" width="7" height="7" rx="1.5" />

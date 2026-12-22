@@ -8,7 +8,7 @@ function ShieldCheckIcon({ className = 'w-6 h-6' }) {
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -26,7 +26,7 @@ function DeliveryTruckIcon({ className = 'w-6 h-6' }) {
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -46,7 +46,7 @@ function HeadsetSupportIcon({ className = 'w-6 h-6' }) {
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -64,7 +64,7 @@ function CogSettingsIcon({ className = 'w-6 h-6' }) {
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -76,31 +76,13 @@ function CogSettingsIcon({ className = 'w-6 h-6' }) {
   )
 }
 
-function LaptopRentalIcon({ className = 'w-6 h-6' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#dc1414"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M2 20h20" />
-    </svg>
-  )
-}
-
 function CurrencyPriceIcon({ className = 'w-6 h-6' }) {
   return (
     <svg
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -121,8 +103,8 @@ const REASONS = [
   },
   {
     id: 'delivery',
-    title: 'Fast & Safe Delivery',
-    titleAr: 'توصيل سريع وآمن في قطر',
+    title: 'Area-based Delivery Options',
+    titleAr: 'خيارات توصيل حسب المنطقة',
     Icon: DeliveryTruckIcon,
   },
   {
@@ -136,12 +118,6 @@ const REASONS = [
     title: 'Customized IT Solutions',
     titleAr: 'حلول تكنولوجية مخصصة',
     Icon: CogSettingsIcon,
-  },
-  {
-    id: 'rental',
-    title: 'Flexible Rental Plans',
-    titleAr: 'خطط تأجير مرنة للأفراد والشركات',
-    Icon: LaptopRentalIcon,
   },
   {
     id: 'price',
@@ -158,19 +134,19 @@ export default function AboutWhyChooseUs() {
     <section aria-label="Why Choose Prestige Computers" className="mb-14 sm:mb-18">
       {/* Centered Heading with Red Lines */}
       <div className="flex items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-10 text-center">
-        <span className="w-8 sm:w-12 h-[2px] bg-[#dc1414]" />
-        <h2 className="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-[#111827] tracking-[-0.02em]">
+        <span className="w-8 sm:w-12 h-[2px] bg-action-red" />
+        <h2 className="text-[22px] sm:text-[28px] lg:text-[32px] font-bold text-charcoal tracking-[-0.02em]">
           {isRtl ? (
             <>
-              لماذا تختار <span className="text-[#dc1414]">بريستيج للكمبيوتر؟</span>
+              لماذا تختار <span className="text-action-red">بريستيج للكمبيوتر؟</span>
             </>
           ) : (
             <>
-              Why Choose <span className="text-[#dc1414]">PCS?</span>
+              Why Choose <span className="text-action-red">PCS?</span>
             </>
           )}
         </h2>
-        <span className="w-8 sm:w-12 h-[2px] bg-[#dc1414]" />
+        <span className="w-8 sm:w-12 h-[2px] bg-action-red" />
       </div>
 
       {/* 6 Grid Cards */}
@@ -178,13 +154,13 @@ export default function AboutWhyChooseUs() {
         {REASONS.map(({ id, title, titleAr, Icon }) => (
           <div
             key={id}
-            className="bg-[#fef7f7] rounded-2xl border border-[#fae2e2] p-5 sm:p-6 text-center flex flex-col items-center justify-center shadow-[0_2px_10px_rgba(220,16,16,0.03)] hover:shadow-[0_8px_20px_rgba(220,16,16,0.08)] hover:border-[#dc1414]/30 hover:-translate-y-0.5 transition-all duration-200 group"
+            className="bg-[#fef7f7] rounded-2xl border border-[#fae2e2] p-5 sm:p-6 text-center flex flex-col items-center justify-center shadow-sm hover:shadow-sm hover:border-action-red/30  transition-all duration-200 group"
           >
-            <div className="w-12 h-12 rounded-xl bg-white border border-[#f8d0d0] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform mb-3.5">
-              <Icon className="w-6 h-6 text-[#dc1414]" />
+            <div className="w-12 h-12 rounded-xl bg-white border border-[#f8d0d0] flex items-center justify-center shadow-xs  transition-transform mb-3.5">
+              <Icon className="w-6 h-6 text-action-red" />
             </div>
 
-            <h3 className="text-[13px] sm:text-[13.5px] font-bold text-[#111827] leading-snug">
+            <h3 className="text-[13px] sm:text-[13.5px] font-bold text-charcoal leading-snug">
               {isRtl && titleAr ? titleAr : title}
             </h3>
           </div>

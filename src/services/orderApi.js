@@ -4,7 +4,7 @@ export const API_URL =
 /**
  * Place a new customer order (supports guest and authenticated checkout)
  */
-export async function createOrder(orderData) {
+export async function createOrder(orderData, idempotencyKey) {
   const token =
     typeof window !== 'undefined'
       ? localStorage.getItem('pcs_token') || localStorage.getItem('token')
@@ -12,6 +12,7 @@ export async function createOrder(orderData) {
 
   const headers = {
     'Content-Type': 'application/json',
+    'Idempotency-Key': idempotencyKey,
   };
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
@@ -36,13 +37,13 @@ export async function createOrder(orderData) {
 /**
  * Public Order Tracking by Order ID or Tracking Number
  */
-export async function trackOrder(orderNumber) {
-  if (!orderNumber) {
-    throw new Error('Order number is required');
+export async function trackOrder(orderNumber, email) {
+  if (!orderNumber || !email) {
+    throw new Error('Order number and checkout email are required');
   }
 
   const cleanNum = encodeURIComponent(orderNumber.trim());
-  const res = await fetch(`${API_URL}/orders/track/${cleanNum}`, {
+  const res = await fetch(`${API_URL}/orders/track/${cleanNum}?email=${encodeURIComponent(email.trim())}`, {
     cache: 'no-store',
   });
 

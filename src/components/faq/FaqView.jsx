@@ -33,44 +33,12 @@ const FAQ_DATA = [
     question: 'Do you offer Cash on Delivery (COD)?',
     questionAr: 'هل توفرون خدمة الدفع عند الاستلام؟',
     answer:
-      'Yes, Cash on Delivery is available on accessories, components, and select laptops up to QAR 2,500 across Doha. High-end custom gaming rigs and rental bookings require prepaid verification for insurance and transit safety.',
+      'Available payment methods and eligibility are shown for each order during checkout.',
     answerAr:
-      'نعم، يتوفر الدفع عند الاستلام على الملحقات والمكونات ومجموعة مختارة من أجهزة الكمبيوتر المحمولة حتى 2,500 ر.ق في الدوحة. تتطلب أجهزة الألعاب المتطورة وحجوزات التأجير دفعاً مسبقاً للتأمين وسلامة الشحن.',
+      'تظهر طرق الدفع المتاحة وشروطها لكل طلب أثناء إتمام الشراء.',
   },
 
-  // 2. Computer & Laptop Rentals
-  {
-    category: 'Computer & Laptop Rentals',
-    categoryAr: 'تأجير الحواسيب واللابتوبات',
-    question: 'How does the "Rent On" computer rental service work?',
-    questionAr: 'كيف تعمل خدمة تأجير أجهزة الكمبيوتر "Rent On"؟',
-    answer:
-      'Our rental service allows individuals, startups, students, and businesses to rent high-performance laptops and workstations on flexible daily, weekly, and monthly plans. Simply choose your machine, select your rental duration, submit basic verification, pay a refundable security deposit, and receive your machine at your doorstep or pick it up from our Al-Mirqab Mall Showroom in Doha.',
-    answerAr:
-      'تتيح خدمة التأجير لدينا للأفراد والشركات الناشئة والطلاب والشركات استئجار حواسيب محمولة ومحطات عمل عالية الأداء بخطط مرنة يومية وأسبوعية وشهرية. ما عليك سوى اختيار جهازك وتحديد مدة الإيجار وتقديم التحقق الأساسي ودفع تأمين مسترد واستلام جهازك.',
-  },
-  {
-    category: 'Computer & Laptop Rentals',
-    categoryAr: 'تأجير الحواسيب واللابتوبات',
-    question: 'When is my rental security deposit refunded?',
-    questionAr: 'متى يتم استرداد مبلغ التأمين للإيجار؟',
-    answer:
-      'Your security deposit is 100% refundable. Once your rental tenure concludes and our technician inspects the machine for normal operational condition, your deposit is credited back to your original bank account within 24 to 48 hours.',
-    answerAr:
-      'مبلغ التأمين مسترد بنسبة 100%. بمجرد انتهاء فترة الإيجار وفحص الفني للجهاز للتأكد من حالته التشغيلية الطبيعية، يتم إرجاع التأمين لحسابك المصرفي خلال 24 إلى 48 ساعة.',
-  },
-  {
-    category: 'Computer & Laptop Rentals',
-    categoryAr: 'تأجير الحواسيب واللابتوبات',
-    question: 'Can I extend my rental tenure or buy the laptop later?',
-    questionAr: 'هل يمكنني تمديد مدة الإيجار أو شراء الجهاز لاحقاً؟',
-    answer:
-      'Absolutely! You can extend your rental tenure at any time with discounted long-term renewal rates. We also offer a "Rent-to-Own" program where a significant portion of your paid rent is deducted from the purchase price if you decide to buy the machine permanently.',
-    answerAr:
-      'بالتأكيد! يمكنك تمديد فترة الإيجار في أي وقت بأسعار تجديد مخفضة طويلة الأجل. كما نوفر برنامج "الإيجار المنتهي بالتمليك" حيث يُخصم جزء كبير من الإيجار المدفوع من سعر الشراء.',
-  },
-
-  // 3. Custom PC Assembly & Build
+  // 2. Custom PC Assembly & Build
   {
     category: 'Custom PC Assembly',
     categoryAr: 'تجميع الحواسيب المخصصة',
@@ -92,7 +60,7 @@ const FAQ_DATA = [
       'يخضع كل جهاز مخصص يتم بناؤه في مختبرنا الفني بالدوحة لاختبار تشغيل معياري إلزامي لمدة 48 ساعة لضمان استقرار العتاد والأداء بنسبة 100% قبل التسليم.',
   },
 
-  // 4. Payment, EMI & Invoicing
+  // 3. Payment, EMI & Invoicing
   {
     category: 'Payments & EMI',
     categoryAr: 'الدفع والأقساط',
@@ -124,7 +92,7 @@ const FAQ_DATA = [
       'نعم! عند الدفع، ما عليك سوى اختيار "شركة / مؤسسة" وتزويدنا باسم شركتك ورقم السجل التجاري وسنصدر فاتورة ضريبية رسمية للشركات B2B.',
   },
 
-  // 5. Returns, Refunds & Warranty
+  // 4. Returns, Refunds & Warranty
   {
     category: 'Returns & Warranty',
     categoryAr: 'الإرجاع والضمان',
@@ -150,7 +118,6 @@ const FAQ_DATA = [
 const CATEGORIES_MAP = [
   { en: 'All', ar: 'جميع الأسئلة' },
   { en: 'Ordering & Delivery', ar: 'الطلب والتوصيل' },
-  { en: 'Computer & Laptop Rentals', ar: 'تأجير الحواسيب واللابتوبات' },
   { en: 'Custom PC Assembly', ar: 'تجميع الحواسيب المخصصة' },
   { en: 'Payments & EMI', ar: 'الدفع والأقساط' },
   { en: 'Returns & Warranty', ar: 'الإرجاع والضمان' },
@@ -177,7 +144,21 @@ export default function FaqView() {
     }
   }, [])
 
-  const activeFaqs = dynamicFaqs.length > 0 ? dynamicFaqs : FAQ_DATA
+  const activeFaqs = (dynamicFaqs.length > 0 ? dynamicFaqs : FAQ_DATA).filter(
+    (faq) =>
+      !/rental|renting|lease|leasing|تأجير|استئجار|الإيجار/i.test(
+        [
+          faq.category,
+          faq.categoryAr,
+          faq.question,
+          faq.questionAr,
+          faq.answer,
+          faq.answerAr,
+        ]
+          .filter(Boolean)
+          .join(' '),
+      ),
+  )
 
   const toggleAccordion = (idx) => {
     setOpenIndexes((prev) =>
@@ -198,18 +179,18 @@ export default function FaqView() {
   })
 
   return (
-    <div className="w-full bg-[#f8fafc] min-h-screen pb-16 text-[#111827]">
+    <div className="w-full bg-soft-grey min-h-screen pb-16 text-charcoal">
       <div className="max-w-[1100px] mx-auto px-4 lg:px-6 pt-4 sm:pt-6">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-[#6b7280]">
+        <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-muted-text">
           <ol className="flex items-center gap-2">
             <li>
-              <Link href="/" className="hover:text-[#dc1414] transition-colors">
+              <Link href="/" className="hover:text-action-red transition-colors">
                 {isArabic ? 'الرئيسية' : 'Home'}
               </Link>
             </li>
             <li>/</li>
-            <li className="font-semibold text-[#111827]">
+            <li className="font-semibold text-charcoal">
               {isArabic ? 'مركز المساعدة والأسئلة الشائعة' : 'Help Center & FAQ'}
             </li>
           </ol>
@@ -217,7 +198,7 @@ export default function FaqView() {
 
         {/* Hero Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-bold bg-[#fee2e2] text-[#dc1414] mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-bold bg-soft-grey text-action-red mb-3">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
               <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
               <path d="M9 18h6" />
@@ -225,21 +206,21 @@ export default function FaqView() {
             </svg>
             {isArabic ? 'قاعدة المعرفة والإجابات الفورية' : 'Knowledge Base & Answers'}
           </span>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#111827]">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-charcoal">
             {isArabic ? (
               <>
-                الأسئلة <span className="text-[#dc1414]">الشائعة والمساعدة</span>
+                الأسئلة <span className="text-action-red">الشائعة والمساعدة</span>
               </>
             ) : (
               <>
-                Frequently Asked <span className="text-[#dc1414]">Questions</span>
+                Frequently Asked <span className="text-action-red">Questions</span>
               </>
             )}
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-[#6b7280]">
+          <p className="mt-2 text-sm sm:text-base text-muted-text">
             {isArabic
-              ? 'كل ما تحتاج لمعرفته حول شراء أجهزة الكمبيوتر، الإيجار المرن، مواعيد التوصيل، تغطية الضمان، وخيارات الدفع الميسرة في قطر.'
-              : 'Everything you need to know about buying computers, flexible rentals, delivery timelines, warranty coverage, and payment options.'}
+              ? 'كل ما تحتاج لمعرفته حول شراء أجهزة الكمبيوتر، مواعيد التوصيل، تغطية الضمان، وخيارات الدفع في قطر.'
+              : 'Answers about buying computers, delivery timelines, warranty coverage, and payment options.'}
           </p>
 
           {/* Search Box */}
@@ -250,17 +231,17 @@ export default function FaqView() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 isArabic
-                  ? 'ابحث في مواضيع المساعدة (مثل الإيجار، الضمان، التوصيل، الأقساط)...'
-                  : 'Search help topics (e.g., rentals, warranty, delivery, EMI)...'
+                  ? 'ابحث في مواضيع المساعدة (مثل الضمان، التوصيل، الدفع)...'
+                  : 'Search help topics (e.g., warranty, delivery, payments)...'
               }
-              className="w-full pl-11 pr-4 rtl:pl-4 rtl:pr-11 py-3.5 rounded-2xl border border-[#d1d5db] bg-white text-sm shadow-[0_4px_20px_rgba(0,0,0,0.05)] focus:border-[#dc1414] focus:ring-2 focus:ring-[#dc1414]/20 outline-none text-[#111827]"
+              className="w-full pl-11 pr-4 rtl:pl-4 rtl:pr-11 py-3.5 rounded-2xl border border-border bg-white text-sm shadow-sm focus:border-action-red focus:ring-2 focus:ring-action-red/20 outline-none text-charcoal"
             />
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              className="w-5 h-5 text-[#9ca3af] absolute left-4 rtl:left-auto rtl:right-4 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-5 h-5 text-muted-text absolute left-4 rtl:left-auto rtl:right-4 top-1/2 -translate-y-1/2 pointer-events-none"
             >
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -287,8 +268,8 @@ export default function FaqView() {
                 onClick={() => setSelectedCategory(catObj.en)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
                   isSelected
-                    ? 'bg-[#dc1414] text-white shadow-[0_2px_10px_rgba(220,20,20,0.3)]'
-                    : 'bg-white border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6]'
+                    ? 'bg-action-red text-white shadow-sm'
+                    : 'bg-white border border-border text-muted-text hover:bg-soft-grey'
                 }`}
               >
                 {label}
@@ -300,8 +281,8 @@ export default function FaqView() {
         {/* Accordion Questions List */}
         <div className="space-y-3.5 mb-12">
           {filteredFaqs.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-[#e5e7eb] p-10 text-center">
-              <p className="text-sm font-semibold text-[#6b7280]">
+            <div className="bg-white rounded-2xl border border-border p-10 text-center">
+              <p className="text-sm font-semibold text-muted-text">
                 {isArabic
                   ? `لم يتم العثور على أي إجابات تطابق "${searchQuery}".`
                   : `No answers found matching "${searchQuery}".`}
@@ -312,7 +293,7 @@ export default function FaqView() {
                   setSelectedCategory('All')
                   setSearchQuery('')
                 }}
-                className="mt-3 text-xs text-[#dc1414] font-bold hover:underline"
+                className="mt-3 text-xs text-action-red font-bold hover:underline"
               >
                 {isArabic ? 'إعادة ضبط البحث وعرض الكل' : 'Clear search and view all'}
               </button>
@@ -326,21 +307,21 @@ export default function FaqView() {
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl border border-[#e5e7eb] overflow-hidden transition-all shadow-xs"
+                  className="bg-white rounded-2xl border border-border overflow-hidden transition-all shadow-xs"
                 >
                   <button
                     type="button"
                     onClick={() => toggleAccordion(idx)}
-                    className="w-full px-5 sm:px-6 py-4 sm:py-4.5 text-left rtl:text-right flex items-center justify-between gap-4 cursor-pointer hover:bg-[#fcfcfd]"
+                    className="w-full px-5 sm:px-6 py-4 sm:py-4.5 text-left rtl:text-right flex items-center justify-between gap-4 cursor-pointer hover:bg-soft-grey"
                   >
-                    <span className="text-sm sm:text-base font-bold text-[#111827]">
+                    <span className="text-sm sm:text-base font-bold text-charcoal">
                       {qText}
                     </span>
                     <span
                       className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
                         isOpen
-                          ? 'bg-[#fee2e2] text-[#dc1414] rotate-180'
-                          : 'bg-[#f3f4f6] text-[#6b7280]'
+                          ? 'bg-soft-grey text-action-red rotate-180'
+                          : 'bg-soft-grey text-muted-text'
                       }`}
                     >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5">
@@ -350,7 +331,7 @@ export default function FaqView() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-[#4b5563] leading-relaxed border-t border-[#f3f4f6] text-left rtl:text-right">
+                    <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-muted-text leading-relaxed border-t border-border text-left rtl:text-right">
                       {aText}
                     </div>
                   )}
@@ -361,9 +342,9 @@ export default function FaqView() {
         </div>
 
         {/* Still Need Help Box */}
-        <div className="bg-gradient-to-br from-[#111827] to-[#1f2937] rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-charcoal rounded-2xl p-6 sm:p-8 text-white shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-left rtl:text-right">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#dc1414] text-white">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-action-red text-white">
               {isArabic ? 'دعم فني متاح 24/7' : '24/7 Support Available'}
             </span>
             <h3 className="text-xl sm:text-2xl font-black mt-2">
@@ -373,15 +354,15 @@ export default function FaqView() {
             </h3>
             <p className="text-xs sm:text-sm text-[#cbd5e1] mt-1 max-w-lg">
               {isArabic
-                ? 'مهندسو الأجهزة وخبراء التأجير لدينا في الدوحة، قطر متواجدون لمساعدتك في المواصفات والتوريد للشركات واستفسارات التأجير.'
-                : 'Our hardware engineers and rental specialists in Doha, Qatar are here to assist you with specifications, B2B procurement, and rental queries.'}
+                ? 'فريقنا في الدوحة جاهز لمساعدتك في مواصفات المنتجات وطلبات الشركات.'
+                : 'Our Doha team can help with product specifications and business quotes.'}
             </p>
           </div>
 
           <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
             <a
               href="tel:+97441453868"
-              className="px-5 py-3 bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-[0_4px_14px_rgba(220,20,20,0.35)] flex items-center gap-2"
+              className="min-h-11 px-5 py-3 bg-action-red hover:bg-charcoal  text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-sm flex items-center gap-2"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -393,7 +374,7 @@ export default function FaqView() {
             </a>
             <Link
               href="/contact"
-              className="px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors flex items-center gap-2"
+              className="min-h-11 px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors flex items-center gap-2"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2" />

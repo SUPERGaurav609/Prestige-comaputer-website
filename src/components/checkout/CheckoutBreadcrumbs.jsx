@@ -2,17 +2,17 @@ import Link from 'next/link'
 
 export default function CheckoutBreadcrumbs() {
   return (
-    <nav aria-label="Breadcrumb" className="py-2.5 text-[12.5px] text-[#6b7280]">
+    <nav aria-label="Breadcrumb" className="py-2.5 text-[12.5px] text-muted-text">
       <ol className="flex items-center flex-wrap gap-1.5 sm:gap-2">
         <li className="flex items-center gap-1.5">
           <Link
             href="/"
-            className="hover:text-[#dc1414] transition-colors flex items-center gap-1"
+            className="hover:text-action-red transition-colors flex items-center gap-1"
           >
             <svg
               viewBox="0 0 20 20"
               fill="currentColor"
-              className="w-3.5 h-3.5 text-[#9ca3af]"
+              className="w-3.5 h-3.5 text-muted-text"
               aria-hidden="true"
             >
               <path
@@ -23,20 +23,20 @@ export default function CheckoutBreadcrumbs() {
             </svg>
             <span>Home</span>
           </Link>
-          <span className="text-[#9ca3af]">&gt;</span>
+          <span className="text-muted-text">&gt;</span>
         </li>
 
         <li className="flex items-center gap-1.5">
           <Link
             href="/cart"
-            className="hover:text-[#dc1414] transition-colors"
+            className="hover:text-action-red transition-colors"
           >
             Cart
           </Link>
-          <span className="text-[#9ca3af]">&gt;</span>
+          <span className="text-muted-text">&gt;</span>
         </li>
 
-        <li className="font-semibold text-[#111827]" aria-current="page">
+        <li className="font-semibold text-charcoal" aria-current="page">
           Checkout
         </li>
       </ol>

@@ -1,14 +1,14 @@
-import ProfileView from '../../components/profile/ProfileView'
+import { redirect } from 'next/navigation'
 
 export const metadata = {
-  title: 'My Profile & Account | Prestige Computers',
+  title: 'Track Order | Prestige Computers',
   description:
-    'Manage your Prestige Computers account, profile details, active orders, laptop and desktop rentals, saved addresses, and security settings.',
+    'Track guest orders using your order number and checkout email.',
   alternates: {
     canonical: '/profile',
   },
 }
 
 export default function ProfilePage() {
-  return <ProfileView />
+  redirect('/track-order')
 }

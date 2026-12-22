@@ -13,6 +13,7 @@ import {
 
 export default function CheckoutOrderSummary({
   deliveryMethod = 'standard',
+  deliveryQuote = null,
   onPlaceOrder,
 }) {
   const { cartItems } = useStore()
@@ -56,19 +57,11 @@ export default function CheckoutOrderSummary({
         id: c.id || c.slug || c._id || 'prod',
         name: c.name || c.title || 'Product Hardware System',
         specs:
-          typeof c.specs === 'string'
-            ? c.specs
-            : c.specs?.cpu
-            ? `${c.specs.cpu} | ${c.specs.ram || ''}`
-            : Array.isArray(c.specs)
-            ? c.specs.map((s) => s.label || s).join(' | ')
-            : (c.subtitle || c.category || ''),
+          typeof c.specs === 'string' ? c.specs : c.specs ? JSON.stringify(c.specs) : (c.subtitle || c.category || ''),
+        stockCode: c.stockCode || c.sku || '',
         price: Number(c.price) || 0,
         quantity: Math.max(1, Number(c.quantity || 1)),
         image: c.image || '',
-        isFreeDelivery: c.isFreeDelivery !== false && Number(c.deliveryCharge || 0) === 0,
-        deliveryCharge: c.isFreeDelivery === false ? Number(c.deliveryCharge || 0) : 0,
-        type: c.type || 'Buy',
       }))
     }
     return []
@@ -77,27 +70,11 @@ export default function CheckoutOrderSummary({
   const subtotal = items.reduce((acc, it) => acc + it.price * it.quantity, 0)
 
   // Delivery charge calculations
-  const baseDeliveryCharge = items.reduce((acc, it) => {
-    return acc + (it.isFreeDelivery ? 0 : it.deliveryCharge * it.quantity)
-  }, 0)
-
-  let expressSurcharge = 0
-  if (deliveryMethod === 'express') {
-    expressSurcharge = 25
-  } else if (deliveryMethod === 'pickup') {
-    expressSurcharge = 0
-  }
-
-  const rawDeliveryCharge =
-    deliveryMethod === 'pickup'
-      ? 0
-      : items.length > 0
-      ? baseDeliveryCharge + expressSurcharge
-      : 0
+  const rawDeliveryCharge = deliveryMethod === 'pickup' ? 0 : Number(deliveryQuote?.fee)
 
   // Calculate Coupon Discount dynamically
   let couponDiscount = 0
-  let effectiveDeliveryCharge = rawDeliveryCharge
+  let effectiveDeliveryCharge = Number.isFinite(rawDeliveryCharge) ? rawDeliveryCharge : 0
 
   if (appliedCoupon) {
     if (appliedCoupon.isFreeShipping || appliedCoupon.discountType === 'free_shipping') {
@@ -128,10 +105,10 @@ export default function CheckoutOrderSummary({
 
     try {
       setIsValidatingCoupon(true)
-      const res = await validateCouponApi({
+        const res = await validateCouponApi({
         code,
         cartTotal: subtotal,
-        deliveryCharge: rawDeliveryCharge,
+          deliveryCharge: Number.isFinite(rawDeliveryCharge) ? rawDeliveryCharge : 0,
       })
 
       const couponObj = {
@@ -175,22 +152,23 @@ export default function CheckoutOrderSummary({
       finalTotal,
       couponCode: appliedCoupon?.code || '',
       appliedCoupon,
+      deliveryQuote,
     })
   }
 
   return (
-    <aside className="bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-6 shadow-2xs sticky top-24">
+    <aside className="bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-2xs sticky top-24">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3.5 border-b border-[#f3f4f6]">
-        <h2 className="text-[17px] font-bold text-[#111827]">
+      <div className="flex items-center justify-between pb-3.5 border-b border-border">
+        <h2 className="text-[17px] font-bold text-charcoal">
           {isArabic ? 'ملخص الطلب' : 'Order Summary'}{' '}
-          <span className="text-[14px] font-semibold text-[#dc1414]">
+          <span className="text-[14px] font-semibold text-action-red">
             ({items.length} {isArabic ? 'منتجات' : 'Items'})
           </span>
         </h2>
         <Link
           href="/cart"
-          className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#dc1414] hover:text-[#b91c1c] transition-colors"
+          className="min-h-11 min-w-11 inline-flex items-center justify-center gap-1 px-2 text-[12.5px] font-bold text-action-red hover:text-action-red transition-colors"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-3.5 h-3.5">
             <path d="M2.5 4h2.5l2.2 10.2a1.5 1.5 0 0 0 1.46 1.2h8.84a1.5 1.5 0 0 0 1.45-1.13L20.5 7.5H6.2" />
@@ -212,7 +190,7 @@ export default function CheckoutOrderSummary({
           </p>
           <Link
             href="/products"
-            className="mt-3 inline-block px-4 py-1.5 rounded-lg bg-[#dc1414] text-white text-[12.5px] font-bold hover:bg-[#b91c1c] transition-colors"
+            className="mt-3 min-h-11 inline-flex items-center justify-center px-4 py-1.5 rounded-lg bg-action-red text-white text-[12.5px] font-bold hover:bg-action-red transition-colors"
           >
             {isArabic ? 'استعراض الأجهزة' : 'Explore Products'} &rarr;
           </Link>
@@ -222,7 +200,7 @@ export default function CheckoutOrderSummary({
           {items.map((item, idx) => (
             <div key={item.id + idx} className="py-3 flex items-center justify-between gap-3">
               {/* Visual Thumbnail */}
-              <div className="w-14 h-12 bg-[#f8fafc] rounded-lg border border-[#e5e7eb] flex items-center justify-center p-1 shrink-0 overflow-hidden">
+              <div className="w-14 h-12 bg-soft-grey rounded-lg border border-border flex items-center justify-center p-1 shrink-0 overflow-hidden">
                 {item.image ? (
                   <img
                     src={getProductImageUrl(item.image)}
@@ -236,27 +214,27 @@ export default function CheckoutOrderSummary({
 
               {/* Title & Specs */}
               <div className="flex-1 min-w-0">
-                <h3 className="text-[13px] font-bold text-[#111827] truncate">
+                <h3 className="text-[13px] font-bold text-charcoal truncate">
                   {item.name}
                 </h3>
-                <p className="text-[11px] text-[#6b7280] truncate mt-0.5">
+                <p className="text-[11px] text-muted-text truncate mt-0.5">
                   {item.specs}
                 </p>
                 <span className="text-[10.5px] font-semibold text-emerald-600 block mt-0.5">
-                  {item.isFreeDelivery
-                    ? isArabic
-                      ? '✓ توصيل مجاني'
-                      : '✓ Free Delivery'
-                    : `+ ${formatCurrency(item.deliveryCharge * item.quantity, isArabic)} ${isArabic ? 'شحن' : 'Delivery'}`}
+                  {deliveryMethod === 'pickup'
+                    ? (isArabic ? 'استلام من المعرض' : 'Showroom pickup')
+                    : deliveryQuote
+                    ? `${isArabic ? 'توصيل حسب المنطقة' : 'Zone delivery'} · ${formatCurrency(deliveryQuote.fee, isArabic)}`
+                    : (isArabic ? 'بانتظار عرض سعر المنطقة' : 'Awaiting area delivery quote')}
                 </span>
               </div>
 
               {/* Price & Quantity */}
               <div className="text-right shrink-0">
-                <div className="text-[14px] font-black text-[#dc1414]">
+                <div className="text-[14px] font-black text-action-red">
                   {formatCurrency(item.price * item.quantity, isArabic)}
                 </div>
-                <div className="text-[11px] text-[#6b7280] mt-0.5">
+                <div className="text-[11px] text-muted-text mt-0.5">
                   {isArabic ? 'الكمية:' : 'Qty:'} {item.quantity}
                 </div>
               </div>
@@ -266,10 +244,10 @@ export default function CheckoutOrderSummary({
       )}
 
       {/* Coupon Code Section */}
-      <div className="py-3 border-t border-b border-[#f3f4f6] my-1">
-        <div className="flex items-center justify-between text-[12.5px] font-bold text-[#111827] mb-2">
+      <div className="py-3 border-t border-b border-border my-1">
+        <div className="flex items-center justify-between text-[12.5px] font-bold text-charcoal mb-2">
           <div className="flex items-center gap-1.5">
-            <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 text-[#dc1414]">
+            <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 text-action-red">
               <path fillRule="evenodd" d="M4.5 2A2.5 2.5 0 0 0 2 4.5v3.879a2.5 2.5 0 0 0 .732 1.767l7.5 7.5a2.5 2.5 0 0 0 3.536 0l3.878-3.878a2.5 2.5 0 0 0 0-3.536l-7.5-7.5A2.5 2.5 0 0 0 8.38 2H4.5ZM5 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clipRule="evenodd" />
             </svg>
             <span>{isArabic ? 'هل لديك رمز قسيمة خصم؟' : 'Have a Coupon Code?'}</span>
@@ -278,7 +256,7 @@ export default function CheckoutOrderSummary({
             <button
               type="button"
               onClick={() => setShowAvailableOffers(!showAvailableOffers)}
-              className="text-[11px] text-[#dc1414] hover:underline font-semibold cursor-pointer"
+              className="text-[11px] text-action-red hover:underline font-semibold cursor-pointer"
             >
               {showAvailableOffers
                 ? (isArabic ? 'إخفاء العروض' : 'Hide Offers')
@@ -298,7 +276,7 @@ export default function CheckoutOrderSummary({
             <button
               type="button"
               onClick={handleRemoveCoupon}
-              className="text-[#dc1414] hover:underline font-bold text-[11.5px] cursor-pointer"
+              className="text-action-red hover:underline font-bold text-[11.5px] cursor-pointer"
             >
               {isArabic ? 'إلغاء' : 'Remove'}
             </button>
@@ -317,12 +295,12 @@ export default function CheckoutOrderSummary({
               disabled={isValidatingCoupon}
               onChange={(e) => setCoupon(e.target.value)}
               placeholder="e.g. PRESTIGE10, FIRSTBUY"
-              className="flex-1 bg-white border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] text-[12.5px] rounded-lg px-3 py-1.5 outline-none uppercase disabled:bg-gray-100"
+              className="flex-1 bg-white border border-border focus:border-action-red focus:ring-1 focus:ring-action-red text-[12.5px] rounded-lg px-3 py-1.5 outline-none uppercase disabled:bg-gray-100"
             />
             <button
               type="submit"
               disabled={isValidatingCoupon}
-              className="border-2 border-[#dc1414] text-[#dc1414] hover:bg-[#fef2f2] text-[12.5px] font-bold px-4 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+              className="border-2 border-action-red text-action-red hover:bg-soft-grey text-[12.5px] font-bold px-4 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
             >
               {isValidatingCoupon ? (isArabic ? 'جاري التحقق...' : 'Applying...') : (isArabic ? 'تطبيق' : 'Apply')}
             </button>
@@ -330,7 +308,7 @@ export default function CheckoutOrderSummary({
         )}
 
         {couponError && (
-          <p className="mt-1.5 text-[11px] font-semibold text-[#dc1414]">
+          <p className="mt-1.5 text-[11px] font-semibold text-action-red">
             {couponError}
           </p>
         )}
@@ -347,7 +325,7 @@ export default function CheckoutOrderSummary({
                 className="p-2 rounded-lg bg-white border border-gray-200/80 flex items-center justify-between gap-2 shadow-2xs"
               >
                 <div className="min-w-0">
-                  <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-[#dc1414] tracking-wide">
+                  <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-action-red tracking-wide">
                     {c.code}
                   </span>
                   <p className="text-[11px] text-gray-600 mt-0.5 truncate">
@@ -357,7 +335,7 @@ export default function CheckoutOrderSummary({
                 <button
                   type="button"
                   onClick={() => handleApplyCouponCode(c.code)}
-                  className="px-2.5 py-1 rounded text-[11px] font-bold bg-[#dc1414] hover:bg-[#b91c1c] text-white shrink-0 cursor-pointer transition-colors"
+                  className="px-2.5 py-1 rounded text-[11px] font-bold bg-action-red hover:bg-charcoal text-white shrink-0 cursor-pointer transition-colors"
                 >
                   {isArabic ? 'تطبيق' : 'Apply'}
                 </button>
@@ -369,9 +347,9 @@ export default function CheckoutOrderSummary({
 
       {/* Price Calculations */}
       <div className="py-3.5 space-y-2 text-[13px]">
-        <div className="flex items-center justify-between text-[#4b5563]">
+        <div className="flex items-center justify-between text-muted-text">
           <span>{isArabic ? 'المجموع الفرعي' : 'Subtotal'} ({items.length} {isArabic ? 'منتجات' : 'Items'})</span>
-          <span className="font-bold text-[#111827]">{formatCurrency(subtotal, isArabic)}</span>
+          <span className="font-bold text-charcoal">{formatCurrency(subtotal, isArabic)}</span>
         </div>
 
         <div className="flex items-center justify-between text-[#16a34a] font-semibold">
@@ -379,30 +357,28 @@ export default function CheckoutOrderSummary({
           <span>{totalDiscount > 0 ? `- ${formatCurrency(totalDiscount, isArabic)}` : (isArabic ? '0 ر.ق' : 'QAR 0')}</span>
         </div>
 
-        <div className="flex items-center justify-between text-[#4b5563]">
+        <div className="flex items-center justify-between text-muted-text">
           <span>{isArabic ? 'رسوم التوصيل' : 'Delivery Charges'}</span>
-          <span className={`font-bold ${effectiveDeliveryCharge === 0 ? 'text-[#16a34a]' : 'text-[#111827]'}`}>
-            {effectiveDeliveryCharge === 0
-              ? isArabic
-                ? 'مجاني'
-                : 'Free'
+          <span className={`font-bold ${effectiveDeliveryCharge === 0 ? 'text-[#16a34a]' : 'text-charcoal'}`}>
+            {deliveryMethod !== 'pickup' && !deliveryQuote
+              ? (isArabic ? 'يتطلب عرض سعر' : 'Quote required')
               : formatCurrency(effectiveDeliveryCharge, isArabic)}
           </span>
         </div>
       </div>
 
       {/* Total Amount */}
-      <div className="pt-3 border-t border-[#f3f4f6]">
+      <div className="pt-3 border-t border-border">
         <div className="flex items-baseline justify-between mb-4">
           <div>
-            <span className="text-[15px] font-bold text-[#111827] block leading-tight">
+            <span className="text-[15px] font-bold text-charcoal block leading-tight">
               {isArabic ? 'المبلغ الإجمالي' : 'Total Amount'}
             </span>
-            <span className="text-[11px] text-[#6b7280]">
+            <span className="text-[11px] text-muted-text">
               {isArabic ? '(شامل جميع الرسوم وضمان المتجر)' : '(Inclusive of official warranty)'}
             </span>
           </div>
-          <span className="text-[24px] sm:text-[26px] font-black text-[#dc1414] tracking-tight">
+          <span className="text-[24px] sm:text-[26px] font-black text-action-red tracking-tight">
             {formatCurrency(finalTotal, isArabic)}
           </span>
         </div>
@@ -410,12 +386,12 @@ export default function CheckoutOrderSummary({
         {/* Place Order Button */}
         <button
           type="button"
-          disabled={items.length === 0}
+          disabled={items.length === 0 || (deliveryMethod !== 'pickup' && !deliveryQuote)}
           onClick={handleTriggerPlaceOrder}
           className={`w-full py-3.5 px-4 rounded-xl font-bold text-[14.5px] flex items-center justify-center gap-2 shadow-xs transition-all ${
-            items.length === 0
+            items.length === 0 || (deliveryMethod !== 'pickup' && !deliveryQuote)
               ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              : 'bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.99] text-white cursor-pointer'
+              : 'bg-action-red hover:bg-charcoal  text-white cursor-pointer'
           }`}
         >
           <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
@@ -433,34 +409,27 @@ export default function CheckoutOrderSummary({
           {items.length > 0 && <span aria-hidden="true">&rarr;</span>}
         </button>
 
-        {/* Trust Badges */}
-        <div className="mt-3.5 text-center text-[11px] text-[#6b7280] flex items-center justify-center flex-wrap gap-2">
-          <span className="inline-flex items-center gap-1 font-medium">
-            <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 text-[#16a34a]">
-              <path fillRule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clipRule="evenodd" />
-            </svg>
-            <span>{isArabic ? 'دفع آمن 100%' : '100% Secure Payment'}</span>
-          </span>
-          <span>|</span>
-          <Link href="/about" className="hover:text-[#dc1414] hover:underline">
+        {/* Verified policy and support links */}
+        <div className="mt-3.5 text-center text-[11px] text-muted-text flex items-center justify-center flex-wrap gap-2">
+          <Link href="/about" className="min-h-11 inline-flex items-center hover:text-action-red hover:underline">
             {isArabic ? 'استبدال وضمان معتمد' : 'Authorized Warranty'}
           </Link>
           <span>|</span>
           <span>{isArabic ? 'فاتورة رسمية معتمدة' : 'Official Store Invoice'}</span>
         </div>
 
-        <p className="mt-2 text-center text-[10.5px] text-[#9ca3af] leading-tight">
+        <p className="mt-2 text-center text-[10.5px] text-muted-text leading-tight">
           {isArabic ? (
             <>
               بإتمام هذا الطلب، أنت توافق على{' '}
-              <Link href="/terms" className="underline hover:text-[#dc1414]">شروط البيع</Link> و{' '}
-              <Link href="/privacy" className="underline hover:text-[#dc1414]">سياسة الخصوصية</Link> لبرستيج كمبيوترز.
+              <Link href="/terms" className="underline hover:text-action-red">شروط البيع</Link> و{' '}
+              <Link href="/privacy" className="underline hover:text-action-red">سياسة الخصوصية</Link> لبرستيج كمبيوترز.
             </>
           ) : (
             <>
               By placing your order, you agree to Prestige Computers&apos;{' '}
-              <Link href="/terms" className="underline hover:text-[#dc1414]">Terms of Sale</Link> and{' '}
-              <Link href="/privacy" className="underline hover:text-[#dc1414]">Privacy Policy</Link>.
+              <Link href="/terms" className="underline hover:text-action-red">Terms of Sale</Link> and{' '}
+              <Link href="/privacy" className="underline hover:text-action-red">Privacy Policy</Link>.
             </>
           )}
         </p>

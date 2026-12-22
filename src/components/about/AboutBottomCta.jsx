@@ -24,7 +24,7 @@ function SleekLaptopIllustration() {
   return (
     <svg
       viewBox="0 0 240 140"
-      className="w-full max-w-[240px] sm:max-w-[280px] h-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)]"
+      className="w-full max-w-[240px] sm:max-w-[280px] h-auto "
       aria-hidden="true"
     >
       <defs>
@@ -66,9 +66,9 @@ export default function AboutBottomCta() {
 
   return (
     <section aria-label="Build Your Next Tech Setup" className="mb-6 sm:mb-10">
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#070103] via-[#1a0307] to-[#5a050b] border border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.3)] px-6 sm:px-10 lg:px-14 py-8 sm:py-10 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 text-white">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-2xl bg-charcoal border border-white/10 shadow-sm px-6 sm:px-10 lg:px-14 py-8 sm:py-10 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 text-white">
         {/* Subtle Ambient Red Glow */}
-        <div className="absolute right-1/4 -bottom-10 w-96 h-96 rounded-full bg-[#dc1414]/20 blur-3xl pointer-events-none" />
+        <div className="absolute right-1/4 -bottom-10 w-96 h-96 rounded-full bg-action-red/20 blur-3xl pointer-events-none" />
 
         {/* Text */}
         <div className="relative z-10 max-w-xl text-center lg:text-left rtl:lg:text-right">
@@ -76,14 +76,14 @@ export default function AboutBottomCta() {
             {isRtl ? (
               <>
                 <span>دعنا نبني </span>
-                <span className="block sm:inline text-[#ff3838] drop-shadow-[0_2px_12px_rgba(255,56,56,0.35)]">
+                <span className="block sm:inline text-action-red ">
                   منظومتك التقنية القادمة معاً!
                 </span>
               </>
             ) : (
               <>
                 <span>Let's Build Your </span>
-                <span className="block sm:inline text-[#ff3838] drop-shadow-[0_2px_12px_rgba(255,56,56,0.35)]">
+                <span className="block sm:inline text-action-red ">
                   Next Tech Setup Together!
                 </span>
               </>
@@ -91,8 +91,8 @@ export default function AboutBottomCta() {
           </h2>
           <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-[14.5px] text-[#d1d5db]">
             {isRtl
-              ? 'شراء، استئجار، أو استشارة تقنية متخصصة — نحن هنا لمساعدتك دائماً في قطر.'
-              : "Buy, Rent or Get Expert Advice — We're Here to Help."}
+              ? 'لشراء أجهزة الكمبيوتر أو الحصول على استشارة تقنية، نحن هنا لمساعدتك في قطر.'
+              : "Shop computers or get expert advice — we're here to help."}
           </p>
         </div>
 
@@ -102,10 +102,10 @@ export default function AboutBottomCta() {
 
           <Link
             href="/contact"
-            className="px-6 sm:px-7 py-3 rounded-full bg-white hover:bg-[#f3f4f6] active:scale-[0.98] text-[#111827] font-bold text-[13.5px] shadow-[0_6px_20px_rgba(0,0,0,0.35)] transition-all flex items-center gap-2 cursor-pointer shrink-0"
+            className="px-6 sm:px-7 py-3 rounded-full bg-white hover:bg-soft-grey  text-charcoal font-bold text-[13.5px] shadow-sm transition-all flex items-center gap-2 cursor-pointer shrink-0"
           >
             <span>{isRtl ? 'تواصل معنا' : 'Contact Us'}</span>
-            <ArrowRightIcon className="w-4 h-4 text-[#111827] rtl:rotate-180" />
+            <ArrowRightIcon className="w-4 h-4 text-charcoal rtl:rotate-180" />
           </Link>
         </div>
       </div>

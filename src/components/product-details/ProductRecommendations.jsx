@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
-import { getProductImageUrl, getProducts } from '../../services/productApi'
+import { getProductImageUrl, getProducts, isProductReadyForSale } from '../../services/productApi'
 import { formatCurrency } from '../../utils/formatCurrency'
 
 export default function ProductRecommendations({ relatedProducts = [] }) {
@@ -36,7 +36,7 @@ export default function ProductRecommendations({ relatedProducts = [] }) {
   }, [relatedProducts, fallbackProducts])
 
   const items = useMemo(() => {
-    return sourceList.map((p) => {
+    return sourceList.filter(isProductReadyForSale).map((p) => {
       const rawImg =
         p.image ||
         (typeof p.images?.[0] === 'string' ? p.images[0] : p.images?.[0]?.url) ||
@@ -44,23 +44,10 @@ export default function ProductRecommendations({ relatedProducts = [] }) {
       const imgUrl = getProductImageUrl(rawImg)
       const targetId = p.slug || p._id || p.id
       const price = Number(p.price) || 0
-      const originalPrice =
-        Number(p.originalPrice) ||
-        Number(p.comparePrice) ||
-        (p.discount ? Math.round(price * 1.15) : null)
-
-      let discount = p.discount || ''
-      if (!discount && originalPrice && originalPrice > price) {
-        const pct = Math.round(((originalPrice - price) / originalPrice) * 100)
-        if (pct > 0) discount = `${pct}% OFF`
-      }
-
       return {
         id: targetId,
         name: p.name || p.title || 'Product',
         price,
-        originalPrice,
-        discount,
         imgUrl,
         href: `/products/${targetId}`,
       }
@@ -73,12 +60,12 @@ export default function ProductRecommendations({ relatedProducts = [] }) {
     <section className="mt-8">
       {/* Header Row */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-[18px] sm:text-[20px] font-bold text-[#111827]">
+        <h2 className="text-[18px] sm:text-[20px] font-bold text-charcoal">
           {isArabic ? 'قد يعجبك أيضاً' : 'You Might Also Like'}
         </h2>
         <Link
           href="/products"
-          className="text-[13px] font-semibold text-[#dc1414] hover:text-[#b91c1c] flex items-center gap-1 transition-colors"
+          className="min-h-11 text-[13px] font-semibold text-action-red hover:text-action-red flex items-center gap-1 transition-colors"
         >
           <span>{isArabic ? 'عرض المزيد' : 'View More'}</span>
           <span className="rtl:rotate-180 inline-block">&rarr;</span>
@@ -94,19 +81,19 @@ export default function ProductRecommendations({ relatedProducts = [] }) {
             return (
               <div
                 key={prod.id}
-                className="bg-white rounded-2xl border border-[#e5e7eb] p-4 flex flex-col justify-between hover:border-[#dc1414]/30 hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] transition-all relative group"
+                className="bg-white rounded-2xl border border-border p-4 flex flex-col justify-between hover:border-action-red/30 hover:shadow-sm transition-all relative group"
               >
                 {/* Wishlist Heart Button */}
                 <button
                   type="button"
                   onClick={() => toggleWishlist(prod.id)}
                   aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                  className="absolute right-3.5 top-3.5 w-7 h-7 rounded-full flex items-center justify-center text-[#9ca3af] hover:text-[#dc1414] transition-colors cursor-pointer z-10"
+                  className="absolute right-3.5 top-3.5 w-7 h-7 rounded-full flex items-center justify-center text-muted-text hover:text-action-red transition-colors cursor-pointer z-10"
                 >
                   <svg
                     viewBox="0 0 24 24"
-                    fill={isWishlisted ? '#dc1414' : 'none'}
-                    stroke={isWishlisted ? '#dc1414' : 'currentColor'}
+                    fill={isWishlisted ? 'var(--action-red)' : 'none'}
+                    stroke={isWishlisted ? 'var(--action-red)' : 'currentColor'}
                     strokeWidth="2"
                     className="w-4 h-4"
                   >
@@ -117,13 +104,13 @@ export default function ProductRecommendations({ relatedProducts = [] }) {
                 {/* Product Visual */}
                 <Link
                   href={prod.href}
-                  className="w-full flex items-center justify-center py-3 min-h-[110px] group-hover:scale-103 transition-transform"
+                  className="w-full flex items-center justify-center py-3 min-h-[110px]  transition-transform"
                 >
                   {prod.imgUrl ? (
                     <img
                       src={prod.imgUrl}
                       alt={prod.name}
-                      className="w-full h-24 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.08)]"
+                      className="w-full h-24 object-contain "
                       loading="lazy"
                     />
                   ) : (
@@ -139,26 +126,16 @@ export default function ProductRecommendations({ relatedProducts = [] }) {
                 {/* Info */}
                 <div className="pt-2">
                   <Link href={prod.href}>
-                    <h3 className="text-[13px] font-bold text-[#111827] group-hover:text-[#dc1414] transition-colors line-clamp-1">
+                    <h3 className="text-[13px] font-bold text-charcoal group-hover:text-action-red transition-colors line-clamp-1">
                       {prod.name}
                     </h3>
                   </Link>
 
                   {/* Pricing */}
                   <div className="mt-1.5 flex items-baseline gap-2">
-                    <span className="text-[15.5px] font-extrabold text-[#dc1414]">
+                    <span className="text-[15.5px] font-extrabold text-action-red">
                       {formatCurrency(prod.price, isArabic)}
                     </span>
-                    {prod.originalPrice && prod.originalPrice > prod.price && (
-                      <span className="text-[11.5px] text-[#9ca3af] line-through">
-                        {formatCurrency(prod.originalPrice, isArabic)}
-                      </span>
-                    )}
-                    {prod.discount && (
-                      <span className="text-[10.5px] font-bold text-[#dc1414] bg-[#fee2e2]/70 px-1.5 py-0.5 rounded-sm">
-                        {prod.discount}
-                      </span>
-                    )}
                   </div>
                 </div>
               </div>

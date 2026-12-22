@@ -7,7 +7,7 @@ export default function CartHeroBanner() {
   const { isRtl } = useLanguage()
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#0a0a0c]">
+    <section className="relative w-full overflow-hidden bg-charcoal">
       {/* Background Banner with Fallback Gradient */}
       <div
         className="relative w-full min-h-[190px] sm:min-h-[220px] md:min-h-[250px] bg-cover bg-center bg-no-repeat flex items-center"
@@ -34,9 +34,9 @@ export default function CartHeroBanner() {
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tight text-white mt-3">
             {isRtl ? (
-              <>سلة <span className="text-[#e11414]">المشتريات</span></>
+              <>سلة <span className="text-action-red">المشتريات</span></>
             ) : (
-              <>My <span className="text-[#e11414]">Cart</span></>
+              <>My <span className="text-action-red">Cart</span></>
             )}
           </h1>
 

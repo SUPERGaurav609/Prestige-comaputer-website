@@ -13,13 +13,13 @@ export const companyInfo = {
   businessType: 'ISO-Certified computer retailer, IT equipment supplier and technology solutions provider',
 
   location: {
-    mall: 'Al-Mirqab Mall',
-    building: 'Tower I, 2nd Floor, Office No 201',
+    mall: 'Al Mirqab Mall',
+    building: 'Office 201, 2nd Floor, Tower 1',
     street: 'Al Mirqab Al Jadeed St',
     city: 'Doha',
     country: 'Qatar',
-    fullAddress: 'Tower I, 2nd Floor, Office No 201, Al-Mirqab Mall, Al Mirqab Al Jadeed St, Doha, Qatar',
-    shortAddress: 'Al-Mirqab Mall, Al Mirqab Al Jadeed St, Doha, Qatar',
+    fullAddress: 'Office 201, 2nd Floor, Tower 1, Al Mirqab Mall, Al Mirqab Al Jadeed St, Doha',
+    shortAddress: 'Al Mirqab Mall, Al Mirqab Al Jadeed St, Doha',
     postalCode: 'Doha, Qatar',
     googlePlaceId: 'ChIJE2au-QvRRT4R5xkwxaUf4bo',
     googleMapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJE2au-QvRRT4R5xkwxaUf4bo',
@@ -34,7 +34,7 @@ export const companyInfo = {
     whatsappUrl: 'https://wa.me/97466919155',
     primary: '+974 4145 3868',
     callUrl: 'tel:+97441453868',
-    additionalPhone: '+974 4145 3868',
+    additionalPhone: '+974 6691 9155',
   },
 
   emails: {
@@ -62,12 +62,12 @@ export const companyInfo = {
   },
 
   workingHours: {
-    weekday: 'Saturday–Thursday: 10:00 AM – 10:00 PM',
-    friday: 'Friday: 2:30 PM – 10:30 PM',
-    compact: 'Sat–Thu: 10 AM–10 PM | Fri: 2:30 PM–10:30 PM',
+    weekday: 'Sat–Thu: 10:00 am – 10:00 pm',
+    friday: 'Fri: 2:30 pm – 10:30 pm',
+    compact: 'Sat–Thu 10:00 am – 10:00 pm | Fri 2:30 pm – 10:30 pm',
     schedule: [
-      { days: 'Saturday – Thursday', hours: '10:00 AM – 10:00 PM' },
-      { days: 'Friday', hours: '2:30 PM – 10:30 PM' },
+      { days: 'Sat–Thu', hours: '10:00 am – 10:00 pm' },
+      { days: 'Fri', hours: '2:30 pm – 10:30 pm' },
     ],
   },
 
@@ -86,7 +86,7 @@ export const companyInfo = {
     paragraph2:
       'With a ready inventory of 1,200+ computers, PCS is your ultimate value shopping destination for laptops, desktops, workstations, all-in-one systems, and peripherals—all 100% backed by the Prestige Guarantee.',
     paragraph3:
-      'Beyond retail, Prestige Computers supports organizational IT requirements through bulk supply, IT procurement, and computer rental services. Official warranty claims and customer support are backed by our dedicated QC service centre at Al-Mirqab Mall.',
+      'Beyond retail, Prestige Computers supports organizational IT requirements through bulk supply and quotes. Official warranty claims and customer support are backed by our dedicated QC service centre at Al-Mirqab Mall.',
   },
 };
 

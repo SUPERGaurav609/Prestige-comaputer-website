@@ -10,11 +10,7 @@ const StoreContext = createContext({
   wishlistIds: DEFAULT_WISHLIST,
   cartCount: 0,
   cartItems: DEFAULT_CART_ITEMS,
-  isRegisterOpen: false,
-  isLoginOpen: false,
   currentUser: null,
-  authPromptMessage: '',
-  setAuthPromptMessage: () => {},
   cartToast: { show: false, product: null, message: '' },
   showCartToast: () => {},
   hideCartToast: () => {},
@@ -25,16 +21,10 @@ const StoreContext = createContext({
   updateCartItemQuantity: () => {},
   removeFromCart: () => {},
   clearCart: () => {},
+  buyNow: () => false,
   toggleCartItemSelection: () => {},
   selectAllCartItems: () => {},
   moveAllToWishlist: () => {},
-  openRegisterModal: () => {},
-  closeRegisterModal: () => {},
-  openLoginModal: () => {},
-  closeLoginModal: () => {},
-  rentalModal: { open: false, product: null },
-  openRentalModal: () => {},
-  closeRentalModal: () => {},
   setCurrentUser: () => {},
   logout: () => {},
 })
@@ -43,20 +33,8 @@ export function StoreProvider({ children }) {
   const [wishlistIds, setWishlistIds] = useState(DEFAULT_WISHLIST)
   const [cartItems, setCartItems] = useState(DEFAULT_CART_ITEMS)
   const [cartCount, setCartCount] = useState(0)
-  const [isRegisterOpen, setIsRegisterOpen] = useState(false)
-  const [isLoginOpen, setIsLoginOpen] = useState(false)
-  const [rentalModal, setRentalModal] = useState({ open: false, product: null })
   const [currentUser, setCurrentUser] = useState(null)
-  const [authPromptMessage, setAuthPromptMessage] = useState('')
   const [cartToast, setCartToast] = useState({ show: false, product: null, message: '' })
-
-  const openRentalModal = (product) => {
-    setRentalModal({ open: true, product })
-  }
-
-  const closeRentalModal = () => {
-    setRentalModal({ open: false, product: null })
-  }
 
   const hideCartToast = () => {
     setCartToast((prev) => ({ ...prev, show: false }))
@@ -123,10 +101,15 @@ export function StoreProvider({ children }) {
             // ignore
           }
         } else {
-          // Unauthenticated visitor: start with clean empty cart and wishlist
-          setWishlistIds([])
-          setCartItems([])
-          setCartCount(0)
+          const savedWishlist = localStorage.getItem('pcs_website_wishlist')
+          const parsedWishlist = savedWishlist ? JSON.parse(savedWishlist) : []
+          setWishlistIds(Array.isArray(parsedWishlist) ? parsedWishlist : [])
+          const savedCartItems = localStorage.getItem('pcs_website_cart_items')
+          const parsedCart = savedCartItems ? JSON.parse(savedCartItems) : []
+          if (Array.isArray(parsedCart)) {
+            setCartItems(parsedCart)
+            setCartCount(parsedCart.reduce((acc, item) => acc + (item.quantity || 1), 0))
+          }
         }
       } catch {
         // ignore
@@ -135,26 +118,8 @@ export function StoreProvider({ children }) {
     init()
   }, [])
 
-  // Lock body scroll when auth modal is open
-  useEffect(() => {
-    if (isRegisterOpen || isLoginOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [isRegisterOpen, isLoginOpen])
-
   // ================= WISHLIST =================
   const toggleWishlist = async (productId) => {
-    if (!currentUser) {
-      setAuthPromptMessage('Please sign in or create an account to save items to your wishlist.')
-      openLoginModal()
-      return false
-    }
-
     // Optimistic update locally first
     let nextIds
     setWishlistIds((prev) => {
@@ -167,7 +132,9 @@ export function StoreProvider({ children }) {
       return nextIds
     })
 
-    // Sync to MongoDB in background
+    if (!currentUser) return true
+
+    // Sync to MongoDB in background for legacy signed-in sessions.
     try {
       await toggleWishlistItemApi(productId)
     } catch {
@@ -221,13 +188,6 @@ export function StoreProvider({ children }) {
   }
 
   const addToCart = (productOrId) => {
-    // AUTH GATE: User must be registered & logged in to add to cart!
-    if (!currentUser) {
-      setAuthPromptMessage('Please sign in or create an account to add items to your cart.')
-      openLoginModal()
-      return false
-    }
-
     if (!productOrId) return false
 
     const isObj = typeof productOrId === 'object' && productOrId !== null
@@ -283,6 +243,24 @@ export function StoreProvider({ children }) {
     return true
   }
 
+  const buyNow = (product) => {
+    if (!product || typeof product !== 'object') return false
+    const id = product.id || product.slug || product._id
+    if (!id) return false
+
+    const quantity = Math.max(1, Number(product.quantity) || 1)
+    const item = { ...product, id, quantity, selected: true }
+    const currentList = Array.isArray(cartItems) ? cartItems : []
+    const next = [
+      ...currentList
+        .filter((cartItem) => cartItem.id !== id && cartItem.slug !== id && cartItem._id !== id)
+        .map((cartItem) => ({ ...cartItem, selected: false })),
+      item,
+    ]
+    syncCart(next)
+    return true
+  }
+
   const updateCartItemQuantity = (productId, newQty) => {
     if (newQty <= 0) {
       removeFromCart(productId)
@@ -318,12 +296,6 @@ export function StoreProvider({ children }) {
   }
 
   const moveAllToWishlist = () => {
-    if (!currentUser) {
-      setAuthPromptMessage('Please sign in or create an account to save items to your wishlist.')
-      openLoginModal()
-      return
-    }
-
     const newIds = cartItems
       .map((it) => String(it.id))
       .filter((id) => !wishlistIds.includes(id))
@@ -333,34 +305,13 @@ export function StoreProvider({ children }) {
         const next = [...prev, ...newIds]
         try {
           localStorage.setItem('pcs_website_wishlist', JSON.stringify(next))
-        } catch { /* ignore */ }
-        // Sync to DB
-        syncWishlistToDb(next).catch(() => {})
+        } catch {
+          // Keep the in-memory guest wishlist if browser storage is unavailable.
+        }
         return next
       })
     }
     clearCart()
-  }
-
-  // ================= MODALS & AUTH =================
-  const openRegisterModal = () => {
-    setIsLoginOpen(false)
-    setIsRegisterOpen(true)
-  }
-
-  const closeRegisterModal = () => {
-    setIsRegisterOpen(false)
-    setAuthPromptMessage('')
-  }
-
-  const openLoginModal = () => {
-    setIsRegisterOpen(false)
-    setIsLoginOpen(true)
-  }
-
-  const closeLoginModal = () => {
-    setIsLoginOpen(false)
-    setAuthPromptMessage('')
   }
 
   const handleSetCurrentUser = (user) => {
@@ -406,11 +357,7 @@ export function StoreProvider({ children }) {
       wishlistIds,
       cartCount,
       cartItems,
-      isRegisterOpen,
-      isLoginOpen,
       currentUser,
-      authPromptMessage,
-      setAuthPromptMessage,
       cartToast,
       showCartToast,
       hideCartToast,
@@ -421,16 +368,10 @@ export function StoreProvider({ children }) {
       updateCartItemQuantity,
       removeFromCart,
       clearCart,
+      buyNow,
       toggleCartItemSelection,
       selectAllCartItems,
       moveAllToWishlist,
-      openRegisterModal,
-      closeRegisterModal,
-      openLoginModal,
-      closeLoginModal,
-      rentalModal,
-      openRentalModal,
-      closeRentalModal,
       setCurrentUser: handleSetCurrentUser,
       logout,
     }),
@@ -439,11 +380,7 @@ export function StoreProvider({ children }) {
       wishlistIds,
       cartCount,
       cartItems,
-      isRegisterOpen,
-      isLoginOpen,
-      rentalModal,
       currentUser,
-      authPromptMessage,
       cartToast,
     ]
   )

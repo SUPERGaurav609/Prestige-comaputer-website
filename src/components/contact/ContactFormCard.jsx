@@ -69,11 +69,11 @@ export default function ContactFormCard() {
   }
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#e5e7eb] p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+    <div className="bg-white rounded-2xl sm:rounded-2xl border border-border p-6 sm:p-8 shadow-sm flex flex-col justify-between">
       <div>
         {/* Card Header */}
         <div className="flex items-start gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-[#dc1414] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+          <div className="w-10 h-10 rounded-xl bg-action-red text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"
@@ -84,14 +84,14 @@ export default function ContactFormCard() {
             </svg>
           </div>
           <div>
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#111827] leading-tight">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-charcoal leading-tight">
               {isRtl ? (
-                <>أرسل لنا <span className="text-[#dc1414]">رسالة</span></>
+                <>أرسل لنا <span className="text-action-red">رسالة</span></>
               ) : (
-                <>Send Us a <span className="text-[#dc1414]">Message</span></>
+                <>Send Us a <span className="text-action-red">Message</span></>
               )}
             </h2>
-            <p className="mt-1 text-[12.5px] sm:text-[13px] text-[#6b7280]">
+            <p className="mt-1 text-[12.5px] sm:text-[13px] text-muted-text">
               {isRtl
                 ? 'املأ النموذج وسيقوم فريقنا بالرد والتواصل معك خلال وقت قصير.'
                 : 'Fill out the form below and our team will get back to you shortly.'}
@@ -114,7 +114,7 @@ export default function ContactFormCard() {
         )}
 
         {errorMessage && (
-          <div className="mb-4 p-3 rounded-lg bg-[#fef2f2] border border-[#fecaca] text-[#b91c1c] text-[12.5px] font-medium flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-lg bg-soft-grey border border-border text-action-red text-[12.5px] font-medium flex items-center gap-2">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-red-600 shrink-0" aria-hidden="true">
               <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
               <line x1="12" y1="9" x2="12" y2="13" />
@@ -131,12 +131,12 @@ export default function ContactFormCard() {
             <div>
               <label
                 htmlFor="fullName"
-                className="block text-[12.5px] font-semibold text-[#374151] mb-1.5"
+                className="block text-[12.5px] font-semibold text-charcoal mb-1.5"
               >
-                {isRtl ? 'الاسم الكامل' : 'Full Name'} <span className="text-[#dc1414]">*</span>
+                {isRtl ? 'الاسم الكامل' : 'Full Name'} <span className="text-action-red">*</span>
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-[#9ca3af]">
+                <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-muted-text">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                     <circle cx="12" cy="7" r="4" />
@@ -150,7 +150,7 @@ export default function ContactFormCard() {
                   value={formData.fullName}
                   onChange={handleChange}
                   placeholder={isRtl ? 'أدخل اسمك بالكامل' : 'Enter your name'}
-                  className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] text-[13px] text-[#111827] placeholder-[#9ca3af] outline-none transition-all"
+                  className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-border focus:border-action-red focus:ring-1 focus:ring-action-red text-[13px] text-charcoal placeholder-[#9ca3af] outline-none transition-all"
                 />
               </div>
             </div>
@@ -158,12 +158,12 @@ export default function ContactFormCard() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-[12.5px] font-semibold text-[#374151] mb-1.5"
+                className="block text-[12.5px] font-semibold text-charcoal mb-1.5"
               >
-                {isRtl ? 'البريد الإلكتروني' : 'Email Address'} <span className="text-[#dc1414]">*</span>
+                {isRtl ? 'البريد الإلكتروني' : 'Email Address'} <span className="text-action-red">*</span>
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-[#9ca3af]">
+                <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-muted-text">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                     <rect width="20" height="16" x="2" y="4" rx="2" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -177,7 +177,7 @@ export default function ContactFormCard() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder={isRtl ? 'أدخل بريدك الإلكتروني' : 'Enter your email'}
-                  className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] text-[13px] text-[#111827] placeholder-[#9ca3af] outline-none transition-all"
+                  className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-border focus:border-action-red focus:ring-1 focus:ring-action-red text-[13px] text-charcoal placeholder-[#9ca3af] outline-none transition-all"
                 />
               </div>
             </div>
@@ -188,12 +188,12 @@ export default function ContactFormCard() {
             <div>
               <label
                 htmlFor="phone"
-                className="block text-[12.5px] font-semibold text-[#374151] mb-1.5"
+                className="block text-[12.5px] font-semibold text-charcoal mb-1.5"
               >
-                {isRtl ? 'رقم الهاتف' : 'Phone Number'} <span className="text-[#dc1414]">*</span>
+                {isRtl ? 'رقم الهاتف' : 'Phone Number'} <span className="text-action-red">*</span>
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-[#9ca3af]">
+                <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-muted-text">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
@@ -206,7 +206,7 @@ export default function ContactFormCard() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder={isRtl ? '+974 ...' : 'Enter your phone number'}
-                  className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] text-[13px] text-[#111827] placeholder-[#9ca3af] outline-none transition-all"
+                  className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-border focus:border-action-red focus:ring-1 focus:ring-action-red text-[13px] text-charcoal placeholder-[#9ca3af] outline-none transition-all"
                 />
               </div>
             </div>
@@ -214,12 +214,12 @@ export default function ContactFormCard() {
             <div>
               <label
                 htmlFor="inquiryType"
-                className="block text-[12.5px] font-semibold text-[#374151] mb-1.5"
+                className="block text-[12.5px] font-semibold text-charcoal mb-1.5"
               >
-                {isRtl ? 'نوع الاستفسار' : 'Inquiry Type'} <span className="text-[#dc1414]">*</span>
+                {isRtl ? 'نوع الاستفسار' : 'Inquiry Type'} <span className="text-action-red">*</span>
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-[#9ca3af]">
+                <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-muted-text">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                     <line x1="8" y1="6" x2="21" y2="6" />
                     <line x1="8" y1="12" x2="21" y2="12" />
@@ -234,16 +234,15 @@ export default function ContactFormCard() {
                   name="inquiryType"
                   value={formData.inquiryType}
                   onChange={handleChange}
-                  className="w-full pl-9 pr-8 rtl:pr-9 rtl:pl-8 py-2.5 rounded-xl border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] text-[13px] text-[#111827] outline-none transition-all bg-white cursor-pointer appearance-none"
+                  className="w-full pl-9 pr-8 rtl:pr-9 rtl:pl-8 py-2.5 rounded-xl border border-border focus:border-action-red focus:ring-1 focus:ring-action-red text-[13px] text-charcoal outline-none transition-all bg-white cursor-pointer appearance-none"
                 >
                   <option value="General Inquiry">{isRtl ? 'استفسار عام' : 'General Inquiry'}</option>
                   <option value="Product Purchase">{isRtl ? 'شراء منتج' : 'Product Purchase'}</option>
-                  <option value="Computer & Laptop Rental">{isRtl ? 'تأجير لابتوب وكمبيوتر' : 'Computer & Laptop Rental'}</option>
                   <option value="Bulk & Corporate Orders">{isRtl ? 'طلبات الشركات والجملة' : 'Bulk & Corporate Orders'}</option>
                   <option value="Technical Support">{isRtl ? 'دعم فني وصيانة' : 'Technical Support'}</option>
                   <option value="Warranty & Repair">{isRtl ? 'الضمان والإصلاح' : 'Warranty & Repair'}</option>
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-3 rtl:right-auto rtl:left-0 rtl:pl-3 flex items-center pointer-events-none text-[#9ca3af]">
+                <div className="absolute inset-y-0 right-0 pr-3 rtl:right-auto rtl:left-0 rtl:pl-3 flex items-center pointer-events-none text-muted-text">
                   <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4" aria-hidden="true">
                     <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
                   </svg>
@@ -256,12 +255,12 @@ export default function ContactFormCard() {
           <div>
             <label
               htmlFor="subject"
-              className="block text-[12.5px] font-semibold text-[#374151] mb-1.5"
+              className="block text-[12.5px] font-semibold text-charcoal mb-1.5"
             >
-              {isRtl ? 'الموضوع' : 'Subject'} <span className="text-[#dc1414]">*</span>
+              {isRtl ? 'الموضوع' : 'Subject'} <span className="text-action-red">*</span>
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-[#9ca3af]">
+              <div className="absolute inset-y-0 left-0 pl-3 rtl:left-auto rtl:right-0 rtl:pr-3 flex items-center pointer-events-none text-muted-text">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                   <polygon points="12 2 2 7 12 12 22 7 12 2" />
                   <polyline points="2 17 12 22 22 17" />
@@ -276,7 +275,7 @@ export default function ContactFormCard() {
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder={isRtl ? 'أدخل موضوع الرسالة' : 'Enter subject'}
-                className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] text-[13px] text-[#111827] placeholder-[#9ca3af] outline-none transition-all"
+                className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-border focus:border-action-red focus:ring-1 focus:ring-action-red text-[13px] text-charcoal placeholder-[#9ca3af] outline-none transition-all"
               />
             </div>
           </div>
@@ -285,12 +284,12 @@ export default function ContactFormCard() {
           <div>
             <label
               htmlFor="message"
-              className="block text-[12.5px] font-semibold text-[#374151] mb-1.5"
+              className="block text-[12.5px] font-semibold text-charcoal mb-1.5"
             >
-              {isRtl ? 'نص الرسالة' : 'Your Message'} <span className="text-[#dc1414]">*</span>
+              {isRtl ? 'نص الرسالة' : 'Your Message'} <span className="text-action-red">*</span>
             </label>
             <div className="relative">
-              <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 pointer-events-none text-[#9ca3af]">
+              <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 pointer-events-none text-muted-text">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
@@ -303,7 +302,7 @@ export default function ContactFormCard() {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder={isRtl ? 'اكتب تفاصيل رسالتك أو استفسارك هنا...' : 'Write your message here...'}
-                className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] text-[13px] text-[#111827] placeholder-[#9ca3af] outline-none transition-all resize-y"
+                className="w-full pl-9 pr-3.5 rtl:pr-9 rtl:pl-3.5 py-2.5 rounded-xl border border-border focus:border-action-red focus:ring-1 focus:ring-action-red text-[13px] text-charcoal placeholder-[#9ca3af] outline-none transition-all resize-y"
               />
             </div>
           </div>
@@ -313,7 +312,7 @@ export default function ContactFormCard() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#e11414] to-[#b80808] hover:from-[#eb1a1a] hover:to-[#9f0606] active:scale-[0.99] text-white text-[14px] font-bold shadow-[0_6px_20px_rgba(220,16,16,0.35)] transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-xl bg-action-red  text-white text-[14px] font-bold shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
             >
               <svg
                 viewBox="0 0 24 24"

@@ -7,7 +7,7 @@ export default function WishlistHeroBanner() {
   const { isRtl } = useLanguage()
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#0a0a0c]">
+    <section className="relative w-full overflow-hidden bg-charcoal">
       {/* Background Banner with Fallback Gradient */}
       <div
         className="relative w-full min-h-[190px] sm:min-h-[220px] md:min-h-[250px] bg-cover bg-center bg-no-repeat flex items-center"
@@ -38,9 +38,9 @@ export default function WishlistHeroBanner() {
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tight text-white mt-3">
             {isRtl ? (
-              <>قائمة <span className="text-[#e11414]">الرغبات</span></>
+              <>قائمة <span className="text-action-red">الرغبات</span></>
             ) : (
-              <>My <span className="text-[#e11414]">Wishlist</span></>
+              <>My <span className="text-action-red">Wishlist</span></>
             )}
           </h1>
 

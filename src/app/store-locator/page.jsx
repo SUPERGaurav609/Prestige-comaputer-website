@@ -3,7 +3,7 @@ import StoreLocatorView from '../../components/store-locator/StoreLocatorView'
 export const metadata = {
   title: 'Store Locator | Prestige Computers (PCS Doha) Showroom & Tech Hub',
   description:
-    'Visit our official Prestige Computers flagship showroom at Al-Mirqab Mall, Doha, Qatar. Explore brand-new laptops, certified pre-owned devices, custom gaming rigs, and enterprise rentals.',
+    'Visit the Prestige Computers showroom at Al Mirqab Mall in Doha, Qatar, or contact the team for support and product quotes.',
   alternates: {
     canonical: '/store-locator',
   },

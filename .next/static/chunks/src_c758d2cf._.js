@@ -14,10 +14,11 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
 const API_URL = ("TURBOPACK compile-time value", "http://localhost:5000/api/v1") || 'http://localhost:5000/api/v1';
-async function createOrder(orderData) {
+async function createOrder(orderData, idempotencyKey) {
     const token = ("TURBOPACK compile-time truthy", 1) ? localStorage.getItem('pcs_token') || localStorage.getItem('token') : "TURBOPACK unreachable";
     const headers = {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Idempotency-Key': idempotencyKey
     };
     if (token) {
         headers['Authorization'] = "Bearer ".concat(token);
@@ -34,12 +35,12 @@ async function createOrder(orderData) {
     }
     return json.data;
 }
-async function trackOrder(orderNumber) {
-    if (!orderNumber) {
-        throw new Error('Order number is required');
+async function trackOrder(orderNumber, email) {
+    if (!orderNumber || !email) {
+        throw new Error('Order number and checkout email are required');
     }
     const cleanNum = encodeURIComponent(orderNumber.trim());
-    const res = await fetch("".concat(API_URL, "/orders/track/").concat(cleanNum), {
+    const res = await fetch("".concat(API_URL, "/orders/track/").concat(cleanNum, "?email=").concat(encodeURIComponent(email.trim())), {
         cache: 'no-store'
     });
     const json = await res.json().catch(()=>({}));
@@ -100,6 +101,12 @@ const STATUS_CONFIG = {
         dot: 'bg-amber-600',
         stepIndex: 1
     },
+    'Ready for Collection': {
+        label: 'Ready for Collection',
+        badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+        dot: 'bg-amber-600',
+        stepIndex: 3
+    },
     Shipped: {
         label: 'Shipped & In Transit',
         badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
@@ -130,6 +137,7 @@ function TrackOrderView() {
     _s();
     const { isRtl } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"])();
     const [orderIdInput, setOrderIdInput] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [emailInput, setEmailInput] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [isSearching, setIsSearching] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [trackedOrder, setTrackedOrder] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [errorMsg, setErrorMsg] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
@@ -142,16 +150,17 @@ function TrackOrderView() {
         setCopied(true);
         setTimeout(()=>setCopied(false), 2000);
     };
-    const executeTrack = async (targetId)=>{
+    const executeTrack = async (targetId, targetEmail)=>{
         const cleanId = (targetId || orderIdInput).trim();
-        if (!cleanId) {
-            setErrorMsg(isRtl ? 'يرجى إدخال رقم طلب صحيح (مثال: PCS-2026-42492)' : 'Please enter a valid Order ID (e.g. PCS-2026-42492)');
+        const cleanEmail = (targetEmail || emailInput).trim();
+        if (!cleanId || !cleanEmail) {
+            setErrorMsg(isRtl ? 'أدخل رقم الطلب والبريد الإلكتروني المستخدم عند الشراء.' : 'Enter your order number and the email used at checkout.');
             return;
         }
         setIsSearching(true);
         setErrorMsg('');
         try {
-            const data = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$orderApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["trackOrder"])(cleanId);
+            const data = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$orderApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["trackOrder"])(cleanId, cleanEmail);
             if (data) {
                 setTrackedOrder(data);
                 if ("TURBOPACK compile-time truthy", 1) {
@@ -181,14 +190,18 @@ function TrackOrderView() {
                             setOrderIdInput(idFromUrl);
                         }
                     }["TrackOrderView.useEffect"]);
-                    executeTrack(idFromUrl);
+                    const emailFromUrl = params.get('email');
+                    if (emailFromUrl) {
+                        setEmailInput(emailFromUrl);
+                        executeTrack(idFromUrl, emailFromUrl);
+                    }
                 }
             }
         }
     }["TrackOrderView.useEffect"], []);
     const handleTrackSubmit = (e)=>{
         e.preventDefault();
-        executeTrack(orderIdInput);
+        executeTrack(orderIdInput, emailInput);
     };
     const statusInfo = trackedOrder ? STATUS_CONFIG[trackedOrder.status] || {
         label: trackedOrder.status || 'Confirmed',
@@ -201,89 +214,89 @@ function TrackOrderView() {
     const rawTimeline = Array.isArray(trackedOrder === null || trackedOrder === void 0 ? void 0 : trackedOrder.timeline) ? trackedOrder.timeline : [];
     const activeStepIdx = statusInfo ? statusInfo.stepIndex : 0;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "w-full bg-[#f8fafc] min-h-screen pb-24 text-[#111827]",
+        className: "w-full bg-soft-grey min-h-screen pb-24 text-charcoal",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "max-w-[1140px] mx-auto px-4 sm:px-6 pt-5 sm:pt-8",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
                     "aria-label": "Breadcrumb",
-                    className: "mb-6 text-[13px] text-[#6b7280]",
+                    className: "mb-6 text-[13px] text-muted-text",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ol", {
                         className: "flex items-center gap-2",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                     href: "/",
-                                    className: "hover:text-[#dc1414] transition-colors",
+                                    className: "hover:text-action-red transition-colors",
                                     children: isRtl ? 'الرئيسية' : 'Home'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 138,
+                                    lineNumber: 150,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                lineNumber: 137,
+                                lineNumber: 149,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                className: "text-[#9ca3af]",
+                                className: "text-muted-text",
                                 children: "/"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                lineNumber: 142,
+                                lineNumber: 154,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                className: "font-semibold text-[#111827]",
+                                className: "font-semibold text-charcoal",
                                 children: isRtl ? 'تتبع الطلب' : 'Track Order'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                lineNumber: 143,
+                                lineNumber: 155,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                        lineNumber: 136,
+                        lineNumber: 148,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                    lineNumber: 135,
+                    lineNumber: 147,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "text-center max-w-2xl mx-auto mb-8 sm:mb-10",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#fee2e2] text-[#dc1414] mb-3 border border-[#fecaca]",
+                            className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-soft-grey text-action-red mb-3 border border-border",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "w-2 h-2 rounded-full bg-[#dc1414] animate-pulse"
+                                    className: "w-2 h-2 rounded-full bg-action-red "
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 150,
+                                    lineNumber: 162,
                                     columnNumber: 13
                                 }, this),
                                 isRtl ? 'حالة الطلب المباشرة' : 'Live Order Status'
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 149,
+                            lineNumber: 161,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                            className: "text-2xl sm:text-4xl font-extrabold tracking-tight text-[#111827]",
+                            className: "text-2xl sm:text-4xl font-extrabold tracking-tight text-charcoal",
                             children: isRtl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                 children: [
                                     "تتبع ",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "text-[#dc1414]",
+                                        className: "text-action-red",
                                         children: "حالة طلبك"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                        lineNumber: 155,
+                                        lineNumber: 167,
                                         columnNumber: 22
                                     }, this)
                                 ]
@@ -291,32 +304,32 @@ function TrackOrderView() {
                                 children: [
                                     "Track Your ",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "text-[#dc1414]",
+                                        className: "text-action-red",
                                         children: "Order Status"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                        lineNumber: 157,
+                                        lineNumber: 169,
                                         columnNumber: 28
                                     }, this)
                                 ]
                             }, void 0, true)
                         }, void 0, false, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 153,
+                            lineNumber: 165,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mt-2 text-sm sm:text-base text-[#6b7280]",
+                            className: "mt-2 text-sm sm:text-base text-muted-text",
                             children: isRtl ? 'أدخل رقم الطلب للتحقق من حالة التأكيد والتجهيز والشحن في دولة قطر.' : 'Enter your Order ID to check real-time order confirmation, assembly QC, and delivery schedule.'
                         }, void 0, false, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 160,
+                            lineNumber: 172,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                    lineNumber: 148,
+                    lineNumber: 160,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -324,13 +337,13 @@ function TrackOrderView() {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                             onSubmit: handleTrackSubmit,
-                            className: "bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-[#e5e7eb] p-2 flex flex-col sm:flex-row items-center gap-2 transition-all focus-within:border-[#dc1414] focus-within:ring-2 focus-within:ring-[#dc1414]/15",
+                            className: "bg-white rounded-2xl shadow-sm border border-border p-2 flex flex-col sm:flex-row items-center gap-2 transition-all focus-within:border-action-red focus-within:ring-2 focus-within:ring-action-red/15",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "relative flex-1 w-full flex items-center",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "pl-3.5 pr-2 rtl:pr-3.5 rtl:pl-2 text-[#9ca3af]",
+                                            className: "pl-3.5 pr-2 rtl:pr-3.5 rtl:pl-2 text-muted-text",
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                                 className: "w-5 h-5",
                                                 fill: "none",
@@ -343,17 +356,17 @@ function TrackOrderView() {
                                                     d: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 176,
+                                                    lineNumber: 188,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                lineNumber: 175,
+                                                lineNumber: 187,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 174,
+                                            lineNumber: 186,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -361,17 +374,17 @@ function TrackOrderView() {
                                             value: orderIdInput,
                                             onChange: (e)=>setOrderIdInput(e.target.value),
                                             placeholder: isRtl ? 'أدخل رقم الطلب (مثال: PCS-2026-42492)' : 'Enter Order ID (e.g. PCS-2026-42492)',
-                                            className: "w-full py-2.5 pr-8 rtl:pl-8 rtl:pr-0 bg-transparent text-sm sm:text-base font-semibold text-[#111827] uppercase placeholder:normal-case placeholder:font-normal placeholder:text-[#9ca3af] outline-none",
+                                            className: "w-full py-2.5 pr-8 rtl:pl-8 rtl:pr-0 bg-transparent text-sm sm:text-base font-semibold text-charcoal uppercase placeholder:normal-case placeholder:font-normal placeholder:text-muted-text outline-none",
                                             required: true
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 179,
+                                            lineNumber: 191,
                                             columnNumber: 15
                                         }, this),
                                         orderIdInput && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
                                             onClick: ()=>setOrderIdInput(''),
-                                            className: "pr-2 rtl:pl-2 text-[#9ca3af] hover:text-[#111827] transition-colors",
+                                            className: "pr-2 rtl:pl-2 text-muted-text hover:text-charcoal transition-colors",
                                             title: "Clear",
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                                 className: "w-4 h-4",
@@ -385,29 +398,42 @@ function TrackOrderView() {
                                                     d: "M6 18L18 6M6 6l12 12"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 195,
+                                                    lineNumber: 207,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                lineNumber: 194,
+                                                lineNumber: 206,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 188,
+                                            lineNumber: 200,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 173,
+                                    lineNumber: 185,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                    type: "email",
+                                    value: emailInput,
+                                    onChange: (e)=>setEmailInput(e.target.value),
+                                    placeholder: isRtl ? 'البريد الإلكتروني المستخدم عند الشراء' : 'Checkout email address',
+                                    dir: "ltr",
+                                    required: true,
+                                    className: "w-full sm:w-64 rounded-xl border border-border px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-action-red focus:ring-2 focus:ring-action-red/15"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
+                                    lineNumber: 212,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "submit",
                                     disabled: isSearching,
-                                    className: "w-full sm:w-auto px-6 py-2.5 bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.98] text-white text-sm font-bold rounded-xl shadow-[0_4px_12px_rgba(220,20,20,0.3)] transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
+                                    className: "w-full sm:w-auto px-6 py-2.5 bg-action-red hover:bg-charcoal  text-white text-sm font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60",
                                     children: isSearching ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -424,7 +450,7 @@ function TrackOrderView() {
                                                         className: "opacity-25"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                        lineNumber: 209,
+                                                        lineNumber: 230,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -433,20 +459,20 @@ function TrackOrderView() {
                                                         className: "opacity-75"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                        lineNumber: 210,
+                                                        lineNumber: 231,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                lineNumber: 208,
+                                                lineNumber: 229,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: isRtl ? 'جاري الفحص...' : 'Checking...'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                lineNumber: 212,
+                                                lineNumber: 233,
                                                 columnNumber: 19
                                             }, this)
                                         ]
@@ -456,7 +482,7 @@ function TrackOrderView() {
                                                 children: isRtl ? 'تتبع الطلب' : 'Track Order'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                lineNumber: 216,
+                                                lineNumber: 237,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -471,29 +497,29 @@ function TrackOrderView() {
                                                     d: "M14 5l7 7m0 0l-7 7m7-7H3"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 218,
+                                                    lineNumber: 239,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                lineNumber: 217,
+                                                lineNumber: 238,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 201,
+                                    lineNumber: 222,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 169,
+                            lineNumber: 181,
                             columnNumber: 11
                         }, this),
                         errorMsg && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "mt-3 p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-[#dc1414] font-medium flex items-center gap-2",
+                            className: "mt-3 p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-action-red font-medium flex items-center gap-2",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                     className: "w-4 h-4 shrink-0",
@@ -507,38 +533,38 @@ function TrackOrderView() {
                                         d: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                        lineNumber: 228,
+                                        lineNumber: 249,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 227,
+                                    lineNumber: 248,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     children: errorMsg
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 230,
+                                    lineNumber: 251,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 226,
+                            lineNumber: 247,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                    lineNumber: 168,
+                    lineNumber: 180,
                     columnNumber: 9
                 }, this),
                 !trackedOrder && !isSearching && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "max-w-xl mx-auto bg-white rounded-2xl border border-[#e5e7eb] p-6 sm:p-8 text-center shadow-xs",
+                    className: "max-w-xl mx-auto bg-white rounded-2xl border border-border p-6 sm:p-8 text-center shadow-xs",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "w-12 h-12 mx-auto rounded-2xl bg-[#fee2e2] flex items-center justify-center text-[#dc1414] mb-4",
+                            className: "w-12 h-12 mx-auto rounded-2xl bg-soft-grey flex items-center justify-center text-action-red mb-4",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                 className: "w-6 h-6",
                                 fill: "none",
@@ -551,33 +577,33 @@ function TrackOrderView() {
                                     d: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 240,
+                                    lineNumber: 261,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                lineNumber: 239,
+                                lineNumber: 260,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 238,
+                            lineNumber: 259,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                            className: "text-base font-bold text-[#111827]",
+                            className: "text-base font-bold text-charcoal",
                             children: "Looking for your Order ID?"
                         }, void 0, false, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 243,
+                            lineNumber: 264,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "text-xs sm:text-sm text-[#6b7280] mt-1 max-w-sm mx-auto",
+                            className: "text-xs sm:text-sm text-muted-text mt-1 max-w-sm mx-auto",
                             children: "Your Order ID was provided when your order was confirmed. You can also quickly find it under your profile orders."
                         }, void 0, false, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 246,
+                            lineNumber: 267,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -585,13 +611,13 @@ function TrackOrderView() {
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                     href: "/profile?tab=orders",
-                                    className: "px-4 py-2 bg-[#111827] hover:bg-[#1f2937] text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5",
+                                    className: "min-h-11 px-4 py-2 bg-charcoal hover:bg-charcoal text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Go to My Orders"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 254,
+                                            lineNumber: 275,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -606,49 +632,49 @@ function TrackOrderView() {
                                                 d: "M9 5l7 7-7 7"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                lineNumber: 256,
+                                                lineNumber: 277,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 255,
+                                            lineNumber: 276,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 250,
+                                    lineNumber: 271,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                     href: "/contact",
-                                    className: "px-4 py-2 border border-[#d1d5db] hover:bg-[#f8fafc] text-xs font-bold text-[#374151] rounded-xl transition-colors",
+                                    className: "min-h-11 px-4 py-2 border border-border hover:bg-soft-grey text-xs font-bold text-charcoal rounded-xl transition-colors inline-flex items-center",
                                     children: "Contact Support"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 259,
+                                    lineNumber: 280,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 249,
+                            lineNumber: 270,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                    lineNumber: 237,
+                    lineNumber: 258,
                     columnNumber: 11
                 }, this),
                 trackedOrder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "space-y-6 max-w-4xl mx-auto",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-6 shadow-xs",
+                            className: "bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-xs",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#f1f5f9]",
+                                    className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: [
@@ -656,62 +682,62 @@ function TrackOrderView() {
                                                     className: "flex items-center gap-2.5 flex-wrap",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "text-xs font-bold uppercase tracking-wider text-[#6b7280]",
+                                                            className: "text-xs font-bold uppercase tracking-wider text-muted-text",
                                                             children: "Order"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 277,
+                                                            lineNumber: 298,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "font-mono text-base sm:text-lg font-extrabold text-[#111827]",
+                                                            className: "font-mono text-base sm:text-lg font-extrabold text-charcoal",
                                                             children: [
                                                                 "#",
                                                                 trackedOrder.orderNumber || trackedOrder.orderId
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 280,
+                                                            lineNumber: 301,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                             type: "button",
                                                             onClick: ()=>copyOrderId(trackedOrder.orderNumber || trackedOrder.orderId),
-                                                            className: "text-xs text-[#dc1414] hover:underline font-bold flex items-center gap-1 ml-1",
+                                                            className: "text-xs text-action-red hover:underline font-bold flex items-center gap-1 ml-1",
                                                             children: copied ? '✓ Copied' : 'Copy'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 283,
+                                                            lineNumber: 304,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             className: "inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold border ".concat(statusInfo.badgeBg),
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "w-1.5 h-1.5 rounded-full ".concat(statusInfo.dot, " animate-pulse")
+                                                                    className: "w-1.5 h-1.5 rounded-full ".concat(statusInfo.dot, " ")
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 293,
+                                                                    lineNumber: 314,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 statusInfo.label
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 290,
+                                                            lineNumber: 311,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 276,
+                                                    lineNumber: 297,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-xs text-[#6b7280] mt-1.5 flex items-center gap-1.5",
+                                                    className: "text-xs text-muted-text mt-1.5 flex items-center gap-1.5",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                                            className: "w-3.5 h-3.5 text-[#9ca3af]",
+                                                            className: "w-3.5 h-3.5 text-muted-text",
                                                             fill: "none",
                                                             viewBox: "0 0 24 24",
                                                             stroke: "currentColor",
@@ -722,12 +748,12 @@ function TrackOrderView() {
                                                                 d: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                lineNumber: 299,
+                                                                lineNumber: 320,
                                                                 columnNumber: 23
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 298,
+                                                            lineNumber: 319,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -737,25 +763,25 @@ function TrackOrderView() {
                                                                     children: trackedOrder.placedDate
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 301,
+                                                                    lineNumber: 322,
                                                                     columnNumber: 38
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 301,
+                                                            lineNumber: 322,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 297,
+                                                    lineNumber: 318,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 275,
+                                            lineNumber: 296,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -766,10 +792,10 @@ function TrackOrderView() {
                                                     onClick: ()=>{
                                                         if ("TURBOPACK compile-time truthy", 1) window.print();
                                                     },
-                                                    className: "px-3.5 py-1.5 border border-[#d1d5db] hover:bg-[#f8fafc] text-xs font-bold rounded-xl transition-colors text-[#374151] flex items-center gap-1.5 cursor-pointer",
+                                                    className: "px-3.5 py-1.5 border border-border hover:bg-soft-grey text-xs font-bold rounded-xl transition-colors text-charcoal flex items-center gap-1.5 cursor-pointer",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                                            className: "w-3.5 h-3.5 text-[#6b7280]",
+                                                            className: "w-3.5 h-3.5 text-muted-text",
                                                             fill: "none",
                                                             viewBox: "0 0 24 24",
                                                             stroke: "currentColor",
@@ -780,118 +806,118 @@ function TrackOrderView() {
                                                                 d: "M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                lineNumber: 314,
+                                                                lineNumber: 335,
                                                                 columnNumber: 23
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 313,
+                                                            lineNumber: 334,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: "Print Receipt"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 316,
+                                                            lineNumber: 337,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 306,
+                                                    lineNumber: 327,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                                     href: "/contact",
-                                                    className: "px-3.5 py-1.5 bg-[#111827] hover:bg-[#1f2937] text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1",
+                                                    className: "px-3.5 py-1.5 bg-charcoal hover:bg-charcoal text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: "Support"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                        lineNumber: 322,
+                                                        lineNumber: 343,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 318,
+                                                    lineNumber: 339,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 305,
+                                            lineNumber: 326,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 274,
+                                    lineNumber: 295,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 text-xs",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "bg-[#f8fafc] p-3 rounded-xl border border-[#f1f5f9]",
+                                            className: "bg-soft-grey p-3 rounded-xl border border-border",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-[#6b7280] block font-medium",
+                                                    className: "text-muted-text block font-medium",
                                                     children: "Estimated Delivery"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 330,
+                                                    lineNumber: 351,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                    className: "text-sm font-bold text-[#111827] block mt-0.5",
+                                                    className: "text-sm font-bold text-charcoal block mt-0.5",
                                                     children: trackedOrder.estimatedDelivery || 'In 2-4 Days'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 331,
+                                                    lineNumber: 352,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 329,
+                                            lineNumber: 350,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "bg-[#f8fafc] p-3 rounded-xl border border-[#f1f5f9]",
+                                            className: "bg-soft-grey p-3 rounded-xl border border-border",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-[#6b7280] block font-medium",
+                                                    className: "text-muted-text block font-medium",
                                                     children: "Delivery Mode"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 336,
+                                                    lineNumber: 357,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                    className: "text-sm font-bold text-[#111827] flex items-center gap-1.5 mt-0.5 capitalize",
+                                                    className: "text-sm font-bold text-charcoal flex items-center gap-1.5 mt-0.5 capitalize",
                                                     children: trackedOrder.deliveryMethod === 'express' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                                                 viewBox: "0 0 24 24",
                                                                 fill: "currentColor",
-                                                                className: "w-3.5 h-3.5 text-[#dc1414]",
+                                                                className: "w-3.5 h-3.5 text-action-red",
                                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                                     d: "M13 2 3 14h7v8l10-12h-7l0-8z"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 341,
+                                                                    lineNumber: 362,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                lineNumber: 340,
+                                                                lineNumber: 361,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "Express (1-2 Days)"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                lineNumber: 343,
+                                                                lineNumber: 364,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
@@ -914,14 +940,14 @@ function TrackOrderView() {
                                                                         rx: "2"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                        lineNumber: 348,
+                                                                        lineNumber: 369,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polygon", {
                                                                         points: "16 8 20 8 23 11 23 16 16 16 16 8"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                        lineNumber: 349,
+                                                                        lineNumber: 370,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -930,7 +956,7 @@ function TrackOrderView() {
                                                                         r: "2.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                        lineNumber: 350,
+                                                                        lineNumber: 371,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -939,69 +965,69 @@ function TrackOrderView() {
                                                                         r: "2.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                        lineNumber: 351,
+                                                                        lineNumber: 372,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                lineNumber: 347,
+                                                                lineNumber: 368,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "Standard (2-4 Days)"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                lineNumber: 353,
+                                                                lineNumber: 374,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 337,
+                                                    lineNumber: 358,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 335,
+                                            lineNumber: 356,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "bg-[#f8fafc] p-3 rounded-xl border border-[#f1f5f9]",
+                                            className: "bg-soft-grey p-3 rounded-xl border border-border",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-[#6b7280] block font-medium",
+                                                    className: "text-muted-text block font-medium",
                                                     children: "Payment Mode"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 359,
+                                                    lineNumber: 380,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                    className: "text-sm font-bold text-[#111827] block mt-0.5",
+                                                    className: "text-sm font-bold text-charcoal block mt-0.5",
                                                     children: ((_trackedOrder_payment = trackedOrder.payment) === null || _trackedOrder_payment === void 0 ? void 0 : _trackedOrder_payment.method) || 'UPI'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 360,
+                                                    lineNumber: 381,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 358,
+                                            lineNumber: 379,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "bg-[#f8fafc] p-3 rounded-xl border border-[#f1f5f9]",
+                                            className: "bg-soft-grey p-3 rounded-xl border border-border",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-[#6b7280] block font-medium",
+                                                    className: "text-muted-text block font-medium",
                                                     children: "Payment Status"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 365,
+                                                    lineNumber: 386,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
@@ -1009,82 +1035,82 @@ function TrackOrderView() {
                                                     children: ((_trackedOrder_payment2 = trackedOrder.payment) === null || _trackedOrder_payment2 === void 0 ? void 0 : _trackedOrder_payment2.status) || 'Paid'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 366,
+                                                    lineNumber: 387,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 364,
+                                            lineNumber: 385,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 328,
+                                    lineNumber: 349,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 273,
+                            lineNumber: 294,
                             columnNumber: 13
                         }, this),
                         !isCancelled ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "bg-white rounded-2xl border border-[#e5e7eb] p-6 sm:p-8 shadow-xs",
+                            className: "bg-white rounded-2xl border border-border p-6 sm:p-8 shadow-xs",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex items-center justify-between mb-6 pb-3 border-b border-[#f1f5f9]",
+                                    className: "flex items-center justify-between mb-6 pb-3 border-b border-border",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                    className: "text-base sm:text-lg font-bold text-[#111827]",
+                                                    className: "text-base sm:text-lg font-bold text-charcoal",
                                                     children: "Order Progress Timeline"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 382,
+                                                    lineNumber: 403,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-xs text-[#6b7280] mt-0.5",
+                                                    className: "text-xs text-muted-text mt-0.5",
                                                     children: "Live status updates directly from Prestige Computers assembly & fulfillment hub."
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 385,
+                                                    lineNumber: 406,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 381,
+                                            lineNumber: 402,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             className: "hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"
+                                                    className: "w-1.5 h-1.5 rounded-full bg-emerald-600 "
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 390,
+                                                    lineNumber: 411,
                                                     columnNumber: 21
                                                 }, this),
                                                 "Live Sync Active"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 389,
+                                            lineNumber: 410,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 380,
+                                    lineNumber: 401,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "relative pl-6 sm:pl-8 border-l-2 border-[#e5e7eb] space-y-6 sm:space-y-8 ml-2 sm:ml-4",
+                                    className: "relative pl-6 sm:pl-8 border-l-2 border-border space-y-6 sm:space-y-8 ml-2 sm:ml-4",
                                     children: rawTimeline.map((step, idx)=>{
                                         const isDone = step.completed;
                                         const isCurrent = step.current || idx === activeStepIdx;
@@ -1092,11 +1118,11 @@ function TrackOrderView() {
                                             className: "relative group",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "absolute -left-[31px] sm:-left-[39px] top-0.5 w-6 sm:w-7 h-6 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ".concat(isDone ? 'bg-emerald-600 text-white shadow-xs' : isCurrent ? 'bg-[#dc1414] text-white ring-4 ring-[#fee2e2] animate-pulse' : 'bg-white text-[#9ca3af] border border-[#d1d5db]'),
+                                                    className: "absolute -left-[31px] sm:-left-[39px] top-0.5 w-6 sm:w-7 h-6 sm:h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ".concat(isDone ? 'bg-emerald-600 text-white shadow-xs' : isCurrent ? 'bg-action-red text-white ring-4 ring-soft-grey ' : 'bg-white text-muted-text border border-border'),
                                                     children: isDone ? '✓' : isCurrent ? '●' : idx + 1
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 403,
+                                                    lineNumber: 424,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1108,37 +1134,37 @@ function TrackOrderView() {
                                                                     className: "flex items-center gap-2 flex-wrap",
                                                                     children: [
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
-                                                                            className: "text-sm sm:text-base font-bold ".concat(isCurrent ? 'text-[#dc1414]' : isDone ? 'text-[#111827]' : 'text-[#6b7280]'),
+                                                                            className: "text-sm sm:text-base font-bold ".concat(isCurrent ? 'text-action-red' : isDone ? 'text-charcoal' : 'text-muted-text'),
                                                                             children: step.title
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                            lineNumber: 418,
+                                                                            lineNumber: 439,
                                                                             columnNumber: 31
                                                                         }, this),
                                                                         isCurrent && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fee2e2] text-[#dc1414]",
+                                                                            className: "px-2 py-0.5 rounded-full text-[10px] font-bold bg-soft-grey text-action-red",
                                                                             children: "Current Status"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                            lineNumber: 426,
+                                                                            lineNumber: 447,
                                                                             columnNumber: 33
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 417,
+                                                                    lineNumber: 438,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "text-xs sm:text-sm text-[#4b5563] mt-1 leading-relaxed",
+                                                                    className: "text-xs sm:text-sm text-muted-text mt-1 leading-relaxed",
                                                                     children: step.description
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 431,
+                                                                    lineNumber: 452,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 step.location && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "text-[11px] text-[#9ca3af] mt-1.5 flex items-center gap-1 font-medium",
+                                                                    className: "text-[11px] text-muted-text mt-1.5 flex items-center gap-1 font-medium",
                                                                     children: [
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                                                             viewBox: "0 0 24 24",
@@ -1147,14 +1173,14 @@ function TrackOrderView() {
                                                                             strokeWidth: "2",
                                                                             strokeLinecap: "round",
                                                                             strokeLinejoin: "round",
-                                                                            className: "w-3 h-3 text-[#dc1414] shrink-0",
+                                                                            className: "w-3 h-3 text-action-red shrink-0",
                                                                             "aria-hidden": "true",
                                                                             children: [
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                                                     d: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                                    lineNumber: 437,
+                                                                                    lineNumber: 458,
                                                                                     columnNumber: 35
                                                                                 }, this),
                                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -1163,36 +1189,36 @@ function TrackOrderView() {
                                                                                     r: "3"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                                    lineNumber: 438,
+                                                                                    lineNumber: 459,
                                                                                     columnNumber: 35
                                                                                 }, this)
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                            lineNumber: 436,
+                                                                            lineNumber: 457,
                                                                             columnNumber: 33
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             children: step.location
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                            lineNumber: 440,
+                                                                            lineNumber: 461,
                                                                             columnNumber: 33
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 435,
+                                                                    lineNumber: 456,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 416,
+                                                            lineNumber: 437,
                                                             columnNumber: 27
                                                         }, this),
                                                         step.timestamp && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "text-xs font-semibold text-[#6b7280] whitespace-nowrap mt-1 sm:mt-0 bg-[#f8fafc] px-2.5 py-1 rounded-lg border border-[#f1f5f9] self-start",
+                                                            className: "text-xs font-semibold text-muted-text whitespace-nowrap mt-1 sm:mt-0 bg-soft-grey px-2.5 py-1 rounded-lg border border-border self-start",
                                                             children: new Date(step.timestamp).toLocaleString('en-IN', {
                                                                 day: 'numeric',
                                                                 month: 'short',
@@ -1201,37 +1227,37 @@ function TrackOrderView() {
                                                             })
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 446,
+                                                            lineNumber: 467,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 415,
+                                                    lineNumber: 436,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, idx, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 401,
+                                            lineNumber: 422,
                                             columnNumber: 23
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 395,
+                                    lineNumber: 416,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 379,
+                            lineNumber: 400,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "bg-red-50 border border-red-200 rounded-2xl p-6 text-center",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "w-12 h-12 mx-auto rounded-full bg-red-100 text-[#dc1414] flex items-center justify-center mb-3",
+                                    className: "w-12 h-12 mx-auto rounded-full bg-red-100 text-action-red flex items-center justify-center mb-3",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                         className: "w-6 h-6",
                                         fill: "none",
@@ -1244,49 +1270,49 @@ function TrackOrderView() {
                                             d: "M6 18L18 6M6 6l12 12"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 465,
+                                            lineNumber: 486,
                                             columnNumber: 21
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                        lineNumber: 464,
+                                        lineNumber: 485,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 463,
+                                    lineNumber: 484,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                    className: "text-base font-bold text-[#dc1414]",
+                                    className: "text-base font-bold text-action-red",
                                     children: "This Order Has Been Cancelled"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 468,
+                                    lineNumber: 489,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "text-xs text-[#6b7280] mt-1 max-w-md mx-auto",
+                                    className: "text-xs text-muted-text mt-1 max-w-md mx-auto",
                                     children: "Stock has been returned to inventory. If you already made a payment, it will be refunded according to our return policy."
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 469,
+                                    lineNumber: 490,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 462,
+                            lineNumber: 483,
                             columnNumber: 15
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "grid grid-cols-1 md:grid-cols-12 gap-6",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "md:col-span-7 bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-6 shadow-xs",
+                                    className: "md:col-span-7 bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-xs",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
-                                            className: "text-sm font-bold text-[#111827] uppercase tracking-wider mb-4 pb-2 border-b border-[#f1f5f9]",
+                                            className: "text-sm font-bold text-charcoal uppercase tracking-wider mb-4 pb-2 border-b border-border",
                                             children: [
                                                 "Ordered Items (",
                                                 ((_trackedOrder_items = trackedOrder.items) === null || _trackedOrder_items === void 0 ? void 0 : _trackedOrder_items.length) || 0,
@@ -1294,7 +1320,7 @@ function TrackOrderView() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 479,
+                                            lineNumber: 500,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1305,128 +1331,128 @@ function TrackOrderView() {
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                                             src: item.image ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$productApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getProductImageUrl"])(item.image) : '/placeholder-product.png',
                                                             alt: item.name,
-                                                            className: "w-16 h-16 rounded-xl object-contain bg-[#f8fafc] border border-[#e5e7eb] shrink-0 p-1"
+                                                            className: "w-16 h-16 rounded-xl object-contain bg-soft-grey border border-border shrink-0 p-1"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 486,
+                                                            lineNumber: 507,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                             className: "flex-1 min-w-0",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h5", {
-                                                                    className: "text-xs sm:text-sm font-bold text-[#111827] truncate",
+                                                                    className: "text-xs sm:text-sm font-bold text-charcoal truncate",
                                                                     children: item.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 492,
+                                                                    lineNumber: 513,
                                                                     columnNumber: 27
                                                                 }, this),
                                                                 item.specs && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "text-[11px] text-[#6b7280] truncate mt-0.5",
+                                                                    className: "text-[11px] text-muted-text truncate mt-0.5",
                                                                     children: item.specs
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 496,
+                                                                    lineNumber: 517,
                                                                     columnNumber: 29
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                     className: "flex items-center justify-between mt-1.5 text-xs",
                                                                     children: [
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "text-[#6b7280] font-medium",
+                                                                            className: "text-muted-text font-medium",
                                                                             children: [
                                                                                 "Quantity: ",
                                                                                 item.qty
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                            lineNumber: 501,
+                                                                            lineNumber: 522,
                                                                             columnNumber: 29
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                            className: "font-extrabold text-[#dc1414]",
+                                                                            className: "font-extrabold text-action-red",
                                                                             children: item.price
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                            lineNumber: 502,
+                                                                            lineNumber: 523,
                                                                             columnNumber: 29
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 500,
+                                                                    lineNumber: 521,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 491,
+                                                            lineNumber: 512,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, idx, true, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 485,
+                                                    lineNumber: 506,
                                                     columnNumber: 23
                                                 }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-xs text-[#6b7280] py-2",
+                                                className: "text-xs text-muted-text py-2",
                                                 children: "No hardware items found."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                lineNumber: 508,
+                                                lineNumber: 529,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 482,
+                                            lineNumber: 503,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 478,
+                                    lineNumber: 499,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "md:col-span-5 bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-6 shadow-xs flex flex-col justify-between",
+                                    className: "md:col-span-5 bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-xs flex flex-col justify-between",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
-                                                    className: "text-sm font-bold text-[#111827] uppercase tracking-wider mb-3 pb-2 border-b border-[#f1f5f9]",
+                                                    className: "text-sm font-bold text-charcoal uppercase tracking-wider mb-3 pb-2 border-b border-border",
                                                     children: "Delivery Destination"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 516,
+                                                    lineNumber: 537,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "text-xs text-[#4b5563] space-y-1 bg-[#f8fafc] p-3.5 rounded-xl border border-[#f1f5f9]",
+                                                    className: "text-xs text-muted-text space-y-1 bg-soft-grey p-3.5 rounded-xl border border-border",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                             className: "flex items-center justify-between",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "font-bold text-[#111827] text-sm",
+                                                                    className: "font-bold text-charcoal text-sm",
                                                                     children: (_trackedOrder_recipient = trackedOrder.recipient) === null || _trackedOrder_recipient === void 0 ? void 0 : _trackedOrder_recipient.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 521,
+                                                                    lineNumber: 542,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 ((_trackedOrder_recipient1 = trackedOrder.recipient) === null || _trackedOrder_recipient1 === void 0 ? void 0 : _trackedOrder_recipient1.addressType) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white border border-[#e5e7eb] text-[#374151]",
+                                                                    className: "text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white border border-border text-charcoal",
                                                                     children: trackedOrder.recipient.addressType
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 523,
+                                                                    lineNumber: 544,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 520,
+                                                            lineNumber: 541,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1434,14 +1460,14 @@ function TrackOrderView() {
                                                             children: (_trackedOrder_recipient2 = trackedOrder.recipient) === null || _trackedOrder_recipient2 === void 0 ? void 0 : _trackedOrder_recipient2.address
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 528,
+                                                            lineNumber: 549,
                                                             columnNumber: 21
                                                         }, this),
                                                         ((_trackedOrder_recipient3 = trackedOrder.recipient) === null || _trackedOrder_recipient3 === void 0 ? void 0 : _trackedOrder_recipient3.phone) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "font-semibold text-[#111827] pt-1.5 flex items-center gap-1.5",
+                                                            className: "font-semibold text-charcoal pt-1.5 flex items-center gap-1.5",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                                                    className: "w-3.5 h-3.5 text-[#6b7280]",
+                                                                    className: "w-3.5 h-3.5 text-muted-text",
                                                                     fill: "none",
                                                                     viewBox: "0 0 24 24",
                                                                     stroke: "currentColor",
@@ -1452,78 +1478,78 @@ function TrackOrderView() {
                                                                         d: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                        lineNumber: 532,
+                                                                        lineNumber: 553,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 531,
+                                                                    lineNumber: 552,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                     children: trackedOrder.recipient.phone
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 534,
+                                                                    lineNumber: 555,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 530,
+                                                            lineNumber: 551,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 519,
+                                                    lineNumber: 540,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
-                                                    className: "text-sm font-bold text-[#111827] uppercase tracking-wider mt-5 mb-3 pb-2 border-b border-[#f1f5f9]",
+                                                    className: "text-sm font-bold text-charcoal uppercase tracking-wider mt-5 mb-3 pb-2 border-b border-border",
                                                     children: "Billing & Payment"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 539,
+                                                    lineNumber: 560,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "text-xs space-y-2 bg-[#f8fafc] p-3.5 rounded-xl border border-[#f1f5f9]",
+                                                    className: "text-xs space-y-2 bg-soft-grey p-3.5 rounded-xl border border-border",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                             className: "flex justify-between",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-[#6b7280]",
+                                                                    className: "text-muted-text",
                                                                     children: "Payment Method"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 544,
+                                                                    lineNumber: 565,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "font-bold text-[#111827]",
+                                                                    className: "font-bold text-charcoal",
                                                                     children: (_trackedOrder_payment3 = trackedOrder.payment) === null || _trackedOrder_payment3 === void 0 ? void 0 : _trackedOrder_payment3.method
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 545,
+                                                                    lineNumber: 566,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 543,
+                                                            lineNumber: 564,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                             className: "flex justify-between",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-[#6b7280]",
+                                                                    className: "text-muted-text",
                                                                     children: "Payment Status"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 548,
+                                                                    lineNumber: 569,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1531,108 +1557,108 @@ function TrackOrderView() {
                                                                     children: (_trackedOrder_payment5 = trackedOrder.payment) === null || _trackedOrder_payment5 === void 0 ? void 0 : _trackedOrder_payment5.status
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 549,
+                                                                    lineNumber: 570,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 547,
+                                                            lineNumber: 568,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            className: "flex justify-between border-t border-[#e2e8f0] pt-2 mt-2 font-bold",
+                                                            className: "flex justify-between border-t border-border pt-2 mt-2 font-bold",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-[#111827] text-sm",
+                                                                    className: "text-charcoal text-sm",
                                                                     children: "Total Amount"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 560,
+                                                                    lineNumber: 581,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-[#dc1414] text-base",
+                                                                    className: "text-action-red text-base",
                                                                     children: (_trackedOrder_payment6 = trackedOrder.payment) === null || _trackedOrder_payment6 === void 0 ? void 0 : _trackedOrder_payment6.amount
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                                    lineNumber: 561,
+                                                                    lineNumber: 582,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                            lineNumber: 559,
+                                                            lineNumber: 580,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 542,
+                                                    lineNumber: 563,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 515,
+                                            lineNumber: 536,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "mt-5 pt-3 border-t border-[#f1f5f9] text-[11px] text-[#6b7280] flex items-center justify-between",
+                                            className: "mt-5 pt-3 border-t border-border text-[11px] text-muted-text flex items-center justify-between",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: "Need assistance with delivery?"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 567,
+                                                    lineNumber: 588,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                                     href: "/contact",
-                                                    className: "text-[#dc1414] font-bold hover:underline",
+                                                    className: "text-action-red font-bold hover:underline",
                                                     children: "Doha Hub Support →"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                                    lineNumber: 568,
+                                                    lineNumber: 589,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                            lineNumber: 566,
+                                            lineNumber: 587,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                                    lineNumber: 514,
+                                    lineNumber: 535,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                            lineNumber: 476,
+                            lineNumber: 497,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-                    lineNumber: 271,
+                    lineNumber: 292,
                     columnNumber: 11
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-            lineNumber: 133,
+            lineNumber: 145,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/track-order/TrackOrderView.jsx",
-        lineNumber: 132,
+        lineNumber: 144,
         columnNumber: 5
     }, this);
 }
-_s(TrackOrderView, "nunL6NC/VuExXXBYGJ3UgiqiZ6g=", false, function() {
+_s(TrackOrderView, "ZT77NCAuFa6Hh2+5G+mPBzDvl20=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTransition"]

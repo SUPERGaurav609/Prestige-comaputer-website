@@ -12,7 +12,6 @@ export const metadata = {
     'computer store doha qatar',
     'al mirqab mall computer shop',
     'gaming laptops doha',
-    'computer rental qatar',
     'it equipment supplier qatar',
   ],
   alternates: {

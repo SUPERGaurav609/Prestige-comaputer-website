@@ -3,7 +3,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
     return (
       <svg
         viewBox="0 0 240 150"
-        className="w-full max-w-[210px] h-[130px] mx-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)]"
+        className="w-full max-w-[210px] h-[130px] mx-auto "
         aria-hidden="true"
       >
         <defs>
@@ -62,7 +62,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
     return (
       <svg
         viewBox="0 0 240 150"
-        className="w-full max-w-[210px] h-[130px] mx-auto drop-shadow-[0_8px_16px_rgba(0,0,0,0.22)]"
+        className="w-full max-w-[210px] h-[130px] mx-auto "
         aria-hidden="true"
       >
         <defs>
@@ -93,7 +93,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
         <rect x="76" y="14" width="68" height="114" rx="3" fill="#0f111a" stroke="#1f2433" strokeWidth="1" />
 
         {/* 3 Glowing Front RGB Ring Fans */}
-        <rect x="146" y="12" width="18" height="118" rx="2" fill="#090a0f" />
+        <rect x="146" y="12" width="18" height="118" rx="2" fill="var(--charcoal)" />
         <circle cx="155" cy="32" r="7.5" fill="none" stroke="#22d3ee" strokeWidth="2.5" />
         <circle cx="155" cy="32" r="3" fill="#0891b2" />
 
@@ -123,7 +123,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
 
         {/* RGB Keyboard (Foreground Desk) */}
         <polygon points="26,128 108,128 114,142 20,142" fill="#09090b" stroke="#334155" strokeWidth="1" />
-        <polygon points="28,130 106,130 112,140 22,140" fill="#0f172a" />
+        <polygon points="28,130 106,130 112,140 22,140" fill="var(--charcoal)" />
         <line x1="28" y1="133" x2="106" y2="133" stroke="url(#rgbBar)" strokeWidth="1.4" strokeDasharray="4 2" />
         <line x1="25" y1="137" x2="109" y2="137" stroke="url(#rgbBar)" strokeWidth="1.4" strokeDasharray="4 2" />
 
@@ -138,7 +138,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
     return (
       <svg
         viewBox="0 0 240 150"
-        className="w-full max-w-[210px] h-[130px] mx-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.12)]"
+        className="w-full max-w-[210px] h-[130px] mx-auto "
         aria-hidden="true"
       >
         <defs>
@@ -148,14 +148,14 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
             <stop offset="100%" stopColor="#082f49" />
           </linearGradient>
           <linearGradient id="hpSilverDeck" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#f8fafc" />
-            <stop offset="60%" stopColor="#e2e8f0" />
+            <stop offset="0%" stopColor="var(--soft-grey)" />
+            <stop offset="60%" stopColor="var(--border)" />
             <stop offset="100%" stopColor="#cbd5e1" />
           </linearGradient>
         </defs>
 
         {/* Silver Display Lid */}
-        <polygon points="34,22 206,22 198,114 42,114" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="1.4" />
+        <polygon points="34,22 206,22 198,114 42,114" fill="var(--border)" stroke="#cbd5e1" strokeWidth="1.4" />
         {/* Inner Screen */}
         <polygon points="38,26 202,26 194,110 46,110" fill="url(#hpScreen)" />
 
@@ -171,16 +171,16 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
 
         {/* Laptop Deck (Natural Silver) */}
         <polygon points="42,114 198,114 228,138 12,138" fill="url(#hpSilverDeck)" stroke="#94a3b8" strokeWidth="1" />
-        <polygon points="12,138 228,138 224,142 16,142" fill="#64748b" />
+        <polygon points="12,138 228,138 224,142 16,142" fill="var(--muted-text)" />
 
         {/* Black Chiclet Keyboard */}
         <polygon points="48,117 192,117 210,132 30,132" fill="#1e293b" />
-        <line x1="52" y1="121" x2="188" y2="121" stroke="#64748b" strokeWidth="1.2" strokeDasharray="5 2.5" />
-        <line x1="46" y1="126" x2="194" y2="126" stroke="#64748b" strokeWidth="1.2" strokeDasharray="5 2.5" />
-        <line x1="40" y1="130" x2="200" y2="130" stroke="#64748b" strokeWidth="1.2" strokeDasharray="5 2.5" />
+        <line x1="52" y1="121" x2="188" y2="121" stroke="var(--muted-text)" strokeWidth="1.2" strokeDasharray="5 2.5" />
+        <line x1="46" y1="126" x2="194" y2="126" stroke="var(--muted-text)" strokeWidth="1.2" strokeDasharray="5 2.5" />
+        <line x1="40" y1="130" x2="200" y2="130" stroke="var(--muted-text)" strokeWidth="1.2" strokeDasharray="5 2.5" />
 
         {/* Precision Touchpad */}
-        <polygon points="98,134 142,134 145,140 95,140" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="0.8" />
+        <polygon points="98,134 142,134 145,140 95,140" fill="var(--border)" stroke="#94a3b8" strokeWidth="0.8" />
       </svg>
     )
   }
@@ -189,7 +189,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
     return (
       <svg
         viewBox="0 0 240 150"
-        className="w-full max-w-[210px] h-[130px] mx-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)]"
+        className="w-full max-w-[210px] h-[130px] mx-auto "
         aria-hidden="true"
       >
         <defs>
@@ -205,10 +205,10 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
         <polygon points="38,26 202,26 194,110 46,110" fill="url(#tpScreen)" />
 
         {/* ThinkPad Red Dot Logo and Abstract Red Silk Wave */}
-        <path d="M46 95 Q115 50, 194 85" fill="none" stroke="#dc1414" strokeWidth="3" strokeOpacity="0.85" />
-        <path d="M46 100 Q120 70, 194 95" fill="none" stroke="#ef4444" strokeWidth="1.8" strokeOpacity="0.6" />
+        <path d="M46 95 Q115 50, 194 85" fill="none" stroke="var(--action-red)" strokeWidth="3" strokeOpacity="0.85" />
+        <path d="M46 100 Q120 70, 194 95" fill="none" stroke="var(--action-red)" strokeWidth="1.8" strokeOpacity="0.6" />
         <text x="184" y="38" fill="#ffffff" fontSize="8" fontFamily="Arial, sans-serif" fontWeight="700">Think</text>
-        <circle cx="193" cy="31" r="1.5" fill="#dc1414" />
+        <circle cx="193" cy="31" r="1.5" fill="var(--action-red)" />
 
         {/* Black Base / Deck */}
         <polygon points="42,114 198,114 228,138 12,138" fill="#18181b" stroke="#3f3f46" strokeWidth="1" />
@@ -220,7 +220,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
         <line x1="46" y1="126" x2="194" y2="126" stroke="#3f3f46" strokeWidth="1.2" strokeDasharray="5 2.5" />
         <line x1="40" y1="130" x2="200" y2="130" stroke="#3f3f46" strokeWidth="1.2" strokeDasharray="5 2.5" />
         {/* Red TrackPoint */}
-        <circle cx="120" cy="126" r="2.2" fill="#dc1414" />
+        <circle cx="120" cy="126" r="2.2" fill="var(--action-red)" />
       </svg>
     )
   }
@@ -229,7 +229,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
     return (
       <svg
         viewBox="0 0 240 150"
-        className="w-full max-w-[210px] h-[130px] mx-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.12)]"
+        className="w-full max-w-[210px] h-[130px] mx-auto "
         aria-hidden="true"
       >
         <defs>
@@ -273,12 +273,12 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
     return (
       <svg
         viewBox="0 0 240 150"
-        className="w-full max-w-[210px] h-[130px] mx-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.14)]"
+        className="w-full max-w-[210px] h-[130px] mx-auto "
         aria-hidden="true"
       >
         <defs>
           <linearGradient id="aioScreen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#0f172a" />
+            <stop offset="0%" stopColor="var(--charcoal)" />
             <stop offset="50%" stopColor="#1e3a8a" />
             <stop offset="100%" stopColor="#0284c7" />
           </linearGradient>
@@ -297,8 +297,8 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
         <circle cx="120" cy="113" r="1.8" fill="#94a3b8" />
 
         {/* Stand Neck and Base */}
-        <rect x="113" y="118" width="14" height="18" fill="#475569" />
-        <polygon points="92,136 148,136 156,142 84,142" fill="#1e293b" stroke="#475569" strokeWidth="1" />
+        <rect x="113" y="118" width="14" height="18" fill="var(--muted-text)" />
+        <polygon points="92,136 148,136 156,142 84,142" fill="#1e293b" stroke="var(--muted-text)" strokeWidth="1" />
       </svg>
     )
   }
@@ -307,7 +307,7 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
   return (
     <svg
       viewBox="0 0 240 150"
-      className="w-full max-w-[210px] h-[130px] mx-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.14)]"
+      className="w-full max-w-[210px] h-[130px] mx-auto "
       aria-hidden="true"
     >
       <defs>
@@ -323,14 +323,14 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
           <stop offset="100%" stopColor="#0c1e3d" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="dellSilver" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f1f5f9" />
-          <stop offset="50%" stopColor="#e2e8f0" />
+          <stop offset="0%" stopColor="var(--border)" />
+          <stop offset="50%" stopColor="var(--border)" />
           <stop offset="100%" stopColor="#cbd5e1" />
         </linearGradient>
       </defs>
 
       {/* Screen Lid Frame */}
-      <polygon points="34,22 206,22 198,114 42,114" fill="#0f172a" stroke="#334155" strokeWidth="1.6" />
+      <polygon points="34,22 206,22 198,114 42,114" fill="var(--charcoal)" stroke="#334155" strokeWidth="1.6" />
       {/* Inner Screen Display */}
       <polygon points="38,26 202,26 194,110 46,110" fill="url(#win11Bg)" />
 
@@ -350,16 +350,16 @@ export default function ProductVisual({ variant = 'dell-inspiron' }) {
 
       {/* Silver Laptop Base / Deck */}
       <polygon points="42,114 198,114 228,138 12,138" fill="url(#dellSilver)" stroke="#94a3b8" strokeWidth="1" />
-      <polygon points="12,138 228,138 224,142 16,142" fill="#64748b" />
+      <polygon points="12,138 228,138 224,142 16,142" fill="var(--muted-text)" />
 
       {/* Keyboard Recess */}
       <polygon points="48,117 192,117 210,132 30,132" fill="#1e293b" />
-      <line x1="52" y1="121" x2="188" y2="121" stroke="#475569" strokeWidth="1.2" strokeDasharray="5 2.5" />
-      <line x1="46" y1="126" x2="194" y2="126" stroke="#475569" strokeWidth="1.2" strokeDasharray="5 2.5" />
-      <line x1="40" y1="130" x2="200" y2="130" stroke="#475569" strokeWidth="1.2" strokeDasharray="5 2.5" />
+      <line x1="52" y1="121" x2="188" y2="121" stroke="var(--muted-text)" strokeWidth="1.2" strokeDasharray="5 2.5" />
+      <line x1="46" y1="126" x2="194" y2="126" stroke="var(--muted-text)" strokeWidth="1.2" strokeDasharray="5 2.5" />
+      <line x1="40" y1="130" x2="200" y2="130" stroke="var(--muted-text)" strokeWidth="1.2" strokeDasharray="5 2.5" />
 
       {/* Touchpad */}
-      <polygon points="98,134 142,134 145,140 95,140" fill="#f8fafc" stroke="#94a3b8" strokeWidth="0.8" />
+      <polygon points="98,134 142,134 145,140 95,140" fill="var(--soft-grey)" stroke="#94a3b8" strokeWidth="0.8" />
     </svg>
   )
 }

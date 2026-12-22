@@ -24,8 +24,8 @@ export const BLOG_POSTS = [
       <h2>Dual-Channel RAM & Gen4 NVMe Speeds</h2>
       <p>Modern games like Cyberpunk 2077 and Black Myth: Wukong require rapid texture streaming. Never settle for single-channel RAM. Always ensure your laptop is equipped with dual-channel DDR5 memory (minimum 16GB, recommended 32GB) and a PCIe 4.0 NVMe SSD with read speeds exceeding 5,000 MB/s.</p>
 
-      <h2>Buy or Rent? The Smart Choice</h2>
-      <p>If you are a student or only need high-end gaming hardware for tournaments or semester projects, renting an RTX 4080 gaming laptop from Prestige Computers Rent On program saves up to 70% of upfront capital while giving you the freedom to upgrade whenever next-gen hardware drops.</p>
+      <h2>Choose the Right Dedicated Configuration</h2>
+      <p>Compare the listed processor, graphics, memory, storage, and model details before purchase. Each configuration should be evaluated as its own product listing.</p>
     `,
   },
   {
@@ -78,29 +78,6 @@ export const BLOG_POSTS = [
 
       <h2>Cable Management & Positive Airflow</h2>
       <p>Maintaining positive internal pressure (more intake fans than exhaust fans) prevents dust build-up through cabinet mesh grills. Always route cables through rubber grommets for maximum airflow over motherboard VRMs and NVMe heatsinks.</p>
-    `,
-  },
-  {
-    slug: 'why-renting-laptops-is-smart',
-    title: 'Why Computer Rental is the Smarter Choice for Startups and Students in 2026',
-    excerpt:
-      'Skip heavy upfront capital expenditures. How flexible monthly tech leasing keeps your hardware always modern and fully insured.',
-    date: '02 Nov 2026',
-    readTime: '5 min read',
-    category: 'Rentals',
-    author: {
-      name: 'Vikram Sethi',
-      role: 'Lead Hardware Architect, PCS',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
-    },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80',
-    tags: ['Computer Rental', 'Startups', 'Fintech', 'PCS Rent On'],
-    content: `
-      <h2>Preserve Your Working Capital</h2>
-      <p>Purchasing 10 high-spec laptops for a new corporate or startup team in Qatar can cost upwards of QAR 25,000 to QAR 45,000 upfront. With Prestige Computers IT Leasing &amp; Rentals, that expense is converted into affordable, predictable monthly operating expenses (OPEX).</p>
-
-      <h2>Zero Maintenance Headaches</h2>
-      <p>If any rented machine suffers a hardware malfunction, our Doha support depot (Al Mirqab Mall) provides instant replacement within 24 hours, guaranteeing zero team downtime.</p>
     `,
   },
 ]

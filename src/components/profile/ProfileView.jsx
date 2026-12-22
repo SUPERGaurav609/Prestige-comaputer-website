@@ -5,7 +5,6 @@ import ProfileHeroBanner from './ProfileHeroBanner'
 import ProfileSidebar from './ProfileSidebar'
 import ProfilePersonalTab from './ProfilePersonalTab'
 import ProfileOrdersTab from './ProfileOrdersTab'
-import ProfileRentalsTab from './ProfileRentalsTab'
 import ProfileAddressesTab from './ProfileAddressesTab'
 import ProfilePaymentsTab from './ProfilePaymentsTab'
 import ProfileSecurityTab from './ProfileSecurityTab'
@@ -18,7 +17,7 @@ export default function ProfileView() {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search)
       const tabParam = params.get('tab')
-      const validTabs = ['personal', 'orders', 'rentals', 'addresses', 'payments', 'security', 'notifications']
+      const validTabs = ['personal', 'orders', 'addresses', 'payments', 'security', 'notifications']
       if (tabParam && validTabs.includes(tabParam)) {
         setActiveTab(tabParam)
       }
@@ -26,7 +25,7 @@ export default function ProfileView() {
   }, [])
 
   return (
-    <div className="w-full bg-[#f8fafc] min-h-screen text-[#111827]">
+    <div className="w-full bg-soft-grey min-h-screen text-charcoal">
       {/* 1. Profile Top Ambient Banner */}
       <ProfileHeroBanner activeTab={activeTab} onSelectTab={setActiveTab} />
 
@@ -40,7 +39,6 @@ export default function ProfileView() {
           <section className="flex-1 min-w-0 w-full" aria-label="Profile Details">
             {activeTab === 'personal' && <ProfilePersonalTab />}
             {activeTab === 'orders' && <ProfileOrdersTab />}
-            {activeTab === 'rentals' && <ProfileRentalsTab />}
             {activeTab === 'addresses' && <ProfileAddressesTab />}
             {activeTab === 'payments' && <ProfilePaymentsTab />}
             {activeTab === 'security' && <ProfileSecurityTab />}

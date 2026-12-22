@@ -50,24 +50,24 @@ export default function PoliciesClientView() {
       lastUpdated={lastUpdated}
     >
       {/* View Mode Switcher Pills */}
-      <div className="not-prose mb-8 p-3 rounded-2xl bg-[#f8fafc] border border-[#e2e8f0] flex flex-wrap items-center justify-between gap-3">
+      <div className="not-prose mb-8 p-3 rounded-2xl bg-soft-grey border border-border flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-[#111827]">
+          <span className="text-xs font-bold text-charcoal">
             {isRtl ? 'عرض الوثيقة:' : 'Document View:'}
           </span>
-          <span className="text-xs text-[#6b7280]">
+          <span className="text-xs text-muted-text">
             {isRtl ? 'اختر اللغة المناسبة لقراءة البنود' : 'Select language mode for policy terms'}
           </span>
         </div>
 
-        <div className="inline-flex items-center rounded-xl bg-white p-1 border border-[#d1d5db] shadow-xs text-xs font-bold">
+        <div className="inline-flex items-center rounded-xl bg-white p-1 border border-border shadow-xs text-xs font-bold">
           <button
             type="button"
             onClick={() => setViewMode('auto')}
             className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               viewMode === 'auto'
-                ? 'bg-[#111827] text-white shadow-xs'
-                : 'text-[#4b5563] hover:text-[#111827]'
+                ? 'bg-charcoal text-white shadow-xs'
+                : 'text-muted-text hover:text-charcoal'
             }`}
           >
             {isRtl ? 'تلقائي' : 'Auto (Synced)'}
@@ -77,8 +77,8 @@ export default function PoliciesClientView() {
             onClick={() => setViewMode('en')}
             className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               viewMode === 'en'
-                ? 'bg-[#dc1414] text-white shadow-xs'
-                : 'text-[#4b5563] hover:text-[#111827]'
+                ? 'bg-action-red text-white shadow-xs'
+                : 'text-muted-text hover:text-charcoal'
             }`}
           >
             English Only
@@ -88,8 +88,8 @@ export default function PoliciesClientView() {
             onClick={() => setViewMode('ar')}
             className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-arabic ${
               viewMode === 'ar'
-                ? 'bg-[#dc1414] text-white shadow-xs'
-                : 'text-[#4b5563] hover:text-[#111827]'
+                ? 'bg-action-red text-white shadow-xs'
+                : 'text-muted-text hover:text-charcoal'
             }`}
           >
             العربية فقط
@@ -99,8 +99,8 @@ export default function PoliciesClientView() {
             onClick={() => setViewMode('bilingual')}
             className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               viewMode === 'bilingual'
-                ? 'bg-[#dc1414] text-white shadow-xs'
-                : 'text-[#4b5563] hover:text-[#111827]'
+                ? 'bg-action-red text-white shadow-xs'
+                : 'text-muted-text hover:text-charcoal'
             }`}
           >
             Side-by-Side (Bilingual)
@@ -110,41 +110,41 @@ export default function PoliciesClientView() {
 
       {/* SECTION 1: ABOUT US */}
       {isBilingual ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose mb-10 pb-8 border-b border-[#e5e7eb]">
-          <div className="p-6 rounded-2xl bg-white border border-[#e5e7eb] shadow-xs">
-            <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#fee2e2] text-[#dc1414]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose mb-10 pb-8 border-b border-border">
+          <div className="p-6 rounded-2xl bg-white border border-border shadow-xs">
+            <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-soft-grey text-action-red">
               About Us (English)
             </span>
-            <h2 className="text-xl font-extrabold text-[#111827] mt-2 mb-3">
+            <h2 className="text-xl font-extrabold text-charcoal mt-2 mb-3">
               {aboutUs.en.title}
             </h2>
-            <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
               {aboutUs.en.content}
             </p>
           </div>
-          <div className="p-6 rounded-2xl bg-white border border-[#e5e7eb] shadow-xs text-right font-arabic" dir="rtl">
-            <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#fee2e2] text-[#dc1414]">
+          <div className="p-6 rounded-2xl bg-white border border-border shadow-xs text-right font-arabic" dir="rtl">
+            <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-soft-grey text-action-red">
               نبذة عنا (العربية)
             </span>
-            <h2 className="text-xl font-extrabold text-[#111827] mt-2 mb-3">
+            <h2 className="text-xl font-extrabold text-charcoal mt-2 mb-3">
               {aboutUs.ar.title}
             </h2>
-            <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted-text leading-relaxed">
               {aboutUs.ar.content}
             </p>
           </div>
         </div>
       ) : (
-        <div className="mb-10 pb-8 border-b border-[#e5e7eb]">
+        <div className="mb-10 pb-8 border-b border-border">
           <h2>{aboutUs[effectiveLang].title}</h2>
-          <p className="text-sm sm:text-base leading-relaxed text-[#374151]">
+          <p className="text-sm sm:text-base leading-relaxed text-charcoal">
             {aboutUs[effectiveLang].content}
           </p>
           <div className="not-prose grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
             {aboutUs[effectiveLang].highlights.map((h, i) => (
-              <div key={i} className="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
-                <strong className="text-xs font-bold text-[#111827] block">{h.label}</strong>
-                <span className="text-[11px] text-[#6b7280] block mt-0.5 leading-snug">{h.desc}</span>
+              <div key={i} className="p-3 rounded-xl bg-soft-grey border border-border">
+                <strong className="text-xs font-bold text-charcoal block">{h.label}</strong>
+                <span className="text-[11px] text-muted-text block mt-0.5 leading-snug">{h.desc}</span>
               </div>
             ))}
           </div>
@@ -153,55 +153,55 @@ export default function PoliciesClientView() {
 
       {/* SECTION 2: BRAND-NEW DEVICES */}
       {isBilingual ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose mb-10 pb-8 border-b border-[#e5e7eb]">
-          <div className="p-6 rounded-2xl bg-[#fcfcfd] border border-[#e5e7eb]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose mb-10 pb-8 border-b border-border">
+          <div className="p-6 rounded-2xl bg-soft-grey border border-border">
             <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#dbeafe] text-[#1d4ed8]">
               {brandNew.en.badge}
             </span>
-            <h2 className="text-xl font-extrabold text-[#111827] mt-2 mb-4">
+            <h2 className="text-xl font-extrabold text-charcoal mt-2 mb-4">
               {brandNew.en.title}
             </h2>
-            <div className="space-y-4 text-xs sm:text-sm text-[#374151]">
+            <div className="space-y-4 text-xs sm:text-sm text-charcoal">
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">Warranty:</strong>
+                <strong className="font-bold text-charcoal block mb-1">Warranty:</strong>
                 <p>{brandNew.en.warranty.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">Returns &amp; Exchanges:</strong>
+                <strong className="font-bold text-charcoal block mb-1">Returns &amp; Exchanges:</strong>
                 <p>{brandNew.en.returns.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">Refunds:</strong>
+                <strong className="font-bold text-charcoal block mb-1">Refunds:</strong>
                 <p>{brandNew.en.refunds.text}</p>
               </div>
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#fcfcfd] border border-[#e5e7eb] text-right font-arabic" dir="rtl">
+          <div className="p-6 rounded-2xl bg-soft-grey border border-border text-right font-arabic" dir="rtl">
             <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#dbeafe] text-[#1d4ed8]">
               {brandNew.ar.badge}
             </span>
-            <h2 className="text-xl font-extrabold text-[#111827] mt-2 mb-4">
+            <h2 className="text-xl font-extrabold text-charcoal mt-2 mb-4">
               {brandNew.ar.title}
             </h2>
-            <div className="space-y-4 text-xs sm:text-sm text-[#374151]">
+            <div className="space-y-4 text-xs sm:text-sm text-charcoal">
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">الضمان:</strong>
+                <strong className="font-bold text-charcoal block mb-1">الضمان:</strong>
                 <p>{brandNew.ar.warranty.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">الإرجاع والاستبدال:</strong>
+                <strong className="font-bold text-charcoal block mb-1">الإرجاع والاستبدال:</strong>
                 <p>{brandNew.ar.returns.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">استرداد الأموال:</strong>
+                <strong className="font-bold text-charcoal block mb-1">استرداد الأموال:</strong>
                 <p>{brandNew.ar.refunds.text}</p>
               </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="mb-10 pb-8 border-b border-[#e5e7eb]">
+        <div className="mb-10 pb-8 border-b border-border">
           <h2>{brandNew[effectiveLang].title}</h2>
           <h3>{brandNew[effectiveLang].warranty.title}</h3>
           <p>{brandNew[effectiveLang].warranty.text}</p>
@@ -214,63 +214,63 @@ export default function PoliciesClientView() {
 
       {/* SECTION 3: PRE-OWNED DEVICES */}
       {isBilingual ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose mb-10 pb-8 border-b border-[#e5e7eb]">
-          <div className="p-6 rounded-2xl bg-[#fcfcfd] border border-[#e5e7eb]">
-            <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#fef3c7] text-[#92400e]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 not-prose mb-10 pb-8 border-b border-border">
+          <div className="p-6 rounded-2xl bg-soft-grey border border-border">
+            <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#fef3c7] text-action-red">
               {preOwned.en.badge}
             </span>
-            <h2 className="text-xl font-extrabold text-[#111827] mt-2 mb-4">
+            <h2 className="text-xl font-extrabold text-charcoal mt-2 mb-4">
               {preOwned.en.title}
             </h2>
-            <div className="space-y-4 text-xs sm:text-sm text-[#374151]">
+            <div className="space-y-4 text-xs sm:text-sm text-charcoal">
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">Warranty &amp; Battery:</strong>
+                <strong className="font-bold text-charcoal block mb-1">Warranty &amp; Battery:</strong>
                 <p>{preOwned.en.warranty.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">Returns (3 Days) &amp; Exchanges (15 Days):</strong>
+                <strong className="font-bold text-charcoal block mb-1">Returns (3 Days) &amp; Exchanges (15 Days):</strong>
                 <p>{preOwned.en.returns.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">Non-Qualifying Returns:</strong>
+                <strong className="font-bold text-charcoal block mb-1">Non-Qualifying Returns:</strong>
                 <p>{preOwned.en.nonQualifying.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">Refunds:</strong>
+                <strong className="font-bold text-charcoal block mb-1">Refunds:</strong>
                 <p>{preOwned.en.refunds.text}</p>
               </div>
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#fcfcfd] border border-[#e5e7eb] text-right font-arabic" dir="rtl">
-            <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#fef3c7] text-[#92400e]">
+          <div className="p-6 rounded-2xl bg-soft-grey border border-border text-right font-arabic" dir="rtl">
+            <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#fef3c7] text-action-red">
               {preOwned.ar.badge}
             </span>
-            <h2 className="text-xl font-extrabold text-[#111827] mt-2 mb-4">
+            <h2 className="text-xl font-extrabold text-charcoal mt-2 mb-4">
               {preOwned.ar.title}
             </h2>
-            <div className="space-y-4 text-xs sm:text-sm text-[#374151]">
+            <div className="space-y-4 text-xs sm:text-sm text-charcoal">
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">الضمان والبطارية:</strong>
+                <strong className="font-bold text-charcoal block mb-1">الضمان والبطارية:</strong>
                 <p>{preOwned.ar.warranty.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">الإرجاع (3 أيام) والاستبدال (15 يومًا):</strong>
+                <strong className="font-bold text-charcoal block mb-1">الإرجاع (3 أيام) والاستبدال (15 يومًا):</strong>
                 <p>{preOwned.ar.returns.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">الحالات غير المؤهلة للإرجاع:</strong>
+                <strong className="font-bold text-charcoal block mb-1">الحالات غير المؤهلة للإرجاع:</strong>
                 <p>{preOwned.ar.nonQualifying.text}</p>
               </div>
               <div>
-                <strong className="font-bold text-[#111827] block mb-1">استرداد الأموال:</strong>
+                <strong className="font-bold text-charcoal block mb-1">استرداد الأموال:</strong>
                 <p>{preOwned.ar.refunds.text}</p>
               </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="mb-10 pb-8 border-b border-[#e5e7eb]">
+        <div className="mb-10 pb-8 border-b border-border">
           <h2>{preOwned[effectiveLang].title}</h2>
           <h3>{preOwned[effectiveLang].warranty.title}</h3>
           <p>{preOwned[effectiveLang].warranty.text}</p>
@@ -284,7 +284,7 @@ export default function PoliciesClientView() {
       )}
 
       {/* SECTION 4: ADDITIONAL TERMS - ALL DEVICES */}
-      <div className="mb-10 pb-8 border-b border-[#e5e7eb]">
+      <div className="mb-10 pb-8 border-b border-border">
         <h2>{additionalTerms[effectiveLang].title}</h2>
         <ul>
           {additionalTerms[effectiveLang].items.map((item, idx) => (
@@ -296,10 +296,10 @@ export default function PoliciesClientView() {
       </div>
 
       {/* SECTION 5: CONTACT & CUSTOMER ACKNOWLEDGMENT BOX */}
-      <div className="not-prose p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#111827] to-[#1f2937] text-white shadow-md">
+      <div className="not-prose p-6 sm:p-8 rounded-2xl bg-charcoal text-white shadow-sm">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-white/10">
           <div>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#dc1414] text-white">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-action-red text-white">
               {effectiveLang === 'ar' ? 'إجراءات المطالبات والخدمة' : 'Quality Control & Claims Desk'}
             </span>
             <h3 className="text-lg sm:text-xl font-bold mt-2">
@@ -313,13 +313,13 @@ export default function PoliciesClientView() {
           <div className="space-y-1.5 text-xs text-[#cbd5e1] shrink-0">
             <p>
               Email:{' '}
-              <a href="mailto:qc@pcsdoha.net" className="text-[#fca5a5] font-bold hover:underline">
+              <a href="mailto:qc@pcsdoha.net" className="text-white font-bold hover:underline">
                 qc@pcsdoha.net
               </a>
             </p>
             <p>
               Phone:{' '}
-              <a href="tel:+97441453868" className="text-[#fca5a5] font-bold hover:underline">
+              <a href="tel:+97441453868" className="text-white font-bold hover:underline">
                 +974 4145 3868
               </a>
             </p>
@@ -329,7 +329,7 @@ export default function PoliciesClientView() {
                 href="https://wa.me/97466919155"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#fca5a5] font-bold hover:underline"
+                className="text-white font-bold hover:underline"
               >
                 +974 6691 9155
               </a>
@@ -353,7 +353,7 @@ export default function PoliciesClientView() {
             </span>
           </div>
 
-          <span className="text-[11px] text-[#9ca3af]">
+          <span className="text-[11px] text-muted-text">
             Prestige Computer Services (PCS Doha) • Document Ref: PCS-POL-2026-QA
           </span>
         </div>

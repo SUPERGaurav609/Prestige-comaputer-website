@@ -47,12 +47,12 @@ export default function ProfileSecurityTab() {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-7 shadow-2xs flex flex-col gap-6">
-      <div className="pb-4 border-b border-[#f3f4f6]">
-        <h2 className="text-[18px] font-bold text-[#111827]">
-          Security &amp; Login Credentials
+    <div className="bg-white rounded-2xl border border-border p-5 sm:p-7 shadow-2xs flex flex-col gap-6">
+      <div className="pb-4 border-b border-border">
+        <h2 className="text-[18px] font-bold text-charcoal">
+          Security Settings
         </h2>
-        <p className="text-[12.5px] text-[#6b7280] mt-0.5">
+        <p className="text-[12.5px] text-muted-text mt-0.5">
           Manage your account password and security protection.
         </p>
       </div>
@@ -76,12 +76,12 @@ export default function ProfileSecurityTab() {
       )}
 
       {/* Account Security Snapshot */}
-      <div className="rounded-xl bg-[#f8fafc] border border-[#e5e7eb] p-4 flex items-center justify-between gap-4 flex-wrap">
+      <div className="rounded-xl bg-soft-grey border border-border p-4 flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <span className="text-[11px] font-bold uppercase text-[#6b7280] tracking-wider block">
+          <span className="text-[11px] font-bold uppercase text-muted-text tracking-wider block">
             Account Email
           </span>
-          <span className="text-[13.5px] font-bold text-[#111827]">
+          <span className="text-[13.5px] font-bold text-charcoal">
             {currentUser?.email || 'N/A'}
           </span>
         </div>
@@ -97,13 +97,13 @@ export default function ProfileSecurityTab() {
 
       {/* Change Password Form */}
       <form onSubmit={handleUpdatePassword} className="flex flex-col gap-4">
-        <h3 className="text-[14.5px] font-bold text-[#111827]">
+        <h3 className="text-[14.5px] font-bold text-charcoal">
           Change Account Password
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
-            <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+            <label className="block text-[12px] font-semibold text-charcoal mb-1">
               Current Password *
             </label>
             <input
@@ -112,12 +112,12 @@ export default function ProfileSecurityTab() {
               value={passwords.current}
               onChange={(e) => setPasswords({ ...passwords, current: e.target.value })}
               placeholder="••••••••"
-              className="w-full text-[13px] border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none"
+              className="w-full text-[13px] border border-border focus:border-action-red focus:ring-1 focus:ring-action-red rounded-xl px-3.5 py-2.5 outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+            <label className="block text-[12px] font-semibold text-charcoal mb-1">
               New Password *
             </label>
             <input
@@ -127,12 +127,12 @@ export default function ProfileSecurityTab() {
               value={passwords.newPass}
               onChange={(e) => setPasswords({ ...passwords, newPass: e.target.value })}
               placeholder="At least 6 chars"
-              className="w-full text-[13px] border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none"
+              className="w-full text-[13px] border border-border focus:border-action-red focus:ring-1 focus:ring-action-red rounded-xl px-3.5 py-2.5 outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+            <label className="block text-[12px] font-semibold text-charcoal mb-1">
               Confirm New Password *
             </label>
             <input
@@ -142,7 +142,7 @@ export default function ProfileSecurityTab() {
               value={passwords.confirm}
               onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
               placeholder="Repeat new password"
-              className="w-full text-[13px] border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none"
+              className="w-full text-[13px] border border-border focus:border-action-red focus:ring-1 focus:ring-action-red rounded-xl px-3.5 py-2.5 outline-none"
             />
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function ProfileSecurityTab() {
           <button
             type="submit"
             disabled={isUpdating}
-            className="px-6 py-2.5 rounded-xl bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.99] text-white text-[13px] font-bold shadow-xs transition-all disabled:opacity-60 cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-action-red hover:bg-charcoal  text-white text-[13px] font-bold shadow-xs transition-all disabled:opacity-60 cursor-pointer"
           >
             {isUpdating ? 'Updating Password...' : 'Save New Password'}
           </button>

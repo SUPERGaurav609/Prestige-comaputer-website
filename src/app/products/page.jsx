@@ -3,16 +3,16 @@ import AllProductsView from '../../components/products/AllProductsView'
 import { getProducts } from '../../services/productApi'
 
 export const metadata = {
-  title: 'All Products | Buy & Rent Laptops, Desktops, Gaming PCs & Hardware',
+  title: 'All Products | Laptops, Desktops, Gaming PCs & Hardware',
   description:
-    'Browse our complete range of Laptops, Desktops, Workstations, Accessories, and Components. Buy or rent with flexible plans in Doha, Qatar.',
+    'Browse the complete range of laptops, desktops, workstations, accessories and components available in Doha, Qatar.',
   alternates: {
     canonical: '/products',
   },
   openGraph: {
     title: 'All Products | Prestige Computers Catalog',
     description:
-      'Buy or rent latest brand laptops, RTX gaming PCs, and workstations in Doha, Qatar.',
+      'Shop verified laptops, RTX gaming PCs and workstations in Doha, Qatar.',
     url: 'https://pcsdoha.net/products',
     images: ['/banner/product.png'],
   },
@@ -26,7 +26,7 @@ export default async function ProductsPage() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Prestige Computers Catalog',
-    description: 'Explore genuine laptops, gaming rigs, and desktops available for purchase and rental.',
+    description: 'Explore genuine laptops, gaming rigs and desktops available for purchase.',
     numberOfItems: products.length,
     itemListElement: products.map((prod, idx) => ({
       '@type': 'ListItem',
@@ -39,12 +39,7 @@ export default async function ProductsPage() {
           '@type': 'Offer',
           price: prod.price,
           priceCurrency: 'QAR',
-          availability: 'https://schema.org/InStock',
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: prod.rating || 4.8,
-          reviewCount: prod.reviewCount || 120,
+          availability: prod.inStock && prod.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         },
       },
     })),
@@ -58,8 +53,8 @@ export default async function ProductsPage() {
       />
       <Suspense
         fallback={
-          <div className="w-full bg-[#f8fafc]/60 min-h-screen py-16 flex items-center justify-center">
-            <div className="w-8 h-8 border-4 border-[#dc1414] border-t-transparent rounded-full animate-spin" />
+          <div className="w-full bg-soft-grey/60 min-h-screen py-16 flex items-center justify-center">
+            <div className="w-8 h-8 border-4 border-action-red border-t-transparent rounded-full animate-spin" />
           </div>
         }
       >

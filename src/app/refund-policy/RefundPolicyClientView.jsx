@@ -48,9 +48,9 @@ export default function RefundPolicyClientView() {
       badgeAr={badgeAr}
     >
       {/* Notice Pill Linking to Master Bilingual Policy */}
-      <div className="not-prose mb-8 p-4 rounded-2xl bg-gradient-to-r from-red-50 to-orange-50 border border-red-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="not-prose mb-8 p-4 rounded-2xl bg-soft-grey border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#dc1414] text-white flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-action-red text-white flex items-center justify-center shrink-0 shadow-xs">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <path d="m9 12 2 2 4-4" />
@@ -69,7 +69,7 @@ export default function RefundPolicyClientView() {
         </div>
         <Link
           href="/policies"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#dc1414] hover:bg-[#b80808] text-white text-xs font-bold transition-colors shrink-0 shadow-xs"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-action-red hover:bg-charcoal text-white text-xs font-bold transition-colors shrink-0 shadow-xs"
         >
           <span>{isRtl ? 'عرض الوثيقة الكاملة ثنائية اللغة' : 'View Full Bilingual Document'}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} aria-hidden="true">
@@ -81,7 +81,7 @@ export default function RefundPolicyClientView() {
       {/* SECTION 1: BRAND-NEW RETURNS & REFUNDS */}
       <div className="not-prose mb-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-2.5 h-6 bg-[#dc1414] rounded-full" />
+          <span className="w-2.5 h-6 bg-action-red rounded-full" />
           <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900">
             {isRtl ? '1. سياسة إرجاع الأجهزة الجديدة كلياً (7 أيام للمنتجات المختومة)' : '1. Brand-New Devices Return Policy (7 Days Sealed)'}
           </h2>
@@ -129,7 +129,7 @@ export default function RefundPolicyClientView() {
       {/* SECTION 2: PRE-OWNED RETURNS & EXCHANGES */}
       <div className="not-prose mb-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-2.5 h-6 bg-[#dc1414] rounded-full" />
+          <span className="w-2.5 h-6 bg-action-red rounded-full" />
           <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900">
             {isRtl ? '2. سياسة الأجهزة المستعملة المعتمدة (إرجاع 3 أيام / استبدال 15 يومًا)' : '2. Pre-Owned Devices (3-Day Return / 15-Day Exchange)'}
           </h2>
@@ -148,7 +148,7 @@ export default function RefundPolicyClientView() {
           </div>
 
           <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-xs">
-            <div className="w-8 h-8 rounded-lg bg-red-50 text-[#dc1414] flex items-center justify-center shrink-0 mb-3">
+            <div className="w-8 h-8 rounded-lg bg-red-50 text-action-red flex items-center justify-center shrink-0 mb-3">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
@@ -224,7 +224,7 @@ export default function RefundPolicyClientView() {
       </div>
 
       {/* SECTION 4: QC CONTACT & CLAIMS */}
-      <div className="not-prose p-6 sm:p-8 rounded-3xl bg-gray-900 text-white shadow-lg">
+      <div className="not-prose p-6 sm:p-8 rounded-2xl bg-gray-900 text-white shadow-sm">
         <div className="max-w-2xl">
           <span className="px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white inline-block mb-3">
             {isRtl ? 'إدارة الجودة والاسترجاع' : 'QC & Refund Department'}
@@ -241,7 +241,7 @@ export default function RefundPolicyClientView() {
           <div className="mt-6 flex flex-wrap items-center gap-3 text-xs">
             <a
               href="mailto:qc@pcsdoha.net"
-              className="px-5 py-3 rounded-xl bg-[#dc1414] hover:bg-[#b80808] text-white font-bold transition-colors inline-flex items-center gap-2 shadow-xs"
+              className="px-5 py-3 rounded-xl bg-action-red hover:bg-charcoal text-white font-bold transition-colors inline-flex items-center gap-2 shadow-xs"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2" />

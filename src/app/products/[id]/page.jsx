@@ -1,21 +1,23 @@
 import ProductDetailsView from '../../../components/product-details/ProductDetailsView'
 import { getProductByIdOrSlug } from '../../../services/productApi'
+import { notFound } from 'next/navigation'
 
 export const dynamicParams = true
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params
-  const id = resolvedParams?.id || 'dell-inspiron-15'
+  const id = resolvedParams?.id || ''
   const res = await getProductByIdOrSlug(id).catch(() => ({ product: null }))
   const matched = res?.product
 
-  const productName = matched?.name || matched?.title || 'Prestige Computers'
+  const productName = matched?.name || matched?.title || 'Product'
   const subtitle =
+    matched?.description ||
     matched?.subtitle ||
-    'Buy high performance laptops, desktops, and gaming PCs with warranty.'
+    'View current catalog specifications, stock and pricing.'
 
   return {
-    title: `${productName} | Buy & Rent Online | Prestige Computers`,
+    title: `${productName} | Buy Online | Prestige Computers`,
     description: subtitle,
     alternates: {
       canonical: `/products/${id}`,
@@ -30,67 +32,45 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductDetailPage({ params }) {
   const resolvedParams = await params
-  const id = resolvedParams?.id || 'dell-inspiron-15'
-  const res = await getProductByIdOrSlug(id).catch(() => ({ product: null, relatedProducts: [] }))
+  const id = resolvedParams?.id || ''
+  const res = await getProductByIdOrSlug(id)
   const matched = res?.product
+  if (!matched) notFound()
 
-  // Fallback defaults if database isn't ready
+  const stock = Number(matched.stock || 0)
+  const inStock = stock > 0 && matched.inStock !== false && matched.status !== 'Out of Stock'
   const productData = {
-    id: matched?.slug || id,
-    _id: matched?._id,
-    name: matched?.name || matched?.title || 'Dell Inspiron 15 (2025)',
-    subtitle:
-      matched?.subtitle ||
-      'Powerful, Reliable & Perfect for Work, Study and Everyday Use',
-    brand: matched?.brand || 'Dell',
-    category: matched?.categoryName || matched?.category?.name || 'Laptops',
-    categorySlug: matched?.categorySlug || 'laptops',
-    basePrice: matched?.price || 52999,
-    price: matched?.price || 52999,
-    originalPrice:
-      matched?.originalPrice ||
-      matched?.comparePrice ||
-      Math.round((matched?.price || 52999) * 1.13),
-    discount: matched?.discount || '12% OFF',
-    rating: matched?.rating || 4.8,
-    reviewCount: matched?.reviewCount || matched?.numReviews || 328,
-    soldCount: matched?.soldCount || '1,245+ Sold',
-    emi:
-      matched?.emi ||
-      `QAR ${Math.round((matched?.price || 2499) / 24).toLocaleString('en-US')}/month`,
-    type: matched?.type || 'Buy & Rent',
-    rentPrice:
-      matched?.rentPrice ||
-      (matched?.rentPerMonth ? `QAR ${Number(matched.rentPerMonth).toLocaleString('en-US')}/mo` : ''),
-    rentPerMonth: Number(matched?.rentPerMonth) || 0,
-    deposit: Number(matched?.deposit) || 0,
-    stock: matched?.stock !== undefined ? matched.stock : 15,
-    lowStockThreshold: matched?.lowStockThreshold ?? 5,
-    outOfStockThreshold: matched?.outOfStockThreshold ?? 0,
-    inStock:
-      matched?.inStock !== undefined
-        ? matched.inStock
-        : (matched?.stock || 0) > (matched?.outOfStockThreshold ?? 0),
-    status: matched?.status || 'Active',
-    badge: matched?.badge || 'Bestseller',
-    badgeType: matched?.badgeType || 'bestseller',
-    image: matched?.image || `/uploads/${matched?.slug || id || 'dell-inspiron-15'}.jpg`,
-    images: matched?.images?.length
-      ? matched.images
-      : [matched?.image || `/uploads/${matched?.slug || id || 'dell-inspiron-15'}.jpg`],
-    imageVariant: matched?.imageVariant || 'dell-inspiron',
-    specs: matched?.specs || {
-      cpu: '13th Gen Intel Core i5-1335U (10-Core, up to 4.6GHz)',
-      processor: '13th Gen Intel Core i5-1335U',
-      ram: '16GB DDR5 4800MHz',
-      storage: '512GB M.2 PCIe NVMe SSD',
-      display: '15.6" FHD (1920x1080) 120Hz Anti-Glare WVA 250 nits',
-      graphics: 'Intel Iris Xe Graphics',
-      os: 'Windows 11 Home + MS Office 2021',
-      warranty: '1 Year Dell India Onsite Warranty',
-    },
-    customSpecs: matched?.customSpecs || [],
-    description: matched?.description || '',
+    id: matched.slug || matched._id || id,
+    _id: matched._id,
+    slug: matched.slug,
+    name: matched.name || matched.title || '',
+    subtitle: matched.subtitle || '',
+    brand: matched.brand || '',
+    category: matched.categoryName || matched.category?.name || matched.categorySlug || '',
+    categorySlug: matched.categorySlug || '',
+    sku: matched.sku || '',
+    stockCode: matched.sku || '',
+    price: matched.price ?? null,
+    originalPrice: matched.originalPrice ?? matched.comparePrice ?? null,
+    discount: matched.discount || '',
+    stock,
+    inStock,
+    status: matched.status || '',
+    badge: '',
+    image: matched.image || '',
+    images: Array.isArray(matched.images) ? matched.images : [],
+    specs: matched.specs || {},
+    customSpecs: Array.isArray(matched.customSpecs) ? matched.customSpecs : [],
+    description: matched.description || '',
+    condition: matched.condition || '',
+    preOwnedGrade: matched.preOwnedGrade || '',
+    testedCondition: matched.testedCondition || '',
+    knownDefects: matched.knownDefects || '',
+    boxContents: matched.boxContents || '',
+    warrantyProvider: matched.warrantyProvider || '',
+    warranty: matched.warranty || '',
+    returnsTerms: matched.returnsTerms || '',
+    deliveryTerms: matched.deliveryTerms || '',
     relatedProducts: res?.relatedProducts || [],
   }
 
@@ -98,29 +78,23 @@ export default async function ProductDetailPage({ params }) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: productData.name,
-    description: productData.subtitle,
+    description: productData.description || productData.subtitle,
     brand: {
       '@type': 'Brand',
       name: productData.brand,
     },
     offers: {
       '@type': 'Offer',
-      price: productData.basePrice,
+      price: productData.price,
       priceCurrency: 'QAR',
       availability:
-        productData.inStock &&
-        productData.stock > productData.outOfStockThreshold
+        productData.inStock
           ? 'https://schema.org/InStock'
           : 'https://schema.org/OutOfStock',
       seller: {
         '@type': 'Organization',
         name: 'Prestige Computers',
       },
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: productData.rating,
-      reviewCount: productData.reviewCount,
     },
   }
 

@@ -140,21 +140,21 @@ export default function ProfileAddressesTab() {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-7 shadow-2xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#f3f4f6] mb-5">
+    <div className="bg-white rounded-2xl border border-border p-5 sm:p-7 shadow-2xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border mb-5">
         <div>
-          <h2 className="text-[18px] font-bold text-[#111827]">
+          <h2 className="text-[18px] font-bold text-charcoal">
             Saved Delivery Addresses
           </h2>
-          <p className="text-[12.5px] text-[#6b7280]">
-            Manage delivery locations for orders and rental equipment.
+          <p className="text-[12.5px] text-muted-text">
+            Manage delivery locations for future orders.
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#dc1414] hover:bg-[#b91c1c] text-white text-[12.5px] font-bold transition-colors cursor-pointer shadow-xs self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-action-red hover:bg-charcoal text-white text-[12.5px] font-bold transition-colors cursor-pointer shadow-xs self-start sm:self-auto"
         >
           <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
             <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
@@ -170,7 +170,7 @@ export default function ProfileAddressesTab() {
       )}
 
       {loading ? (
-        <div className="py-12 text-center text-[#6b7280] animate-pulse">
+        <div className="py-12 text-center text-muted-text ">
           Loading saved addresses from database...
         </div>
       ) : addresses.length === 0 ? (
@@ -181,12 +181,12 @@ export default function ProfileAddressesTab() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
             </svg>
           </div>
-          <p className="text-[14px] font-bold text-[#111827]">No saved addresses found</p>
-          <p className="text-[12px] text-[#6b7280] mt-0.5">Add an address to make your checkout faster.</p>
+          <p className="text-[14px] font-bold text-charcoal">No saved addresses found</p>
+          <p className="text-[12px] text-muted-text mt-0.5">Add an address to make your checkout faster.</p>
           <button
             type="button"
             onClick={handleOpenAdd}
-            className="mt-3 px-4 py-2 rounded-xl bg-[#dc1414] text-white text-[12px] font-bold hover:bg-[#b91c1c]"
+            className="mt-3 px-4 py-2 rounded-xl bg-action-red text-white text-[12px] font-bold hover:bg-action-red"
           >
             + Add First Address
           </button>
@@ -202,16 +202,16 @@ export default function ProfileAddressesTab() {
                 key={id}
                 className={`rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all border ${
                   addr.isDefault
-                    ? 'bg-[#fef2f2]/40 border-[#dc1414] shadow-xs'
-                    : 'bg-white border-[#e5e7eb] hover:border-[#9ca3af]'
+                    ? 'bg-soft-grey/40 border-action-red shadow-xs'
+                    : 'bg-white border-border hover:border-[#9ca3af]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-[14px] font-bold text-[#111827]">{addr.type || 'Home'}</span>
+                      <span className="text-[14px] font-bold text-charcoal">{addr.type || 'Home'}</span>
                       {addr.isDefault && (
-                        <span className="text-[10.5px] font-bold text-[#dc1414] bg-[#fee2e2] px-2 py-0.5 rounded-md">
+                        <span className="text-[10.5px] font-bold text-action-red bg-soft-grey px-2 py-0.5 rounded-md">
                           Default
                         </span>
                       )}
@@ -219,43 +219,43 @@ export default function ProfileAddressesTab() {
                   </div>
 
                   {addr.name && (
-                    <p className="text-[13px] font-semibold text-[#111827]">{addr.name}</p>
+                    <p className="text-[13px] font-semibold text-charcoal">{addr.name}</p>
                   )}
 
-                  <p className="text-[12.5px] text-[#4b5563] leading-relaxed my-1">
+                  <p className="text-[12.5px] text-muted-text leading-relaxed my-1">
                     {fullAddress}
                   </p>
 
                   {addr.phone && (
-                    <p className="text-[12px] text-[#6b7280]">Mobile: <strong className="text-[#111827] font-semibold">{addr.phone}</strong></p>
+                    <p className="text-[12px] text-muted-text">Mobile: <strong className="text-charcoal font-semibold">{addr.phone}</strong></p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-[#f3f4f6] mt-3">
+                <div className="flex items-center justify-between pt-3 border-t border-border mt-3">
                   {!addr.isDefault ? (
                     <button
                       type="button"
                       onClick={() => handleSetDefault(addr)}
-                      className="text-[12px] font-medium text-[#6b7280] hover:text-[#dc1414] cursor-pointer"
+                      className="text-[12px] font-medium text-muted-text hover:text-action-red cursor-pointer"
                     >
                       Set as Default
                     </button>
                   ) : (
-                    <span className="text-[11.5px] font-semibold text-[#dc1414]">Primary Address</span>
+                    <span className="text-[11.5px] font-semibold text-action-red">Primary Address</span>
                   )}
 
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => handleOpenEdit(addr)}
-                      className="text-[12px] font-bold text-[#374151] hover:text-[#dc1414] cursor-pointer"
+                      className="text-[12px] font-bold text-charcoal hover:text-action-red cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => handleRemove(id)}
-                      className="text-[12px] font-bold text-[#dc2626] hover:underline cursor-pointer"
+                      className="text-[12px] font-bold text-action-red hover:underline cursor-pointer"
                     >
                       Remove
                     </button>
@@ -270,9 +270,9 @@ export default function ProfileAddressesTab() {
       {/* Add / Edit Address Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-xl animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 border-b border-[#f3f4f6] mb-4">
-              <h3 className="text-[16px] font-bold text-[#111827]">
+          <div className="bg-white rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-sm animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-3 border-b border-border mb-4">
+              <h3 className="text-[16px] font-bold text-charcoal">
                 {editingAddr ? 'Edit Delivery Address' : 'Add New Delivery Address'}
               </h3>
               <button
@@ -291,7 +291,7 @@ export default function ProfileAddressesTab() {
             <form onSubmit={handleSaveModal} className="flex flex-col gap-3.5 text-[13px]">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     Contact Name *
                   </label>
                   <input
@@ -300,11 +300,11 @@ export default function ProfileAddressesTab() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Recipient Full Name"
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-[#dc1414]"
+                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-action-red"
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     Phone Number *
                   </label>
                   <input
@@ -313,13 +313,13 @@ export default function ProfileAddressesTab() {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-[#dc1414]"
+                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-action-red"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                <label className="block text-[12px] font-semibold text-charcoal mb-1">
                   Street Address / Flat / Building *
                 </label>
                 <textarea
@@ -328,13 +328,13 @@ export default function ProfileAddressesTab() {
                   value={formData.street}
                   onChange={(e) => setFormData({ ...formData, street: e.target.value })}
                   placeholder="House/Flat No., Apartment Name, Street, Landmark"
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-[#dc1414] resize-none"
+                  className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-action-red resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     City *
                   </label>
                   <input
@@ -342,11 +342,11 @@ export default function ProfileAddressesTab() {
                     required
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-[#dc1414]"
+                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-action-red"
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     State *
                   </label>
                   <input
@@ -354,11 +354,11 @@ export default function ProfileAddressesTab() {
                     required
                     value={formData.state}
                     onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-[#dc1414]"
+                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-action-red"
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     Pincode *
                   </label>
                   <input
@@ -366,7 +366,7 @@ export default function ProfileAddressesTab() {
                     required
                     value={formData.postalCode}
                     onChange={(e) => setFormData({ ...formData, postalCode: e.target.value })}
-                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-[#dc1414]"
+                    className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-action-red"
                   />
                 </div>
               </div>
@@ -380,7 +380,7 @@ export default function ProfileAddressesTab() {
                       onClick={() => setFormData({ ...formData, type: t })}
                       className={`px-3 py-1 rounded-lg text-[12px] font-semibold border ${
                         formData.type === t
-                          ? 'border-[#dc1414] bg-[#fef2f2] text-[#dc1414]'
+                          ? 'border-action-red bg-soft-grey text-action-red'
                           : 'border-gray-300 text-gray-600'
                       }`}
                     >
@@ -389,18 +389,18 @@ export default function ProfileAddressesTab() {
                   ))}
                 </div>
 
-                <label className="flex items-center gap-2 text-[12.5px] cursor-pointer text-[#374151]">
+                <label className="flex items-center gap-2 text-[12.5px] cursor-pointer text-charcoal">
                   <input
                     type="checkbox"
                     checked={formData.isDefault}
                     onChange={(e) => setFormData({ ...formData, isDefault: e.target.checked })}
-                    className="accent-[#dc1414]"
+                    className="accent-action-red"
                   />
                   <span>Make Default</span>
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#f3f4f6]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
@@ -411,7 +411,7 @@ export default function ProfileAddressesTab() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-[#dc1414] hover:bg-[#b91c1c] text-white font-bold disabled:opacity-60"
+                  className="px-5 py-2 rounded-xl bg-action-red hover:bg-charcoal text-white font-bold disabled:opacity-60"
                 >
                   {isSubmitting ? 'Saving...' : 'Save Address'}
                 </button>

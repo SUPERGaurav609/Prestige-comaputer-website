@@ -71,7 +71,9 @@ __turbopack_context__.s([
     "getProductImageUrl",
     ()=>getProductImageUrl,
     "getProducts",
-    ()=>getProducts
+    ()=>getProducts,
+    "isProductReadyForSale",
+    ()=>isProductReadyForSale
 ]);
 const BACKEND_URL = ("TURBOPACK compile-time value", "http://localhost:5000") || 'http://localhost:5000';
 const API_URL = ("TURBOPACK compile-time value", "http://localhost:5000/api/v1") || 'http://localhost:5000/api/v1';
@@ -87,6 +89,20 @@ function getProductImageUrl(imagePath) {
         return cleanPath;
     }
     return `${BACKEND_URL}${cleanPath}`;
+}
+function isProductReadyForSale(product) {
+    const hasText = (value)=>typeof value === 'string' && value.trim().length > 0;
+    const conditionIsValid = [
+        'Brand-New',
+        'Pre-Owned'
+    ].includes(product?.condition);
+    const images = Array.isArray(product?.images) ? product.images.filter(Boolean) : [];
+    const commonDetailsAreComplete = hasText(product?.sku || product?.stockCode) && conditionIsValid && hasText(product?.description) && hasText(product?.warrantyProvider) && hasText(product?.warranty) && hasText(product?.returnsTerms) && hasText(product?.boxContents) && images.length >= 4;
+    if (!commonDetailsAreComplete) return false;
+    if (product.condition === 'Pre-Owned') {
+        return hasText(product.preOwnedGrade) && hasText(product.testedCondition) && hasText(product.knownDefects);
+    }
+    return true;
 }
 async function getProducts(params = {}) {
     try {
@@ -131,29 +147,26 @@ async function getFeaturedProducts() {
     }
 }
 async function getProductByIdOrSlug(idOrSlug) {
-    try {
-        const res = await fetch(`${API_URL}/products/${encodeURIComponent(idOrSlug)}`, {
-            cache: 'no-store'
-        });
-        if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-        const result = await res.json();
-        return result.data || {
-            product: null,
-            relatedProducts: []
-        };
-    } catch (err) {
-        console.warn('⚠️ Product details API fetch note:', err.message);
-        return {
-            product: null,
-            relatedProducts: []
-        };
-    }
+    const res = await fetch(`${API_URL}/products/${encodeURIComponent(idOrSlug)}`, {
+        cache: 'no-store'
+    });
+    if (res.status === 404) return {
+        product: null,
+        relatedProducts: []
+    };
+    if (!res.ok) throw new Error(`Product details request failed (${res.status})`);
+    const result = await res.json();
+    return result.data || {
+        product: null,
+        relatedProducts: []
+    };
 }
 const productApi = {
     getProducts,
     getFeaturedProducts,
     getProductByIdOrSlug,
     getProductImageUrl,
+    isProductReadyForSale,
     BACKEND_URL,
     API_URL
 };
@@ -177,14 +190,14 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$productAp
 ;
 ;
 const metadata = {
-    title: 'All Products | Buy & Rent Laptops, Desktops, Gaming PCs & Hardware',
-    description: 'Browse our complete range of Laptops, Desktops, Workstations, Accessories, and Components. Buy or rent with flexible plans in Doha, Qatar.',
+    title: 'All Products | Laptops, Desktops, Gaming PCs & Hardware',
+    description: 'Browse the complete range of laptops, desktops, workstations, accessories and components available in Doha, Qatar.',
     alternates: {
         canonical: '/products'
     },
     openGraph: {
         title: 'All Products | Prestige Computers Catalog',
-        description: 'Buy or rent latest brand laptops, RTX gaming PCs, and workstations in Doha, Qatar.',
+        description: 'Shop verified laptops, RTX gaming PCs and workstations in Doha, Qatar.',
         url: 'https://pcsdoha.net/products',
         images: [
             '/banner/product.png'
@@ -202,7 +215,7 @@ async function ProductsPage() {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: 'Prestige Computers Catalog',
-        description: 'Explore genuine laptops, gaming rigs, and desktops available for purchase and rental.',
+        description: 'Explore genuine laptops, gaming rigs and desktops available for purchase.',
         numberOfItems: products.length,
         itemListElement: products.map((prod, idx)=>({
                 '@type': 'ListItem',
@@ -214,13 +227,8 @@ async function ProductsPage() {
                     offers: {
                         '@type': 'Offer',
                         price: prod.price,
-                        priceCurrency: 'INR',
-                        availability: 'https://schema.org/InStock'
-                    },
-                    aggregateRating: {
-                        '@type': 'AggregateRating',
-                        ratingValue: prod.rating || 4.8,
-                        reviewCount: prod.reviewCount || 120
+                        priceCurrency: 'QAR',
+                        availability: prod.inStock && prod.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
                     }
                 }
             }))
@@ -234,32 +242,32 @@ async function ProductsPage() {
                 }
             }, void 0, false, {
                 fileName: "[project]/src/app/products/page.jsx",
-                lineNumber: 55,
+                lineNumber: 50,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Suspense"], {
                 fallback: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "w-full bg-[#f8fafc]/60 min-h-screen py-16 flex items-center justify-center",
+                    className: "w-full bg-soft-grey/60 min-h-screen py-16 flex items-center justify-center",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "w-8 h-8 border-4 border-[#dc1414] border-t-transparent rounded-full animate-spin"
+                        className: "w-8 h-8 border-4 border-action-red border-t-transparent rounded-full animate-spin"
                     }, void 0, false, {
                         fileName: "[project]/src/app/products/page.jsx",
-                        lineNumber: 62,
+                        lineNumber: 57,
                         columnNumber: 13
                     }, void 0)
                 }, void 0, false, {
                     fileName: "[project]/src/app/products/page.jsx",
-                    lineNumber: 61,
+                    lineNumber: 56,
                     columnNumber: 11
                 }, void 0),
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$products$2f$AllProductsView$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                     fileName: "[project]/src/app/products/page.jsx",
-                    lineNumber: 66,
+                    lineNumber: 61,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/products/page.jsx",
-                lineNumber: 59,
+                lineNumber: 54,
                 columnNumber: 7
             }, this)
         ]

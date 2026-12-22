@@ -36,7 +36,7 @@ function TruckIcon({ className = 'w-4 h-4' }) {
 export default function OrderSummary() {
   const router = useRouter()
   const { isArabic, isRtl } = useLanguage()
-  const { cartItems, openLoginModal, currentUser } = useStore()
+  const { cartItems } = useStore()
   const [coupon, setCoupon] = useState('')
   const [appliedCoupon, setAppliedCoupon] = useState(null)
   const [couponError, setCouponError] = useState('')
@@ -53,11 +53,7 @@ export default function OrderSummary() {
   const totalCount = selectedItems.reduce((acc, it) => acc + (it.quantity || 1), 0)
   const subtotal = selectedItems.reduce((acc, it) => acc + it.price * (it.quantity || 1), 0)
 
-  // Dynamic delivery charge calculated from cart items
-  const rawDeliveryCharges = selectedItems.reduce((acc, it) => {
-    const isFree = it.isFreeDelivery !== false && Number(it.deliveryCharge || 0) === 0
-    return acc + (isFree ? 0 : Number(it.deliveryCharge || 0) * (it.quantity || 1))
-  }, 0)
+  const rawDeliveryCharges = 0
 
   // Load available coupons and existing session coupon on mount
   useEffect(() => {
@@ -154,10 +150,6 @@ export default function OrderSummary() {
   }
 
   const handleCheckout = () => {
-    if (!currentUser) {
-      openLoginModal()
-      return
-    }
     if (appliedCoupon) {
       try {
         sessionStorage.setItem('pcs_applied_coupon', JSON.stringify(appliedCoupon))
@@ -187,7 +179,7 @@ export default function OrderSummary() {
             </span>
           </div>
 
-          <div className="flex items-center justify-between text-emerald-600 font-semibold">
+          <div className="flex items-center justify-between text-action-red font-semibold">
             <span>
               {isRtl ? 'الخصم' : 'Discount'}{' '}
               {appliedCoupon ? `(${appliedCoupon.code})` : ''}
@@ -200,10 +192,8 @@ export default function OrderSummary() {
               <TruckIcon className="w-4 h-4 text-gray-500" />
               <span>{isRtl ? 'رسوم التوصيل' : 'Delivery Charges'}</span>
             </span>
-            <span className={`font-semibold ${effectiveDeliveryCharge === 0 ? 'text-emerald-600' : 'text-gray-900'}`}>
-              {effectiveDeliveryCharge === 0
-                ? (isRtl ? 'مجاني' : 'Free')
-                : formatCurrency(effectiveDeliveryCharge, isArabic)}
+            <span className="font-semibold text-gray-900">
+              {isRtl ? 'يُحدد عند إتمام الطلب' : 'Calculated at checkout'}
             </span>
           </div>
         </div>
@@ -216,10 +206,10 @@ export default function OrderSummary() {
                 {isRtl ? 'المبلغ الإجمالي' : 'Total Amount'}
               </span>
               <span className="text-[11.5px] text-gray-500 font-normal">
-                {isRtl ? '(شامل لجميع الرسوم والضرائب)' : '(Inclusive of all taxes)'}
+                {isRtl ? '(تضاف رسوم التوصيل حسب المنطقة عند إتمام الطلب)' : '(Area-based delivery fee added at checkout)'}
               </span>
             </div>
-            <span className="text-2xl font-black text-[#dc1414] tracking-tight">
+            <span className="text-2xl font-black text-action-red tracking-tight">
               {formatCurrency(finalTotal, isArabic)}
             </span>
           </div>
@@ -228,7 +218,7 @@ export default function OrderSummary() {
           <button
             type="button"
             onClick={handleCheckout}
-            className="w-full py-3.5 px-4 rounded-xl bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.99] text-white font-bold text-[14.5px] flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+            className="w-full py-3.5 px-4 rounded-xl bg-action-red hover:bg-charcoal  text-white font-bold text-[14.5px] flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
           >
             <LockIcon className="w-4 h-4 shrink-0" />
             <span>{isRtl ? 'المتابعة لإتمام الطلب' : 'Proceed to Checkout'}</span>
@@ -243,14 +233,14 @@ export default function OrderSummary() {
             className="flex items-center justify-between text-xs sm:text-[13px] font-bold text-gray-800 mb-2.5"
           >
             <span className="flex items-center gap-1.5">
-              <TicketIcon className="w-4 h-4 text-[#dc1414]" />
+              <TicketIcon className="w-4 h-4 text-action-red" />
               <span>{isRtl ? 'هل لديك كود خصم؟' : 'Have a Coupon Code?'}</span>
             </span>
             {availableCoupons.length > 0 && (
               <button
                 type="button"
                 onClick={() => setShowAvailableOffers(!showAvailableOffers)}
-                className="text-[11px] text-[#dc1414] hover:underline font-semibold cursor-pointer"
+                className="text-[11px] text-action-red hover:underline font-semibold cursor-pointer"
               >
                 {showAvailableOffers
                   ? (isRtl ? 'إخفاء العروض' : 'Hide Offers')
@@ -294,7 +284,7 @@ export default function OrderSummary() {
                   setCouponError('')
                 }}
                 placeholder={isRtl ? 'أدخل كود الخصم (مثال: PRESTIGE10)' : 'Enter coupon code (e.g. PRESTIGE10)'}
-                className="flex-1 min-w-0 px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-gray-250 bg-gray-50/50 focus:outline-none focus:ring-1.5 focus:ring-[#dc1414] transition-all uppercase"
+                className="flex-1 min-w-0 px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-gray-250 bg-gray-50/50 focus:outline-none focus:ring-1.5 focus:ring-action-red transition-all uppercase"
               />
               <button
                 type="submit"
@@ -302,7 +292,7 @@ export default function OrderSummary() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                   isValidatingCoupon || !coupon.trim()
                     ? 'border border-gray-200 text-gray-400 bg-gray-100 cursor-not-allowed'
-                    : 'border border-[#dc1414] text-[#dc1414] hover:bg-red-50'
+                    : 'border border-action-red text-action-red hover:bg-red-50'
                 }`}
               >
                 {isValidatingCoupon ? '...' : (isRtl ? 'تطبيق' : 'Apply')}
@@ -328,7 +318,7 @@ export default function OrderSummary() {
                   className="p-2 rounded-lg bg-white border border-gray-200/80 flex items-center justify-between gap-2 shadow-2xs"
                 >
                   <div className="min-w-0">
-                    <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-[#dc1414] tracking-wide">
+                    <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-black bg-red-100 text-action-red tracking-wide">
                       {c.code}
                     </span>
                     <p className="text-[11px] text-gray-600 mt-0.5 truncate">
@@ -338,7 +328,7 @@ export default function OrderSummary() {
                   <button
                     type="button"
                     onClick={() => handleApplyCouponCode(c.code)}
-                    className="px-2.5 py-1 rounded text-[11px] font-bold bg-[#dc1414] hover:bg-[#b91c1c] text-white shrink-0 cursor-pointer transition-colors"
+                    className="px-2.5 py-1 rounded text-[11px] font-bold bg-action-red hover:bg-charcoal text-white shrink-0 cursor-pointer transition-colors"
                   >
                     {isRtl ? 'تطبيق' : 'Apply'}
                   </button>
@@ -348,10 +338,10 @@ export default function OrderSummary() {
           )}
         </div>
 
-        {/* Free Delivery Banner */}
+        {/* Zone-specific delivery notice */}
         <div className="mt-5 p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-center gap-2 text-center">
           <TruckIcon className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>You are eligible for Free Delivery!</span>
+          <span>Delivery eligibility is calculated by zone.</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true">
             <polyline points="20 12 20 22 4 22 4 12" />
             <rect width="20" height="5" x="2" y="7" />

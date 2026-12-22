@@ -10,7 +10,16 @@ import {
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { getActiveCategories } from '../../services/categoryApi'
+import { getProducts } from '../../services/productApi'
 import HeaderSearchBar from './HeaderSearchBar'
+
+const ACCESSORY_GROUPS = [
+  { slug: 'keyboards', en: 'Keyboards', ar: 'لوحات المفاتيح', terms: ['keyboard', 'لوحة مفاتيح'] },
+  { slug: 'mice', en: 'Mice', ar: 'الفأرات', terms: ['mouse', 'mice', 'فأرة', 'ماوس'] },
+  { slug: 'chargers', en: 'Chargers', ar: 'الشواحن', terms: ['charger', 'شاحن'] },
+  { slug: 'bags', en: 'Bags', ar: 'الحقائب', terms: ['bag', 'backpack', 'حقيبة'] },
+  { slug: 'cables', en: 'Cables', ar: 'الكابلات', terms: ['cable', 'كابل', 'سلك'] },
+]
 
 function GlobeIcon({ className = 'w-4 h-4' }) {
   return (
@@ -62,15 +71,6 @@ function SearchIcon({ className = 'w-[18px] h-[18px]' }) {
   )
 }
 
-function UserIcon({ className = 'w-6 h-6' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="8" r="3.8" />
-      <path d="M4.5 20c0-3.5 3.3-6 7.5-6s7.5 2.5 7.5 6" />
-    </svg>
-  )
-}
-
 function HeartIcon({ className = 'w-[22px] h-[22px]' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -116,37 +116,6 @@ function ChevronDownIcon({ className = 'w-3.5 h-3.5' }) {
   )
 }
 
-function CalendarIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-      <line x1="16" x2="16" y1="2" y2="6" />
-      <line x1="8" x2="8" y1="2" y2="6" />
-      <line x1="3" x2="21" y1="10" y2="10" />
-    </svg>
-  )
-}
-
-function PackageIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m16.5 9.4-9-5.2a1.8 1.8 0 0 0-2.5 1.6v12.4a1.8 1.8 0 0 0 2.5 1.6l9-5.2a1.8 1.8 0 0 0 0-3.2Z" />
-      <polyline points="3.3 7 12 12 20.7 7" />
-      <line x1="12" x2="12" y1="22" y2="12" />
-    </svg>
-  )
-}
-
-function LogoutIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-      <polyline points="16 17 21 12 16 7" />
-      <line x1="21" x2="9" y1="12" y2="12" />
-    </svg>
-  )
-}
-
 function SocialIcons() {
   return (
     <div className="flex items-center gap-2.5">
@@ -156,7 +125,7 @@ function SocialIcons() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Facebook"
-        className="w-[18px] h-[18px] rounded-full bg-white text-[#0a0a0c] hover:bg-[#e11212] hover:text-white flex items-center justify-center transition-colors"
+        className="w-[18px] h-[18px] rounded-full bg-white text-charcoal hover:bg-action-red hover:text-white flex items-center justify-center transition-colors"
       >
         <svg viewBox="0 0 24 24" className="w-[11px] h-[11px] fill-current" aria-hidden="true">
           <path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.6v3h2.6V21h3.3Z" />
@@ -169,7 +138,7 @@ function SocialIcons() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Instagram"
-        className="w-[18px] h-[18px] text-white hover:text-[#e11212] flex items-center justify-center transition-colors"
+        className="w-[18px] h-[18px] text-white hover:text-action-red flex items-center justify-center transition-colors"
       >
         <svg
           viewBox="0 0 24 24"
@@ -193,7 +162,7 @@ function SocialIcons() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="YouTube"
-        className="w-[18px] h-[18px] text-white hover:text-[#e11212] flex items-center justify-center transition-colors"
+        className="w-[18px] h-[18px] text-white hover:text-action-red flex items-center justify-center transition-colors"
       >
         <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-current" aria-hidden="true">
           <path d="M21.58 7.19a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.68.49a2.7 2.7 0 0 0-1.9 1.9C2 8.87 2 12 2 12s0 3.13.42 4.81a2.7 2.7 0 0 0 1.9 1.9c1.68.49 7.68.49 7.68.49s6 0 7.68-.49a2.7 2.7 0 0 0 1.9-1.9c.42-1.68.42-4.81.42-4.81s0-3.13-.42-4.81ZM9.9 15.2V8.8l5.6 3.2-5.6 3.2Z" />
@@ -206,7 +175,7 @@ function SocialIcons() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="LinkedIn"
-        className="w-[18px] h-[18px] text-white hover:text-[#e11212] flex items-center justify-center transition-colors"
+        className="w-[18px] h-[18px] text-white hover:text-action-red flex items-center justify-center transition-colors"
       >
         <svg viewBox="0 0 24 24" className="w-[16px] h-[16px] fill-current" aria-hidden="true">
           <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
@@ -222,29 +191,45 @@ export default function Navbar({
   onSearch,
 }) {
   const store = useStore()
-  const { language, setLanguage, isRtl, t } = useLanguage()
+  const { language, setLanguage, isRtl, isArabic, t } = useLanguage()
   const pathname = usePathname()
   const router = useRouter()
 
   const displayWishlist = wishlistCount ?? store.wishlistIds.length
   const displayCart = cartCount ?? store.cartCount
 
-  const [country, setCountry] = useState('United Kingdom')
+  const [country, setCountry] = useState('Qatar')
   const [countryOpen, setCountryOpen] = useState(false)
-  const [accountOpen, setAccountOpen] = useState(false)
   const [categoriesOpen, setCategoriesOpen] = useState(false)
   const [openDropdownId, setOpenDropdownId] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
   const [liveCategories, setLiveCategories] = useState(null)
+  const [stockedAccessoryGroups, setStockedAccessoryGroups] = useState([])
 
   const headerRef = useRef(null)
 
   useEffect(() => {
     let isMounted = true
     getActiveCategories().then((data) => {
-      if (isMounted && Array.isArray(data) && data.length > 0) {
-        setLiveCategories(data)
+      if (isMounted) {
+        const categories = Array.isArray(data) ? data : []
+        setLiveCategories(
+          categories.filter((category) => {
+            const text = [
+              category.name,
+              category.slug,
+              category.description,
+              category.type,
+            ]
+              .filter(Boolean)
+              .join(' ')
+            return (
+              category.type !== 'Rent Only' &&
+              !/\b(rental|rentals|renting|rent|leasing|lease)\b|تأجير|استئجار|الإيجار/i.test(text)
+            )
+          }),
+        )
       }
     })
     return () => {
@@ -253,10 +238,51 @@ export default function Navbar({
   }, [])
 
   useEffect(() => {
+    let isMounted = true
+    getProducts({ limit: 100 }).then((result) => {
+      if (!isMounted) return
+      const products = Array.isArray(result?.products) ? result.products : []
+      const stockedProducts = products.filter(
+        (product) =>
+          product.isActive !== false &&
+          product.inStock !== false &&
+          Number(product.stock ?? product.stockQuantity ?? 0) > 0,
+      )
+      const availableGroups = ACCESSORY_GROUPS.filter((group) =>
+        stockedProducts.some((product) => {
+          const category = `${product.categorySlug || ''} ${product.categoryName || ''}`.toLowerCase()
+          const listingText = [
+            product.name,
+            product.title,
+            product.subtitle,
+            product.description,
+            product.categorySlug,
+            product.categoryName,
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+          const isAccessoryListing =
+            /\b(accessor(y|ies)|peripheral)\b/i.test(category) ||
+            ACCESSORY_GROUPS.some((candidate) =>
+              candidate.terms.some((term) => category.includes(term)),
+            )
+          return (
+            isAccessoryListing &&
+            group.terms.some((term) => listingText.includes(term.toLowerCase()))
+          )
+        }),
+      )
+      setStockedAccessoryGroups(availableGroups)
+    })
+    return () => {
+      isMounted = false
+    }
+  }, [])
+  useEffect(() => {
     const handleOutside = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
         setCountryOpen(false)
-        setAccountOpen(false)
         setCategoriesOpen(false)
         setOpenDropdownId(null)
       }
@@ -277,17 +303,17 @@ export default function Navbar({
   }
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 w-full bg-white text-[#1e293b] shadow-[0_4px_20px_rgba(0,0,0,0.06)] border-b border-gray-200">
+    <header ref={headerRef} className="sticky top-0 z-50 w-full bg-white text-charcoal border-b border-border [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:inline-flex [&_a]:items-center [&_button]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center">
       {/* TIER 1: TOP UTILITY BAR */}
-      <div className="bg-[#f8fafc] border-b border-gray-200">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-9 flex items-center justify-between gap-3 text-[11.5px] sm:text-[12px] text-[#475569]">
+      <div className="bg-soft-grey border-b border-gray-200">
+        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 min-h-11 py-1 sm:py-0 sm:h-11 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-3 text-[11.5px] sm:text-[12px] text-muted-text">
           {/* Left Contact Info (Phone, WhatsApp & Email) */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-3 sm:gap-4">
             <a
               href="tel:+97441453868"
-              className="inline-flex items-center gap-1.5 text-[#334155] hover:text-[#dc1414] transition-colors font-medium"
+              className="min-h-11 inline-flex items-center gap-1.5 text-muted-text hover:text-action-red transition-colors font-medium"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-[#dc1414]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-action-red" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
               <span className="font-medium"><bdi dir="ltr">+974 4145 3868</bdi></span>
@@ -297,19 +323,20 @@ export default function Navbar({
               href="https://wa.me/97466919155"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 text-[#334155] hover:text-[#25D366] transition-colors font-medium"
+              aria-label={`${t('whatsapp')} +974 6691 9155`}
+              className="min-h-11 min-w-11 justify-center inline-flex items-center gap-1.5 text-muted-text hover:text-action-red transition-colors font-medium sm:justify-start"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-[#25D366]" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
               </svg>
-              <span>{t('whatsapp')} <bdi dir="ltr">+974 6691 9155</bdi></span>
+              <span className="hidden sm:inline">{t('whatsapp')} <bdi dir="ltr">+974 6691 9155</bdi></span>
             </a>
             <span className="h-3 w-px bg-gray-300 hidden md:inline" aria-hidden="true" />
             <a
               href="mailto:info@pcsdoha.net"
-              className="hidden md:inline-flex items-center gap-1.5 text-[#334155] hover:text-[#dc1414] transition-colors font-medium"
+              className="hidden md:min-h-11 md:inline-flex items-center gap-1.5 text-muted-text hover:text-action-red transition-colors font-medium"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-[#dc1414]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-action-red" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
@@ -318,63 +345,37 @@ export default function Navbar({
           </div>
 
           {/* Right Links (Track Order, Need Help?, Store Locator) */}
-          <div className="flex items-center gap-3 sm:gap-4 text-[#475569]">
+          <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-1 sm:gap-3 md:gap-4 text-muted-text">
             <Link
               href="/track-order"
-              className="hover:text-[#dc1414] transition-colors hidden md:inline-flex items-center gap-1"
+              aria-label={t('trackOrder')}
+              className="min-h-11 min-w-11 justify-center hover:text-action-red transition-colors inline-flex items-center gap-1 lg:justify-start"
             >
-              <TruckIcon className="w-3.5 h-3.5 text-[#9ca3af]" />
-              <span>{t('trackOrder')}</span>
+              <TruckIcon className="w-3.5 h-3.5 text-muted-text" />
+              <span className="hidden lg:inline">{t('trackOrder')}</span>
             </Link>
-            <span className="h-3 w-px bg-gray-300 hidden md:inline" aria-hidden="true" />
+            <span className="h-3 w-px bg-gray-300 hidden sm:inline" aria-hidden="true" />
             <Link
               href="/faq"
-              className="hover:text-[#dc1414] transition-colors inline-flex items-center gap-1"
+              aria-label={t('needHelp')}
+              className="min-h-11 min-w-11 justify-center hover:text-action-red transition-colors inline-flex items-center gap-1 lg:justify-start"
             >
-              <HeadsetIcon className="w-3.5 h-3.5 text-[#9ca3af]" />
-              <span>{t('needHelp')}</span>
+              <HeadsetIcon className="w-3.5 h-3.5 text-muted-text" />
+              <span className="hidden lg:inline">{t('needHelp')}</span>
             </Link>
-            <span className="h-3 w-px bg-gray-300" aria-hidden="true" />
+            <span className="h-3 w-px bg-gray-300 hidden sm:inline" aria-hidden="true" />
             <Link
               href="/store-locator"
-              className="hover:text-[#dc1414] transition-colors inline-flex items-center gap-1"
+              aria-label={t('storeLocator')}
+              className="min-h-11 min-w-11 justify-center hover:text-action-red transition-colors inline-flex items-center gap-1 lg:justify-start"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-[#dc1414]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-action-red" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <span>{t('storeLocator')}</span>
+              <span className="hidden lg:inline">{t('storeLocator')}</span>
             </Link>
 
-            <span className="h-3 w-px bg-gray-300" aria-hidden="true" />
-
-            {/* Language Switcher Pill */}
-            <div className="inline-flex items-center rounded-md bg-gray-200/80 p-0.5 text-[11px] font-bold">
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
-                  language === 'en'
-                    ? 'bg-[#dc1414] text-white shadow-xs'
-                    : 'text-[#475569] hover:text-[#0f172a]'
-                }`}
-                title="English"
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('ar')}
-                className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
-                  language === 'ar'
-                    ? 'bg-[#dc1414] text-white shadow-xs'
-                    : 'text-[#475569] hover:text-[#0f172a]'
-                }`}
-                title="العربية"
-              >
-                العربية
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -388,7 +389,7 @@ export default function Navbar({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-2 -ml-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+              className="lg:hidden min-w-11 min-h-11 p-2 -ml-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
             >
               <MenuIcon className="w-5 h-5" />
             </button>
@@ -414,104 +415,28 @@ export default function Navbar({
             <HeaderSearchBar onSearchSubmit={onSearch} />
           </div>
 
-          {/* Right: Login/Account, Wishlist, Cart */}
+          {/* Right: Track Order, Wishlist, Cart and language */}
           <div className="order-2 lg:order-3 flex items-center gap-3.5 sm:gap-5 shrink-0">
-            {/* Account */}
             <div className="relative hidden sm:block">
-              <button
-                type="button"
+              <Link
+                href="/track-order"
                 onClick={() => {
-                  if (store.currentUser) {
-                    setAccountOpen((prev) => !prev)
-                  } else {
-                    store.openLoginModal()
-                  }
                   setCountryOpen(false)
                   setCategoriesOpen(false)
                 }}
-                className="flex items-center gap-2.5 text-left rtl:text-right group cursor-pointer"
+                className="min-h-11 flex items-center gap-2.5 text-left rtl:text-right group cursor-pointer"
               >
-                <UserIcon className="w-[26px] h-[26px] text-gray-600 group-hover:text-[#dc1414] transition-colors shrink-0" />
+                <TruckIcon className="w-[26px] h-[26px] text-muted-text group-hover:text-action-red transition-colors shrink-0" />
                 <div className="leading-tight">
-                  <div className="text-[12px] font-bold text-gray-900 group-hover:text-[#dc1414] transition-colors">
-                    {store.currentUser ? store.currentUser.name : t('loginRegister')}
+                  <div className="text-[12px] font-bold text-gray-900 group-hover:text-action-red transition-colors">
+                    {isArabic ? 'تتبع طلبك' : 'Track Order'}
                   </div>
                   <div className="text-[12px] text-gray-500 inline-flex items-center gap-1 mt-0.5">
-                    <span>{store.currentUser ? t('myAccount') : t('signUpFree')}</span>
-                    <ChevronDownIcon className="w-3 h-3 text-[#9ca3af]" />
+                    <span>{isArabic ? 'رقم الطلب والبريد' : 'Order number & email'}</span>
+                    <ChevronDownIcon className="w-3 h-3 text-muted-text" />
                   </div>
                 </div>
-              </button>
-
-              {accountOpen && store.currentUser && (
-                <div className="absolute right-0 rtl:right-auto rtl:left-0 mt-3 w-56 rounded-2xl bg-white border border-gray-200 shadow-[0_16px_40px_rgba(0,0,0,0.14)] py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                  {/* User Profile Header Card */}
-                  <div className="px-4 py-2.5 border-b border-gray-100 flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#dc1414] to-[#ef4444] text-white font-extrabold text-[13px] flex items-center justify-center shrink-0 shadow-2xs">
-                      {(store.currentUser.name || 'U').charAt(0).toUpperCase()}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-[12.5px] font-bold text-gray-900 truncate">
-                        {store.currentUser.name || 'Prestige Customer'}
-                      </div>
-                      <div className="text-[11px] font-medium text-gray-500 truncate">
-                        {store.currentUser.email || store.currentUser.phone || ''}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Navigation Links with Icons */}
-                  <div className="py-1">
-                    <Link
-                      href="/profile"
-                      onClick={() => setAccountOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-left rtl:text-right text-[12.5px] font-semibold text-gray-700 hover:bg-red-50/80 hover:text-[#dc1414] transition-colors"
-                    >
-                      <UserIcon className="w-4 h-4 text-gray-400 group-hover:text-[#dc1414]" />
-                      <span>{t('myProfile')}</span>
-                    </Link>
-                    <Link
-                      href="/rentals"
-                      onClick={() => setAccountOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-left rtl:text-right text-[12.5px] font-semibold text-gray-700 hover:bg-red-50/80 hover:text-[#dc1414] transition-colors"
-                    >
-                      <CalendarIcon className="w-4 h-4 text-gray-400" />
-                      <span>{t('myRentals')}</span>
-                    </Link>
-                    <Link
-                      href="/profile"
-                      onClick={() => setAccountOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-left rtl:text-right text-[12.5px] font-semibold text-gray-700 hover:bg-red-50/80 hover:text-[#dc1414] transition-colors"
-                    >
-                      <PackageIcon className="w-4 h-4 text-gray-400" />
-                      <span>{t('myOrders')}</span>
-                    </Link>
-                    <Link
-                      href="/wishlist"
-                      onClick={() => setAccountOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-left rtl:text-right text-[12.5px] font-semibold text-gray-700 hover:bg-red-50/80 hover:text-[#dc1414] transition-colors"
-                    >
-                      <HeartIcon className="w-4 h-4 text-gray-400" />
-                      <span>{t('wishlist')}</span>
-                    </Link>
-                  </div>
-
-                  {/* Sign Out Action */}
-                  <div className="pt-1 border-t border-gray-100">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        store.logout()
-                        setAccountOpen(false)
-                      }}
-                      className="w-full flex items-center gap-2.5 px-4 py-2 text-left rtl:text-right text-[12.5px] font-bold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                    >
-                      <LogoutIcon className="w-4 h-4 text-red-500" />
-                      <span>{t('signOut')}</span>
-                    </button>
-                  </div>
-                </div>
-              )}
+              </Link>
             </div>
 
             <span
@@ -519,37 +444,16 @@ export default function Navbar({
               aria-hidden="true"
             />
 
-            {/* Wishlist */}
-            <Link
-              href="/wishlist"
-              aria-label={t('wishlist')}
-              className="relative flex items-center gap-2 text-gray-700 hover:text-[#dc1414] transition-colors cursor-pointer pt-1"
-            >
-              <span className="relative inline-flex items-center">
-                <HeartIcon className="w-[22px] h-[22px]" />
-                <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#e11212] text-white text-[10.5px] font-semibold flex items-center justify-center leading-none shadow-xs">
-                  {displayWishlist}
-                </span>
-              </span>
-              <span className="hidden lg:inline text-[12.5px] font-medium">
-                {t('wishlist')}
-              </span>
-            </Link>
-
-            <span
-              className="hidden lg:block h-7 w-px bg-gray-200"
-              aria-hidden="true"
-            />
 
             {/* Cart */}
             <Link
               href="/cart"
               aria-label={t('cart')}
-              className="relative flex items-center gap-2 text-gray-700 hover:text-[#dc1414] transition-colors cursor-pointer pt-1 pr-1"
+              className="relative min-w-11 justify-center flex items-center gap-2 text-gray-700 hover:text-action-red transition-colors cursor-pointer pt-1 pr-1"
             >
               <span className="relative inline-flex items-center">
                 <CartIcon className="w-[23px] h-[23px]" />
-                <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#e11212] text-white text-[10.5px] font-semibold flex items-center justify-center leading-none shadow-xs">
+                <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-action-red text-white text-[10.5px] font-semibold flex items-center justify-center leading-none shadow-xs">
                   {displayCart}
                 </span>
               </span>
@@ -557,6 +461,36 @@ export default function Navbar({
                 {t('cart')}
               </span>
             </Link>
+            <div
+              className="inline-flex items-center rounded-md border border-border bg-soft-grey text-[11px] font-bold"
+              role="group"
+              aria-label={isArabic ? 'تغيير اللغة' : 'Switch language'}
+            >
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                aria-pressed={language === 'en'}
+                className={`min-h-11 px-2.5 rounded-l-md rtl:rounded-l-none rtl:rounded-r-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${
+                  language === 'en'
+                    ? 'bg-action-red text-white'
+                    : 'text-muted-text hover:text-charcoal'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('ar')}
+                aria-pressed={language === 'ar'}
+                className={`min-h-11 px-2.5 rounded-r-md rtl:rounded-r-none rtl:rounded-l-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${
+                  language === 'ar'
+                    ? 'bg-action-red text-white'
+                    : 'text-muted-text hover:text-charcoal'
+                }`}
+              >
+                العربية
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -570,14 +504,13 @@ export default function Navbar({
             onMouseEnter={() => {
               setCategoriesOpen(true)
               setOpenDropdownId(null)
-              setAccountOpen(false)
             }}
             onMouseLeave={() => setCategoriesOpen(false)}
           >
             <button
               type="button"
               onClick={() => setCategoriesOpen((prev) => !prev)}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-gradient-to-b from-[#e11414] to-[#bd0909] hover:from-[#eb1818] hover:to-[#a80707] text-white text-[13px] font-medium shadow-[0_4px_14px_rgba(220,16,16,0.35)] transition-all cursor-pointer"
+              className="min-h-11 inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-action-red text-white text-[13px] font-medium shadow-sm transition-all cursor-pointer"
             >
               <MenuIcon className="w-4 h-4" />
               <span>{t('allCategories')}</span>
@@ -589,48 +522,76 @@ export default function Navbar({
             </button>
 
             {categoriesOpen && (
-              <div className="absolute left-0 rtl:left-auto rtl:right-0 top-full pt-1.5 w-72 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                <div className="rounded-2xl bg-white border border-gray-200 shadow-[0_16px_48px_rgba(0,0,0,0.14)] py-2 max-h-[420px] overflow-y-auto">
-                  {!liveCategories ? (
-                    <div className="px-4 py-4 text-[12.5px] text-gray-500 flex items-center gap-2.5">
-                      <span className="w-4 h-4 rounded-full border-2 border-gray-300 border-t-[#dc1414] animate-spin" />
-                      <span>{t('loadingCategories')}</span>
-                    </div>
-                  ) : liveCategories.length > 0 ? (
-                    liveCategories.map((cat) => (
-                      <Link
-                        key={cat.slug || cat._id}
-                        href={`/products?category=${cat.slug}`}
-                        onClick={() => setCategoriesOpen(false)}
-                        className="w-full px-4 py-2.5 flex items-center justify-between text-left rtl:text-right hover:bg-red-50/80 transition-colors cursor-pointer group border-b border-gray-50 last:border-b-0"
-                      >
-                        <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-gray-800 group-hover:text-[#dc1414] transition-colors">
-                          <span className="w-1.5 h-1.5 rounded-full bg-gray-300 group-hover:bg-[#dc1414] transition-colors" />
-                          <span>{cat.name}</span>
-                          {cat.badge && (
-                            <span className="px-1.5 py-0.5 rounded-full bg-[#dc1414] text-white text-[9.5px] font-bold leading-none shadow-2xs">
-                              {cat.badge}
-                            </span>
-                          )}
-                        </span>
-                        <span className="text-[11px] font-medium text-gray-400 group-hover:text-gray-600 bg-gray-100 group-hover:bg-red-100/70 px-2 py-0.5 rounded-md transition-colors">
-                          {typeof cat.productCount === 'number'
-                            ? `${cat.productCount} ${isRtl ? 'منتج' : cat.productCount === 1 ? 'Product' : 'Products'}`
-                            : `${cat.count || 0} ${isRtl ? 'منتج' : 'Products'}`}
-                        </span>
-                      </Link>
-                    ))
-                  ) : (
-                    <p className="px-4 py-3 text-[12px] text-gray-500">
-                      {t('noCategoriesFound')}
+              <div className="absolute left-0 rtl:left-auto rtl:right-0 top-full pt-1.5 w-[min(90vw,640px)] z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                <div className="grid grid-cols-1 sm:grid-cols-2 rounded-2xl bg-white border border-border shadow-sm overflow-hidden">
+                  <div className="max-h-[420px] overflow-y-auto py-2">
+                    {!liveCategories ? (
+                      <div className="px-4 py-4 text-[12.5px] text-muted-text flex items-center gap-2.5">
+                        <span className="w-4 h-4 rounded-full border-2 border-border border-t-action-red animate-spin" />
+                        <span>{t('loadingCategories')}</span>
+                      </div>
+                    ) : liveCategories.length > 0 ? (
+                      liveCategories.map((cat) => (
+                        <Link
+                          key={cat.slug || cat._id}
+                          href={`/products?category=${cat.slug}`}
+                          onClick={() => setCategoriesOpen(false)}
+                          className="w-full px-4 py-2.5 flex items-center justify-between text-left rtl:text-right hover:bg-soft-grey transition-colors cursor-pointer group border-b border-border last:border-b-0"
+                        >
+                          <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-charcoal group-hover:text-action-red transition-colors">
+                            <span className="w-1.5 h-1.5 rounded-full bg-muted-text group-hover:bg-action-red transition-colors" />
+                            <span>{cat.name}</span>
+                            {cat.badge && !/\b(hot|deals?)\b/i.test(cat.badge) && (
+                              <span className="px-1.5 py-0.5 rounded-full bg-soft-grey text-muted-text text-[9.5px] font-bold leading-none">
+                                {cat.badge}
+                              </span>
+                            )}
+                          </span>
+                          <span className="text-[11px] font-medium text-muted-text bg-soft-grey px-2 py-0.5 rounded-md">
+                            {typeof cat.productCount === 'number'
+                              ? `${cat.productCount} ${isRtl ? 'منتج' : cat.productCount === 1 ? 'Product' : 'Products'}`
+                              : `${cat.count || 0} ${isRtl ? 'منتج' : 'Products'}`}
+                          </span>
+                        </Link>
+                      ))
+                    ) : (
+                      <p className="px-4 py-3 text-[12px] text-muted-text">
+                        {t('noCategoriesFound')}
+                      </p>
+                    )}
+                  </div>
+                  <section className="border-t sm:border-t-0 sm:border-l rtl:sm:border-l-0 rtl:sm:border-r border-border p-4">
+                    <h3 className="text-[13px] font-bold text-charcoal">
+                      {isRtl ? 'الملحقات المتوفرة' : 'Accessories'}
+                    </h3>
+                    <p className="mt-1 mb-2 text-[11px] text-muted-text">
+                      {isRtl ? 'المجموعات المتوفرة حالياً في المخزون' : 'Only groups with available stock'}
                     </p>
-                  )}
+                    {stockedAccessoryGroups.length > 0 ? (
+                      <div className="space-y-1">
+                        {stockedAccessoryGroups.map((group) => (
+                          <Link
+                            key={group.slug}
+                            href={`/products?category=accessories&search=${encodeURIComponent(group.slug)}`}
+                            onClick={() => setCategoriesOpen(false)}
+                            className="flex min-h-11 items-center rounded-lg px-3 text-[12.5px] font-medium text-muted-text hover:bg-soft-grey hover:text-action-red transition-colors"
+                          >
+                            {isRtl ? group.ar : group.en}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="rounded-lg bg-soft-grey px-3 py-2 text-[11.5px] text-muted-text">
+                        {isRtl ? 'لا توجد مجموعات ملحقات متاحة حالياً.' : 'No accessory groups are currently in stock.'}
+                      </p>
+                    )}
+                  </section>
                 </div>
               </div>
             )}
           </div>
 
-          {/* MAIN MENU LINKS: Home, Products, Categories, About Us, Rent a Computer, Contact Us */}
+          {/* MAIN MENU LINKS: Home, Products, Categories, About Us, Accessories, Contact Us */}
           <ul className="flex items-center gap-6 xl:gap-8">
             {MAIN_NAV_LINKS.map((link) => {
               const isOpen = openDropdownId === link.id
@@ -654,24 +615,24 @@ export default function Navbar({
                         href={link.href}
                         className={`inline-flex items-center gap-1.5 py-2 text-[13.5px] font-medium transition-colors ${
                           isCurrent
-                            ? 'text-[#dc1414]'
-                            : 'text-gray-800 hover:text-[#dc1414]'
+                            ? 'text-action-red'
+                            : 'text-gray-800 hover:text-action-red'
                         }`}
                       >
                         <span>{displayLabel}</span>
-                        <ChevronDownIcon className="w-3 h-3 text-[#9ca3af]" />
+                        <ChevronDownIcon className="w-3 h-3 text-muted-text" />
                       </Link>
                     </div>
 
                     {isOpen && (
                       <div className="absolute top-full left-0 rtl:left-auto rtl:right-0 pt-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                        <div className="w-56 rounded-2xl bg-white border border-gray-200 shadow-[0_16px_40px_rgba(0,0,0,0.12)] py-1.5">
+                        <div className="w-56 rounded-2xl bg-white border border-gray-200 shadow-sm py-1.5">
                           {link.items.map((subItem) => (
                             <Link
                               key={subItem.label}
                               href={subItem.href}
                               onClick={() => setOpenDropdownId(null)}
-                              className="block w-full px-4 py-2.5 text-left rtl:text-right text-[13px] font-medium text-gray-700 hover:bg-red-50/80 hover:text-[#dc1414] transition-colors"
+                              className="block w-full px-4 py-2.5 text-left rtl:text-right text-[13px] font-medium text-gray-700 hover:bg-red-50/80 hover:text-action-red transition-colors"
                             >
                               {subItem.label}
                             </Link>
@@ -689,13 +650,13 @@ export default function Navbar({
                     href={link.href}
                     className={`inline-flex items-center gap-1.5 py-2 text-[13.5px] font-medium transition-colors ${
                       isCurrent
-                        ? 'text-[#dc1414]'
-                        : 'text-gray-800 hover:text-[#dc1414]'
+                        ? 'text-action-red'
+                        : 'text-gray-800 hover:text-action-red'
                     }`}
                   >
                     <span>{displayLabel}</span>
                     {link.badge && (
-                      <span className="ml-1 rtl:ml-0 rtl:mr-1 px-2 py-0.5 rounded-full bg-[#e11212] text-white text-[10px] font-semibold leading-none shadow-xs">
+                      <span className="ml-1 rtl:ml-0 rtl:mr-1 px-2 py-0.5 rounded-full bg-action-red text-white text-[10px] font-semibold leading-none shadow-xs">
                         {displayBadge}
                       </span>
                     )}
@@ -715,7 +676,7 @@ export default function Navbar({
             className="fixed inset-0 bg-black/65 backdrop-blur-[1px]"
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-[290px] max-w-[85vw] h-full bg-white text-gray-900 flex flex-col shadow-2xl">
+          <aside className="relative z-10 w-[290px] max-w-[85vw] h-full bg-white text-gray-900 flex flex-col shadow-sm">
             {/* Drawer Header */}
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-gray-100">
               <Link href="/" onClick={() => setMobileMenuOpen(false)}>
@@ -731,40 +692,34 @@ export default function Navbar({
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close menu"
-                className="p-1.5 rounded-lg text-[#9ca3af] hover:text-white hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-lg text-muted-text hover:text-white hover:bg-white/10 cursor-pointer"
               >
                 <CloseIcon className="w-5 h-5" />
               </button>
             </div>
 
             {/* Mobile Account CTA */}
-            <div
-              onClick={() => {
-                setMobileMenuOpen(false)
-                if (store.currentUser) {
-                  router.push('/profile')
-                } else {
-                  store.openLoginModal()
-                }
-              }}
-              className="px-4 py-3 border-b border-gray-100 flex items-center gap-3 bg-white/[0.03] cursor-pointer hover:bg-white/[0.06] transition-colors"
+            <Link
+              href="/track-order"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 border-b border-gray-100 flex items-center gap-3 bg-white/[0.03] hover:bg-white/[0.06] transition-colors"
             >
-              <div className="w-9 h-9 rounded-full bg-[#e11212]/20 border border-[#e11212]/40 text-[#dc1414] flex items-center justify-center shrink-0">
-                <UserIcon className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-full bg-action-red/20 border border-action-red/40 text-action-red flex items-center justify-center shrink-0">
+                <TruckIcon className="w-5 h-5" />
               </div>
               <div className="leading-tight">
                 <p className="text-[13px] font-medium text-white">
-                  {store.currentUser ? store.currentUser.name : t('loginRegister')}
+                  {isArabic ? 'تتبع طلبك' : 'Track Order'}
                 </p>
-                <p className="text-[11.5px] text-[#9ca3af]">
-                  {store.currentUser ? store.currentUser.email : t('signUpFree')}
+                <p className="text-[11.5px] text-muted-text">
+                  {isArabic ? 'رقم الطلب والبريد الإلكتروني' : 'Order number and email'}
                 </p>
-              </div>
             </div>
+            </Link>
 
             {/* Mobile Navigation Links */}
             <div className="flex-1 overflow-y-auto no-scrollbar px-3 py-3 space-y-1">
-              <div className="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-[#9ca3af]">
+              <div className="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-text">
                 {isRtl ? 'القائمة الرئيسية' : 'Main Navigation'}
               </div>
               {MAIN_NAV_LINKS.map((link) => {
@@ -777,60 +732,43 @@ export default function Navbar({
                     onClick={() => setMobileMenuOpen(false)}
                     className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${
                       pathname === link.href
-                        ? 'bg-[#e11212]/20 text-[#dc1414]'
-                        : 'text-gray-800 hover:bg-gray-100 hover:text-[#dc1414]'
+                        ? 'bg-action-red/20 text-action-red'
+                        : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
                     }`}
                   >
                     <span className="inline-flex items-center gap-2">
                       <span>{displayLabel}</span>
                       {displayBadge && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#e11212] text-white text-[10px] font-semibold leading-none">
+                        <span className="px-2 py-0.5 rounded-full bg-action-red text-white text-[10px] font-semibold leading-none">
                           {displayBadge}
                         </span>
                       )}
                     </span>
-                    <ChevronDownIcon className={`w-3.5 h-3.5 ${isRtl ? 'rotate-90' : '-rotate-90'} text-[#9ca3af]`} />
+                    <ChevronDownIcon className={`w-3.5 h-3.5 ${isRtl ? 'rotate-90' : '-rotate-90'} text-muted-text`} />
                   </Link>
                 )
               })}
-              <Link
-                href="/wishlist"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${
-                  pathname === '/wishlist'
-                    ? 'bg-[#e11212]/20 text-[#dc1414]'
-                    : 'text-gray-800 hover:bg-gray-100 hover:text-[#dc1414]'
-                }`}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <span>{t('wishlist')}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#e11212] text-white text-[10px] font-semibold leading-none">
-                    {displayWishlist}
-                  </span>
-                </span>
-                <ChevronDownIcon className={`w-3.5 h-3.5 ${isRtl ? 'rotate-90' : '-rotate-90'} text-[#9ca3af]`} />
-              </Link>
               <Link
                 href="/cart"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${
                   pathname === '/cart'
-                    ? 'bg-[#e11212]/20 text-[#dc1414]'
-                    : 'text-gray-800 hover:bg-gray-100 hover:text-[#dc1414]'
+                    ? 'bg-action-red/20 text-action-red'
+                    : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
                 }`}
               >
                 <span className="inline-flex items-center gap-2">
                   <span>My Cart</span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#e11212] text-white text-[10px] font-semibold leading-none">
+                  <span className="px-2 py-0.5 rounded-full bg-action-red text-white text-[10px] font-semibold leading-none">
                     {displayCart}
                   </span>
                 </span>
-                <ChevronDownIcon className="w-3.5 h-3.5 -rotate-90 text-[#9ca3af]" />
+                <ChevronDownIcon className="w-3.5 h-3.5 -rotate-90 text-muted-text" />
               </Link>
 
               {/* Mobile Quick Categories Section */}
               <div className="pt-3 border-t border-gray-100">
-                <div className="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-[#9ca3af]">
+                <div className="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-text">
                   Explore Categories
                 </div>
                 {liveCategories && liveCategories.length > 0 ? (
@@ -843,7 +781,7 @@ export default function Navbar({
                     >
                       <span>{c.name}</span>
                       {c.productCount ? (
-                        <span className="text-[10.5px] text-[#6b7280]">
+                        <span className="text-[10.5px] text-muted-text">
                           {c.productCount} Items
                         </span>
                       ) : null}
@@ -853,7 +791,7 @@ export default function Navbar({
                 <Link
                   href="/categories"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full px-3 py-2 rounded-lg flex items-center justify-between text-[12.5px] font-semibold text-[#dc1414] hover:bg-white/[0.05] transition-colors"
+                  className="w-full px-3 py-2 rounded-lg flex items-center justify-between text-[12.5px] font-semibold text-action-red hover:bg-white/[0.05] transition-colors"
                 >
                   <span>View All Categories</span>
                   <span>→</span>
@@ -864,12 +802,12 @@ export default function Navbar({
             {/* Mobile Trust Footer */}
             <div className="px-4 py-3.5 border-t border-gray-100 space-y-2 text-[11.5px] text-[#d1d5db] bg-[#08080a]">
               <p className="flex items-center gap-2">
-                <TruckIcon className="w-3.5 h-3.5 text-[#e11212]" />
-                <span>Free Shipping on Orders Over £500</span>
+                <TruckIcon className="w-3.5 h-3.5 text-action-red" />
+                <span>{isArabic ? 'شروط التوصيل حسب المنطقة' : 'Delivery terms vary by Qatar area'}</span>
               </p>
               <p className="flex items-center gap-2">
-                <ShieldCheckIcon className="w-3.5 h-3.5 text-[#e11212]" />
-                <span>30 Days Easy Returns &amp; Warranty</span>
+                <ShieldCheckIcon className="w-3.5 h-3.5 text-action-red" />
+                <span>{isArabic ? 'تختلف شروط الضمان والإرجاع حسب المنتج' : 'Warranty and returns vary by product'}</span>
               </p>
             </div>
           </aside>

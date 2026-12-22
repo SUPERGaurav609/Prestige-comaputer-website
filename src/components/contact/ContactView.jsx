@@ -10,18 +10,18 @@ import ContactBottomCta from './ContactBottomCta'
 
 export default function ContactView() {
   return (
-    <div className="w-full bg-[#f8fafc]/60 min-h-screen pb-14">
+    <div className="w-full bg-soft-grey/60 min-h-screen pb-14">
       <div className="max-w-[1380px] mx-auto px-4 lg:px-6 pt-3 sm:pt-4">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-3 text-[12.5px] text-[#6b7280]">
+        <nav aria-label="Breadcrumb" className="mb-3 text-[12.5px] text-muted-text">
           <ol className="flex items-center gap-2">
             <li>
-              <Link href="/" className="hover:text-[#dc1414] transition-colors">
+              <Link href="/" className="hover:text-action-red transition-colors">
                 Home
               </Link>
             </li>
             <li>/</li>
-            <li className="font-semibold text-[#111827]">Contact Us</li>
+            <li className="font-semibold text-charcoal">Contact Us</li>
           </ol>
         </nav>
 

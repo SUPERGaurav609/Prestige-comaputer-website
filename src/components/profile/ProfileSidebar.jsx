@@ -28,23 +28,12 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
       ),
     },
     {
-      id: 'rentals',
-      label: 'My Rentals',
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4.5 h-4.5">
-          <rect x="2" y="3" width="20" height="14" rx="2" />
-          <line x1="8" y1="21" x2="16" y2="21" />
-          <line x1="12" y1="17" x2="12" y2="21" />
-        </svg>
-      ),
-    },
-    {
       id: 'wishlist',
       label: 'My Wishlist',
       isLink: true,
       href: '/wishlist',
       badge: wishlistIds.length > 0 ? wishlistIds.length : null,
-      badgeColor: 'bg-[#fee2e2] text-[#dc1414]',
+      badgeColor: 'bg-soft-grey text-action-red',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4.5 h-4.5">
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
@@ -100,7 +89,7 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
   }
 
   return (
-    <aside className="w-full lg:w-72 shrink-0 bg-white rounded-2xl border border-[#e5e7eb] p-3 shadow-2xs">
+    <aside className="w-full lg:w-72 shrink-0 bg-white rounded-2xl border border-border p-3 shadow-2xs">
       <div className="flex flex-col gap-1">
         {navItems.map((item) => {
           const isActive = activeTab === item.id
@@ -110,10 +99,10 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
               <Link
                 key={item.id}
                 href={item.href}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-[#4b5563] hover:text-[#111827] hover:bg-[#f8fafc] transition-colors"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-muted-text hover:text-charcoal hover:bg-soft-grey transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[#6b7280]">{item.icon}</span>
+                  <span className="text-muted-text">{item.icon}</span>
                   <span>{item.label}</span>
                 </div>
                 {item.badge && (
@@ -132,12 +121,12 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
               onClick={() => onSelectTab(item.id)}
               className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#fef2f2] text-[#dc1414] font-bold shadow-2xs'
-                  : 'text-[#4b5563] hover:text-[#111827] hover:bg-[#f8fafc]'
+                  ? 'bg-soft-grey text-action-red font-bold shadow-2xs'
+                  : 'text-muted-text hover:text-charcoal hover:bg-soft-grey'
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className={isActive ? 'text-[#dc1414]' : 'text-[#6b7280]'}>{item.icon}</span>
+                <span className={isActive ? 'text-action-red' : 'text-muted-text'}>{item.icon}</span>
                 <span>{item.label}</span>
               </div>
               {item.badge && (
@@ -150,13 +139,13 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
         })}
 
         {/* Divider */}
-        <div className="my-2 border-t border-[#f3f4f6]" />
+        <div className="my-2 border-t border-border" />
 
         {/* Logout Button */}
         <button
           type="button"
           onClick={handleLogout}
-          className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-[#dc2626] hover:bg-[#fef2f2] transition-colors cursor-pointer w-full text-left"
+          className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-action-red hover:bg-soft-grey transition-colors cursor-pointer w-full text-left"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4.5 h-4.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />

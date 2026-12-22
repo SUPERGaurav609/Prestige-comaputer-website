@@ -74,7 +74,6 @@ const TRENDING_SEARCHES = [
   { en: 'RTX 4060 PC', ar: 'تجميعة RTX 4060', query: 'RTX 4060' },
   { en: 'Dell Inspiron 15', ar: 'ديل انسبيرون 15', query: 'Dell Inspiron 15' },
   { en: 'MacBook Pro', ar: 'ماك بوك برو', query: 'MacBook' },
-  { en: 'Computer Rentals', ar: 'تأجير الحواسيب', query: 'rent' },
   { en: 'Workstations', ar: 'محطات عمل', query: 'workstation' },
   { en: 'Gaming Monitors', ar: 'شاشات ألعاب', query: 'monitor' },
   { en: 'Mechanical Keyboards', ar: 'لوحات مفاتيح', query: 'keyboard' },
@@ -106,10 +105,10 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
         }
       } else {
         // Starter defaults for first-time users
-        setRecentSearches(['Dell Inspiron 15', 'RTX 4060', 'Laptop Rentals'])
+        setRecentSearches(['Dell Inspiron 15', 'RTX 4060', 'Gaming PCs'])
       }
     } catch {
-      setRecentSearches(['Dell Inspiron 15', 'RTX 4060', 'Laptop Rentals'])
+      setRecentSearches(['Dell Inspiron 15', 'RTX 4060', 'Gaming PCs'])
     }
   }, [])
 
@@ -268,8 +267,8 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
         <div
           className={`flex items-center bg-white rounded-full p-1 pl-3.5 sm:pl-4 rtl:pl-1 rtl:pr-3.5 sm:rtl:pr-4 border-2 transition-all ${
             isOpen
-              ? 'border-[#dc1414] ring-4 ring-[#dc1414]/15 shadow-[0_4px_20px_rgba(220,20,20,0.18)]'
-              : 'border-gray-300 hover:border-gray-400 focus-within:border-[#dc1414] focus-within:ring-4 focus-within:ring-[#dc1414]/15 shadow-xs hover:shadow-sm'
+              ? 'border-action-red ring-4 ring-action-red/15 shadow-sm'
+              : 'border-gray-300 hover:border-gray-400 focus-within:border-action-red focus-within:ring-4 focus-within:ring-action-red/15 shadow-xs hover:shadow-sm'
           }`}
         >
           {/* Leading Search Icon for clean affordance */}
@@ -288,9 +287,9 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
             placeholder={
               isArabic
                 ? 'ابحث عن أجهزة لابتوب، تجميعات PC، شاشات، ملحقات...'
-                : 'Search 10,000+ laptops, gaming PCs, rentals, components...'
+                : 'Search laptops, gaming PCs, components and stock codes...'
             }
-            className="w-full bg-transparent text-[13px] sm:text-[13.5px] font-medium text-[#111827] placeholder:text-gray-400 focus:outline-none"
+            className="w-full bg-transparent text-[13px] sm:text-[13.5px] font-medium text-charcoal placeholder:text-gray-400 focus:outline-none"
             aria-autocomplete="list"
             aria-expanded={isOpen}
           />
@@ -316,7 +315,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
           <button
             type="submit"
             aria-label={t ? t('searchButton') : 'Search'}
-            className="h-[36px] sm:h-[38px] w-[50px] sm:w-[56px] rounded-full bg-gradient-to-b from-[#e11414] to-[#b80808] hover:from-[#eb1818] hover:to-[#a50707] active:scale-[0.98] text-white flex items-center justify-center shrink-0 transition-all cursor-pointer shadow-xs"
+            className="h-11 w-[50px] sm:w-[56px] rounded-full bg-action-red  text-white flex items-center justify-center shrink-0 transition-all cursor-pointer shadow-xs"
           >
             {isLoading ? (
               <SpinnerIcon className="w-[18px] h-[18px]" />
@@ -329,24 +328,24 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
 
       {/* FLIPKART-STYLE AUTO-SUGGEST DROPDOWN */}
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full mt-2 w-full bg-white rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.35)] border border-gray-150 overflow-hidden z-50 text-gray-900 animate-in fade-in slide-in-from-top-1 duration-150 text-left rtl:text-right">
+        <div className="absolute left-0 right-0 top-full mt-2 w-full bg-white rounded-2xl shadow-sm border border-gray-150 overflow-hidden z-50 text-gray-900 animate-in fade-in slide-in-from-top-1 duration-150 text-left rtl:text-right">
           {/* STATE 1: Typing Query >= 1 char => Live Products and Search Options */}
           {query.trim().length >= 1 ? (
             <div className="divide-y divide-gray-100">
               {/* Top Quick Action: "Search for '{query}'" */}
               <div
                 onClick={() => executeSearch()}
-                className="px-4 py-3 bg-red-50/50 hover:bg-red-50 text-[#dc1414] flex items-center justify-between cursor-pointer transition-colors"
+                className="px-4 py-3 bg-red-50/50 hover:bg-red-50 text-action-red flex items-center justify-between cursor-pointer transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <SearchIcon className="w-4 h-4 shrink-0 text-[#dc1414]" />
+                  <SearchIcon className="w-4 h-4 shrink-0 text-action-red" />
                   <span className="text-[13px] font-bold truncate">
                     {isArabic ? 'البحث عن ' : 'Search for '}
                     <span className="text-gray-900 font-extrabold">&ldquo;{query}&rdquo;</span>
                     {isArabic ? ' في جميع المنتجات' : ' in All Products'}
                   </span>
                 </div>
-                <ArrowUpRightIcon className="w-4 h-4 shrink-0 rtl:rotate-90 text-[#dc1414]" />
+                <ArrowUpRightIcon className="w-4 h-4 shrink-0 rtl:rotate-90 text-action-red" />
               </div>
 
               {/* Live Matching Products List */}
@@ -355,7 +354,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                   <span>{isArabic ? 'المنتجات المتوفرة' : 'Matching Products'}</span>
                   {isLoading && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-normal text-gray-400">
-                      <SpinnerIcon className="w-3 h-3 text-[#dc1414]" />
+                      <SpinnerIcon className="w-3 h-3 text-action-red" />
                       {isArabic ? 'جاري البحث...' : 'Searching...'}
                     </span>
                   )}
@@ -365,7 +364,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                   // Loading Skeletons
                   <div className="space-y-1.5 p-2">
                     {[1, 2, 3].map((n) => (
-                      <div key={n} className="flex items-center gap-3 p-2 rounded-xl animate-pulse bg-gray-50">
+                      <div key={n} className="flex items-center gap-3 p-2 rounded-xl  bg-gray-50">
                         <div className="w-10 h-10 rounded-lg bg-gray-200 shrink-0" />
                         <div className="flex-1 space-y-1.5">
                           <div className="h-3.5 bg-gray-200 rounded w-3/4" />
@@ -382,7 +381,6 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                       const imgUrl = getProductImageUrl(rawImg)
                       const title = prod.name || prod.title || 'Product'
                       const price = Number(prod.price) || 0
-                      const originalPrice = Number(prod.originalPrice) || Number(prod.comparePrice) || null
                       const category = prod.categoryName || prod.categorySlug || prod.brand || 'Computer'
 
                       return (
@@ -433,14 +431,9 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
 
                           {/* Price & Action */}
                           <div className="text-right rtl:text-left shrink-0 pl-2 rtl:pl-0 rtl:pr-2">
-                            <span className="text-[13.5px] font-extrabold text-[#dc1414] block">
+                            <span className="text-[13.5px] font-extrabold text-action-red block">
                               {formatCurrency(price, isArabic)}
                             </span>
-                            {originalPrice && originalPrice > price && (
-                              <span className="text-[11px] text-gray-400 line-through block">
-                                {formatCurrency(originalPrice, isArabic)}
-                              </span>
-                            )}
                           </div>
                         </div>
                       )
@@ -463,7 +456,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                     <button
                       type="button"
                       onClick={() => executeSearch()}
-                      className="mt-3 px-4 py-1.5 rounded-lg bg-[#dc1414] hover:bg-[#b91c1c] text-white text-[12px] font-bold transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                      className="mt-3 px-4 py-1.5 rounded-lg bg-action-red hover:bg-charcoal text-white text-[12px] font-bold transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5"
                     >
                       <SearchIcon className="w-3.5 h-3.5" />
                       <span>{isArabic ? 'عرض جميع النتائج في المتجر' : 'Search all in catalog'}</span>
@@ -482,7 +475,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                     ? `عرض جميع النتائج لـ "${query}"`
                     : `See all search results for "${query}"`}
                 </span>
-                <span className="text-[#dc1414] flex items-center gap-1 font-bold">
+                <span className="text-action-red flex items-center gap-1 font-bold">
                   <span>{isArabic ? 'انتقال' : 'View all'}</span>
                   <span className="rtl:rotate-180">&rarr;</span>
                 </span>
@@ -496,13 +489,13 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                 <div className="p-3">
                   <div className="flex items-center justify-between px-2 pb-2">
                     <span className="text-[11.5px] font-bold uppercase tracking-wider text-gray-600 flex items-center gap-1.5">
-                      <HistoryClockIcon className="w-3.5 h-3.5 text-[#dc1414]" />
+                      <HistoryClockIcon className="w-3.5 h-3.5 text-action-red" />
                       <span>{isArabic ? 'عمليات البحث الأخيرة' : 'Recent Searches'}</span>
                     </span>
                     <button
                       type="button"
                       onClick={handleClearAllRecent}
-                      className="text-[11.5px] font-bold text-[#dc1414] hover:text-[#a80707] hover:underline flex items-center gap-1 cursor-pointer transition-colors"
+                      className="text-[11.5px] font-bold text-action-red hover:text-action-red hover:underline flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       <TrashMiniIcon className="w-3 h-3" />
                       <span>{isArabic ? 'مسح السجل' : 'Clear History'}</span>
@@ -518,11 +511,11 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                           onClick={() => executeSearch(term)}
                           onMouseEnter={() => setSelectedIndex(idx)}
                           className={`flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-colors cursor-pointer group ${
-                            isHighlighted ? 'bg-red-50 text-[#dc1414]' : 'text-gray-700 hover:bg-gray-50'
+                            isHighlighted ? 'bg-red-50 text-action-red' : 'text-gray-700 hover:bg-gray-50'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <HistoryClockIcon className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#dc1414] shrink-0 transition-colors" />
+                            <HistoryClockIcon className="w-3.5 h-3.5 text-gray-400 group-hover:text-action-red shrink-0 transition-colors" />
                             <span className="truncate group-hover:text-gray-900">{term}</span>
                           </div>
                           <button
@@ -530,7 +523,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                             onClick={(e) => handleRemoveRecent(term, e)}
                             aria-label={`Remove ${term}`}
                             title={isArabic ? 'حذف من السجل' : 'Remove from history'}
-                            className="w-6 h-6 rounded-md flex items-center justify-center text-gray-300 hover:text-[#dc1414] hover:bg-red-100/50 transition-colors cursor-pointer opacity-70 group-hover:opacity-100 shrink-0"
+                            className="w-6 h-6 rounded-md flex items-center justify-center text-gray-300 hover:text-action-red hover:bg-red-100/50 transition-colors cursor-pointer opacity-70 group-hover:opacity-100 shrink-0"
                           >
                             <CloseXIcon className="w-3 h-3" />
                           </button>
@@ -558,7 +551,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                         key={item.query}
                         type="button"
                         onClick={() => executeSearch(item.query)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-gray-200 hover:border-[#dc1414] hover:text-[#dc1414] text-gray-700 text-[12px] font-medium shadow-2xs transition-all cursor-pointer hover:shadow-xs active:scale-97"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-gray-200 hover:border-action-red hover:text-action-red text-gray-700 text-[12px] font-medium shadow-2xs transition-all cursor-pointer hover:shadow-xs "
                       >
                         <SearchIcon className="w-3 h-3 text-gray-400 shrink-0" />
                         <span>{label}</span>
@@ -577,7 +570,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                   <Link
                     href="/categories"
                     onClick={() => setIsOpen(false)}
-                    className="text-[11px] font-bold text-[#dc1414] hover:underline"
+                    className="text-[11px] font-bold text-action-red hover:underline"
                   >
                     {isArabic ? 'عرض الكل' : 'View all'}
                   </Link>
@@ -587,14 +580,13 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                   {[
                     { label: isArabic ? 'أجهزة لابتوب' : 'Laptops', slug: 'laptops' },
                     { label: isArabic ? 'تجميعات ألعاب' : 'Gaming PCs', slug: 'gaming' },
-                    { label: isArabic ? 'تأجير الحواسيب' : 'Rentals', href: '/rentals' },
                     { label: isArabic ? 'شاشات العرض' : 'Monitors', slug: 'monitors' },
                   ].map((cat, i) => (
                     <Link
                       key={i}
                       href={cat.href || `/products?cat=${cat.slug}`}
                       onClick={() => setIsOpen(false)}
-                      className="px-2.5 py-2 rounded-xl bg-gray-50 hover:bg-red-50/70 border border-gray-200/70 hover:border-red-200 text-center text-[12px] font-semibold text-gray-800 hover:text-[#dc1414] transition-all"
+                      className="px-2.5 py-2 rounded-xl bg-gray-50 hover:bg-red-50/70 border border-gray-200/70 hover:border-red-200 text-center text-[12px] font-semibold text-gray-800 hover:text-action-red transition-all"
                     >
                       {cat.label}
                     </Link>

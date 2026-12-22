@@ -29,13 +29,13 @@ export default function CheckoutStepper({ currentStep = 2, cartCount = 0 }) {
   ]
 
   return (
-    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-2 border-b border-[#f1f5f9] pb-4">
+    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-2 border-b border-border pb-4">
       {/* Left: Heading & Subtitle */}
       <div>
-        <h1 className="text-[26px] sm:text-[30px] font-black text-[#111827] tracking-tight leading-tight">
+        <h1 className="text-[26px] sm:text-[30px] font-black text-charcoal tracking-tight leading-tight">
           Checkout
         </h1>
-        <p className="text-[13px] text-[#6b7280] mt-0.5">
+        <p className="text-[13px] text-muted-text mt-0.5">
           Complete your order in just a few steps.
         </p>
       </div>
@@ -55,10 +55,10 @@ export default function CheckoutStepper({ currentStep = 2, cartCount = 0 }) {
                 <div
                   className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-[12px] sm:text-[13px] transition-all shadow-xs ${
                     isDone
-                      ? 'bg-[#dc1414] text-white'
+                      ? 'bg-action-red text-white'
                       : isCurrent
-                      ? 'bg-[#dc1414] text-white ring-4 ring-[#fee2e2]'
-                      : 'bg-[#e5e7eb] text-[#6b7280]'
+                      ? 'bg-action-red text-white ring-4 ring-soft-grey'
+                      : 'bg-soft-grey text-muted-text'
                   }`}
                 >
                   {isDone ? (
@@ -77,12 +77,12 @@ export default function CheckoutStepper({ currentStep = 2, cartCount = 0 }) {
                 {/* Labels below */}
                 <span
                   className={`text-[12px] sm:text-[12.5px] font-bold mt-1.5 leading-none ${
-                    isDone || isCurrent ? 'text-[#111827]' : 'text-[#6b7280]'
+                    isDone || isCurrent ? 'text-charcoal' : 'text-muted-text'
                   }`}
                 >
                   {step.name}
                 </span>
-                <span className="text-[10.5px] sm:text-[11px] text-[#9ca3af] leading-tight mt-0.5 whitespace-nowrap">
+                <span className="text-[10.5px] sm:text-[11px] text-muted-text leading-tight mt-0.5 whitespace-nowrap">
                   {step.sub}
                 </span>
               </div>
@@ -91,7 +91,7 @@ export default function CheckoutStepper({ currentStep = 2, cartCount = 0 }) {
               {!isLast && (
                 <div
                   className={`w-12 sm:w-18 md:w-22 h-[2px] mx-2 -mt-4 transition-colors ${
-                    isDone ? 'bg-[#dc1414]' : 'bg-[#e5e7eb]'
+                    isDone ? 'bg-action-red' : 'bg-soft-grey'
                   }`}
                 />
               )}

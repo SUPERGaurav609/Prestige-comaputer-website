@@ -6,8 +6,6 @@ export const FEATURED_TABS = [
   'All Products',
   'Best Sellers',
   'New Arrivals',
-  'Top Deals',
-  'Rentals',
 ];
 
 export const FEATURED_PRODUCTS = [];

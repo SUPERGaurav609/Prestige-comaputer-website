@@ -1,48 +1,24 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '../../../context/LanguageContext'
+import { getFlyerImageUrl, getWeeklyFlyers } from '../../../services/flyerApi'
 
-const HERO_SLIDES = [
+const COLLECTION_SLIDES = [
   {
-    id: 1,
+    id: 'collection',
     image: '/banner/1.png',
-    titleLine1: 'Gaming',
-    titleLine1Ar: 'أجهزة',
-    titleLine2: 'Collection',
-    titleLine2Ar: 'الألعاب',
-    subtitle: 'Performance, power, and immersive play.',
-    subtitleAr: 'أداء استثنائي، قوة خارقة وتجربة ألعاب غامرة.',
-    ctaText: 'View Flyer',
-    ctaTextAr: 'تصفح النشرة',
-    ctaLink: '/products?category=gaming',
-  },
-  {
-    id: 2,
-    image: '/banner/2.png',
-    titleLine1: 'Business',
-    titleLine1Ar: 'حلول',
-    titleLine2: 'Collection',
-    titleLine2Ar: 'الشركات',
-    subtitle: 'Engineered for enterprise power, productivity, and security.',
-    subtitleAr: 'حلول مؤسسية متكاملة، موثوقية عالية وضمان رسمي بالدوحة.',
-    ctaText: 'View Flyer',
-    ctaTextAr: 'تصفح النشرة',
-    ctaLink: '/products?category=business',
-  },
-  {
-    id: 3,
-    image: '/banner/3.png',
-    titleLine1: 'Pre-Owned',
-    titleLine1Ar: 'أجهزة',
-    titleLine2: 'Collection',
-    titleLine2Ar: 'المستعملة',
-    subtitle: 'Certified Grade A+, 1-Year store warranty, save up to 60%.',
-    subtitleAr: 'فحص فني شامل، جودة معتمدة Grade A+ وضمان لمدة سنة كاملة.',
-    ctaText: 'View Flyer',
-    ctaTextAr: 'تصفح النشرة',
-    ctaLink: '/products?category=pre-owned',
+    titleLine1: 'Shop',
+    titleLine1Ar: 'تسوق',
+    titleLine2: 'Computers',
+    titleLine2Ar: 'الكمبيوتر',
+    subtitle: 'Browse in-stock computers and accessories in Doha.',
+    subtitleAr: 'تصفح أجهزة الكمبيوتر والملحقات المتوفرة في الدوحة.',
+    ctaText: 'Shop Now',
+    ctaTextAr: 'تسوق الآن',
+    ctaLink: '/products',
+    viewLink: null,
   },
 ]
 
@@ -50,47 +26,93 @@ export default function HeroBanner() {
   const { isArabic, isRtl } = useLanguage()
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [isManuallyPaused, setIsManuallyPaused] = useState(false)
+  const [activeFlyers, setActiveFlyers] = useState([])
+  const touchStartX = useRef(null)
+
+  const slides = activeFlyers.length
+    ? activeFlyers.map((flyer) => ({
+        id: flyer._id || flyer.id,
+        image: getFlyerImageUrl(isArabic && flyer.coverImageAr ? flyer.coverImageAr : flyer.coverImage),
+        titleLine1: flyer.title || 'Current',
+        titleLine1Ar: flyer.titleAr || flyer.title || 'الحملة الحالية',
+        titleLine2: flyer.category || 'Campaign',
+        titleLine2Ar: flyer.categoryAr || 'الحملة',
+        subtitle: flyer.subtitle || 'Explore the current Prestige Computers campaign.',
+        subtitleAr: flyer.subtitleAr || 'اكتشف حملة بريستيج كمبيوترز الحالية.',
+        ctaText: 'Shop Now',
+        ctaTextAr: 'تسوق الآن',
+        ctaLink: flyer.link || `/products?category=${flyer.categorySlug || ''}`,
+        viewLink: `/flyers/${flyer._id || flyer.id}`,
+      }))
+    : COLLECTION_SLIDES
+
+  useEffect(() => {
+    let active = true
+    getWeeklyFlyers().then((items) => {
+      if (active) setActiveFlyers(items)
+    })
+    return () => { active = false }
+  }, [])
 
   // Auto-play slider every 6 seconds
   useEffect(() => {
-    if (isPaused) return
+    if (isPaused || isManuallyPaused) return
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)
+      setCurrentSlide((prev) => (prev + 1) % slides.length)
     }, 6000)
     return () => clearInterval(timer)
-  }, [isPaused])
+  }, [isPaused, isManuallyPaused, slides.length])
+
+  useEffect(() => {
+    if (currentSlide >= slides.length) setCurrentSlide(0)
+  }, [currentSlide, slides.length])
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)
+    setCurrentSlide((prev) => (prev + 1) % slides.length)
   }
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
   }
 
-  const slide = HERO_SLIDES[currentSlide]
+  const slide = slides[currentSlide] || COLLECTION_SLIDES[0]
 
   return (
     <section className="bg-white py-3 sm:py-5 border-b border-gray-200">
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+      <div className="site-container">
         {/* Full-bleed Hero Card matching reference screenshot */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={(event) => {
+            touchStartX.current = event.changedTouches[0]?.clientX ?? null
+          }}
+          onTouchEnd={(event) => {
+            if (touchStartX.current === null) return
+            const distance = event.changedTouches[0]?.clientX - touchStartX.current
+            if (Math.abs(distance) > 48) {
+              if (distance < 0) nextSlide()
+              else prevSlide()
+            }
+            touchStartX.current = null
+          }}
+          aria-roledescription="carousel"
+          aria-label={isArabic ? 'الحملة الحالية' : 'Current campaign'}
           style={{
             position: 'relative',
             width: '100%',
-            minHeight: '440px',
-            height: 'clamp(400px, 46vw, 530px)',
-            borderRadius: '24px',
+            minHeight: '320px',
+            height: 'clamp(320px, 36vw, 480px)',
+            borderRadius: 'var(--radius-card)',
             overflow: 'hidden',
-            backgroundColor: '#0a0a0c',
-            boxShadow: '0 20px 45px -10px rgba(0, 0, 0, 0.45)',
+            backgroundColor: 'var(--charcoal)',
+            boxShadow: 'var(--shadow-subtle)',
           }}
           className="select-none group"
         >
           {/* Background Images for all slides with smooth cross-fade */}
-          {HERO_SLIDES.map((s, idx) => {
+          {slides.map((s, idx) => {
             const isActive = idx === currentSlide
             return (
               <div
@@ -125,18 +147,8 @@ export default function HeroBanner() {
               position: 'absolute',
               inset: 0,
               background: isRtl
-                ? 'linear-gradient(to left, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.12) 85%, transparent 100%)'
-                : 'linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.12) 85%, transparent 100%)',
-              pointerEvents: 'none',
-              zIndex: 5,
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 45%, rgba(0,0,0,0.35) 100%)',
+                ? 'linear-gradient(to left, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)'
+                : 'linear-gradient(to right, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)',
               pointerEvents: 'none',
               zIndex: 5,
             }}
@@ -152,7 +164,7 @@ export default function HeroBanner() {
               zIndex: 25,
             }}
           >
-            <Link href="/" className="inline-block transition-opacity hover:opacity-90">
+            <Link href="/" className="min-h-11 min-w-11 inline-flex items-center justify-center transition-opacity hover:opacity-90">
               <img
                 src="/logo-white.png"
                 alt="Prestige Computers — A Tiny City Full of Amazing Computers"
@@ -160,7 +172,7 @@ export default function HeroBanner() {
                   height: 'clamp(32px, 3.5vw, 44px)',
                   width: 'auto',
                   objectFit: 'contain',
-                  filter: 'drop-shadow(0 3px 10px rgba(0,0,0,0.7))',
+                  filter: 'none',
                 }}
                 width={150}
                 height={44}
@@ -176,7 +188,7 @@ export default function HeroBanner() {
               transform: 'translateY(-50%)',
               left: isRtl ? 'auto' : 'clamp(72px, 8vw, 110px)',
               right: isRtl ? 'clamp(72px, 8vw, 110px)' : 'auto',
-              maxWidth: 'min(580px, 78%)',
+              maxWidth: 'min(580px, calc(100% - 144px))',
               zIndex: 25,
               display: 'flex',
               flexDirection: 'column',
@@ -187,15 +199,14 @@ export default function HeroBanner() {
             <span
               style={{
                 display: 'block',
-                fontSize: 'clamp(38px, 5.4vw, 76px)',
+                fontSize: 'clamp(30px, 3.8vw, 56px)',
                 fontWeight: 900,
                 lineHeight: 0.96,
                 letterSpacing: '-0.025em',
                 color: '#ffffff',
                 textTransform: 'capitalize',
-                textShadow: '0 4px 24px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0,0,0,0.9)',
-                fontFamily:
-                  'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                textShadow: 'none',
+                fontFamily: 'var(--font-sans)',
               }}
             >
               {isArabic ? slide.titleLine1Ar : slide.titleLine1}
@@ -205,17 +216,15 @@ export default function HeroBanner() {
             <span
               style={{
                 display: 'block',
-                fontSize: 'clamp(38px, 5.4vw, 76px)',
+                fontSize: 'clamp(30px, 3.8vw, 56px)',
                 fontWeight: 900,
                 lineHeight: 0.96,
                 letterSpacing: '-0.025em',
-                color: '#e11212',
+                color: 'var(--action-red)',
                 textTransform: 'capitalize',
                 marginTop: '4px',
-                textShadow:
-                  '0 4px 28px rgba(225, 18, 18, 0.65), 0 2px 10px rgba(0, 0, 0, 0.8)',
-                fontFamily:
-                  'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                textShadow: 'none',
+                fontFamily: 'var(--font-sans)',
               }}
             >
               {isArabic ? slide.titleLine2Ar : slide.titleLine2}
@@ -224,20 +233,21 @@ export default function HeroBanner() {
             {/* Subtitle */}
             <p
               style={{
-                fontSize: 'clamp(14px, 1.4vw, 18px)',
+                fontSize: 'clamp(15px, 1.1vw, 16px)',
                 fontWeight: 500,
                 lineHeight: 1.4,
                 color: 'rgba(243, 244, 246, 0.92)',
                 marginTop: '16px',
                 maxWidth: '460px',
-                textShadow: '0 2px 8px rgba(0, 0, 0, 0.8)',
+                textShadow: 'none',
+                fontFamily: isArabic ? 'var(--font-arabic-family)' : 'var(--font-sans)',
               }}
             >
               {isArabic ? slide.subtitleAr : slide.subtitle}
             </p>
           </div>
 
-          {/* Bottom-Right: Red 'View Flyer' Button */}
+          {/* Campaign actions */}
           <div
             style={{
               position: 'absolute',
@@ -247,40 +257,23 @@ export default function HeroBanner() {
               zIndex: 30,
             }}
           >
-            <Link
-              href={slide.ctaLink}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: 'clamp(10px, 1.4vw, 14px) clamp(22px, 2.5vw, 32px)',
-                backgroundColor: '#dc1414',
-                color: '#ffffff',
-                fontSize: 'clamp(13px, 1.2vw, 15px)',
-                fontWeight: 800,
-                letterSpacing: '0.01em',
-                borderRadius: '12px',
-                textDecoration: 'none',
-                boxShadow: '0 8px 24px rgba(220, 20, 20, 0.55)',
-                transition: 'all 0.2s ease',
-                cursor: 'pointer',
-              }}
-              className="hover:scale-105 active:scale-95 group/btn hover:bg-[#b91010]"
-            >
-              <span>{isArabic ? slide.ctaTextAr : slide.ctaText}</span>
-              <span
-                style={{
-                  display: 'inline-block',
-                  fontSize: '18px',
-                  lineHeight: 1,
-                  transform: isRtl ? 'rotate(180deg)' : 'none',
-                  transition: 'transform 0.2s ease',
-                }}
-                className="group-hover/btn:translate-x-1"
+            <div className="flex flex-wrap gap-2">
+              {slide.viewLink && (
+                <Link
+                  href={slide.viewLink}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white bg-white px-4 py-2 text-sm font-bold text-charcoal hover:bg-soft-grey focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {isArabic ? 'عرض النشرة' : 'View Flyer'}
+                </Link>
+              )}
+              <Link
+                href={slide.ctaLink}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-action-red px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                →
-              </span>
-            </Link>
+                <span>{isArabic ? slide.ctaTextAr : slide.ctaText}</span>
+                <span aria-hidden="true" className={isRtl ? 'rotate-180' : ''}>→</span>
+              </Link>
+            </div>
           </div>
 
           {/* Left Arrow Navigation Circle */}
@@ -292,22 +285,23 @@ export default function HeroBanner() {
               position: 'absolute',
               top: '50%',
               transform: 'translateY(-50%)',
-              left: '16px',
-              width: '42px',
-              height: '42px',
+              left: isRtl ? 'auto' : '16px',
+              right: isRtl ? '16px' : 'auto',
+              width: '44px',
+              height: '44px',
               borderRadius: '50%',
               backgroundColor: '#ffffff',
-              color: '#111827',
+              color: 'var(--charcoal)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               border: 'none',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+              boxShadow: 'none',
               cursor: 'pointer',
               zIndex: 35,
-              transition: 'all 0.2s ease',
+              transition: 'background-color 150ms ease',
             }}
-            className="hover:scale-110 active:scale-95 hover:bg-gray-100"
+            className="hover:bg-soft-grey"
           >
             <svg
               viewBox="0 0 24 24"
@@ -319,7 +313,7 @@ export default function HeroBanner() {
               style={{
                 width: '18px',
                 height: '18px',
-                color: '#111827',
+                color: 'var(--charcoal)',
                 transform: isRtl ? 'rotate(180deg)' : 'none',
               }}
               aria-hidden="true"
@@ -337,22 +331,23 @@ export default function HeroBanner() {
               position: 'absolute',
               top: '50%',
               transform: 'translateY(-50%)',
-              right: '16px',
-              width: '42px',
-              height: '42px',
+              right: isRtl ? 'auto' : '16px',
+              left: isRtl ? '16px' : 'auto',
+              width: '44px',
+              height: '44px',
               borderRadius: '50%',
               backgroundColor: '#ffffff',
-              color: '#111827',
+              color: 'var(--charcoal)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               border: 'none',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+              boxShadow: 'none',
               cursor: 'pointer',
               zIndex: 35,
-              transition: 'all 0.2s ease',
+              transition: 'background-color 150ms ease',
             }}
-            className="hover:scale-110 active:scale-95 hover:bg-gray-100"
+            className="hover:bg-soft-grey"
           >
             <svg
               viewBox="0 0 24 24"
@@ -364,7 +359,7 @@ export default function HeroBanner() {
               style={{
                 width: '18px',
                 height: '18px',
-                color: '#111827',
+                color: 'var(--charcoal)',
                 transform: isRtl ? 'rotate(180deg)' : 'none',
               }}
               aria-hidden="true"
@@ -373,20 +368,42 @@ export default function HeroBanner() {
             </svg>
           </button>
 
+          <button
+            type="button"
+            onClick={() => setIsManuallyPaused((paused) => !paused)}
+            aria-pressed={isManuallyPaused}
+            aria-label={
+              isManuallyPaused
+                ? (isArabic ? 'استئناف العرض' : 'Play campaign slides')
+                : (isArabic ? 'إيقاف العرض مؤقتاً' : 'Pause campaign slides')
+            }
+            style={{
+              position: 'absolute',
+              top: '16px',
+              right: isRtl ? 'auto' : '16px',
+              left: isRtl ? '16px' : 'auto',
+              width: '44px',
+              height: '44px',
+              zIndex: 36,
+            }}
+            className="rounded-full bg-charcoal/80 text-white hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {isManuallyPaused ? '▶' : 'Ⅱ'}
+          </button>
+
           {/* Bottom Center Slide Dots Indicator */}
           <div
             style={{
               position: 'absolute',
               bottom: '20px',
-              left: '50%',
-              transform: 'translateX(-50%)',
               display: 'flex',
               alignItems: 'center',
-              gap: '8px',
+              gap: '0px',
               zIndex: 35,
             }}
+            className={`hero-slide-dots ${isRtl ? 'is-rtl' : 'is-ltr'}`}
           >
-            {HERO_SLIDES.map((s, idx) => {
+            {slides.map((s, idx) => {
               const isActive = currentSlide === idx
               return (
                 <button
@@ -394,18 +411,34 @@ export default function HeroBanner() {
                   type="button"
                   onClick={() => setCurrentSlide(idx)}
                   aria-label={`Slide ${idx + 1}`}
+                  aria-current={isActive ? 'true' : 'false'}
                   style={{
-                    height: '8px',
-                    width: isActive ? '30px' : '8px',
-                    borderRadius: '9999px',
-                    backgroundColor: isActive ? '#dc1414' : 'rgba(255, 255, 255, 0.55)',
+                    height: '44px',
+                    width: '44px',
+                    borderRadius: '50%',
+                    backgroundColor: 'transparent',
+                    color: '#ffffff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                     border: 'none',
                     cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    boxShadow: isActive ? '0 2px 8px rgba(220, 20, 20, 0.6)' : 'none',
+                    transition: 'none',
                     padding: 0,
                   }}
-                />
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      display: 'block',
+                      height: '8px',
+                      width: isActive ? '24px' : '8px',
+                      borderRadius: '9999px',
+                      backgroundColor: isActive ? 'var(--action-red)' : 'rgba(255, 255, 255, 0.7)',
+                      transition: 'width 150ms ease',
+                    }}
+                  />
+                </button>
               )
             })}
           </div>

@@ -48,9 +48,9 @@ export default function WarrantyClientView() {
       badgeAr={badgeAr}
     >
       {/* Notice Pill Linking to Master Bilingual Policy */}
-      <div className="not-prose mb-8 p-4 rounded-2xl bg-gradient-to-r from-red-50 to-orange-50 border border-red-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="not-prose mb-8 p-4 rounded-2xl bg-soft-grey border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#dc1414] text-white flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-action-red text-white flex items-center justify-center shrink-0 shadow-xs">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <path d="m9 12 2 2 4-4" />
@@ -69,7 +69,7 @@ export default function WarrantyClientView() {
         </div>
         <Link
           href="/policies"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#dc1414] hover:bg-[#b80808] text-white text-xs font-bold transition-colors shrink-0 shadow-xs"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-action-red hover:bg-charcoal text-white text-xs font-bold transition-colors shrink-0 shadow-xs"
         >
           <span>{isRtl ? 'عرض الوثيقة الكاملة جنبًا إلى جنب' : 'View Full Bilingual Document'}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} aria-hidden="true">
@@ -81,7 +81,7 @@ export default function WarrantyClientView() {
       {/* SECTION 1: BRAND-NEW DEVICES */}
       <div className="not-prose mb-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-2.5 h-6 bg-[#dc1414] rounded-full" />
+          <span className="w-2.5 h-6 bg-action-red rounded-full" />
           <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900">
             {isRtl ? '1. الأجهزة الجديدة كليًا – الضمان الرسمي' : '1. Brand-New Devices – Manufacturer Warranty'}
           </h2>
@@ -89,7 +89,7 @@ export default function WarrantyClientView() {
 
         <div className="p-6 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-4">
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-red-50 text-[#dc1414] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-8 h-8 rounded-lg bg-red-50 text-action-red flex items-center justify-center shrink-0 mt-0.5">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
                 <line x1="8" y1="21" x2="16" y2="21" />
@@ -122,7 +122,7 @@ export default function WarrantyClientView() {
       {/* SECTION 2: PRE-OWNED DEVICES */}
       <div className="not-prose mb-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-2.5 h-6 bg-[#dc1414] rounded-full" />
+          <span className="w-2.5 h-6 bg-action-red rounded-full" />
           <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900">
             {isRtl ? '2. الأجهزة المستعملة – ضمان بريستيج المحدود' : '2. Pre-Owned Devices – Prestige Limited Guarantee'}
           </h2>
@@ -169,7 +169,7 @@ export default function WarrantyClientView() {
       {/* SECTION 3: COMPREHENSIVE WARRANTY EXCLUSIONS */}
       <div className="not-prose mb-10">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-2.5 h-6 bg-[#dc1414] rounded-full" />
+          <span className="w-2.5 h-6 bg-action-red rounded-full" />
           <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900">
             {isRtl ? '3. الشروط الإضافية واستثناءات الضمان (لكافة الأجهزة)' : '3. Additional Terms & Warranty Exclusions (All Devices)'}
           </h2>
@@ -178,7 +178,7 @@ export default function WarrantyClientView() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {add.items.map((item, idx) => (
             <div key={idx} className="p-4 rounded-xl bg-white border border-gray-200/90 shadow-xs flex items-start gap-3">
-              <div className="w-7 h-7 rounded-lg bg-red-50 text-[#dc1414] flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
+              <div className="w-7 h-7 rounded-lg bg-red-50 text-action-red flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
                 {idx + 1}
               </div>
               <div>
@@ -231,7 +231,7 @@ export default function WarrantyClientView() {
       </div>
 
       {/* SECTION 5: QC CLAIMS & SUPPORT CONTACT */}
-      <div className="not-prose p-6 sm:p-8 rounded-3xl bg-gray-900 text-white shadow-lg">
+      <div className="not-prose p-6 sm:p-8 rounded-2xl bg-gray-900 text-white shadow-sm">
         <div className="max-w-2xl">
           <span className="px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white inline-block mb-3">
             {isRtl ? 'قسم الجودة والمطالبات' : 'Quality Control & Claims Department'}

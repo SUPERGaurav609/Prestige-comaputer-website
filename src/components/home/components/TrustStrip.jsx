@@ -6,7 +6,7 @@ function FastTruckIcon() {
   return (
     <svg
       viewBox="0 0 36 36"
-      className="w-9 h-9 text-[#dc1414] shrink-0"
+      className="w-9 h-9 text-action-red shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2.1"
@@ -32,7 +32,7 @@ function ReturnsIcon() {
   return (
     <svg
       viewBox="0 0 36 36"
-      className="w-9 h-9 text-[#dc1414] shrink-0"
+      className="w-9 h-9 text-action-red shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2.1"
@@ -52,7 +52,7 @@ function ShieldWarrantyIcon() {
   return (
     <svg
       viewBox="0 0 36 36"
-      className="w-9 h-9 text-[#dc1414] shrink-0"
+      className="w-9 h-9 text-action-red shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2.1"
@@ -70,7 +70,7 @@ function SecureLockIcon() {
   return (
     <svg
       viewBox="0 0 36 36"
-      className="w-9 h-9 text-[#dc1414] shrink-0"
+      className="w-9 h-9 text-action-red shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2.1"
@@ -90,7 +90,7 @@ function SupportHeadsetIcon() {
   return (
     <svg
       viewBox="0 0 36 36"
-      className="w-9 h-9 text-[#dc1414] shrink-0"
+      className="w-9 h-9 text-action-red shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2.1"
@@ -110,34 +110,34 @@ function SupportHeadsetIcon() {
 const TRUST_ITEMS = [
   {
     id: 'shipping',
-    title: 'Free Shipping in Qatar',
-    titleAr: 'توصيل مجاني في قطر',
-    subtitle: 'Across Doha & municipalities',
-    subtitleAr: 'لجميع مناطق وبلديات الدوحة',
+    title: 'Zone-Specific Delivery',
+    titleAr: 'التوصيل حسب المنطقة',
+    subtitle: 'Fees and timing confirmed by zone',
+    subtitleAr: 'تُحدد الرسوم والمدة حسب المنطقة',
     Icon: FastTruckIcon,
   },
   {
     id: 'returns',
-    title: 'Prestige Guarantee',
-    titleAr: 'ضمان بريستيج المعتمد',
-    subtitle: 'Official warranty & returns',
-    subtitleAr: 'وفق شروط الاسترجاع الرسمية',
+    title: 'Item-specific terms',
+    titleAr: 'شروط خاصة بكل منتج',
+    subtitle: 'Returns shown on each listing',
+    subtitleAr: 'تظهر شروط الإرجاع في صفحة المنتج',
     Icon: ReturnsIcon,
   },
   {
     id: 'warranty',
-    title: 'Genuine OEM Warranty',
-    titleAr: 'ضمان أصلي 100%',
-    subtitle: 'Brand-new & pre-owned covered',
-    subtitleAr: 'أجهزة جديدة ومستعملة معتمدة',
+    title: 'Item-specific warranty',
+    titleAr: 'ضمان خاص بكل منتج',
+    subtitle: 'Provider and duration per listing',
+    subtitleAr: 'المزوّد والمدة حسب المنتج',
     Icon: ShieldWarrantyIcon,
   },
   {
     id: 'payments',
-    title: 'Secure Payments',
-    titleAr: 'دفع آمن ومحمي',
-    subtitle: 'Cards, Transfer & Showroom POS',
-    subtitleAr: 'بطاقات بنكية ونقاط بيع بالمعرض',
+    title: 'Pay at fulfilment',
+    titleAr: 'الدفع عند الاستلام',
+    subtitle: 'Cash or POS on delivery / pickup',
+    subtitleAr: 'نقدًا أو عبر نقاط البيع عند التوصيل أو الاستلام',
     Icon: SecureLockIcon,
   },
   {
@@ -159,7 +159,7 @@ export default function TrustStrip() {
       aria-label="Store Benefits and Guarantees"
     >
       <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
-        <div className="rounded-2xl bg-[#fdf0f1] border border-[#f8dde0]/75 px-4 sm:px-6 py-5">
+        <div className="rounded-2xl bg-soft-grey border border-border/75 px-4 sm:px-6 py-5">
           <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-5 lg:gap-y-0 lg:divide-x ${isRtl ? 'lg:divide-x-reverse' : ''} lg:divide-[#e5ccd0]`}>
             {TRUST_ITEMS.map(({ id, title, titleAr, subtitle, subtitleAr, Icon }) => {
               const displayTitle = isRtl && titleAr ? titleAr : title
@@ -171,10 +171,10 @@ export default function TrustStrip() {
                 >
                   <Icon />
                   <div className="min-w-0 leading-tight">
-                    <p className="text-[13.5px] font-bold text-[#111827] truncate">
+                    <p className="text-[13.5px] font-bold text-charcoal truncate">
                       {displayTitle}
                     </p>
-                    <p className="mt-0.5 text-[11.5px] text-[#4b5563] leading-snug">
+                    <p className="mt-0.5 text-[11.5px] text-muted-text leading-snug">
                       {displaySubtitle}
                     </p>
                   </div>

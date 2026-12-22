@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { useLanguage, CATEGORY_TRANSLATIONS } from '../../context/LanguageContext'
 
 export default function ProductBreadcrumbs({
-  category = 'Laptops',
-  brand = 'Dell Laptops',
-  productName = 'Dell Inspiron 15 (2025)',
+  category = '',
+  categorySlug = '',
+  brand = '',
+  productName = '',
 }) {
   const { isArabic } = useLanguage()
 
@@ -14,17 +15,17 @@ export default function ProductBreadcrumbs({
   const categoryAr = (CATEGORY_TRANSLATIONS && CATEGORY_TRANSLATIONS[catLower]) || category
 
   return (
-    <nav aria-label="Breadcrumb" className="py-2.5 text-[12.5px] text-[#6b7280]">
+    <nav aria-label="Breadcrumb" className="py-2.5 text-[12.5px] text-muted-text">
       <ol className="flex items-center flex-wrap gap-1.5 sm:gap-2">
         <li className="flex items-center gap-1.5">
           <Link
             href="/"
-            className="hover:text-[#dc1414] transition-colors flex items-center gap-1"
+            className="hover:text-action-red transition-colors flex items-center gap-1"
           >
             <svg
               viewBox="0 0 20 20"
               fill="currentColor"
-              className="w-3.5 h-3.5 text-[#9ca3af]"
+              className="w-3.5 h-3.5 text-muted-text"
               aria-hidden="true"
             >
               <path
@@ -35,32 +36,34 @@ export default function ProductBreadcrumbs({
             </svg>
             <span>{isArabic ? 'الرئيسية' : 'Home'}</span>
           </Link>
-          <span className="text-[#9ca3af] rtl:rotate-180 inline-block">&gt;</span>
+          <span className="text-muted-text rtl:rotate-180 inline-block">&gt;</span>
         </li>
 
+        {category && (
         <li className="flex items-center gap-1.5">
           <Link
-            href={`/products?category=${encodeURIComponent(category.toLowerCase())}`}
-            className="hover:text-[#dc1414] transition-colors"
+            href={`/products?category=${encodeURIComponent(categorySlug || category.toLowerCase())}`}
+            className="hover:text-action-red transition-colors"
           >
             {isArabic ? categoryAr : category}
           </Link>
-          <span className="text-[#9ca3af] rtl:rotate-180 inline-block">&gt;</span>
+          <span className="text-muted-text rtl:rotate-180 inline-block">&gt;</span>
         </li>
+        )}
 
         {brand && (
           <li className="flex items-center gap-1.5">
             <Link
               href={`/products?brand=${encodeURIComponent(brand)}`}
-              className="hover:text-[#dc1414] transition-colors"
+              className="hover:text-action-red transition-colors"
             >
               {brand}
             </Link>
-            <span className="text-[#9ca3af] rtl:rotate-180 inline-block">&gt;</span>
+            <span className="text-muted-text rtl:rotate-180 inline-block">&gt;</span>
           </li>
         )}
 
-        <li className="font-semibold text-[#111827] truncate max-w-[240px] sm:max-w-none" aria-current="page">
+        <li className="font-semibold text-charcoal truncate max-w-[240px] sm:max-w-none" aria-current="page">
           {productName}
         </li>
       </ol>

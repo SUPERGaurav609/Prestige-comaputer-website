@@ -44,10 +44,10 @@ export default function ProfilePersonalTab() {
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-7 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-border p-5 sm:p-7 shadow-2xs">
         <div className="flex items-center justify-center py-12">
-          <div className="w-6 h-6 border-2 border-[#dc1414] border-t-transparent rounded-full animate-spin" />
-          <span className="ml-3 text-[13px] text-[#6b7280] font-medium">Loading your profile...</span>
+          <div className="w-6 h-6 border-2 border-action-red border-t-transparent rounded-full animate-spin" />
+          <span className="ml-3 text-[13px] text-muted-text font-medium">Loading your profile...</span>
         </div>
       </div>
     )
@@ -82,13 +82,13 @@ export default function ProfilePersonalTab() {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-7 shadow-2xs">
-      <div className="flex items-center justify-between pb-4 border-b border-[#f3f4f6] mb-6">
+    <div className="bg-white rounded-2xl border border-border p-5 sm:p-7 shadow-2xs">
+      <div className="flex items-center justify-between pb-4 border-b border-border mb-6">
         <div>
-          <h2 className="text-[18px] sm:text-[19px] font-bold text-[#111827]">
+          <h2 className="text-[18px] sm:text-[19px] font-bold text-charcoal">
             Personal Information
           </h2>
-          <p className="text-[12.5px] text-[#6b7280] mt-0.5">
+          <p className="text-[12.5px] text-muted-text mt-0.5">
             Manage your personal details, contact information and account type.
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function ProfilePersonalTab() {
       <form onSubmit={handleSave} className="flex flex-col gap-5">
         {/* User Type Switcher (Individual / Business / Institution) */}
         <div>
-          <label className="block text-[12.5px] font-semibold text-[#374151] mb-2">
+          <label className="block text-[12.5px] font-semibold text-charcoal mb-2">
             Account Type
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -132,21 +132,21 @@ export default function ProfilePersonalTab() {
                   onClick={() => setFormData({ ...formData, userType: type.id })}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     active
-                      ? 'border-[#dc1414] bg-[#fef2f2]/60 shadow-2xs'
-                      : 'border-[#e5e7eb] hover:border-[#9ca3af] bg-white'
+                      ? 'border-action-red bg-soft-grey/60 shadow-2xs'
+                      : 'border-border hover:border-[#9ca3af] bg-white'
                   }`}
                 >
                   <div className="flex items-center gap-2">
                     <div
                       className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                        active ? 'border-[#dc1414]' : 'border-[#d1d5db]'
+                        active ? 'border-action-red' : 'border-border'
                       }`}
                     >
-                      {active && <div className="w-2 h-2 rounded-full bg-[#dc1414]" />}
+                      {active && <div className="w-2 h-2 rounded-full bg-action-red" />}
                     </div>
-                    <span className="text-[13px] font-bold text-[#111827]">{type.label}</span>
+                    <span className="text-[13px] font-bold text-charcoal">{type.label}</span>
                   </div>
-                  <p className="text-[11px] text-[#6b7280] mt-1 ml-6">{type.desc}</p>
+                  <p className="text-[11px] text-muted-text mt-1 ml-6">{type.desc}</p>
                 </button>
               )
             })}
@@ -156,7 +156,7 @@ export default function ProfilePersonalTab() {
         {/* Row 1: First Name & Last Name */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[12.5px] font-semibold text-[#374151] mb-1.5">
+            <label className="block text-[12.5px] font-semibold text-charcoal mb-1.5">
               First Name *
             </label>
             <input
@@ -164,12 +164,12 @@ export default function ProfilePersonalTab() {
               required
               value={formData.firstName}
               onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-              className="w-full text-[13px] bg-white border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none transition-colors"
+              className="w-full text-[13px] bg-white border border-border focus:border-action-red focus:ring-1 focus:ring-action-red rounded-xl px-3.5 py-2.5 outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-[12.5px] font-semibold text-[#374151] mb-1.5">
+            <label className="block text-[12.5px] font-semibold text-charcoal mb-1.5">
               Last Name *
             </label>
             <input
@@ -177,7 +177,7 @@ export default function ProfilePersonalTab() {
               required
               value={formData.lastName}
               onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-              className="w-full text-[13px] bg-white border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none transition-colors"
+              className="w-full text-[13px] bg-white border border-border focus:border-action-red focus:ring-1 focus:ring-action-red rounded-xl px-3.5 py-2.5 outline-none transition-colors"
             />
           </div>
         </div>
@@ -186,7 +186,7 @@ export default function ProfilePersonalTab() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-[12.5px] font-semibold text-[#374151]">
+              <label className="block text-[12.5px] font-semibold text-charcoal">
                 Email Address *
               </label>
               <span className="text-[11px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
@@ -199,13 +199,13 @@ export default function ProfilePersonalTab() {
               value={formData.email}
               className="w-full text-[13px] bg-gray-50 border border-gray-200 text-gray-500 rounded-xl px-3.5 py-2.5 cursor-not-allowed"
             />
-            <p className="text-[11px] text-[#9ca3af] mt-1">
-              Email is linked to your login credentials and verified.
+            <p className="text-[11px] text-muted-text mt-1">
+              This email address is used for order updates.
             </p>
           </div>
 
           <div>
-            <label className="block text-[12.5px] font-semibold text-[#374151] mb-1.5">
+            <label className="block text-[12.5px] font-semibold text-charcoal mb-1.5">
               Phone Number
             </label>
             <input
@@ -213,7 +213,7 @@ export default function ProfilePersonalTab() {
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               placeholder="+91 98765 43210"
-              className="w-full text-[13px] bg-white border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none transition-colors"
+              className="w-full text-[13px] bg-white border border-border focus:border-action-red focus:ring-1 focus:ring-action-red rounded-xl px-3.5 py-2.5 outline-none transition-colors"
             />
           </div>
         </div>
@@ -221,19 +221,19 @@ export default function ProfilePersonalTab() {
         {/* Row 3: Gender & DOB */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[12.5px] font-semibold text-[#374151] mb-1.5">
+            <label className="block text-[12.5px] font-semibold text-charcoal mb-1.5">
               Gender
             </label>
             <div className="flex items-center gap-3 pt-1">
               {['Male', 'Female', 'Other'].map((g) => (
-                <label key={g} className="flex items-center gap-2 cursor-pointer text-[13px] text-[#374151]">
+                <label key={g} className="flex items-center gap-2 cursor-pointer text-[13px] text-charcoal">
                   <input
                     type="radio"
                     name="gender"
                     value={g}
                     checked={formData.gender === g}
                     onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                    className="accent-[#dc1414]"
+                    className="accent-action-red"
                   />
                   <span>{g}</span>
                 </label>
@@ -242,23 +242,23 @@ export default function ProfilePersonalTab() {
           </div>
 
           <div>
-            <label className="block text-[12.5px] font-semibold text-[#374151] mb-1.5">
+            <label className="block text-[12.5px] font-semibold text-charcoal mb-1.5">
               Date of Birth
             </label>
             <input
               type="date"
               value={formData.dob}
               onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
-              className="w-full text-[13px] bg-white border border-[#d1d5db] focus:border-[#dc1414] focus:ring-1 focus:ring-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none transition-colors"
+              className="w-full text-[13px] bg-white border border-border focus:border-action-red focus:ring-1 focus:ring-action-red rounded-xl px-3.5 py-2.5 outline-none transition-colors"
             />
           </div>
         </div>
 
         {/* Business Fields (Shown if Business or Institution selected) */}
         {formData.userType !== 'Individual' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#f3f4f6]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-border">
             <div>
-              <label className="block text-[12.5px] font-semibold text-[#374151] mb-1.5">
+              <label className="block text-[12.5px] font-semibold text-charcoal mb-1.5">
                 Company / Organization Name
               </label>
               <input
@@ -266,11 +266,11 @@ export default function ProfilePersonalTab() {
                 value={formData.companyName}
                 onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                 placeholder="e.g. Acme Tech Solutions Pvt Ltd"
-                className="w-full text-[13px] bg-white border border-[#d1d5db] focus:border-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none"
+                className="w-full text-[13px] bg-white border border-border focus:border-action-red rounded-xl px-3.5 py-2.5 outline-none"
               />
             </div>
             <div>
-              <label className="block text-[12.5px] font-semibold text-[#374151] mb-1.5">
+              <label className="block text-[12.5px] font-semibold text-charcoal mb-1.5">
                 GSTIN Number (Optional)
               </label>
               <input
@@ -278,18 +278,18 @@ export default function ProfilePersonalTab() {
                 value={formData.gstin}
                 onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase() })}
                 placeholder="22AAAAA0000A1Z5"
-                className="w-full text-[13px] bg-white border border-[#d1d5db] focus:border-[#dc1414] rounded-xl px-3.5 py-2.5 outline-none uppercase"
+                className="w-full text-[13px] bg-white border border-border focus:border-action-red rounded-xl px-3.5 py-2.5 outline-none uppercase"
               />
             </div>
           </div>
         )}
 
         {/* Submit Button */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#f3f4f6]">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
           <button
             type="submit"
             disabled={isSaving}
-            className="px-6 py-2.5 rounded-xl bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.99] text-white text-[13.5px] font-bold shadow-xs transition-all disabled:opacity-60 cursor-pointer flex items-center gap-2"
+            className="px-6 py-2.5 rounded-xl bg-action-red hover:bg-charcoal  text-white text-[13.5px] font-bold shadow-xs transition-all disabled:opacity-60 cursor-pointer flex items-center gap-2"
           >
             {isSaving && (
               <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">

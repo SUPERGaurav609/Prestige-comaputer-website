@@ -8,7 +8,7 @@ function StarIcon({ filled = true, size = 'w-4 h-4' }) {
   return (
     <svg viewBox="0 0 20 20" className={`${size} shrink-0`} aria-hidden="true">
       <path
-        fill={filled ? '#f59e0b' : '#e5e7eb'}
+        fill={filled ? '#f59e0b' : 'var(--border)'}
         d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.29 3.96a1 1 0 0 0 .95.69h4.16c.97 0 1.37 1.24.59 1.81l-3.37 2.45a1 1 0 0 0-.36 1.12l1.29 3.96c.3.92-.75 1.69-1.54 1.12l-3.37-2.45a1 1 0 0 0-1.18 0l-3.37 2.45c-.79.57-1.84-.2-1.54-1.12l1.29-3.96a1 1 0 0 0-.36-1.12L2.06 9.39c-.78-.57-.38-1.81.59-1.81h4.16a1 1 0 0 0 .95-.69l1.29-3.96Z"
       />
     </svg>
@@ -74,7 +74,7 @@ function ReviewAvatar({ name }) {
 
 function RatingBar({ star, count, total }) {
   const pct = total > 0 ? Math.round((count / total) * 100) : 0
-  const colors = { 5: '#22c55e', 4: '#84cc16', 3: '#f59e0b', 2: '#f97316', 1: '#ef4444' }
+  const colors = { 5: '#22c55e', 4: '#84cc16', 3: '#f59e0b', 2: 'var(--action-red)', 1: 'var(--action-red)' }
   return (
     <div className="flex items-center gap-2.5">
       <span className="w-3 text-[12px] font-semibold text-gray-600 shrink-0">{star}</span>
@@ -115,7 +115,7 @@ function ReviewCard({ review, onHelpful }) {
   const ratingLabels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent']
 
   return (
-    <article className="bg-white rounded-2xl border border-gray-100 p-5 hover:border-gray-200 hover:shadow-[0_4px_20px_rgba(0,0,0,0.06)] transition-all duration-200 text-left rtl:text-right">
+    <article className="bg-white rounded-2xl border border-gray-100 p-5 hover:border-gray-200 hover:shadow-sm transition-all duration-200 text-left rtl:text-right">
       <div className="flex items-start gap-3">
         <ReviewAvatar name={review.userName} />
         <div className="flex-1 min-w-0">
@@ -214,7 +214,7 @@ function WriteReviewForm({ productId, onSuccess }) {
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
-      <div className="bg-gradient-to-r from-[#dc1414] to-[#b91c1c] px-6 py-4">
+      <div className="bg-action-red px-6 py-4">
         <h3 className="text-[15px] font-bold text-white">Write a Review</h3>
         <p className="text-[12px] text-red-100 mt-0.5">Share your experience with this product</p>
       </div>
@@ -233,7 +233,7 @@ function WriteReviewForm({ productId, onSuccess }) {
                 onClick={() => setRating(s)}
                 onMouseEnter={() => setHover(s)}
                 onMouseLeave={() => setHover(0)}
-                className="cursor-pointer transition-transform hover:scale-110 active:scale-95"
+                className="cursor-pointer transition-transform  "
                 aria-label={`${s} star`}
               >
                 <StarIcon filled={s <= (hover || rating)} size="w-8 h-8" />
@@ -314,7 +314,7 @@ function WriteReviewForm({ productId, onSuccess }) {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-3 bg-gradient-to-r from-[#dc1414] to-[#b91c1c] hover:from-[#e81a1a] hover:to-[#a81010] text-white text-[13.5px] font-bold rounded-xl shadow-[0_4px_14px_rgba(220,20,20,0.3)] transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99]"
+          className="w-full py-3 bg-action-red text-white text-[13.5px] font-bold rounded-xl shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer "
         >
           {submitting ? 'Submitting...' : 'Submit Review'}
         </button>
@@ -391,7 +391,7 @@ export default function ProductReviewSection({ product }) {
             setShowForm((v) => !v)
             setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80)
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-bold bg-gradient-to-r from-[#dc1414] to-[#b91c1c] text-white rounded-xl shadow-[0_4px_14px_rgba(220,20,20,0.25)] hover:shadow-[0_6px_18px_rgba(220,20,20,0.35)] transition-all cursor-pointer active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-bold bg-action-red text-white rounded-xl shadow-sm hover:shadow-sm transition-all cursor-pointer "
         >
           <PenIcon />
           {isArabic ? 'كتابة تقييم' : 'Write Review'}
@@ -458,7 +458,7 @@ export default function ProductReviewSection({ product }) {
           {loading && (
             <div className="space-y-3">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="bg-white rounded-2xl border border-gray-100 p-5 animate-pulse">
+                <div key={i} className="bg-white rounded-2xl border border-gray-100 p-5 ">
                   <div className="flex gap-3">
                     <div className="w-10 h-10 rounded-full bg-gray-100" />
                     <div className="flex-1 space-y-2">
@@ -495,7 +495,7 @@ export default function ProductReviewSection({ product }) {
                   setShowForm(true)
                   setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80)
                 }}
-                className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[#dc1414] hover:bg-[#b91c1c] text-white text-[13px] font-bold rounded-xl transition-colors cursor-pointer"
+                className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-action-red hover:bg-charcoal text-white text-[13px] font-bold rounded-xl transition-colors cursor-pointer"
               >
                 <PenIcon />
                 {isArabic ? 'كن أول من يقيم' : 'Write First Review'}

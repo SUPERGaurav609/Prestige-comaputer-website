@@ -5,9 +5,11 @@
 export function getWhatsAppInquiryUrl(product) {
   const phone = '97466919155'
   const name = product?.name || product?.title || 'Computer System'
-  const sku = product?.sku ? ` (Ref: ${product.sku})` : ''
+  const stockCode = product?.stockCode || product?.sku || product?.reference
+  const sku = stockCode ? ` (Ref: ${stockCode})` : ''
   const price = product?.price ? ` at QAR ${Number(product.price).toLocaleString()}` : ''
-  const message = `Hello Prestige Computers Doha, I am inquiring about ${name}${sku}${price}. Is this item available in stock at Al-Mirqab Mall showroom?`
+  const link = product?.productLink ? ` Product link: ${product.productLink}.` : ''
+  const message = `Hello Prestige Computers Doha, I am inquiring about ${name}${sku}${price}.${link} Is this item available in stock at Al-Mirqab Mall showroom?`
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
 }
 

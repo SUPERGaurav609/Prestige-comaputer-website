@@ -1,18 +1,6 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
-  "/about/page": "app/about/page.js",
-  "/cart/page": "app/cart/page.js",
-  "/checkout/page": "app/checkout/page.js",
-  "/contact/page": "app/contact/page.js",
-  "/faq/page": "app/faq/page.js",
+  "/api/google-reviews/route": "app/api/google-reviews/route.js",
   "/page": "app/page.js",
-  "/policies/page": "app/policies/page.js",
-  "/products/[id]/page": "app/products/[id]/page.js",
   "/products/page": "app/products/page.js",
-  "/profile/page": "app/profile/page.js",
-  "/refund-policy/page": "app/refund-policy/page.js",
-  "/rentals/page": "app/rentals/page.js",
-  "/track-order/page": "app/track-order/page.js",
-  "/warranty/page": "app/warranty/page.js",
-  "/wishlist/page": "app/wishlist/page.js"
+  "/track-order/page": "app/track-order/page.js"
 }

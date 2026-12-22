@@ -24,9 +24,9 @@ function LaptopIllustration() {
           <stop offset="100%" stopColor="#ef1d22" />
         </linearGradient>
         <linearGradient id="catLaptopBase" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#9ca3af" />
-          <stop offset="50%" stopColor="#e5e7eb" />
-          <stop offset="100%" stopColor="#6b7280" />
+          <stop offset="0%" stopColor="var(--muted-text)" />
+          <stop offset="50%" stopColor="var(--border)" />
+          <stop offset="100%" stopColor="var(--muted-text)" />
         </linearGradient>
       </defs>
       <ellipse cx="46" cy="57" rx="34" ry="3.5" fill="#000000" fillOpacity="0.12" />
@@ -36,8 +36,8 @@ function LaptopIllustration() {
       <path d="M30 40 C42 29, 55 31, 69 21 L67 39.8 Z" fill="#7f070a" fillOpacity="0.65" />
       <path d="M20 43 L69 42 L80 51.5 L12 53 Z" fill="url(#catLaptopBase)" />
       <path d="M23 44.8 L66.5 44 L73 48.8 L18.5 49.6 Z" fill="#27272a" />
-      <path d="M38 50.1 L53 49.8 L55 51.4 L36.5 51.8 Z" fill="#9ca3af" />
-      <path d="M12 53 L80 51.5 L79 54 L13 55.2 Z" fill="#6b7280" />
+      <path d="M38 50.1 L53 49.8 L55 51.4 L36.5 51.8 Z" fill="var(--muted-text)" />
+      <path d="M12 53 L80 51.5 L79 54 L13 55.2 Z" fill="var(--muted-text)" />
     </svg>
   )
 }
@@ -65,7 +65,7 @@ function DesktopIllustration() {
       <path d="M43 7 L62 11 L62 57 L43 59 Z" fill="url(#deskFront)" stroke="#3f3f46" strokeWidth="0.8" />
       <path d="M51 11 L51 56" stroke="#3f3f46" strokeWidth="1" />
       <path d="M54 12 L54 55" stroke="#27272a" strokeWidth="1" />
-      <circle cx="52.5" cy="31" r="1.4" fill="#ef4444" />
+      <circle cx="52.5" cy="31" r="1.4" fill="var(--action-red)" />
       <rect x="46" y="12" width="3" height="1.2" rx="0.4" fill="#71717a" />
       <rect x="46" y="15" width="3" height="1.2" rx="0.4" fill="#71717a" />
       <rect x="21" y="54" width="6" height="3" rx="0.8" fill="#09090b" />
@@ -84,14 +84,14 @@ function GamingPcIllustration() {
           <stop offset="100%" stopColor="#06b6d4" />
         </linearGradient>
         <linearGradient id="rgbFan2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#f97316" />
-          <stop offset="50%" stopColor="#ef4444" />
+          <stop offset="0%" stopColor="var(--action-red)" />
+          <stop offset="50%" stopColor="var(--action-red)" />
           <stop offset="100%" stopColor="#ec4899" />
         </linearGradient>
         <linearGradient id="rgbInterior" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.45" />
           <stop offset="55%" stopColor="#7c3aed" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#ef4444" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="var(--action-red)" stopOpacity="0.4" />
         </linearGradient>
       </defs>
       <ellipse cx="42" cy="61" rx="26" ry="3.5" fill="#000000" fillOpacity="0.16" />
@@ -100,12 +100,12 @@ function GamingPcIllustration() {
       <circle cx="26" cy="24" r="4.5" fill="#09090b" stroke="#22d3ee" strokeWidth="1.7" />
       <circle cx="35.5" cy="24" r="3.6" fill="#09090b" stroke="#a855f7" strokeWidth="1.6" />
       <path d="M22 36 L40 34.5 L40 38.5 L22 39.5 Z" fill="#18181b" stroke="#ec4899" strokeWidth="0.9" />
-      <path d="M22 44 L40 43.5 L40 46.5 L22 46.5 Z" fill="#18181b" stroke="#ef4444" strokeWidth="0.8" />
+      <path d="M22 44 L40 43.5 L40 46.5 L22 46.5 Z" fill="#18181b" stroke="var(--action-red)" strokeWidth="0.8" />
       <path d="M45 7 L66 11 L66 56.5 L45 59 Z" fill="#141419" stroke="#3f3f46" strokeWidth="1" />
       <circle cx="55.5" cy="21" r="6.2" fill="#09090b" stroke="url(#rgbFan1)" strokeWidth="2.6" />
       <circle cx="55.5" cy="21" r="1.8" fill="#22d3ee" />
       <circle cx="55.5" cy="34.5" r="6.2" fill="#09090b" stroke="url(#rgbFan2)" strokeWidth="2.6" />
-      <circle cx="55.5" cy="34.5" r="1.8" fill="#f97316" />
+      <circle cx="55.5" cy="34.5" r="1.8" fill="var(--action-red)" />
       <circle cx="55.5" cy="48" r="6.2" fill="#09090b" stroke="url(#rgbFan1)" strokeWidth="2.6" />
       <circle cx="55.5" cy="48" r="1.8" fill="#ec4899" />
     </svg>
@@ -117,8 +117,8 @@ function MonitorIllustration() {
     <svg viewBox="0 0 92 64" className="w-[76px] h-[54px]" aria-hidden="true">
       <defs>
         <linearGradient id="monScreen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#6b7280" />
-          <stop offset="35%" stopColor="#374151" />
+          <stop offset="0%" stopColor="var(--muted-text)" />
+          <stop offset="35%" stopColor="var(--charcoal)" />
           <stop offset="100%" stopColor="#09090b" />
         </linearGradient>
       </defs>
@@ -160,8 +160,8 @@ function AccessoriesIllustration() {
       <rect x="74" y="19" width="16" height="30" rx="8" fill="#18181b" stroke="#3f3f46" strokeWidth="1" />
       <path d="M82 19 L82 31" stroke="#3f3f46" strokeWidth="1" />
       <path d="M74.5 31 L89.5 31" stroke="#27272a" strokeWidth="1" />
-      <rect x="80.6" y="23" width="2.8" height="5.5" rx="1.4" fill="#ef4444" />
-      <path d="M78 42 Q82 45 86 42" fill="none" stroke="#ef4444" strokeWidth="1.2" strokeLinecap="round" />
+      <rect x="80.6" y="23" width="2.8" height="5.5" rx="1.4" fill="var(--action-red)" />
+      <path d="M78 42 Q82 45 86 42" fill="none" stroke="var(--action-red)" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   )
 }
@@ -173,7 +173,7 @@ function ComponentsIllustration() {
       <g transform="rotate(-11 48 32)">
         <rect x="22" y="44" width="36" height="4" rx="0.8" fill="#ca8a04" />
         <path d="M26 44 v4 M30 44 v4 M34 44 v4 M42 44 v4 M46 44 v4 M50 44 v4" stroke="#713f12" strokeWidth="1" />
-        <path d="M12 16 L16 16 L16 49 L12 49 Z" fill="#9ca3af" />
+        <path d="M12 16 L16 16 L16 49 L12 49 Z" fill="var(--muted-text)" />
         <rect x="16" y="16" width="68" height="29" rx="3" fill="#18181b" stroke="#52525b" strokeWidth="1.1" />
         <rect x="19" y="18.5" width="62" height="24" rx="2" fill="#27272a" />
         {[29.5, 50, 70.5].map((cx) => (
@@ -242,7 +242,7 @@ function BusinessIllustration() {
       />
       <rect x="14" y="18" width="52" height="36" rx="5.5" fill="url(#briefBody)" />
       <path d="M14 23.5 C14 20.5 16.5 18 19.5 18 H60.5 C63.5 18 66 20.5 66 23.5 V31 C66 34 62 36 40 36 C18 36 14 34 14 31 Z" fill="#27272a" />
-      <rect x="35.5" y="31.5" width="9" height="8.5" rx="2.2" fill="#e5e7eb" />
+      <rect x="35.5" y="31.5" width="9" height="8.5" rx="2.2" fill="var(--border)" />
       <rect x="37.8" y="33.8" width="4.4" height="4" rx="1" fill="#27272a" />
     </svg>
   )
@@ -270,7 +270,7 @@ function EducationIllustration() {
 
 function GridFourIcon() {
   return (
-    <svg viewBox="0 0 32 32" className="w-8 h-8 text-[#d91616]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className="w-8 h-8 text-action-red" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="4" y="4" width="10" height="10" rx="2.5" />
       <rect x="18" y="4" width="10" height="10" rx="2.5" />
       <rect x="4" y="18" width="10" height="10" rx="2.5" />
@@ -325,7 +325,7 @@ export default function CategoryStrip() {
 
   return (
     <section
-      className="w-full bg-white border-b border-[#eceff3] py-4 sm:py-5"
+      className="w-full bg-white border-b border-border py-4 sm:py-5"
       aria-label="Shop by Category"
     >
       <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
@@ -334,7 +334,7 @@ export default function CategoryStrip() {
             Array.from({ length: 9 }).map((_, idx) => (
               <div
                 key={idx}
-                className="animate-pulse bg-[#f9fafb] rounded-xl border border-[#eceff4] p-3 flex flex-col items-center justify-between min-h-[108px]"
+                className="bg-soft-grey rounded-xl border border-border p-3 flex flex-col items-center justify-between min-h-[108px]"
               >
                 <div className="w-12 h-10 bg-gray-200/60 rounded-lg mt-1" />
                 <div className="w-16 h-3 bg-gray-200/60 rounded-full mb-1" />
@@ -352,20 +352,20 @@ export default function CategoryStrip() {
                 <Link
                   key={id}
                   href={`/products?category=${id}`}
-                  className="group bg-white rounded-xl border border-[#eceff4] shadow-[0_2px_10px_rgba(16,24,40,0.04)] hover:shadow-[0_8px_18px_rgba(16,24,40,0.08)] hover:border-[#dc1414]/35 hover:-translate-y-0.5 transition-all duration-200 px-2 py-3 flex flex-col items-center justify-between text-center min-h-[108px] cursor-pointer"
+                  className="group bg-white rounded-xl border border-border shadow-sm hover:shadow-sm hover:border-action-red/35  transition-all duration-200 px-2 py-3 flex flex-col items-center justify-between text-center min-h-[108px] cursor-pointer"
                 >
-                  <div className="h-[58px] w-full flex items-center justify-center group-hover:scale-[1.06] transition-transform duration-200">
+                  <div className="h-[58px] w-full flex items-center justify-center  transition-transform duration-200">
                     {imageUrl ? (
                       <img
                         src={imageUrl}
                         alt={label}
-                        className="max-h-[52px] max-w-[70px] object-contain drop-shadow-xs"
+                        className="max-h-[52px] max-w-[70px] object-contain "
                       />
                     ) : (
                       <Illustration />
                     )}
                   </div>
-                  <span className="mt-1.5 text-[11.5px] xl:text-[12px] font-semibold text-[#1f2937] group-hover:text-[#dc1414] leading-tight transition-colors line-clamp-1">
+                  <span className="mt-1.5 text-[11.5px] xl:text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-1">
                     {label}
                   </span>
                 </Link>
@@ -376,12 +376,12 @@ export default function CategoryStrip() {
           {/* 10th Card: View All Categories */}
           <Link
             href="/categories"
-            className="group bg-[#fdecec] hover:bg-[#fbdada] rounded-xl border border-[#f8d0d0] shadow-[0_2px_10px_rgba(220,20,20,0.06)] hover:shadow-[0_8px_18px_rgba(220,20,20,0.12)] hover:-translate-y-0.5 transition-all duration-200 px-2 py-3 flex flex-col items-center justify-center text-center min-h-[108px] cursor-pointer"
+            className="group bg-soft-grey hover:bg-soft-grey rounded-xl border border-[#f8d0d0] shadow-sm hover:shadow-sm  transition-all duration-200 px-2 py-3 flex flex-col items-center justify-center text-center min-h-[108px] cursor-pointer"
           >
-            <div className="group-hover:scale-105 transition-transform duration-200">
+            <div className=" transition-transform duration-200">
               <GridFourIcon />
             </div>
-            <span className="mt-2 text-[11.5px] xl:text-[12px] font-semibold text-[#c81010] leading-snug">
+            <span className="mt-2 text-[11.5px] xl:text-[12px] font-semibold text-action-red leading-snug">
               {isRtl ? (
                 <>
                   عرض جميع

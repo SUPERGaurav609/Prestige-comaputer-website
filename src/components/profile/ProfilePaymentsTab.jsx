@@ -129,13 +129,13 @@ export default function ProfilePaymentsTab() {
   const bankList = paymentMethods.filter((p) => p.type === 'bank' || p.type === 'qnb')
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e5e7eb] p-5 sm:p-7 shadow-2xs flex flex-col gap-6">
+    <div className="bg-white rounded-2xl border border-border p-5 sm:p-7 shadow-2xs flex flex-col gap-6">
       {/* Top Header */}
-      <div className="pb-4 border-b border-[#f3f4f6]">
-        <h2 className="text-[18px] font-bold text-[#111827]">
+      <div className="pb-4 border-b border-border">
+        <h2 className="text-[18px] font-bold text-charcoal">
           {isArabic ? 'طرق الدفع المحفوظة' : 'Saved Payment Methods'}
         </h2>
-        <p className="text-[12.5px] text-[#6b7280] mt-0.5">
+        <p className="text-[12.5px] text-muted-text mt-0.5">
           {isArabic
             ? 'إدارة البطاقات البنكية القطرية وحسابات بنك قطر الوطني المحفوظة لإتمام الطلب بضغطة زر.'
             : 'Manage your saved bank cards and QNB banking details for fast 1-click checkout in Qatar.'}
@@ -151,23 +151,23 @@ export default function ProfilePaymentsTab() {
       {/* Cards Section */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-[14.5px] font-bold text-[#111827] flex items-center gap-2">
+          <h3 className="text-[14.5px] font-bold text-charcoal flex items-center gap-2">
             <span>{isArabic ? 'البطاقات البنكية' : 'Credit & Debit Cards'}</span>
-            <span className="text-[10.5px] font-medium text-[#6b7280]">
+            <span className="text-[10.5px] font-medium text-muted-text">
               {isArabic ? 'مشفر • متوافق مع PCI-DSS' : 'Encrypted • PCI-DSS Secure'}
             </span>
           </h3>
           <button
             type="button"
             onClick={() => setIsAddCardOpen(true)}
-            className="text-[12.5px] font-bold text-[#dc1414] hover:text-[#b91c1c] cursor-pointer"
+            className="text-[12.5px] font-bold text-action-red hover:text-action-red cursor-pointer"
           >
             + {isArabic ? 'إضافة بطاقة جديدة' : 'Add New Card'}
           </button>
         </div>
 
         {loading ? (
-          <div className="py-4 text-center text-gray-500 text-[12.5px] animate-pulse">
+          <div className="py-4 text-center text-gray-500 text-[12.5px] ">
             {isArabic ? 'جاري تحميل البطاقات...' : 'Loading cards...'}
           </div>
         ) : cardList.length === 0 ? (
@@ -183,14 +183,14 @@ export default function ProfilePaymentsTab() {
               return (
                 <div
                   key={id}
-                  className="rounded-xl border border-[#e5e7eb] p-4 flex flex-col justify-between gap-3 bg-white hover:border-[#dc1414]/30 transition-colors shadow-2xs"
+                  className="rounded-xl border border-border p-4 flex flex-col justify-between gap-3 bg-white hover:border-action-red/30 transition-colors shadow-2xs"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[13px] font-bold text-[#111827] block">
+                      <span className="text-[13px] font-bold text-charcoal block">
                         {card.bank || 'Bank Card'}
                       </span>
-                      <span className="text-[11.5px] text-[#6b7280]">
+                      <span className="text-[11.5px] text-muted-text">
                         {card.cardType || 'Debit Card'} ({card.brand || 'VISA'})
                       </span>
                     </div>
@@ -201,14 +201,14 @@ export default function ProfilePaymentsTab() {
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-[#f3f4f6]">
-                    <span className="font-mono text-[13px] font-extrabold text-[#111827] tracking-wider">
+                  <div className="flex items-center justify-between pt-2 border-t border-border">
+                    <span className="font-mono text-[13px] font-extrabold text-charcoal tracking-wider">
                       •••• •••• •••• {card.last4 || '••••'}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemove(id)}
-                      className="text-[11.5px] text-[#dc2626] hover:underline cursor-pointer"
+                      className="text-[11.5px] text-action-red hover:underline cursor-pointer"
                     >
                       {isArabic ? 'حذف' : 'Delete'}
                     </button>
@@ -223,7 +223,7 @@ export default function ProfilePaymentsTab() {
       {/* Bank Accounts Section (QNB & GCC Banking) */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-[14.5px] font-bold text-[#111827] flex items-center gap-2">
+          <h3 className="text-[14.5px] font-bold text-charcoal flex items-center gap-2">
             <span>{isArabic ? 'الحسابات البنكية (QNB / IBAN)' : 'Bank Transfer Accounts (QNB / IBAN)'}</span>
             <span className="text-[10px] font-black text-[#0f766e] bg-[#f0fdfa] px-2 py-0.5 rounded">
               QATAR
@@ -232,14 +232,14 @@ export default function ProfilePaymentsTab() {
           <button
             type="button"
             onClick={() => setIsAddBankOpen(true)}
-            className="text-[12.5px] font-bold text-[#dc1414] hover:text-[#b91c1c] cursor-pointer"
+            className="text-[12.5px] font-bold text-action-red hover:text-action-red cursor-pointer"
           >
             + {isArabic ? 'إضافة حساب بنكي' : 'Add Bank Account'}
           </button>
         </div>
 
         {loading ? (
-          <div className="py-4 text-center text-gray-500 text-[12.5px] animate-pulse">
+          <div className="py-4 text-center text-gray-500 text-[12.5px] ">
             {isArabic ? 'جاري التحميل...' : 'Loading accounts...'}
           </div>
         ) : bankList.length === 0 ? (
@@ -255,14 +255,14 @@ export default function ProfilePaymentsTab() {
               return (
                 <div
                   key={id}
-                  className="rounded-xl border border-[#e5e7eb] p-4 flex flex-col justify-between gap-3 bg-white hover:border-[#dc1414]/30 transition-colors shadow-2xs"
+                  className="rounded-xl border border-border p-4 flex flex-col justify-between gap-3 bg-white hover:border-action-red/30 transition-colors shadow-2xs"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[13px] font-bold text-[#111827] block">
+                      <span className="text-[13px] font-bold text-charcoal block">
                         {b.bank || 'Qatar National Bank'}
                       </span>
-                      <span className="text-[11.5px] text-[#6b7280]">
+                      <span className="text-[11.5px] text-muted-text">
                         {b.app || 'Prestige Computers Account'}
                       </span>
                     </div>
@@ -273,14 +273,14 @@ export default function ProfilePaymentsTab() {
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-[#f3f4f6]">
+                  <div className="flex items-center justify-between pt-2 border-t border-border">
                     <span className="font-mono text-[11px] font-bold text-[#0f766e] tracking-tight truncate max-w-[200px]">
                       {b.handle || 'QA02 QNBA ••••'}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemove(id)}
-                      className="text-[11.5px] text-[#dc2626] hover:underline cursor-pointer"
+                      className="text-[11.5px] text-action-red hover:underline cursor-pointer"
                     >
                       {isArabic ? 'حذف' : 'Delete'}
                     </button>
@@ -295,13 +295,13 @@ export default function ProfilePaymentsTab() {
       {/* Add Card Modal */}
       {isAddCardOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl animate-scale-up">
-            <h3 className="text-[16px] font-bold text-[#111827] mb-3">
+          <div className="bg-white rounded-2xl w-full max-w-md p-5 shadow-sm animate-scale-up">
+            <h3 className="text-[16px] font-bold text-charcoal mb-3">
               {isArabic ? 'إضافة بطاقة بنكية' : 'Add Bank Card'}
             </h3>
             <form onSubmit={handleAddCard} className="flex flex-col gap-3 text-[13px]">
               <div>
-                <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                <label className="block text-[12px] font-semibold text-charcoal mb-1">
                   {isArabic ? 'اسم البنك *' : 'Bank Name *'}
                 </label>
                 <input
@@ -310,13 +310,13 @@ export default function ProfilePaymentsTab() {
                   placeholder={isArabic ? 'مثال: QNB، البنك التجاري، بنك الدوحة' : 'e.g. QNB, Commercial Bank, Doha Bank'}
                   value={cardForm.bank}
                   onChange={(e) => setCardForm({ ...cardForm, bank: e.target.value })}
-                  className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-[#dc1414]"
+                  className="w-full border border-gray-300 rounded-xl px-3 py-2 outline-none focus:border-action-red"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     {isArabic ? 'نوع البطاقة' : 'Card Type'}
                   </label>
                   <select
@@ -329,7 +329,7 @@ export default function ProfilePaymentsTab() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     {isArabic ? 'الشبكة' : 'Network'}
                   </label>
                   <select
@@ -345,7 +345,7 @@ export default function ProfilePaymentsTab() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     {isArabic ? 'آخر 4 أرقام *' : 'Last 4 Digits *'}
                   </label>
                   <input
@@ -359,7 +359,7 @@ export default function ProfilePaymentsTab() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                  <label className="block text-[12px] font-semibold text-charcoal mb-1">
                     {isArabic ? 'تاريخ الانتهاء (MM/YY)' : 'Expiry (MM/YY)'}
                   </label>
                   <input
@@ -383,7 +383,7 @@ export default function ProfilePaymentsTab() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-1.5 bg-[#dc1414] hover:bg-[#b91c1c] text-white font-bold rounded-lg cursor-pointer"
+                  className="px-5 py-1.5 bg-action-red hover:bg-charcoal text-white font-bold rounded-lg cursor-pointer"
                 >
                   {isSubmitting ? (isArabic ? 'جاري الحفظ...' : 'Saving...') : (isArabic ? 'حفظ البطاقة' : 'Save Card')}
                 </button>
@@ -396,13 +396,13 @@ export default function ProfilePaymentsTab() {
       {/* Add Bank Account Modal */}
       {isAddBankOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl animate-scale-up">
-            <h3 className="text-[16px] font-bold text-[#111827] mb-3">
+          <div className="bg-white rounded-2xl w-full max-w-md p-5 shadow-sm animate-scale-up">
+            <h3 className="text-[16px] font-bold text-charcoal mb-3">
               {isArabic ? 'إضافة حساب بنكي / آيبان (قطر)' : 'Add Qatar Bank Account / IBAN'}
             </h3>
             <form onSubmit={handleAddBank} className="flex flex-col gap-3 text-[13px]">
               <div>
-                <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                <label className="block text-[12px] font-semibold text-charcoal mb-1">
                   {isArabic ? 'البنك القطري *' : 'Bank in Qatar *'}
                 </label>
                 <select
@@ -420,7 +420,7 @@ export default function ProfilePaymentsTab() {
               </div>
 
               <div>
-                <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                <label className="block text-[12px] font-semibold text-charcoal mb-1">
                   {isArabic ? 'رقم الآيبان الدولي (IBAN) *' : 'Qatar IBAN (29 Characters) *'}
                 </label>
                 <input
@@ -434,7 +434,7 @@ export default function ProfilePaymentsTab() {
               </div>
 
               <div>
-                <label className="block text-[12px] font-semibold text-[#374151] mb-1">
+                <label className="block text-[12px] font-semibold text-charcoal mb-1">
                   {isArabic ? 'اسم صاحب الحساب' : 'Account Beneficiary Name'}
                 </label>
                 <input
@@ -457,7 +457,7 @@ export default function ProfilePaymentsTab() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-1.5 bg-[#dc1414] hover:bg-[#b91c1c] text-white font-bold rounded-lg cursor-pointer"
+                  className="px-5 py-1.5 bg-action-red hover:bg-charcoal text-white font-bold rounded-lg cursor-pointer"
                 >
                   {isSubmitting ? (isArabic ? 'جاري الحفظ...' : 'Saving...') : (isArabic ? 'حفظ الحساب' : 'Save Account')}
                 </button>

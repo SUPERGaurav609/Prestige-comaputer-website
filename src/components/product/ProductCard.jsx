@@ -2,20 +2,20 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { getProductImageUrl } from '../../services/productApi'
+import { useRouter } from 'next/navigation'
+import { getProductImageUrl, isProductReadyForSale } from '../../services/productApi'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
-import { getWhatsAppInquiryUrl } from '../../utils/whatsapp'
 
 function ProductPlaceholder() {
   return (
-    <div className="w-full max-w-[186px] h-[120px] mx-auto rounded-lg bg-[#f8f9fb] border border-[#e5e7eb] flex flex-col items-center justify-center text-[#9ca3af] gap-1 select-none">
+    <div className="w-full max-w-[186px] h-[120px] mx-auto rounded-lg bg-soft-grey border border-border flex flex-col items-center justify-center text-muted-text gap-1 select-none">
       <svg className="w-8 h-8 stroke-current" fill="none" viewBox="0 0 24 24" aria-hidden="true">
         <rect x="3" y="4" width="18" height="12" rx="2" strokeWidth="1.5" />
         <path d="M7 20h10M12 16v4" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
-      <span className="text-[10px] font-medium text-[#9ca3af]">No image available</span>
+      <span className="text-[10px] font-medium text-muted-text">No image available</span>
     </div>
   )
 }
@@ -37,22 +37,6 @@ function HeartIcon({ filled }) {
   )
 }
 
-function StarIcon() {
-  return (
-    <svg viewBox="0 0 20 20" className="w-3.5 h-3.5 text-[#f59e0b] fill-current shrink-0" aria-hidden="true">
-      <path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.29 3.96a1 1 0 0 0 .95.69h4.16c.97 0 1.37 1.24.59 1.81l-3.37 2.45a1 1 0 0 0-.36 1.12l1.29 3.96c.3.92-.75 1.69-1.54 1.12l-3.37-2.45a1 1 0 0 0-1.18 0l-3.37 2.45c-.79.57-1.84-.2-1.54-1.12l1.29-3.96a1 1 0 0 0-.36-1.12L2.06 9.39c-.78-.57-.38-1.81.59-1.81h4.16a1 1 0 0 0 .95-.69l1.29-3.96Z" />
-    </svg>
-  )
-}
-
-function WhatsAppIcon({ className = 'w-3.5 h-3.5' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-    </svg>
-  )
-}
-
 function MiniCartIcon({ className = 'w-3.5 h-3.5' }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -69,8 +53,9 @@ export default function ProductCard({
   onToggleWishlist,
   onAddToCart,
 }) {
-  const { isArabic, isRtl, t } = useLanguage()
+  const { isArabic } = useLanguage()
   const store = useStore()
+  const router = useRouter()
 
   const prodId = product.slug || product.id || product._id
   const prodName = product.name || product.title || 'Computer System'
@@ -83,47 +68,21 @@ export default function ProductCard({
     ''
   const resolvedImageUrl = getProductImageUrl(rawImage)
 
-  // Specs
-  const cpu = product.specs?.cpu || product.specs?.processor || ''
-  const ram = product.specs?.ram || ''
-  const storage = product.specs?.storage || ''
-  const gpu = product.specs?.gpu || product.specs?.graphics || ''
-
   // Stock
-  const stock = typeof product.stock === 'number' ? product.stock : 15
+  const stock = typeof product.stock === 'number' ? product.stock : 0
   const isOutOfStock =
     stock <= 0 ||
     product.inStock === false ||
     product.status === 'Out of Stock'
+  const canPurchase = !isOutOfStock && isProductReadyForSale(product)
 
   // Is Pre-Owned?
-  const isPreOwned =
-    product.condition === 'Pre-Owned' ||
-    (product.tags && product.tags.includes('Pre-Owned')) ||
-    (product.name && product.name.toLowerCase().includes('pre-owned')) ||
-    (product.brand && product.brand.toLowerCase().includes('pre-owned'))
-
-  // Is Gaming?
-  const isGaming =
-    (product.categoryName && product.categoryName.toLowerCase().includes('gaming')) ||
-    (product.tags && product.tags.includes('Gaming')) ||
-    (product.name && product.name.toLowerCase().includes('gaming'))
-
-  // Offer price logic
-  const now = new Date()
-  const offerValid =
-    product.offerActive &&
-    product.offerPrice &&
-    product.offerValidTill &&
-    new Date(product.offerValidTill) > now
-  const displayPrice = offerValid ? product.offerPrice : product.price
-  const displayOriginal = offerValid ? product.price : (product.oldPrice || product.originalPrice)
-  const offerLabel = offerValid ? product.offerName : null
+  const displayPrice = Number(product.price ?? 0)
 
   const [isAdded, setIsAdded] = useState(false)
 
   const handleBuy = () => {
-    if (isOutOfStock) return
+    if (!canPurchase) return
     const res = onAddToCart ? onAddToCart(product) : store?.addToCart?.(product)
     if (res !== false) {
       setIsAdded(true)
@@ -131,45 +90,45 @@ export default function ProductCard({
     }
   }
 
-  const whatsappUrl = getWhatsAppInquiryUrl(product)
+  const handleBuyNow = () => {
+    if (!canPurchase) return
+    if (store.buyNow({ ...product, id: prodId, quantity: 1 })) {
+      router.push('/checkout')
+    }
+  }
+
+  const handleWishlist = () => {
+    if (onToggleWishlist) onToggleWishlist(prodId)
+    else store.toggleWishlist?.(prodId)
+  }
 
   return (
-    <article className="group bg-white rounded-xl border border-[#e5e7eb] shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.08)] hover:border-[#dc1414]/35 transition-all duration-200 p-3.5 flex flex-col justify-between relative">
+    <article className="group surface-card flex flex-col justify-between p-4 transition-colors hover:border-action-red relative">
       <div>
         {/* Top Badges & Wishlist */}
         <div className="flex items-center justify-between min-h-[24px] gap-1.5">
           <div className="flex items-center gap-1.5 flex-wrap">
             {isOutOfStock ? (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#1f2937] text-white text-[10px] font-bold shadow-xs">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold shadow-xs">
                 {isArabic ? 'غير متوفر' : 'Out of Stock'}
               </span>
-            ) : offerLabel ? (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#f59e0b] text-white text-[11px] font-bold leading-snug">
-                🏷️ {offerLabel}
-              </span>
-            ) : isPreOwned ? (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#047857] text-white text-[10.5px] font-bold shadow-xs">
-                {isArabic ? 'مستعمل مضمون' : 'Genuine Pre-Owned'}
-              </span>
-            ) : isGaming ? (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#7c3aed] text-white text-[10.5px] font-bold shadow-xs">
-                {isArabic ? 'جيمنج احترافي' : 'Gaming Rig'}
-              </span>
-            ) : product.discount ? (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#dc1414] text-white text-[11px] font-bold leading-snug">
-                {product.discount}
+            ) : product.condition === 'Pre-Owned' || product.condition === 'Brand-New' ? (
+              <span className="inline-flex items-center rounded-full bg-soft-grey px-2.5 py-1 text-xs font-semibold text-charcoal">
+                {product.condition === 'Pre-Owned'
+                  ? (isArabic ? 'مستعمل' : 'Pre-Owned')
+                  : (isArabic ? 'جديد' : 'Brand-New')}
               </span>
             ) : null}
           </div>
 
           <button
             type="button"
-            onClick={() => onToggleWishlist?.(prodId) || store?.toggleWishlist?.(prodId)}
+            onClick={handleWishlist}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className={`p-1 rounded-full transition-all cursor-pointer ${
+            className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer ${
               isWishlisted
-                ? 'text-[#dc1414] scale-110'
-                : 'text-[#9ca3af] hover:text-[#dc1414] hover:scale-105'
+                ? 'text-action-red'
+                : 'text-muted-text hover:text-action-red'
             }`}
           >
             <HeartIcon filled={isWishlisted} />
@@ -179,17 +138,16 @@ export default function ProductCard({
         {/* Product Photo */}
         <Link
           href={`/products/${prodId}`}
-          className="block py-2 group-hover:scale-[1.03] transition-transform duration-300 cursor-pointer min-h-[120px] max-h-[120px] flex items-center justify-center overflow-hidden"
+          className="block py-2  transition-transform duration-300 cursor-pointer min-h-[120px] max-h-[120px] flex items-center justify-center overflow-hidden"
         >
           {resolvedImageUrl ? (
             <img
               src={resolvedImageUrl}
               alt={prodName}
               onError={(e) => {
-                e.currentTarget.onerror = null
-                e.currentTarget.src = '/uploads/dell-inspiron-15.jpg'
+                e.currentTarget.style.display = 'none'
               }}
-              className="max-h-[120px] max-w-[185px] object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.08)]"
+              className="max-h-[120px] max-w-[185px] object-contain"
               loading="lazy"
             />
           ) : (
@@ -199,117 +157,94 @@ export default function ProductCard({
 
         {/* Brand & Title */}
         <div className="mt-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">
-            {product.brand || 'PRESTIGE'}
-          </p>
+          {product.brand && (
+            <p className="text-[11px] font-bold uppercase tracking-wider text-muted-text">
+              {product.brand}
+            </p>
+          )}
 
           <Link href={`/products/${prodId}`} className="block mt-0.5">
-            <h3 className="text-[13.5px] font-bold text-[#111827] line-clamp-2 leading-[1.3] group-hover:text-[#dc1414] transition-colors min-h-[35px]">
+            <h3 className="min-h-11 text-base font-semibold leading-snug text-charcoal line-clamp-2 group-hover:text-action-red">
               {prodName}
             </h3>
           </Link>
 
-          {/* iConnect Style Key Spec Pills */}
-          {(cpu || ram || storage || gpu) && (
-            <div className="mt-2 flex flex-wrap gap-1">
-              {cpu && (
-                <span className="px-1.5 py-0.5 rounded bg-[#f3f4f6] text-[#374151] text-[10.5px] font-medium truncate max-w-[110px]">
-                  {cpu}
-                </span>
-              )}
-              {ram && (
-                <span className="px-1.5 py-0.5 rounded bg-[#f3f4f6] text-[#374151] text-[10.5px] font-medium">
-                  {ram}
-                </span>
-              )}
-              {storage && (
-                <span className="px-1.5 py-0.5 rounded bg-[#f3f4f6] text-[#374151] text-[10.5px] font-medium">
-                  {storage}
-                </span>
-              )}
-              {gpu && (
-                <span className="px-1.5 py-0.5 rounded bg-[#fef2f2] text-[#dc1414] text-[10.5px] font-semibold truncate max-w-[120px]">
-                  {gpu}
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* Rating & Stock row */}
-          <div className="mt-2 flex items-center justify-between text-[11.5px] text-[#6b7280]">
-            <div className="flex items-center gap-1">
-              <StarIcon />
-              <span className="font-semibold text-[#111827]">{product.rating || 4.8}</span>
-              <span>({product.reviewCount || product.reviews || 84})</span>
-            </div>
-            {!isOutOfStock && (
-              <span className="text-[10.5px] font-medium text-emerald-600 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                {isArabic ? 'متوفر بالمعرض' : 'In Stock (Mall)'}
+          <div className="mt-2 flex items-center text-sm text-muted-text">
+            {isOutOfStock ? null : canPurchase ? (
+              <span className="flex items-center gap-2 font-medium text-emerald-700">
+                <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                {isArabic ? 'متوفر' : 'In Stock'}
+              </span>
+            ) : (
+              <span className="text-xs text-muted-text">
+                {isArabic ? 'تفاصيل البيع قيد التحقق' : 'Sale details being verified'}
               </span>
             )}
           </div>
 
           {/* Price Row (QAR Currency) */}
-          <div className="mt-2.5 pt-2 border-t border-[#f3f4f6] flex items-baseline justify-between gap-1 flex-wrap">
+          <div className="mt-2.5 pt-2 border-t border-border flex items-baseline justify-between gap-1 flex-wrap">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-[17px] font-extrabold text-[#dc1414]">
+              <span className="text-xl font-bold text-action-red">
                 {formatCurrency(displayPrice, isArabic)}
               </span>
-              {displayOriginal && (
-                <span className="text-[11.5px] text-[#9ca3af] line-through font-normal">
-                  {formatCurrency(displayOriginal, isArabic)}
-                </span>
-              )}
             </div>
-            <span className="text-[10px] font-semibold text-emerald-600">
-              {isArabic ? 'توصيل سريع' : 'Fast Doha Delivery'}
-            </span>
           </div>
         </div>
       </div>
 
-      {/* Dual CTA Actions: Add to Cart + WhatsApp Inquire */}
-      <div className="mt-3 flex items-center gap-1.5 pt-1">
-        {/* Primary Cart / Buy Button */}
-        <button
-          type="button"
-          disabled={isOutOfStock}
-          onClick={handleBuy}
-          className={`flex-1 rounded-lg py-2 px-2 text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer ${
-            isOutOfStock
-              ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed shadow-none'
-              : isAdded
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.98] text-white'
-          }`}
-        >
-          {isAdded ? (
-            <>
-              <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5">
-                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-              </svg>
+      <div className="mt-3 pt-1">
+        <div className="grid grid-cols-2 gap-2">
+          {canPurchase ? (<>
+            <button
+            type="button"
+            disabled={!canPurchase}
+            onClick={handleBuy}
+            className={`min-h-11 rounded-lg px-2 py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+              isOutOfStock
+                ? 'bg-soft-grey text-muted-text border border-border cursor-not-allowed'
+                : isAdded
+                  ? 'bg-soft-grey text-charcoal border border-border'
+                  : 'bg-white border border-action-red text-action-red hover:bg-soft-grey'
+            }`}
+          >
+            {isAdded ? (
               <span>{isArabic ? 'تمت الإضافة' : 'Added'}</span>
-            </>
-          ) : (
+            ) : (
+              <>
+                <MiniCartIcon />
+                <span>{isOutOfStock ? (isArabic ? 'غير متوفر' : 'Out of Stock') : (isArabic ? 'أضف للسلة' : 'Add to Cart')}</span>
+              </>
+            )}
+            </button>
+            <button
+            type="button"
+            disabled={!canPurchase}
+            onClick={handleBuyNow}
+            className="min-h-11 rounded-lg bg-action-red px-2 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-charcoal disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600"
+          >
+            {isArabic ? 'اشترِ الآن' : 'Buy Now'}
+            </button>
+          </>) : (
             <>
-              <MiniCartIcon />
-              <span>{isOutOfStock ? (isArabic ? 'نفد المخزون' : 'Out of Stock') : (isArabic ? 'أضف للسلة' : 'Add to Cart')}</span>
+              <Link
+                href={`/products/${prodId}`}
+                className="min-h-11 rounded-lg border border-border px-2 py-2 text-[12px] font-semibold inline-flex items-center justify-center text-charcoal hover:bg-soft-grey"
+              >
+                {isArabic ? 'عرض التفاصيل' : 'View Details'}
+              </Link>
+              <button
+                type="button"
+                disabled
+                className="min-h-11 rounded-lg bg-soft-grey border border-border px-2 py-2 text-[12px] font-semibold text-muted-text"
+              >
+                {isOutOfStock
+                  ? (isArabic ? 'غير متوفر' : 'Out of Stock')
+                  : (isArabic ? 'التفاصيل مطلوبة' : 'Details Required')}
+              </button>
             </>
           )}
-        </button>
-
-        {/* WhatsApp Inquiry Button (iConnect & pcsdoha signature) */}
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={isArabic ? 'استفسر عبر واتساب' : 'Inquire on WhatsApp'}
-          aria-label="Inquire on WhatsApp"
-          className="p-2 rounded-lg bg-[#25D366] hover:bg-[#20ba5a] text-white transition-all shadow-xs hover:scale-105 active:scale-95 flex items-center justify-center shrink-0 cursor-pointer"
-        >
-          <WhatsAppIcon className="w-4 h-4" />
-        </a>
+        </div>
       </div>
     </article>
   )

@@ -30,32 +30,32 @@ export default function AboutWhoWeAre() {
         {/* Left Column: Text & CTA */}
         <div className="lg:col-span-6 flex flex-col justify-center">
           <div className="flex items-center gap-2 mb-2 sm:mb-3">
-            <span className="w-5 h-[2px] bg-[#dc1414]" />
-            <span className="text-[11.5px] sm:text-[12px] font-bold text-[#dc1414] uppercase tracking-[0.14em]">
+            <span className="w-5 h-[2px] bg-action-red" />
+            <span className="text-[11.5px] sm:text-[12px] font-bold text-action-red uppercase tracking-[0.14em]">
               {isRtl ? `من نحن • تأسست عام ${companyInfo.established}` : `Who We Are • Established ${companyInfo.established}`}
             </span>
           </div>
 
-          <h2 className="text-[26px] sm:text-[32px] lg:text-[36px] font-bold text-[#111827] tracking-[-0.02em] leading-tight">
+          <h2 className="text-[26px] sm:text-[32px] lg:text-[36px] font-bold text-charcoal tracking-[-0.02em] leading-tight">
             {isRtl ? (
               <>
-                بريستيج للكمبيوتر <span className="text-[#dc1414]">(خدمات بريستيج للكمبيوتر ش.ذ.م.م)</span>
+                بريستيج للكمبيوتر <span className="text-action-red">(خدمات بريستيج للكمبيوتر ش.ذ.م.م)</span>
               </>
             ) : (
               <>
-                Prestige Computers <span className="text-[#dc1414]">({companyInfo.publicName})</span>
+                Prestige Computers <span className="text-action-red">({companyInfo.publicName})</span>
               </>
             )}
           </h2>
 
-          <div className="mt-4 sm:mt-5 space-y-3.5 text-[13.5px] sm:text-[14.5px] text-[#4b5563] leading-relaxed">
+          <div className="mt-4 sm:mt-5 space-y-3.5 text-[13.5px] sm:text-[14.5px] text-muted-text leading-relaxed">
             {isRtl ? (
               <>
                 <p>
                   شركة Prestige Computer Services (PCS) هي شركة حاصلة على شهادة ISO، تأسست محليًا في دولة قطر منذ عام 2020، وتُعد من أبرز موزعي منتجات تكنولوجيا المعلومات الجديدة والمستعملة المعتمدة.
                 </p>
                 <p>
-                  نتعامل مع كبرى العلامات التجارية العالمية، بما في ذلك Dell و HP و Lenovo و MSI و Acer و ASUS و Apple. ومع مخزون جاهز يضم أكثر من 1,200 جهاز كمبيوتر، تُعد PCS وجهتك المثالية للتسوق بأفضل قيمة في قطر لشراء واستئجار أجهزة الكمبيوتر المحمولة والمكتبية ومحطات العمل والملحقات.
+                  نتعامل مع كبرى العلامات التجارية العالمية، بما في ذلك Dell و HP و Lenovo و MSI و Acer و ASUS و Apple. ومع مخزون جاهز يضم أكثر من 1,200 جهاز كمبيوتر، تُعد PCS وجهتك المثالية لشراء أجهزة الكمبيوتر المحمولة والمكتبية ومحطات العمل والملحقات في قطر.
                 </p>
                 <p>
                   تخضع جميع أجهزتنا لاختبارات فحص دقيقة في مركز الجودة التابع لنا في مول المرقاب بالدوحة، وجميعها مدعومة بنسبة 100% بضمان Prestige المعتمد، مع دعم فني متكامل وخدمة عملاء استثنائية.
@@ -73,7 +73,7 @@ export default function AboutWhoWeAre() {
           {/* Quick Info Badges */}
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12.5px]">
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-200/70 flex items-start gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-red-50 text-[#dc1414] flex items-center justify-center shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-red-50 text-action-red flex items-center justify-center shrink-0">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <path d="m9 12 2 2 4-4" />
@@ -100,7 +100,7 @@ export default function AboutWhoWeAre() {
             </div>
 
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-200/70 flex items-start gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-red-50 text-[#dc1414] flex items-center justify-center shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-red-50 text-action-red flex items-center justify-center shrink-0">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
@@ -135,7 +135,7 @@ export default function AboutWhoWeAre() {
           <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-b from-[#e11414] to-[#b80808] hover:from-[#ed1a1a] hover:to-[#a30707] active:scale-[0.98] text-white text-[13.5px] font-semibold shadow-[0_6px_20px_rgba(220,16,16,0.35)] transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-action-red  text-white text-[13.5px] font-semibold shadow-sm transition-all cursor-pointer"
             >
               <span>{isRtl ? 'استكشف صالة العرض' : 'Explore Our Showroom'}</span>
               <ArrowRightIcon className="rtl:rotate-180" />
@@ -147,7 +147,7 @@ export default function AboutWhoWeAre() {
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-gray-300 hover:border-red-500 hover:text-red-600 text-gray-700 text-[13.5px] font-semibold transition-all shadow-xs cursor-pointer"
             >
               <span>{isRtl ? 'عرض على خرائط Google' : 'View On Google Maps'}</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-[#dc1414]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-action-red" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
@@ -157,11 +157,11 @@ export default function AboutWhoWeAre() {
 
         {/* Right Column: Storefront Exterior Image */}
         <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e5e7eb] shadow-[0_10px_30px_rgba(16,24,40,0.08)] group bg-[#111827]">
+          <div className="relative overflow-hidden rounded-2xl sm:rounded-2xl border border-border shadow-sm group bg-charcoal">
             <img
               src="/banner/storefront.png"
               alt="Prestige Computers Showroom Al-Mirqab Mall Doha"
-              className="w-full h-[280px] sm:h-[350px] lg:h-[420px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+              className="w-full h-[280px] sm:h-[350px] lg:h-[420px] object-cover  transition-transform duration-500"
             />
             <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-black/80 backdrop-blur-md text-white text-xs border border-white/10 flex items-center justify-between">
               <div>

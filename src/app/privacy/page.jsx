@@ -3,7 +3,7 @@ import DynamicLegalPage from '../../components/legal/DynamicLegalPage'
 export const metadata = {
   title: 'Privacy Policy | Prestige Computers',
   description:
-    'Learn how Prestige Computers collects, secures, and protects your personal information, rental KYC documents, and payment details in accordance with Qatar personal data protection laws.',
+    'Learn how Prestige Computers handles guest shopping, order, delivery, payment-status, warranty and QC data in Qatar.',
   alternates: {
     canonical: '/privacy',
   },
@@ -14,81 +14,124 @@ export default function PrivacyPage() {
     <DynamicLegalPage
       slug="privacy"
       fallbackTitle="Privacy Policy"
-      fallbackTitleAr="سياسة حماية البيانات والخصوصية"
-      fallbackSubtitle="Your privacy and trust are paramount. Learn how Prestige Computers collects, stores, and protects your personal and payment data."
-      fallbackSubtitleAr="خصوصيتك وثقتك هي أولويتنا القصوى. تعرف على كيفية جمع وتخزين وحماية بياناتك الشخصية في بريستيج للكمبيوتر."
+      fallbackTitleAr="سياسة الخصوصية وحماية البيانات"
+      fallbackSubtitle="Your privacy and trust are paramount. Learn how Prestige Computers collects, uses, stores, and protects guest-shopping and purchase information."
+      fallbackSubtitleAr="خصوصيتك وثقتك أولويتنا. تعرّف على كيفية جمع بيانات التسوق للضيوف ومشترياتكم واستخدامها وحفظها وحمايتها."
       fallbackLastUpdated="18 November 2026"
       fallbackBadge="Data Protection"
       fallbackBadgeAr="حماية البيانات والخصوصية"
+      childrenAr={
+        <>
+          <h2>1. نظرة عامة والالتزام بالخصوصية</h2>
+          <p>تلتزم برستيج للكمبيوتر (Prestige Computer Services / PCS الدوحة)، الموجودة في مول المرقاب بالدوحة، بحماية المعلومات الشخصية المستخدمة في مبيعات الأجهزة والتوصيل والضمان ومراقبة الجودة.</p>
+
+          <h2>2. المعلومات التي نجمعها</h2>
+          <p>نجمع فقط المعلومات اللازمة لإكمال طلب شراء كضيف وتوفير دعم موثّق للعملاء:</p>
+          <ul>
+            <li><strong>تفاصيل الطلب والتوصيل:</strong> الاسم ورقم الهاتف والبريد الإلكتروني والمنطقة ورقم المنطقة والشارع والمبنى والوحدة للتوصيل، أو تفاصيل الاستلام من المعرض.</li>
+            <li><strong>سجلات المعاملات:</strong> الأجهزة المشتراة ورموز المخزون أو قطع الغيار والكميات وإجمالي المبلغ بالريال وملاحظات الخصم ورسوم التوصيل وحالة الدفع والتواريخ.</li>
+            <li><strong>سجلات الضمان والجودة:</strong> بيانات الفاتورة وملاحظات الفحص والعيوب ومطالبات الضمان والمراسلات عبر qc@pcsdoha.net.</li>
+            <li><strong>البيانات التقنية:</strong> نوع المتصفح ومعلومات الجهاز والاستخدام التقريبي والكوكيز الأساسية لحفظ السلة واختيار اللغة.</li>
+          </ul>
+
+          <h2>3. كيفية استخدام المعلومات</h2>
+          <ul>
+            <li>تأكيد المخزون وتجهيز الأجهزة وإصدار الفاتورة وإتمام الشراء.</li>
+            <li>ترتيب التوصيل أو الاستلام من المعرض وإرسال تحديثات حالة الطلب.</li>
+            <li>توفير التتبع والإرجاع والاستبدال ومطالبات الضمان ودعم مراقبة الجودة.</li>
+            <li>التحقق من بيانات التوصيل والمعاملات ومنع الطلبات المكررة أو الاحتيالية والحفاظ على سجلات الفوترة والضريبة.</li>
+          </ul>
+
+          <h2>4. أمن الدفع والمعاملات</h2>
+          <ul>
+            <li><strong>عدم حفظ بيانات البطاقة:</strong> لا تقوم برستيج بالاحتفاظ برموز CVV أو اعتمادات المصادقة غير الضرورية.</li>
+            <li><strong>معالجة معتمدة للدفع:</strong> تُدار معلومات الدفع عبر مزوّد دفع معتمد ومتوافق مع PCI عند تفعيل الدفع الإلكتروني.</li>
+            <li><strong>الدفع عند الإنجاز:</strong> يُسجّل الدفع نقداً أو عبر نقاط البيع فقط بعد تأكيد المتجر، ولا يُظهر كمدفوع عبر الإنترنت دون تحقق.</li>
+          </ul>
+
+          <h2>5. سجلات الضمان والجودة والاحتفاظ بالبيانات</h2>
+          <p>يُحتفظ بسجلات الضمان والفحص والمطالبات بالقدر اللازم لدعم العملاء والتحقيقات والفوترة والواجبات النظامية. ترسل طلبات الضمان والإرجاع إلى qc@pcsdoha.net ولا نبيع معلومات العملاء أو نستخدم سجلات الطلبات للتسويق غير المرتبط.</p>
+
+          <h2>6. ملفات الارتباط وتقنيات التتبع</h2>
+          <p>قد تحفظ الكوكيز والتخزين المحلي للسلة والعناصر المحددة وتفضيل اللغة ومعرّف إعادة محاولة الطلب. لا يتطلب التسوق إدخال بيانات حساب، ويمكن للمستخدم تقييد التخزين غير الأساسي من إعدادات المتصفح.</p>
+
+          <h2>7. حقوق العميل وطلبات البيانات</h2>
+          <ul>
+            <li>طلب بيانات الطلب أو الفاتورة أو التوصيل المرتبطة بالشراء.</li>
+            <li>طلب تصحيح بيانات العميل أو التوصيل غير الدقيقة متى كان ذلك مناسباً نظامياً وتشغيلياً.</li>
+            <li>طلب حذف سجلات الزوار بعد انتهاء واجبات الاحتفاظ بالفواتير والضريبة والضمان.</li>
+            <li>تقديم استفسارات الخصوصية والضمان عبر جهات الاتصال أدناه.</li>
+          </ul>
+
+          <h2>8. معلومات التواصل</h2>
+          <p>
+            <strong>مراقبة الجودة والضمان</strong><br />
+            البريد: <a href="mailto:qc@pcsdoha.net" className="text-action-red font-semibold">qc@pcsdoha.net</a><br />
+            <strong>الاستفسارات العامة:</strong> <a href="mailto:info@pcsdoha.net" className="text-action-red font-semibold">info@pcsdoha.net</a><br />
+            الهاتف: <bdi dir="ltr">+974 4145 3868</bdi> أو <bdi dir="ltr">+974 6691 9155</bdi><br />
+            واتساب: <bdi dir="ltr">+974 6691 9155</bdi><br />
+            العنوان: مكتب 201، الطابق الثاني، البرج 1، مول المرقاب، شارع المرقاب الجديد، الدوحة، قطر<br />
+            ساعات العمل: السبت–الخميس 10:00 صباحاً–10:00 مساءً؛ الجمعة 2:30 ظهراً–10:30 مساءً
+          </p>
+        </>
+      }
     >
-      <h2>1. Overview & Commitment to Privacy</h2>
+      <h2>1. Overview &amp; Commitment to Privacy</h2>
       <p>
-        Prestige Computers (Prestige Computer Services / PCS Doha, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), located at Al-Mirqab Mall, Doha, Qatar, is dedicated to safeguarding your personal data and upholding your right to digital privacy. This Privacy Policy outlines our practices regarding the collection, storage, processing, and protection of information gathered through our storefront and services.
+        Prestige Computers (Prestige Computer Services / PCS Doha), located at Al-Mirqab Mall, Doha, Qatar, is committed to protecting personal information used for hardware sales, delivery, warranty and quality-control support. This policy explains the information collected and the purposes for which it is used.
       </p>
 
       <h2>2. Information We Collect</h2>
-      <p>
-        We collect only the information necessary to fulfill your hardware orders, provide shipment updates, verify rental agreements, and ensure secure transaction processing:
-      </p>
+      <p>We collect only the information necessary to complete a guest hardware order and provide verified customer support:</p>
       <ul>
-        <li><strong>Account Information:</strong> Name, email address, mobile phone number, delivery address, and account login credentials.</li>
-        <li><strong>Transaction & Order Details:</strong> Hardware items purchased, order history, invoice records, and delivery status.</li>
-        <li><strong>Rental KYC & Identity Verification:</strong> Government-issued identification documents (Qatar ID - QID, Qatari Driving License, Passport, or Business Commercial Registration - CR) provided exclusively for verifying equipment custody under our &ldquo;Rent On&rdquo; program.</li>
-        <li><strong>Technical & Device Data:</strong> IP address, browser type, operating system, and anonymous usage telemetry collected via secure cookies to optimize website performance.</li>
+        <li><strong>Order and delivery details:</strong> Customer name, mobile number, email address, and Qatar area/zone, street, building and unit details for delivery, or showroom-pickup details.</li>
+        <li><strong>Transaction records:</strong> Purchased hardware, stock or part codes, quantities, QAR subtotal, discount, delivery fee, final total, payment status and transaction timestamps.</li>
+        <li><strong>Warranty and QC records:</strong> Invoice data, inspection or defect notes, warranty claims and support correspondence handled through qc@pcsdoha.net.</li>
+        <li><strong>Technical data:</strong> Browser type, device information, approximate usage information and essential cookies used to preserve cart and language selections.</li>
       </ul>
 
       <h2>3. How We Use Your Information</h2>
-      <p>
-        Your data is strictly utilized for legitimate operational and business purposes:
-      </p>
       <ul>
-        <li>To process, pack, and deliver your computer hardware and accessory orders.</li>
-        <li>To provide real-time SMS, WhatsApp, and email shipment tracking milestones.</li>
-        <li>To verify identity and prevent equipment loss in our laptop and desktop rental program.</li>
-        <li>To process refunds, security deposit returns, and warranty claims.</li>
-        <li>To detect and prevent fraudulent transactions, unauthorized access, and cyber threats.</li>
+        <li>To confirm stock, prepare, invoice and fulfil hardware purchases.</li>
+        <li>To arrange delivery or showroom collection and send order-status notifications.</li>
+        <li>To provide tracking, returns, exchanges, warranty claims and quality-control support.</li>
+        <li>To verify delivery and transaction details, prevent duplicate or fraudulent orders, and maintain accurate tax and invoice records.</li>
       </ul>
 
-      <h2>4. Payment Security & PCI-DSS Compliance</h2>
-      <p>
-        We take payment security with the utmost seriousness:
-      </p>
+      <h2>4. Payment and Transaction Security</h2>
       <ul>
-        <li><strong>Zero Card Data Storage:</strong> Prestige Computers never stores, logs, or views your credit card numbers, CVV codes, or net banking passwords on our internal servers.</li>
-        <li><strong>Encrypted Tokenization:</strong> All payments are processed through PCI-DSS Level 1 certified payment gateway partners (Razorpay, UPI Network, Stripe) with 256-bit SSL encryption.</li>
-        <li><strong>Two-Factor Authentication:</strong> Online transactions require mandatory OTP verification as mandated by the Reserve Bank of India (RBI).</li>
+        <li><strong>No card-data storage:</strong> Prestige Computers does not needlessly store CVV codes or card authentication credentials.</li>
+        <li><strong>Approved payment handling:</strong> Online payment information is handled only through an approved, PCI-compliant payment provider when such a service is enabled.</li>
+        <li><strong>At-fulfilment payment records:</strong> Cash or POS payment status is recorded as confirmed by the store, without representing an unverified online transaction as paid.</li>
       </ul>
 
-      <h2>5. Rental KYC Data Protection & Auto-Purge Policy</h2>
+      <h2>5. Warranty, QC and Record Retention</h2>
       <p>
-        Identity documents submitted for computer rentals are encrypted at rest using AES-256 standards in restricted-access vaults. Once a rental agreement concludes, the hardware is returned, and the security deposit is refunded, KYC documentation is automatically purged after the regulatory audit retention period. We never sell, rent, or trade customer identification records to third-party marketers.
+        Warranty, inspection and claim records are retained only as required for customer support, QC investigations, invoicing and applicable statutory obligations. Requests for warranty or return support should be sent to qc@pcsdoha.net. We do not sell customer information or use order records for unrelated marketing.
       </p>
 
-      <h2>6. Cookies & Tracking Technologies</h2>
+      <h2>6. Cookies &amp; Tracking Technologies</h2>
       <p>
-        We use essential session cookies to remember your shopping cart items, wishlist selections, and active login state. You can manage or disable non-essential cookies through your browser settings, although certain personalized checkout features may be impacted.
+        Essential local-storage and cookie data may preserve cart items, selected items, language preferences and order-retry identifiers. Guest shopping does not require account details. Browser settings may be used to limit non-essential storage.
       </p>
 
-      <h2>7. Customer Rights & Data Deletion</h2>
-      <p>
-        Under applicable Indian data protection frameworks, you hold the right to:
-      </p>
+      <h2>7. Customer Rights &amp; Data Requests</h2>
       <ul>
-        <li>Request a copy of the personal information stored in your account.</li>
-        <li>Update or correct inaccurate contact, billing, or address information.</li>
-        <li>Request permanent deletion of your account and personal records (subject to statutory tax and invoice retention obligations).</li>
+        <li>Request the order, invoice or delivery information associated with a purchase.</li>
+        <li>Request correction of incorrect customer or delivery details where legally and operationally appropriate.</li>
+        <li>Request deletion of guest records after statutory tax, invoice and warranty retention duties permit it.</li>
+        <li>Submit warranty or privacy enquiries through the QC, general or legal-support contacts below.</li>
       </ul>
 
-      <h2>8. Grievance Officer & Contact Information</h2>
+      <h2>8. Contact Information</h2>
       <p>
-        For inquiries regarding our data handling or privacy practices, please contact our designated officer:
-      </p>
-      <p>
-        <strong>Data Privacy &amp; Customer Support Desk</strong><br />
-        Prestige Computers (PCS Doha)<br />
-        Tower I, 2nd Floor, Office No 201, Al-Mirqab Mall, Al Mirqab Al Jadeed St, Doha, Qatar<br />
-        Email: <a href="mailto:info@pcsdoha.net" className="text-[#dc1414] font-semibold hover:underline">info@pcsdoha.net</a> | Direct: +974 4145 3868 | WhatsApp: +974 6691 9155<br />
-        Working Hours: Saturday – Thursday, 10:00 AM – 10:00 PM (Friday: 2:30 PM – 10:30 PM)
+        <strong>Quality Control &amp; Warranty</strong><br />
+        Email: <a href="mailto:qc@pcsdoha.net" className="text-action-red font-semibold hover:underline">qc@pcsdoha.net</a><br />
+        <strong>General enquiries:</strong> <a href="mailto:info@pcsdoha.net" className="text-action-red font-semibold hover:underline">info@pcsdoha.net</a><br />
+        Phone: <bdi dir="ltr">+974 4145 3868</bdi> or <bdi dir="ltr">+974 6691 9155</bdi><br />
+        WhatsApp: <bdi dir="ltr">+974 6691 9155</bdi><br />
+        Address: Office 201, 2nd Floor, Tower 1, Al Mirqab Mall, Al Mirqab Al Jadeed St, Doha, Qatar<br />
+        Hours: Saturday–Thursday 10:00 AM–10:00 PM; Friday 2:30 PM–10:30 PM
       </p>
     </DynamicLegalPage>
   )

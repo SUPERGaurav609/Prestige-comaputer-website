@@ -43,18 +43,18 @@ function GenuineIcon({ className = 'w-5 h-5' }) {
 }
 
 const BADGES = [
-  { icon: FastDeliveryIcon, label: 'Free & Fast', sub: 'Delivery', labelAr: 'توصيل مجاني', subAr: 'وسريع' },
-  { icon: ShieldCheckIcon, label: 'Secure', sub: 'Payments', labelAr: 'دفع آمن', subAr: 'ومحمي 100%' },
-  { icon: EasyReturnsIcon, label: 'Easy', sub: 'Returns', labelAr: 'إرجاع ميسر', subAr: 'خلال 7 أيام' },
-  { icon: DedicatedSupportIcon, label: 'Dedicated', sub: 'Support', labelAr: 'دعم فني', subAr: 'مخصص 24/7' },
-  { icon: GenuineIcon, label: 'Genuine', sub: 'Products', labelAr: 'منتجات أصلية', subAr: 'بضمان الوكيل' },
+  { icon: FastDeliveryIcon, label: 'Zone-based', sub: 'Delivery terms', labelAr: 'التوصيل حسب المنطقة', subAr: 'الرسوم والمدة' },
+  { icon: ShieldCheckIcon, label: 'Pay at fulfilment', sub: 'Cash or POS', labelAr: 'الدفع عند الاستلام', subAr: 'نقدًا أو عبر نقاط البيع' },
+  { icon: EasyReturnsIcon, label: 'Item-specific', sub: 'Return terms', labelAr: 'شروط الإرجاع', subAr: 'حسب المنتج' },
+  { icon: DedicatedSupportIcon, label: 'Local support', sub: 'Phone & WhatsApp', labelAr: 'دعم محلي', subAr: 'هاتف وواتساب' },
+  { icon: GenuineIcon, label: 'Guest checkout', sub: 'No account needed', labelAr: 'إتمام كضيف', subAr: 'دون إنشاء حساب' },
 ]
 
 export default function CartTrustBadges() {
   const { isArabic } = useLanguage()
 
   return (
-    <div className="w-full bg-[#fdf2f2]/60 rounded-2xl border border-red-100/70 p-4 sm:p-5 mt-6 sm:mt-8 shadow-xs">
+    <div className="w-full rounded-2xl border border-border bg-soft-grey p-4 sm:p-5 mt-6 sm:mt-8">
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 items-center justify-items-center text-center">
         {BADGES.map((badge, idx) => {
           const Icon = badge.icon
@@ -63,7 +63,7 @@ export default function CartTrustBadges() {
 
           return (
             <div key={idx} className="flex items-center gap-2.5 sm:gap-3 text-left rtl:text-right">
-              <div className="w-10 h-10 rounded-xl bg-white border border-red-100 text-[#dc1414] flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-white border border-border text-action-red flex items-center justify-center shrink-0">
                 <Icon className="w-5 h-5" />
               </div>
               <div className="leading-tight">

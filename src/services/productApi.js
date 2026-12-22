@@ -24,6 +24,31 @@ export function getProductImageUrl(imagePath) {
   return `${BACKEND_URL}${cleanPath}`;
 }
 
+export function isProductReadyForSale(product) {
+  const hasText = (value) => typeof value === 'string' && value.trim().length > 0
+  const conditionIsValid = ['Brand-New', 'Pre-Owned'].includes(product?.condition)
+  const images = Array.isArray(product?.images) ? product.images.filter(Boolean) : []
+  const commonDetailsAreComplete =
+    hasText(product?.sku || product?.stockCode) &&
+    conditionIsValid &&
+    hasText(product?.description) &&
+    hasText(product?.warrantyProvider) &&
+    hasText(product?.warranty) &&
+    hasText(product?.returnsTerms) &&
+    hasText(product?.boxContents) &&
+    images.length >= 4
+
+  if (!commonDetailsAreComplete) return false
+  if (product.condition === 'Pre-Owned') {
+    return (
+      hasText(product.preOwnedGrade) &&
+      hasText(product.testedCondition) &&
+      hasText(product.knownDefects)
+    )
+  }
+  return true
+}
+
 /**
  * Fetch products from backend REST API with rich filtering & sorting
  */
@@ -70,17 +95,13 @@ export async function getFeaturedProducts() {
  * Fetch single product by ID or Slug with 4 related recommendations
  */
 export async function getProductByIdOrSlug(idOrSlug) {
-  try {
-    const res = await fetch(`${API_URL}/products/${encodeURIComponent(idOrSlug)}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-    const result = await res.json();
-    return result.data || { product: null, relatedProducts: [] };
-  } catch (err) {
-    console.warn('⚠️ Product details API fetch note:', err.message);
-    return { product: null, relatedProducts: [] };
-  }
+  const res = await fetch(`${API_URL}/products/${encodeURIComponent(idOrSlug)}`, {
+    cache: 'no-store',
+  })
+  if (res.status === 404) return { product: null, relatedProducts: [] }
+  if (!res.ok) throw new Error(`Product details request failed (${res.status})`)
+  const result = await res.json()
+  return result.data || { product: null, relatedProducts: [] }
 }
 
 const productApi = {
@@ -88,6 +109,7 @@ const productApi = {
   getFeaturedProducts,
   getProductByIdOrSlug,
   getProductImageUrl,
+  isProductReadyForSale,
   BACKEND_URL,
   API_URL,
 };

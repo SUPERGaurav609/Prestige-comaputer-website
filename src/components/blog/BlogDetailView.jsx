@@ -101,19 +101,19 @@ export default function BlogDetailView({ slug }) {
 
   if (loading) {
     return (
-      <div className="w-full bg-[#f8fafc] min-h-screen pb-16">
-        <div className="max-w-[900px] mx-auto px-4 pt-6 space-y-4 animate-pulse">
-          <div className="h-4 bg-[#e5e7eb] rounded w-48" />
-          <div className="bg-white rounded-2xl p-8 space-y-4 border border-[#e5e7eb]">
-            <div className="h-3 bg-[#f3f4f6] rounded w-24" />
-            <div className="h-8 bg-[#f3f4f6] rounded w-full" />
-            <div className="h-8 bg-[#f3f4f6] rounded w-3/4" />
-            <div className="h-4 bg-[#f3f4f6] rounded w-full" />
+      <div className="w-full bg-soft-grey min-h-screen pb-16">
+        <div className="max-w-[900px] mx-auto px-4 pt-6 space-y-4 ">
+          <div className="h-4 bg-soft-grey rounded w-48" />
+          <div className="bg-white rounded-2xl p-8 space-y-4 border border-border">
+            <div className="h-3 bg-soft-grey rounded w-24" />
+            <div className="h-8 bg-soft-grey rounded w-full" />
+            <div className="h-8 bg-soft-grey rounded w-3/4" />
+            <div className="h-4 bg-soft-grey rounded w-full" />
           </div>
-          <div className="h-64 sm:h-96 bg-[#e5e7eb] rounded-2xl" />
-          <div className="bg-white rounded-2xl p-8 space-y-3 border border-[#e5e7eb]">
+          <div className="h-64 sm:h-96 bg-soft-grey rounded-2xl" />
+          <div className="bg-white rounded-2xl p-8 space-y-3 border border-border">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="h-4 bg-[#f3f4f6] rounded" style={{ width: `${70 + (i % 3) * 10}%` }} />
+              <div key={i} className="h-4 bg-soft-grey rounded" style={{ width: `${70 + (i % 3) * 10}%` }} />
             ))}
           </div>
         </div>
@@ -123,12 +123,12 @@ export default function BlogDetailView({ slug }) {
 
   if (!data?.blog) {
     return (
-      <div className="w-full bg-[#f8fafc] min-h-screen flex items-center justify-center px-4">
+      <div className="w-full bg-soft-grey min-h-screen flex items-center justify-center px-4">
         <div className="text-center">
           <div className="flex justify-center mb-5"><NotFoundIcon /></div>
-          <h2 className="text-xl font-bold text-[#111827]">Article Not Found</h2>
-          <p className="text-[13.5px] text-[#6b7280] mt-2 max-w-xs mx-auto">This article may have been removed or the link is incorrect.</p>
-          <Link href="/blog" className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-[#dc1414] text-white text-[13px] font-bold rounded-xl hover:bg-[#b91c1c] transition-colors">
+          <h2 className="text-xl font-bold text-charcoal">Article Not Found</h2>
+          <p className="text-[13.5px] text-muted-text mt-2 max-w-xs mx-auto">This article may have been removed or the link is incorrect.</p>
+          <Link href="/blog" className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-action-red text-white text-[13px] font-bold rounded-xl hover:bg-action-red transition-colors">
             <ArrowLeftIcon /> Back to Blog
           </Link>
         </div>
@@ -139,24 +139,24 @@ export default function BlogDetailView({ slug }) {
   const { blog, related = [] } = data
 
   return (
-    <div className="w-full bg-[#f8fafc] min-h-screen pb-16 text-[#111827]">
+    <div className="w-full bg-soft-grey min-h-screen pb-16 text-charcoal">
       <div className="max-w-[900px] mx-auto px-4 lg:px-6 pt-4 sm:pt-6">
 
         {/* Breadcrumb */}
-        <nav className="mb-5 text-[13px] text-[#6b7280]">
+        <nav className="mb-5 text-[13px] text-muted-text">
           <ol className="flex items-center gap-2 flex-wrap">
-            <li><Link href="/" className="hover:text-[#dc1414] transition-colors">Home</Link></li>
+            <li><Link href="/" className="hover:text-action-red transition-colors">Home</Link></li>
             <li className="text-[#d1d5db]">/</li>
-            <li><Link href="/blog" className="hover:text-[#dc1414] transition-colors">Tech Guides</Link></li>
+            <li><Link href="/blog" className="hover:text-action-red transition-colors">Tech Guides</Link></li>
             <li className="text-[#d1d5db]">/</li>
-            <li className="font-semibold text-[#111827] truncate max-w-xs sm:max-w-md">{blog.title}</li>
+            <li className="font-semibold text-charcoal truncate max-w-xs sm:max-w-md">{blog.title}</li>
           </ol>
         </nav>
 
         {/* Article Header */}
-        <div className="bg-white rounded-2xl border border-[#e5e7eb] p-6 sm:p-10 shadow-[0_2px_12px_rgba(16,24,40,0.05)] mb-6">
-          <div className="flex items-center gap-2.5 text-[12px] text-[#6b7280] mb-4 font-medium flex-wrap">
-            <span className="px-3 py-1 rounded-md bg-[#fee2e2] text-[#dc1414] font-semibold text-[11.5px]">{blog.category}</span>
+        <div className="bg-white rounded-2xl border border-border p-6 sm:p-10 shadow-sm mb-6">
+          <div className="flex items-center gap-2.5 text-[12px] text-muted-text mb-4 font-medium flex-wrap">
+            <span className="px-3 py-1 rounded-md bg-soft-grey text-action-red font-semibold text-[11.5px]">{blog.category}</span>
             <span className="inline-flex items-center gap-1.5"><ClockIcon />{blog.readTime}</span>
             <span className="text-[#d1d5db]">•</span>
             <span className="inline-flex items-center gap-1.5"><CalendarIcon />{new Date(blog.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
@@ -168,48 +168,48 @@ export default function BlogDetailView({ slug }) {
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-[34px] font-extrabold text-[#111827] leading-tight tracking-tight">{blog.title}</h1>
+          <h1 className="text-2xl sm:text-[34px] font-extrabold text-charcoal leading-tight tracking-tight">{blog.title}</h1>
           {blog.excerpt && (
-            <p className="mt-3 text-[14px] sm:text-[15px] text-[#4b5563] leading-relaxed">{blog.excerpt}</p>
+            <p className="mt-3 text-[14px] sm:text-[15px] text-muted-text leading-relaxed">{blog.excerpt}</p>
           )}
 
-          <div className="mt-6 pt-5 border-t border-[#f3f4f6] flex items-center justify-between flex-wrap gap-3">
+          <div className="mt-6 pt-5 border-t border-border flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3">
               {blog.author?.avatar
-                ? <img src={blog.author.avatar} alt={blog.author.name} className="w-11 h-11 rounded-full object-cover border border-[#e5e7eb]" />
-                : <div className="w-11 h-11 rounded-full bg-[#fee2e2] flex items-center justify-center text-[#dc1414] font-bold text-base">{(blog.author?.name || 'P')[0]}</div>
+                ? <img src={blog.author.avatar} alt={blog.author.name} className="w-11 h-11 rounded-full object-cover border border-border" />
+                : <div className="w-11 h-11 rounded-full bg-soft-grey flex items-center justify-center text-action-red font-bold text-base">{(blog.author?.name || 'P')[0]}</div>
               }
               <div>
-                <h4 className="text-[13.5px] font-bold text-[#111827]">{blog.author?.name || 'Prestige Computers'}</h4>
-                {blog.author?.role && <p className="text-[12px] text-[#6b7280]">{blog.author.role}</p>}
+                <h4 className="text-[13.5px] font-bold text-charcoal">{blog.author?.name || 'Prestige Computers'}</h4>
+                {blog.author?.role && <p className="text-[12px] text-muted-text">{blog.author.role}</p>}
               </div>
             </div>
             <button type="button" onClick={handleShare}
-              className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#d1d5db] hover:border-[#dc1414] hover:text-[#dc1414] text-[12.5px] font-semibold rounded-xl transition-colors cursor-pointer bg-white">
+              className="inline-flex items-center gap-2 px-3.5 py-2 border border-border hover:border-action-red hover:text-action-red text-[12.5px] font-semibold rounded-xl transition-colors cursor-pointer bg-white">
               {copied ? <><CheckIcon /> Copied!</> : <><ShareIcon /> Share</>}
             </button>
           </div>
         </div>
 
         {/* Cover Image */}
-        <div className="rounded-2xl overflow-hidden border border-[#e5e7eb] mb-8 shadow-[0_2px_12px_rgba(16,24,40,0.05)] h-64 sm:h-[420px]">
+        <div className="rounded-2xl overflow-hidden border border-border mb-8 shadow-sm h-64 sm:h-[420px]">
           <img src={blog.coverImage || FALLBACK_IMG} alt={blog.title} className="w-full h-full object-cover" />
         </div>
 
         {/* Article Body */}
-        <div className="bg-white rounded-2xl border border-[#e5e7eb] p-6 sm:p-10 shadow-[0_2px_12px_rgba(16,24,40,0.05)] mb-8">
+        <div className="bg-white rounded-2xl border border-border p-6 sm:p-10 shadow-sm mb-8">
           <div
-            className="prose prose-sm sm:prose-base max-w-none text-[#374151] leading-relaxed [&>h2]:text-[20px] [&>h2]:font-bold [&>h2]:text-[#111827] [&>h2]:mt-8 [&>h2]:mb-3 [&>h3]:text-[17px] [&>h3]:font-bold [&>h3]:text-[#111827] [&>h3]:mt-6 [&>h3]:mb-2 [&>p]:mb-4 [&>p]:text-[14.5px] [&>p]:leading-[1.75] [&>ul]:mb-4 [&>ul]:pl-5 [&>ul>li]:mb-1.5 [&>ol]:mb-4 [&>ol]:pl-5 [&>blockquote]:border-l-4 [&>blockquote]:border-[#dc1414] [&>blockquote]:pl-5 [&>blockquote]:italic [&>blockquote]:text-[#6b7280] [&>blockquote]:bg-[#fef2f2] [&>blockquote]:py-2 [&>blockquote]:rounded-r-lg [&>img]:rounded-xl [&>img]:my-5 [&>img]:w-full"
+            className="prose prose-sm sm:prose-base max-w-none text-charcoal leading-relaxed [&>h2]:text-[20px] [&>h2]:font-bold [&>h2]:text-[#111827] [&>h2]:mt-8 [&>h2]:mb-3 [&>h3]:text-[17px] [&>h3]:font-bold [&>h3]:text-[#111827] [&>h3]:mt-6 [&>h3]:mb-2 [&>p]:mb-4 [&>p]:text-[14.5px] [&>p]:leading-[1.75] [&>ul]:mb-4 [&>ul]:pl-5 [&>ul>li]:mb-1.5 [&>ol]:mb-4 [&>ol]:pl-5 [&>blockquote]:border-l-4 [&>blockquote]:border-[#dc1414] [&>blockquote]:pl-5 [&>blockquote]:italic [&>blockquote]:text-[#6b7280] [&>blockquote]:bg-[#fef2f2] [&>blockquote]:py-2 [&>blockquote]:rounded-r-lg [&>img]:rounded-xl [&>img]:my-5 [&>img]:w-full"
             dangerouslySetInnerHTML={{ __html: blog.content }}
           />
 
           {blog.tags?.length > 0 && (
-            <div className="mt-8 pt-6 border-t border-[#f3f4f6] flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#374151] mr-1">
+            <div className="mt-8 pt-6 border-t border-border flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-charcoal mr-1">
                 <TagIcon /> Tags:
               </span>
               {blog.tags.map((t) => (
-                <span key={t} className="px-3 py-1 rounded-lg bg-[#f1f5f9] text-[#4b5563] text-[12px] font-medium hover:bg-[#fee2e2] hover:text-[#dc1414] transition-colors cursor-default">
+                <span key={t} className="px-3 py-1 rounded-lg bg-soft-grey text-muted-text text-[12px] font-medium hover:bg-soft-grey hover:text-action-red transition-colors cursor-default">
                   #{t}
                 </span>
               ))}
@@ -218,20 +218,17 @@ export default function BlogDetailView({ slug }) {
         </div>
 
         {/* CTA Banner */}
-        <div className="bg-gradient-to-r from-[#111827] to-[#1e293b] rounded-2xl p-6 sm:p-8 text-white mb-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_8px_32px_rgba(16,24,40,0.18)]">
+        <div className="bg-charcoal rounded-2xl p-6 sm:p-8 text-white mb-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
           <div>
-            <span className="inline-block px-3 py-1 rounded-md text-[11.5px] font-bold bg-[#dc1414] text-white mb-3">Hardware Consultation</span>
-            <h3 className="text-xl sm:text-2xl font-extrabold leading-tight">Ready to Upgrade or Rent Your Dream Setup?</h3>
+            <span className="inline-block px-3 py-1 rounded-md text-[11.5px] font-bold bg-action-red text-white mb-3">Hardware Consultation</span>
+            <h3 className="text-xl sm:text-2xl font-extrabold leading-tight">Ready to find your next computer?</h3>
             <p className="text-[12.5px] sm:text-[13.5px] text-[#cbd5e1] mt-1.5 max-w-lg leading-relaxed">
-              Explore certified laptops, custom RTX desktop builds, and flexible monthly rental plans.
+              Browse dedicated listings for laptops, desktops, and accessories.
             </p>
           </div>
           <div className="flex gap-3 shrink-0">
-            <Link href="/products" className="px-5 py-2.5 bg-[#dc1414] hover:bg-[#b91c1c] text-white text-[13px] font-bold rounded-xl transition-all shadow-md whitespace-nowrap">
+            <Link href="/products" className="px-5 py-2.5 bg-action-red hover:bg-charcoal text-white text-[13px] font-bold rounded-xl transition-all shadow-sm whitespace-nowrap">
               Shop Laptops
-            </Link>
-            <Link href="/rentals" className="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[13px] font-bold rounded-xl transition-colors whitespace-nowrap">
-              Rent a Computer
             </Link>
           </div>
         </div>
@@ -239,18 +236,18 @@ export default function BlogDetailView({ slug }) {
         {/* Related Articles */}
         {related.length > 0 && (
           <div className="mb-4">
-            <h3 className="text-[19px] font-bold text-[#111827] mb-5">More Tech Guides</h3>
+            <h3 className="text-[19px] font-bold text-charcoal mb-5">More Tech Guides</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {related.map((rp) => (
                 <Link key={rp._id} href={`/blog/${rp.slug}`}
-                  className="bg-white rounded-2xl border border-[#e5e7eb] overflow-hidden shadow-[0_2px_12px_rgba(16,24,40,0.04)] hover:shadow-[0_8px_24px_rgba(16,24,40,0.09)] hover:-translate-y-1 hover:border-[#dc1414]/20 transition-all duration-200 group flex flex-col">
-                  <div className="h-36 overflow-hidden bg-[#f1f5f9]">
-                    <img src={rp.coverImage || FALLBACK_IMG} alt={rp.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  className="bg-white rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-sm  hover:border-action-red/20 transition-all duration-200 group flex flex-col">
+                  <div className="h-36 overflow-hidden bg-soft-grey">
+                    <img src={rp.coverImage || FALLBACK_IMG} alt={rp.title} className="w-full h-full object-cover  transition-transform duration-300" loading="lazy" />
                   </div>
                   <div className="p-4 flex flex-col flex-1">
-                    <span className="text-[10.5px] font-bold text-[#dc1414] uppercase tracking-wider">{rp.category}</span>
-                    <h4 className="text-[13px] font-bold text-[#111827] mt-1.5 group-hover:text-[#dc1414] transition-colors line-clamp-2 flex-1">{rp.title}</h4>
-                    <span className="inline-flex items-center gap-1.5 text-[11.5px] text-[#6b7280] mt-2.5 font-medium">
+                    <span className="text-[10.5px] font-bold text-action-red uppercase tracking-wider">{rp.category}</span>
+                    <h4 className="text-[13px] font-bold text-charcoal mt-1.5 group-hover:text-action-red transition-colors line-clamp-2 flex-1">{rp.title}</h4>
+                    <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted-text mt-2.5 font-medium">
                       <CalendarIcon />{new Date(rp.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                     </span>
                   </div>

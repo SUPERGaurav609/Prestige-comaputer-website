@@ -20,8 +20,6 @@ export const MAIN_NAV_LINKS = [
     label: 'Gaming',
     labelAr: 'أجهزة الألعاب',
     href: '/products?category=gaming',
-    badge: 'HOT',
-    badgeAr: 'مميز',
     hasDropdown: false,
   },
   {
@@ -36,8 +34,13 @@ export const MAIN_NAV_LINKS = [
     label: 'Genuine Pre-Owned',
     labelAr: 'أجهزة مستعملة مضمونة',
     href: '/products?category=pre-owned',
-    badge: 'DEALS',
-    badgeAr: 'عروض',
+    hasDropdown: false,
+  },
+  {
+    id: 'accessories',
+    label: 'Accessories',
+    labelAr: 'ملحقات',
+    href: '/products?category=accessories',
     hasDropdown: false,
   },
   {
@@ -45,22 +48,6 @@ export const MAIN_NAV_LINKS = [
     label: 'All Products',
     labelAr: 'جميع المنتجات',
     href: '/products',
-    hasDropdown: false,
-  },
-  {
-    id: 'deals',
-    label: 'Hot Deals',
-    labelAr: 'أقوى العروض',
-    href: '/products?tag=Top Deals',
-    hasDropdown: false,
-  },
-  {
-    id: 'rentals',
-    label: 'IT Rentals',
-    labelAr: 'خدمة التأجير',
-    href: '/rentals',
-    badge: 'LEASING',
-    badgeAr: 'تأجير',
     hasDropdown: false,
   },
   {

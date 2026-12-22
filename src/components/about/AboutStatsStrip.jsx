@@ -8,7 +8,7 @@ function CalendarIcon({ className = 'w-9 h-9' }) {
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -27,7 +27,7 @@ function UsersIcon({ className = 'w-9 h-9' }) {
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -47,7 +47,7 @@ function BoxIcon({ className = 'w-9 h-9' }) {
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -65,7 +65,7 @@ function BadgeIcon({ className = 'w-9 h-9' }) {
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#dc1414"
+      stroke="var(--action-red)"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -117,16 +117,16 @@ export default function AboutStatsStrip() {
         {STATS.map(({ id, value, label, labelAr, Icon }) => (
           <div
             key={id}
-            className="bg-white rounded-2xl border border-[#eceff4] p-5 sm:p-6 shadow-[0_2px_12px_rgba(16,24,40,0.04)] hover:shadow-[0_8px_20px_rgba(16,24,40,0.08)] hover:border-[#dc1414]/25 transition-all duration-200 flex items-center gap-4 group"
+            className="bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-sm hover:shadow-sm hover:border-action-red/25 transition-all duration-200 flex items-center gap-4 group"
           >
-            <div className="w-14 h-14 rounded-xl bg-[#fef2f2] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Icon className="w-8 h-8 text-[#dc1414]" />
+            <div className="w-14 h-14 rounded-xl bg-soft-grey flex items-center justify-center shrink-0  transition-transform">
+              <Icon className="w-8 h-8 text-action-red" />
             </div>
             <div className="min-w-0">
-              <p className="text-[24px] sm:text-[27px] font-bold text-[#111827] leading-none tracking-[-0.02em]">
+              <p className="text-[24px] sm:text-[27px] font-bold text-charcoal leading-none tracking-[-0.02em]">
                 {value}
               </p>
-              <p className="mt-1 text-[13px] text-[#4b5563] font-medium leading-tight">
+              <p className="mt-1 text-[13px] text-muted-text font-medium leading-tight">
                 {isRtl && labelAr ? labelAr : label}
               </p>
             </div>

@@ -39,7 +39,7 @@ export default function CartToastNotification() {
     <div
       role="alert"
       aria-live="polite"
-      className="fixed top-20 right-3 sm:right-6 z-[9999] max-w-[390px] w-[calc(100vw-24px)] bg-white rounded-2xl border-2 border-emerald-500/30 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.25)] p-4 sm:p-5 animate-fade-in transition-all duration-300"
+      className="fixed top-20 right-3 sm:right-6 z-[9999] max-w-[390px] w-[calc(100vw-24px)] bg-white rounded-2xl border-2 border-emerald-500/30 shadow-sm p-4 sm:p-5 animate-fade-in transition-all duration-300"
     >
       {/* Header Row */}
       <div className="flex items-center justify-between pb-3 border-b border-gray-100">
@@ -101,7 +101,7 @@ export default function CartToastNotification() {
             {prod.name || 'Product'}
           </p>
           {prod.price && (
-            <p className="text-[13px] font-extrabold text-[#dc1414] mt-0.5">
+            <p className="text-[13px] font-extrabold text-action-red mt-0.5">
               {formatCurrency(prod.price)}
             </p>
           )}
@@ -117,7 +117,7 @@ export default function CartToastNotification() {
           <button
             type="button"
             onClick={handleGoToCart}
-            className="flex-1 py-2.5 px-3 rounded-xl bg-[#dc1414] hover:bg-[#b91c1c] active:scale-[0.99] text-white text-[12.5px] font-bold shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 py-2.5 px-3 rounded-xl bg-action-red hover:bg-charcoal  text-white text-[12.5px] font-bold shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-4 h-4">
               <path d="M2.5 4h2.5l2.2 10.2a1.5 1.5 0 0 0 1.46 1.2h8.84a1.5 1.5 0 0 0 1.45-1.13L20.5 7.5H6.2" />

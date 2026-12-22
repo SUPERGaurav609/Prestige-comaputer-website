@@ -43,7 +43,7 @@ function HpLogo() {
 // 3. Lenovo: Red solid rectangle pill with bold white Lenovo wordmark
 function LenovoLogo() {
   return (
-    <div className="px-3.5 py-1.5 bg-[#E2231A] rounded flex items-center justify-center shrink-0 shadow-2xs">
+    <div className="px-3.5 py-1.5 bg-action-red rounded flex items-center justify-center shrink-0 shadow-2xs">
       <span className="text-white font-extrabold text-[15px] tracking-tight font-sans leading-none">
         Lenovo
       </span>
@@ -64,7 +64,7 @@ function AcerLogo() {
 function AsusLogo() {
   return (
     <svg width="86" height="22" viewBox="0 0 100 24" className="h-[18px] w-auto shrink-0" aria-label="ASUS">
-      <g fill="#111827">
+      <g fill="var(--charcoal)">
         <path d="M13 3.5 3.5 20h5l2.3-4.2h9.7L22.8 20h5L17.5 3.5h-4.5Zm-.8 8.8 3.2-6 3.2 6h-6.4Z" />
         <path d="M31 3.8c-3.6 0-6 1.9-6 4.7 0 3 2.1 4.3 6.4 4.9l5.3.7c1.6.2 2.1.7 2.1 1.4 0 .9-.9 1.4-2.6 1.4H25.3v3.8h12c4.3 0 6.7-2.1 6.7-5.2 0-2.9-2-4.3-6.3-5l-5.3-.7c-1.5-.2-2.1-.6-2.1-1.3 0-.8.7-1.3 2.3-1.3H42.5V3.8H31Z" />
         <path d="M49 3.8h4.8v10.5c0 1.6.8 2.4 2.6 2.4s2.6-.8 2.6-2.4V3.8h4.8v10.8c0 3.8-2.5 5.8-7.4 5.8s-7.4-2-7.4-5.8V3.8Z" />
@@ -108,10 +108,10 @@ function MicrosoftLogo() {
   return (
     <div className="flex items-center gap-2 shrink-0">
       <div className="grid grid-cols-2 gap-0.5 w-4 h-4 shrink-0">
-        <div className="bg-[#F25022] w-full h-full" />
+        <div className="bg-action-red w-full h-full" />
         <div className="bg-[#7FBA00] w-full h-full" />
         <div className="bg-[#00A4EF] w-full h-full" />
-        <div className="bg-[#FFB900] w-full h-full" />
+        <div className="bg-soft-grey w-full h-full" />
       </div>
       <span className="text-[#5E5E5E] font-semibold text-[15px] font-sans whitespace-nowrap">
         Microsoft
@@ -153,10 +153,10 @@ function IntelLogo() {
 function AmdLogo() {
   return (
     <div className="flex items-center gap-1.5 shrink-0 select-none">
-      <span className="text-[#111827] font-black text-[20px] tracking-tight font-sans">
+      <span className="text-charcoal font-black text-[20px] tracking-tight font-sans">
         AMD
       </span>
-      <svg width="18" height="18" viewBox="0 0 20 20" className="w-[18px] h-[18px] shrink-0" fill="#111827">
+      <svg width="18" height="18" viewBox="0 0 20 20" className="w-[18px] h-[18px] shrink-0" fill="var(--charcoal)">
         <polygon points="0,0 9,0 18,9 9,18 0,18 9,9" />
         <polygon points="11,9 20,18 16,18 7,9" />
       </svg>
@@ -189,7 +189,7 @@ function LgLogo() {
         />
         <circle cx="10.5" cy="11.5" r="1.6" fill="#ffffff" />
       </svg>
-      <span className="text-[#A50034] font-black text-[20px] font-sans tracking-wide">
+      <span className="text-action-red font-black text-[20px] font-sans tracking-wide">
         LG
       </span>
     </div>
@@ -218,7 +218,7 @@ function KingstonLogo() {
 function CorsairLogo() {
   return (
     <svg width="34" height="34" viewBox="0 0 42 40" className="h-[30px] w-auto shrink-0" aria-label="Corsair">
-      <g fill="#111827">
+      <g fill="var(--charcoal)">
         <path d="M21 2 C16 10, 11 18, 7 26 C13 22, 17 22, 21 27 C21 17, 18 9, 21 2 Z" />
         <path d="M23 5 C26 12, 30 19, 32 26 C28 22, 25 22, 23 27 C23 18, 23 11, 23 5 Z" />
         <path d="M33 13 C36 18, 37 24, 38 27 C36 24, 34 24, 33 28 Z" />
@@ -232,13 +232,13 @@ function CorsairLogo() {
 function WesternDigitalLogo() {
   return (
     <div className="flex items-center gap-1.5 shrink-0 select-none">
-      <span className="text-[#111827] font-bold text-[13.5px] font-sans tracking-tight whitespace-nowrap">
+      <span className="text-charcoal font-bold text-[13.5px] font-sans tracking-tight whitespace-nowrap">
         Western Digital
       </span>
       <div className="grid grid-cols-2 gap-0.5 w-3 h-3 shrink-0">
         <div className="bg-[#6B21A8] w-full h-full rounded-[1px]" />
         <div className="bg-[#0284C7] w-full h-full rounded-[1px]" />
-        <div className="bg-[#EC4899] w-full h-full rounded-[1px]" />
+        <div className="bg-action-red w-full h-full rounded-[1px]" />
         <div className="bg-[#3B82F6] w-full h-full rounded-[1px]" />
       </div>
     </div>
@@ -263,7 +263,7 @@ function SeagateLogo() {
 // 18. Canon: Red serif classic Canon wordmark
 function CanonLogo() {
   return (
-    <span className="text-[#CC0000] font-black text-[22px] tracking-tight font-serif whitespace-nowrap select-none">
+    <span className="text-action-red font-black text-[22px] tracking-tight font-serif whitespace-nowrap select-none">
       Canon
     </span>
   )
@@ -378,15 +378,15 @@ export default function TopBrands() {
         {/* Header Row */}
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#dc1414] animate-pulse" />
-            <h2 className="text-[17px] sm:text-[19px] font-black uppercase tracking-wider text-[#dc1414]">
+            <span className="w-2.5 h-2.5 rounded-full bg-action-red " />
+            <h2 className="text-[17px] sm:text-[19px] font-black uppercase tracking-wider text-action-red">
               {isRtl ? 'علامات تجارية عالمية موثوقة' : 'TRUSTED GLOBAL BRANDS'}
             </h2>
           </div>
 
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#dc1414] hover:text-[#b91010] transition-colors group cursor-pointer"
+            className="min-h-11 inline-flex items-center gap-1.5 text-[13px] font-bold text-action-red hover:text-action-red transition-colors group cursor-pointer"
           >
             <span>{isRtl ? 'عرض جميع المنتجات' : 'View All Products'}</span>
             <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-transform" />
@@ -401,9 +401,9 @@ export default function TopBrands() {
                 key={`${id}-${idx}`}
                 href={`/products?brand=${id}`}
                 aria-label={`Shop ${name}`}
-                className="brands-card-item group bg-white rounded-2xl border border-[#e5e7eb] shadow-2xs hover:shadow-md hover:border-[#dc1414]/40 hover:-translate-y-0.5 transition-all duration-200 px-4 flex items-center justify-center cursor-pointer select-none"
+                className="brands-card-item group bg-white rounded-2xl border border-border shadow-2xs hover:shadow-sm hover:border-action-red/40  transition-all duration-200 px-4 flex items-center justify-center cursor-pointer select-none"
               >
-                <div className="group-hover:scale-[1.08] transition-transform duration-200 flex items-center justify-center w-full">
+                <div className=" transition-transform duration-200 flex items-center justify-center w-full">
                   <Logo />
                 </div>
               </Link>

@@ -1,4 +1,4 @@
-// File: D:\Desktop\E-Commerce\website\src\app\policies\page.jsx
+// File: E:\Fullstack Projects\client Work\Project 1\E-Commerce 2\E-Commerce 2\website\src\app\policies\page.jsx
 import * as entry from '../../../../src/app/policies/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
