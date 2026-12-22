@@ -2816,6 +2816,10 @@
     border-top-color: rgba(0, 0, 0, 0);
   }
 
+  .\!bg-\[\#C51630\] {
+    background-color: #c51630 !important;
+  }
+
   .bg-\[\#0b0826\] {
     background-color: #0b0826;
   }
@@ -4192,6 +4196,10 @@
 
   .whitespace-pre-wrap {
     white-space: pre-wrap;
+  }
+
+  .\!text-white {
+    color: var(--color-white) !important;
   }
 
   .text-\[\#0f766e\] {

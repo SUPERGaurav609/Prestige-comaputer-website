@@ -3823,7 +3823,7 @@ function Navbar({ wishlistCount, cartCount, onSearch }) {
                                             type: "button",
                                             onClick: ()=>setLanguage('en'),
                                             "aria-pressed": language === 'en',
-                                            className: `min-h-11 px-2.5 rounded-l-md rtl:rounded-l-none rtl:rounded-r-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${language === 'en' ? 'bg-action-red text-white' : 'text-muted-text hover:text-charcoal'}`,
+                                            className: `min-h-11 px-2.5 rounded-l-md rtl:rounded-l-none rtl:rounded-r-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${language === 'en' ? '!bg-[#C51630] !text-white' : 'text-muted-text hover:text-charcoal'}`,
                                             children: "EN"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
@@ -3834,7 +3834,7 @@ function Navbar({ wishlistCount, cartCount, onSearch }) {
                                             type: "button",
                                             onClick: ()=>setLanguage('ar'),
                                             "aria-pressed": language === 'ar',
-                                            className: `min-h-11 px-2.5 rounded-r-md rtl:rounded-r-none rtl:rounded-l-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${language === 'ar' ? 'bg-action-red text-white' : 'text-muted-text hover:text-charcoal'}`,
+                                            className: `min-h-11 px-2.5 rounded-r-md rtl:rounded-r-none rtl:rounded-l-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${language === 'ar' ? '!bg-[#C51630] !text-white' : 'text-muted-text hover:text-charcoal'}`,
                                             children: "العربية"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",

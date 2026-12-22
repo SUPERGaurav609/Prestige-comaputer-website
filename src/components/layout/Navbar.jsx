@@ -472,7 +472,7 @@ export default function Navbar({
                 aria-pressed={language === 'en'}
                 className={`min-h-11 px-2.5 rounded-l-md rtl:rounded-l-none rtl:rounded-r-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${
                   language === 'en'
-                    ? 'bg-action-red text-white'
+                    ? '!bg-[#C51630] !text-white'
                     : 'text-muted-text hover:text-charcoal'
                 }`}
               >
@@ -484,7 +484,7 @@ export default function Navbar({
                 aria-pressed={language === 'ar'}
                 className={`min-h-11 px-2.5 rounded-r-md rtl:rounded-r-none rtl:rounded-l-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${
                   language === 'ar'
-                    ? 'bg-action-red text-white'
+                    ? '!bg-[#C51630] !text-white'
                     : 'text-muted-text hover:text-charcoal'
                 }`}
               >
