@@ -11,6 +11,7 @@ export const FALLBACK_FLYERS = [
  */
 export function isFlyerExpired(flier) {
   if (!flier) return true;
+  if (flier.isBanner) return flier.isActive === false || flier.isExpired === true;
   const now = Date.now()
   const parseQatarDate = (value, endOfDay) => {
     if (!value) return NaN
@@ -44,7 +45,7 @@ export function getFlyerImageUrl(imagePath) {
   }
   const cleanPath = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
   if (cleanPath.startsWith('/uploads/')) {
-    return cleanPath;
+    return `${BACKEND_URL}${cleanPath}`;
   }
   return cleanPath;
 }

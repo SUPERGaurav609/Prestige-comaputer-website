@@ -1332,17 +1332,10 @@ function getProductImageUrl(imagePath) {
     return `${BACKEND_URL}${cleanPath}`;
 }
 function isProductReadyForSale(product) {
-    const hasText = (value)=>typeof value === 'string' && value.trim().length > 0;
-    const conditionIsValid = [
-        'Brand-New',
-        'Pre-Owned'
-    ].includes(product?.condition);
-    const images = Array.isArray(product?.images) ? product.images.filter(Boolean) : [];
-    const commonDetailsAreComplete = hasText(product?.sku || product?.stockCode) && conditionIsValid && hasText(product?.description) && hasText(product?.warrantyProvider) && hasText(product?.warranty) && hasText(product?.returnsTerms) && hasText(product?.boxContents) && images.length >= 4;
-    if (!commonDetailsAreComplete) return false;
-    if (product.condition === 'Pre-Owned') {
-        return hasText(product.preOwnedGrade) && hasText(product.testedCondition) && hasText(product.knownDefects);
-    }
+    if (!product) return false;
+    if (product.status === 'Inactive' || product.isActive === false) return false;
+    const price = Number(product.price);
+    if (!Number.isFinite(price) || price <= 0) return false;
     return true;
 }
 async function getProducts(params = {}) {
@@ -4142,9 +4135,9 @@ function Navbar({ wishlistCount, cartCount, onSearch }) {
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: `absolute left-4 lg:left-6 rtl:left-auto rtl:right-4 rtl:lg:right-6 top-0 pt-1.5 z-50 w-[min(92vw,780px)] ${megaProducts.length > 0 ? 'max-w-[780px]' : 'max-w-[460px]'}`,
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "rounded-2xl bg-white shadow-2xl p-4 sm:p-5",
+                                className: "rounded-2xl bg-white shadow-2xl p-5",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: `grid gap-6 items-start ${megaProducts.length > 0 ? 'grid-cols-1 md:grid-cols-[1.15fr_1fr]' : 'grid-cols-1'}`,
+                                    className: `grid gap-6 items-start ${megaProducts.length > 0 ? 'grid-cols-1 md:grid-cols-[0.95fr_1.15fr]' : 'grid-cols-1'}`,
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: [
@@ -4300,7 +4293,7 @@ function Navbar({ wishlistCount, cartCount, onSearch }) {
                                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                                             href: `/products/${prodId}`,
                                                             onClick: ()=>setCategoriesOpen(false),
-                                                            className: "group block",
+                                                            className: "group !block w-full",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                     className: "rounded-xl bg-[#F5F5F7] p-2.5 h-[108px] flex items-center justify-center overflow-hidden",

@@ -62,18 +62,19 @@ export default function HeroBanner() {
   const slides = activeFlyers.length
     ? activeFlyers.map((flyer) => ({
         id: flyer._id || flyer.id,
+        isPureBanner: Boolean(flyer.isBanner),
         image: getFlyerImageUrl(isArabic && flyer.coverImageAr ? flyer.coverImageAr : flyer.coverImage),
         video: flyer.videoUrl || flyer.video || null,
-        titleLine1: flyer.title || 'Current',
-        titleLine1Ar: flyer.titleAr || flyer.title || 'الحملة الحالية',
-        titleLine2: flyer.category || 'Campaign',
-        titleLine2Ar: flyer.categoryAr || 'الحملة',
-        subtitle: flyer.subtitle || 'Explore the current Prestige Computers campaign.',
-        subtitleAr: flyer.subtitleAr || 'اكتشف حملة بريستيج كمبيوترز الحالية.',
+        titleLine1: flyer.isBanner && (!flyer.title || flyer.title === 'Home Banner') ? '' : (flyer.title || 'Current'),
+        titleLine1Ar: flyer.titleAr || flyer.title || '',
+        titleLine2: flyer.isBanner && (!flyer.title || flyer.title === 'Home Banner') ? '' : (flyer.category || 'Campaign'),
+        titleLine2Ar: flyer.categoryAr || '',
+        subtitle: flyer.isBanner ? (flyer.subtitle || '') : (flyer.subtitle || 'Explore the current Prestige Computers collection.'),
+        subtitleAr: flyer.isBanner ? (flyer.subtitleAr || '') : (flyer.subtitleAr || 'اكتشف حملة بريستيج كمبيوترز الحالية.'),
         ctaText: 'Shop Now',
         ctaTextAr: 'تسوق الآن',
         ctaLink: flyer.link || `/products?category=${flyer.categorySlug || ''}`,
-        viewLink: `/flyers/${flyer._id || flyer.id}`,
+        viewLink: flyer.isBanner ? null : `/flyers/${flyer._id || flyer.id}`,
       }))
     : COLLECTION_SLIDES
 
@@ -131,10 +132,10 @@ export default function HeroBanner() {
             position: 'relative',
             width: '100%',
             minHeight: '320px',
-            height: 'clamp(320px, 36vw, 480px)',
+            height: 'clamp(320px, 38vw, 520px)',
             borderRadius: '0',
             overflow: 'hidden',
-            backgroundColor: 'var(--charcoal)',
+            backgroundColor: slide.isPureBanner ? '#FFFFFF' : 'var(--charcoal)',
             boxShadow: '0 18px 48px rgb(16 19 24 / 14%)',
           }}
           className="select-none group"
@@ -176,9 +177,9 @@ export default function HeroBanner() {
                     style={{
                       width: '100%',
                       height: '100%',
-                      objectFit: 'cover',
+                      objectFit: s.isPureBanner ? 'fill' : 'cover',
                       objectPosition: 'center',
-                      transform: isActive ? 'scale(1.04)' : 'scale(1)',
+                      transform: s.isPureBanner ? 'none' : (isActive ? 'scale(1.04)' : 'scale(1)'),
                       transition: 'transform 6s ease-out',
                     }}
                     loading={idx === 0 ? 'eager' : 'lazy'}
@@ -188,46 +189,60 @@ export default function HeroBanner() {
             )
           })}
 
-          {/* Deep dark gradient scrim for crystal clear readability */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: isRtl
-                ? 'linear-gradient(to left, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)'
-                : 'linear-gradient(to right, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)',
-              pointerEvents: 'none',
-              zIndex: 5,
-            }}
-          />
+          {/* Deep dark gradient scrim for crystal clear readability (hidden on pure uploaded banners) */}
+          {!slide.isPureBanner && (
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: isRtl
+                  ? 'linear-gradient(to left, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)'
+                  : 'linear-gradient(to right, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)',
+                pointerEvents: 'none',
+                zIndex: 5,
+              }}
+            />
+          )}
 
-          {/* Top-Left: Small Brand Logo */}
-          <div
-            style={{
-              position: 'absolute',
-              top: '24px',
-              left: isRtl ? 'auto' : 'clamp(24px, 4vw, 44px)',
-              right: isRtl ? 'clamp(24px, 4vw, 44px)' : 'auto',
-              zIndex: 25,
-            }}
-          >
-            <Link href="/" className="min-h-11 min-w-11 inline-flex items-center justify-center transition-opacity hover:opacity-90">
-              <img
-                src="/logo-white.png"
-                alt="Prestige Computers — A Tiny City Full of Amazing Computers"
-                style={{
-                  height: 'clamp(32px, 3.5vw, 44px)',
-                  width: 'auto',
-                  objectFit: 'contain',
-                  filter: 'none',
-                }}
-                width={150}
-                height={44}
-              />
-            </Link>
-          </div>
+          {/* Top-Left: Small Brand Logo (hidden on pure uploaded banners) */}
+          {!slide.isPureBanner && (
+            <div
+              style={{
+                position: 'absolute',
+                top: '24px',
+                left: isRtl ? 'auto' : 'clamp(24px, 4vw, 44px)',
+                right: isRtl ? 'clamp(24px, 4vw, 44px)' : 'auto',
+                zIndex: 25,
+              }}
+            >
+              <Link href="/" className="min-h-11 min-w-11 inline-flex items-center justify-center transition-opacity hover:opacity-90">
+                <img
+                  src="/logo-white.png"
+                  alt="Prestige Computers — A Tiny City Full of Amazing Computers"
+                  style={{
+                    height: 'clamp(32px, 3.5vw, 44px)',
+                    width: 'auto',
+                    objectFit: 'contain',
+                    filter: 'none',
+                  }}
+                  width={150}
+                  height={44}
+                />
+              </Link>
+            </div>
+          )}
 
-          {/* Left Column: Big Bold Typography & Subtitle (Pushed safely past the left arrow) */}
+          {/* Pure uploaded banner clickable link */}
+          {slide.isPureBanner && (
+            <Link
+              href={slide.ctaLink}
+              aria-label={isArabic ? 'تسوق الآن' : 'Shop Now'}
+              className="absolute inset-0 z-15"
+            />
+          )}
+
+          {/* Left Column: Big Bold Typography & Subtitle (hidden on pure uploaded banners unless custom title added) */}
+          {(!slide.isPureBanner || slide.titleLine1) && (
           <div
             style={{
               position: 'absolute',
@@ -324,6 +339,7 @@ export default function HeroBanner() {
               )}
             </div>
           </div>
+          )}
 
           {/* Left Arrow Navigation Circle */}
           <button
@@ -345,12 +361,11 @@ export default function HeroBanner() {
               alignItems: 'center',
               justifyContent: 'center',
               border: 'none',
-              boxShadow: 'none',
+              boxShadow: '0 4px 14px rgba(0, 0, 0, 0.16)',
               cursor: 'pointer',
               zIndex: 35,
-              transition: 'background-color 150ms ease',
             }}
-            className="hover:bg-soft-grey"
+            className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey"
           >
             <svg
               viewBox="0 0 24 24"
@@ -391,12 +406,11 @@ export default function HeroBanner() {
               alignItems: 'center',
               justifyContent: 'center',
               border: 'none',
-              boxShadow: 'none',
+              boxShadow: '0 4px 14px rgba(0, 0, 0, 0.16)',
               cursor: 'pointer',
               zIndex: 35,
-              transition: 'background-color 150ms ease',
             }}
-            className="hover:bg-soft-grey"
+            className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey"
           >
             <svg
               viewBox="0 0 24 24"

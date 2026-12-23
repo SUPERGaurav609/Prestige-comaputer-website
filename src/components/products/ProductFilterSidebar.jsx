@@ -38,12 +38,15 @@ export default function ProductFilterSidebar({
   onSelectCondition,
   selectedBrands = [],
   onToggleBrand,
-  priceRange = [10000, 200000],
+  priceRange = [0, 25000],
+  maxCatalogPrice = 25000,
   onChangePriceRange,
-  selectedProcessors = [],
-  onToggleProcessor,
-  selectedRam = [],
-  onToggleRam,
+  selectedStorage = [],
+  onToggleStorage,
+  selectedScreen = [],
+  onToggleScreen,
+  selectedOs = [],
+  onToggleOs,
   onClearAll,
 }) {
   const { isRtl } = useLanguage()
@@ -102,25 +105,31 @@ export default function ProductFilterSidebar({
     return counts
   }, [products])
 
-  const BRAND_FILTERS = [
-    { id: 'Dell', label: 'Dell', count: brandCounts['Dell'] || 0 },
-    { id: 'HP', label: 'HP', count: brandCounts['HP'] || 0 },
-    { id: 'ASUS', label: 'ASUS', count: brandCounts['ASUS'] || 0 },
-    { id: 'Lenovo', label: 'Lenovo', count: brandCounts['Lenovo'] || 0 },
-    { id: 'Apple', label: 'Apple', count: brandCounts['Apple'] || 0 },
-    { id: 'PCS Custom', label: 'PCS Custom', count: brandCounts['PCS Custom'] || 0 },
-  ]
+  const BRAND_FILTERS = useMemo(() => {
+    const entries = Object.entries(brandCounts)
+    if (entries.length > 0) {
+      return entries
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([name, count]) => ({ id: name, label: name, count }))
+    }
+    return [
+      { id: 'Dell', label: 'Dell', count: 0 },
+      { id: 'HP', label: 'HP', count: 0 },
+      { id: 'ASUS', label: 'ASUS', count: 0 },
+      { id: 'Lenovo', label: 'Lenovo', count: 0 },
+      { id: 'Apple', label: 'Apple', count: 0 },
+      { id: 'PCS Custom', label: 'PCS Custom', count: 0 },
+    ]
+  }, [brandCounts])
 
-  const PROCESSOR_FILTERS = [
-    { id: 'Core i3', label: 'Intel Core i3' },
-    { id: 'Core i5', label: 'Intel Core i5' },
-    { id: 'Core i7', label: 'Intel Core i7' },
-    { id: 'Core i9', label: 'Intel Core i9' },
-    { id: 'Ryzen 7', label: 'AMD Ryzen 7' },
-    { id: 'Apple M2', label: 'Apple M-Series' },
-  ]
+  const STORAGE_FILTERS = ['256 GB', '512 GB', '1 TB', '2 TB']
+  const SCREEN_FILTERS = ['13.6"', '14"', '15.6"', '16"', '24"', '27"']
+  const OS_FILTERS = ['Windows 11', 'macOS', 'Linux', 'DOS']
 
-  const RAM_FILTERS = ['8 GB', '16 GB', '32 GB', '64 GB']
+  const safeMin = Math.max(0, Math.min(Number(priceRange[0]) || 0, maxCatalogPrice))
+  const safeMax = Math.max(safeMin, Math.min(Number(priceRange[1]) || maxCatalogPrice, maxCatalogPrice))
+  const leftPct = maxCatalogPrice > 0 ? (safeMin / maxCatalogPrice) * 100 : 0
+  const rightPct = maxCatalogPrice > 0 ? 100 - (safeMax / maxCatalogPrice) * 100 : 0
 
   const visibleCategories = CATEGORY_FILTERS
 
@@ -272,28 +281,42 @@ export default function ProductFilterSidebar({
 
           {openSections.price && (
             <div className="mt-3">
-              {/* Range Track Graphic */}
-              <div className="relative w-full h-1.5 bg-soft-grey rounded-full my-4">
-                <div
-                  className="absolute top-0 bottom-0 bg-action-red rounded-full"
-                  style={{
-                    left: `${Math.max(0, ((priceRange[0] - 10000) / 190000) * 100)}%`,
-                    right: `${Math.max(0, ((200000 - priceRange[1]) / 190000) * 100)}%`,
+              {/* Interactive Dual Range Slider */}
+              <div className="relative w-full h-5 flex items-center my-3">
+                <div className="w-full h-1.5 bg-soft-grey rounded-full relative">
+                  <div
+                    className="absolute top-0 bottom-0 bg-action-red rounded-full"
+                    style={{
+                      left: `${leftPct}%`,
+                      right: `${rightPct}%`,
+                    }}
+                  />
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={maxCatalogPrice}
+                  step={100}
+                  value={safeMin}
+                  aria-label="Minimum price"
+                  onChange={(e) => {
+                    const nextMin = Math.min(Number(e.target.value), safeMax)
+                    onChangePriceRange([nextMin, safeMax])
                   }}
+                  className="absolute inset-0 w-full h-5 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-action-red [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-action-red [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:cursor-pointer z-20"
                 />
-                {/* Left Dot */}
-                <span
-                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-action-red border-2 border-white shadow-sm -ml-2 cursor-pointer"
-                  style={{
-                    left: `${Math.max(0, ((priceRange[0] - 10000) / 190000) * 100)}%`,
+                <input
+                  type="range"
+                  min={0}
+                  max={maxCatalogPrice}
+                  step={100}
+                  value={safeMax}
+                  aria-label="Maximum price"
+                  onChange={(e) => {
+                    const nextMax = Math.max(Number(e.target.value), safeMin)
+                    onChangePriceRange([safeMin, nextMax])
                   }}
-                />
-                {/* Right Dot */}
-                <span
-                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-action-red border-2 border-white shadow-sm -ml-2 cursor-pointer"
-                  style={{
-                    left: `${100 - Math.max(0, ((200000 - priceRange[1]) / 190000) * 100)}%`,
-                  }}
+                  className="absolute inset-0 w-full h-5 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-action-red [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-action-red [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:cursor-pointer z-30"
                 />
               </div>
 
@@ -303,10 +326,13 @@ export default function ProductFilterSidebar({
                   <span>{isRtl ? 'ر.ق' : 'QAR'}</span>
                   <input
                     type="number"
-                    value={priceRange[0]}
-                    onChange={(e) =>
-                      onChangePriceRange([Number(e.target.value) || 0, priceRange[1]])
-                    }
+                    min={0}
+                    max={safeMax}
+                    value={safeMin}
+                    onChange={(e) => {
+                      const val = Math.max(0, Math.min(Number(e.target.value) || 0, safeMax))
+                      onChangePriceRange([val, safeMax])
+                    }}
                     className="w-full bg-transparent pl-1 focus:outline-none text-[12px]"
                   />
                 </div>
@@ -317,23 +343,17 @@ export default function ProductFilterSidebar({
                   <span>{isRtl ? 'ر.ق' : 'QAR'}</span>
                   <input
                     type="number"
-                    value={priceRange[1]}
-                    onChange={(e) =>
-                      onChangePriceRange([priceRange[0], Number(e.target.value) || 200000])
-                    }
+                    min={safeMin}
+                    max={maxCatalogPrice}
+                    value={safeMax}
+                    onChange={(e) => {
+                      const raw = e.target.value === '' ? maxCatalogPrice : Number(e.target.value)
+                      const val = Math.max(safeMin, Number.isFinite(raw) ? raw : maxCatalogPrice)
+                      onChangePriceRange([safeMin, val])
+                    }}
                     className="w-full bg-transparent pl-1 focus:outline-none text-[12px]"
                   />
                 </div>
-
-                <button
-                  type="button"
-                  aria-label="Apply price filter"
-                  className="w-7 h-7 rounded-lg bg-soft-grey hover:bg-action-red hover:text-white text-muted-text flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5" aria-hidden="true">
-                    <path d="m9 18 6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
               </div>
             </div>
           )}
@@ -400,29 +420,38 @@ export default function ProductFilterSidebar({
               </button>
 
               {openSections[key] && (
-                <div className="mt-2.5 text-[12px] text-muted-text">
-                  {key === 'storage' && (
-                    <div className="space-y-1.5">
-                      <div>• 512 GB SSD</div>
-                      <div>• 1 TB SSD</div>
-                      <div>• 2 TB SSD</div>
-                    </div>
-                  )}
-                  {key === 'screen' && (
-                    <div className="space-y-1.5">
-                      <div>• 13.6&quot; Liquid Retina</div>
-                      <div>• 14.0&quot; Full HD</div>
-                      <div>• 15.6&quot; IPS Display</div>
-                      <div>• 16.0&quot; QHD+ 165Hz</div>
-                    </div>
-                  )}
-                  {key === 'os' && (
-                    <div className="space-y-1.5">
-                      <div>• Windows 11 Home / Pro</div>
-                      <div>• macOS Sonoma</div>
-                      <div>• Ubuntu / Linux Certified</div>
-                    </div>
-                  )}
+                <div className="mt-2.5 space-y-1.5">
+                  {(key === 'storage'
+                    ? STORAGE_FILTERS.map((val) => ({
+                        val,
+                        checked: selectedStorage.includes(val),
+                        onToggle: () => onToggleStorage?.(val),
+                      }))
+                    : key === 'screen'
+                      ? SCREEN_FILTERS.map((val) => ({
+                          val,
+                          checked: selectedScreen.includes(val),
+                          onToggle: () => onToggleScreen?.(val),
+                        }))
+                      : OS_FILTERS.map((val) => ({
+                          val,
+                          checked: selectedOs.includes(val),
+                          onToggle: () => onToggleOs?.(val),
+                        }))
+                  ).map((opt) => (
+                    <label
+                      key={opt.val}
+                      className="min-h-9 flex items-center gap-2.5 text-[12.5px] text-charcoal cursor-pointer select-none"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={opt.checked}
+                        onChange={opt.onToggle}
+                        className="w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
+                      />
+                      <span>{opt.val}</span>
+                    </label>
+                  ))}
                 </div>
               )}
             </div>

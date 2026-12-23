@@ -1,4 +1,5 @@
 import HeroBanner from './components/HeroBanner'
+import BrandMarquee from './components/BrandMarquee'
 import CategoryStrip from './components/CategoryStrip'
 import TopBrands from './components/TopBrands'
 import DualPromoBanners from './components/DualPromoBanners'
@@ -14,16 +15,17 @@ export default function Home({
 }) {
   return (
     <div className="home-page bg-white">
-      {/* Campaign and category entry points lead into the live product catalog. */}
+      {/* Campaign and brand entry points lead into the live product catalog. */}
       <HeroBanner />
-      <ScrollReveal>
-        <CategoryStrip />
-      </ScrollReveal>
+      <BrandMarquee />
       <FeaturedProducts
         wishlistIds={wishlistIds}
         onToggleWishlist={onToggleWishlist}
         onAddToCart={onAddToCart}
       />
+      <ScrollReveal>
+        <CategoryStrip />
+      </ScrollReveal>
       <ScrollReveal delay={80}>
         <DualPromoBanners />
       </ScrollReveal>

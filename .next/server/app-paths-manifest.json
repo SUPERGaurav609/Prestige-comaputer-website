@@ -1,1 +1,7 @@
-{}
+{
+  "/api/google-reviews/route": "app/api/google-reviews/route.js",
+  "/categories/page": "app/categories/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/page": "app/page.js",
+  "/products/page": "app/products/page.js"
+}

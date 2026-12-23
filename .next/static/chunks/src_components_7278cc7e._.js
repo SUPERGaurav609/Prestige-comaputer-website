@@ -421,69 +421,6 @@ const CATEGORY_TRANSLATIONS = {
     'pre-owned': 'مستعمل مضمون',
     'genuine-pre-owned': 'مستعمل مضمون'
 };
-function AllProductsIcon() {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-        viewBox: "0 0 24 24",
-        fill: "none",
-        stroke: "currentColor",
-        strokeWidth: "1.9",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        className: "w-6 h-6 text-action-red",
-        "aria-hidden": "true",
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                x: "3",
-                y: "3",
-                width: "7",
-                height: "7",
-                rx: "1.5"
-            }, void 0, false, {
-                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                lineNumber: 28,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                x: "14",
-                y: "3",
-                width: "7",
-                height: "7",
-                rx: "1.5"
-            }, void 0, false, {
-                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                lineNumber: 29,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                x: "3",
-                y: "14",
-                width: "7",
-                height: "7",
-                rx: "1.5"
-            }, void 0, false, {
-                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                lineNumber: 30,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                x: "14",
-                y: "14",
-                width: "7",
-                height: "7",
-                rx: "1.5"
-            }, void 0, false, {
-                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                lineNumber: 31,
-                columnNumber: 7
-            }, this)
-        ]
-    }, void 0, true, {
-        fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-        lineNumber: 18,
-        columnNumber: 5
-    }, this);
-}
-_c = AllProductsIcon;
 function CategoryFilterBar(param) {
     let { selectedCategory = 'all', onSelectCategory } = param;
     _s();
@@ -531,7 +468,7 @@ function CategoryFilterBar(param) {
                                 "CategoryFilterBar.useEffect": (c)=>({
                                         id: c.slug,
                                         label: c.name,
-                                        image: c.image ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$categoryApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCategoryImageUrl"])(c.image) : '',
+                                        image: c.image ? getCategoryImageUrl(c.image) : '',
                                         count: c.productCount || 0
                                     })
                             }["CategoryFilterBar.useEffect"])
@@ -579,23 +516,23 @@ function CategoryFilterBar(param) {
                             strokeLinejoin: "round"
                         }, void 0, false, {
                             fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                            lineNumber: 109,
+                            lineNumber: 89,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                        lineNumber: 108,
+                        lineNumber: 88,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 102,
+                    lineNumber: 82,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     ref: scrollRef,
                     dir: "ltr",
-                    className: "flex-1 min-w-0 flex items-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar py-1 scroll-smooth",
+                    className: "flex-1 min-w-0 flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1 scroll-smooth",
                     children: categories.map((cat)=>{
                         const isActive = selectedCategory === cat.id;
                         const displayLabel = isRtl ? CATEGORY_TRANSLATIONS[cat.id] || cat.label : cat.label;
@@ -603,48 +540,26 @@ function CategoryFilterBar(param) {
                             type: "button",
                             onClick: ()=>onSelectCategory(cat.id),
                             className: [
-                                'shrink-0 h-[68px] sm:h-[72px] min-w-[100px] sm:min-w-[110px] px-3.5 py-2 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border text-center select-none',
-                                isActive ? 'bg-soft-grey border-action-red shadow-sm text-action-red' : 'bg-white border-border hover:border-border hover:shadow-xs text-charcoal'
+                                'shrink-0 min-h-10 px-4 sm:px-5 py-2 rounded-full flex items-center justify-center transition-all cursor-pointer text-center select-none whitespace-nowrap',
+                                isActive ? 'bg-action-red text-white shadow-sm' : 'bg-white text-charcoal hover:bg-slate-100 shadow-2xs'
                             ].join(' '),
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "h-7 flex items-center justify-center",
-                                    children: cat.image ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                        src: cat.image,
-                                        alt: displayLabel,
-                                        className: "max-h-7 max-w-[36px] object-contain "
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                                        lineNumber: 136,
-                                        columnNumber: 21
-                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(AllProductsIcon, {}, void 0, false, {
-                                        fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                                        lineNumber: 142,
-                                        columnNumber: 21
-                                    }, this)
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                                    lineNumber: 134,
-                                    columnNumber: 17
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "text-[12px] sm:text-[12.5px] font-semibold leading-tight truncate max-w-full ".concat(isActive ? 'text-action-red' : 'text-charcoal'),
-                                    children: displayLabel
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                                    lineNumber: 145,
-                                    columnNumber: 17
-                                }, this)
-                            ]
-                        }, cat.id, true, {
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "text-[13px] font-semibold leading-tight ".concat(isActive ? 'text-white' : 'text-charcoal'),
+                                children: displayLabel
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
+                                lineNumber: 114,
+                                columnNumber: 17
+                            }, this)
+                        }, cat.id, false, {
                             fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                            lineNumber: 123,
+                            lineNumber: 103,
                             columnNumber: 15
                         }, this);
                     })
                 }, void 0, false, {
                     fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 114,
+                    lineNumber: 94,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -665,28 +580,28 @@ function CategoryFilterBar(param) {
                             strokeLinejoin: "round"
                         }, void 0, false, {
                             fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                            lineNumber: 161,
+                            lineNumber: 130,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                        lineNumber: 160,
+                        lineNumber: 129,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 154,
+                    lineNumber: 123,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-            lineNumber: 100,
+            lineNumber: 80,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-        lineNumber: 99,
+        lineNumber: 79,
         columnNumber: 5
     }, this);
 }
@@ -695,10 +610,9 @@ _s(CategoryFilterBar, "/3hwV6drNZvfnbzipXggCyW0PpE=", false, function() {
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"]
     ];
 });
-_c1 = CategoryFilterBar;
-var _c, _c1;
-__turbopack_context__.k.register(_c, "AllProductsIcon");
-__turbopack_context__.k.register(_c1, "CategoryFilterBar");
+_c = CategoryFilterBar;
+var _c;
+__turbopack_context__.k.register(_c, "CategoryFilterBar");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
@@ -755,9 +669,9 @@ function ChevronIcon(param) {
 _c = ChevronIcon;
 function ProductFilterSidebar(param) {
     let { products = [], selectedCategory, onSelectCategory, selectedCondition = 'all', onSelectCondition, selectedBrands = [], onToggleBrand, priceRange = [
-        10000,
-        200000
-    ], onChangePriceRange, selectedProcessors = [], onToggleProcessor, selectedRam = [], onToggleRam, onClearAll } = param;
+        0,
+        25000
+    ], maxCatalogPrice = 25000, onChangePriceRange, selectedStorage = [], onToggleStorage, selectedScreen = [], onToggleScreen, selectedOs = [], onToggleOs, onClearAll } = param;
     _s();
     const { isRtl } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"])();
     const [openSections, setOpenSections] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
@@ -834,70 +748,83 @@ function ProductFilterSidebar(param) {
     }["ProductFilterSidebar.useMemo[brandCounts]"], [
         products
     ]);
-    const BRAND_FILTERS = [
-        {
-            id: 'Dell',
-            label: 'Dell',
-            count: brandCounts['Dell'] || 0
-        },
-        {
-            id: 'HP',
-            label: 'HP',
-            count: brandCounts['HP'] || 0
-        },
-        {
-            id: 'ASUS',
-            label: 'ASUS',
-            count: brandCounts['ASUS'] || 0
-        },
-        {
-            id: 'Lenovo',
-            label: 'Lenovo',
-            count: brandCounts['Lenovo'] || 0
-        },
-        {
-            id: 'Apple',
-            label: 'Apple',
-            count: brandCounts['Apple'] || 0
-        },
-        {
-            id: 'PCS Custom',
-            label: 'PCS Custom',
-            count: brandCounts['PCS Custom'] || 0
+    const BRAND_FILTERS = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
+        "ProductFilterSidebar.useMemo[BRAND_FILTERS]": ()=>{
+            const entries = Object.entries(brandCounts);
+            if (entries.length > 0) {
+                return entries.sort({
+                    "ProductFilterSidebar.useMemo[BRAND_FILTERS]": (a, b)=>b[1] - a[1] || a[0].localeCompare(b[0])
+                }["ProductFilterSidebar.useMemo[BRAND_FILTERS]"]).map({
+                    "ProductFilterSidebar.useMemo[BRAND_FILTERS]": (param)=>{
+                        let [name, count] = param;
+                        return {
+                            id: name,
+                            label: name,
+                            count
+                        };
+                    }
+                }["ProductFilterSidebar.useMemo[BRAND_FILTERS]"]);
+            }
+            return [
+                {
+                    id: 'Dell',
+                    label: 'Dell',
+                    count: 0
+                },
+                {
+                    id: 'HP',
+                    label: 'HP',
+                    count: 0
+                },
+                {
+                    id: 'ASUS',
+                    label: 'ASUS',
+                    count: 0
+                },
+                {
+                    id: 'Lenovo',
+                    label: 'Lenovo',
+                    count: 0
+                },
+                {
+                    id: 'Apple',
+                    label: 'Apple',
+                    count: 0
+                },
+                {
+                    id: 'PCS Custom',
+                    label: 'PCS Custom',
+                    count: 0
+                }
+            ];
         }
+    }["ProductFilterSidebar.useMemo[BRAND_FILTERS]"], [
+        brandCounts
+    ]);
+    const STORAGE_FILTERS = [
+        '256 GB',
+        '512 GB',
+        '1 TB',
+        '2 TB'
     ];
-    const PROCESSOR_FILTERS = [
-        {
-            id: 'Core i3',
-            label: 'Intel Core i3'
-        },
-        {
-            id: 'Core i5',
-            label: 'Intel Core i5'
-        },
-        {
-            id: 'Core i7',
-            label: 'Intel Core i7'
-        },
-        {
-            id: 'Core i9',
-            label: 'Intel Core i9'
-        },
-        {
-            id: 'Ryzen 7',
-            label: 'AMD Ryzen 7'
-        },
-        {
-            id: 'Apple M2',
-            label: 'Apple M-Series'
-        }
+    const SCREEN_FILTERS = [
+        '13.6"',
+        '14"',
+        '15.6"',
+        '16"',
+        '24"',
+        '27"'
     ];
-    const RAM_FILTERS = [
-        '8 GB',
-        '16 GB',
-        '32 GB',
-        '64 GB'
+    const OS_FILTERS = [
+        'Windows 11',
+        'macOS',
+        'Linux',
+        'DOS'
     ];
+    const safeMin = Math.max(0, Math.min(Number(priceRange[0]) || 0, maxCatalogPrice));
+    const safeMax = Math.max(safeMin, Math.min(Number(priceRange[1]) || maxCatalogPrice, maxCatalogPrice));
+    const leftPct = maxCatalogPrice > 0 ? safeMin / maxCatalogPrice * 100 : 0;
+    const rightPct = maxCatalogPrice > 0 ? 100 - safeMax / maxCatalogPrice * 100 : 0;
     const visibleCategories = CATEGORY_FILTERS;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
         className: "w-full bg-white rounded-2xl border border-border p-4 sm:p-5 shadow-sm",
@@ -920,12 +847,12 @@ function ProductFilterSidebar(param) {
                                     points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                    lineNumber: 143,
+                                    lineNumber: 152,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 135,
+                                lineNumber: 144,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -933,13 +860,13 @@ function ProductFilterSidebar(param) {
                                 children: isRtl ? 'تصفية النتائج' : 'Filters'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 145,
+                                lineNumber: 154,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                        lineNumber: 134,
+                        lineNumber: 143,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -949,13 +876,13 @@ function ProductFilterSidebar(param) {
                         children: isRtl ? 'مسح الكل' : 'Clear All'
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                        lineNumber: 148,
+                        lineNumber: 157,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                lineNumber: 133,
+                lineNumber: 142,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -976,27 +903,27 @@ function ProductFilterSidebar(param) {
                                                 className: "w-2 h-2 rounded-full bg-action-red "
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 166,
+                                                lineNumber: 175,
                                                 columnNumber: 15
                                             }, this),
                                             isRtl ? 'أقسام ومنتجات المتجر' : 'Store Division / Condition'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 165,
+                                        lineNumber: 174,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronIcon, {
                                         isOpen: openSections.condition
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 169,
+                                        lineNumber: 178,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 160,
+                                lineNumber: 169,
                                 columnNumber: 11
                             }, this),
                             openSections.condition && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1047,7 +974,7 @@ function ProductFilterSidebar(param) {
                                                 children: isRtl ? pill.labelAr : pill.label
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 193,
+                                                lineNumber: 202,
                                                 columnNumber: 21
                                             }, this),
                                             pill.badge && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1055,25 +982,25 @@ function ProductFilterSidebar(param) {
                                                 children: pill.badge
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 195,
+                                                lineNumber: 204,
                                                 columnNumber: 23
                                             }, this)
                                         ]
                                     }, pill.id, true, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 183,
+                                        lineNumber: 192,
                                         columnNumber: 19
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 173,
+                                lineNumber: 182,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                        lineNumber: 159,
+                        lineNumber: 168,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1089,20 +1016,20 @@ function ProductFilterSidebar(param) {
                                         children: isRtl ? 'التصنيف' : 'Category'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 213,
+                                        lineNumber: 222,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronIcon, {
                                         isOpen: openSections.category
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 216,
+                                        lineNumber: 225,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 208,
+                                lineNumber: 217,
                                 columnNumber: 11
                             }, this),
                             openSections.category && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1124,20 +1051,20 @@ function ProductFilterSidebar(param) {
                                                             className: "w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                            lineNumber: 230,
+                                                            lineNumber: 239,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: catLabel
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                            lineNumber: 238,
+                                                            lineNumber: 247,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 229,
+                                                    lineNumber: 238,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1149,13 +1076,13 @@ function ProductFilterSidebar(param) {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 240,
+                                                    lineNumber: 249,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, cat.id, true, {
                                             fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                            lineNumber: 225,
+                                            lineNumber: 234,
                                             columnNumber: 19
                                         }, this);
                                     }),
@@ -1166,19 +1093,19 @@ function ProductFilterSidebar(param) {
                                         children: showMoreCategories ? isRtl ? '- عرض أقل' : '- Show Less' : isRtl ? '+ عرض المزيد' : '+ Show More'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 248,
+                                        lineNumber: 257,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 220,
+                                lineNumber: 229,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                        lineNumber: 207,
+                        lineNumber: 216,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1194,63 +1121,90 @@ function ProductFilterSidebar(param) {
                                         children: isRtl ? 'نطاق السعر' : 'Price Range'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 267,
+                                        lineNumber: 276,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronIcon, {
                                         isOpen: openSections.price
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 270,
+                                        lineNumber: 279,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 262,
+                                lineNumber: 271,
                                 columnNumber: 11
                             }, this),
                             openSections.price && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "mt-3",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "relative w-full h-1.5 bg-soft-grey rounded-full my-4",
+                                        className: "relative w-full h-5 flex items-center my-3",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "absolute top-0 bottom-0 bg-action-red rounded-full",
-                                                style: {
-                                                    left: "".concat(Math.max(0, (priceRange[0] - 10000) / 190000 * 100), "%"),
-                                                    right: "".concat(Math.max(0, (200000 - priceRange[1]) / 190000 * 100), "%")
-                                                }
+                                                className: "w-full h-1.5 bg-soft-grey rounded-full relative",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "absolute top-0 bottom-0 bg-action-red rounded-full",
+                                                    style: {
+                                                        left: "".concat(leftPct, "%"),
+                                                        right: "".concat(rightPct, "%")
+                                                    }
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
+                                                    lineNumber: 287,
+                                                    columnNumber: 19
+                                                }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 277,
+                                                lineNumber: 286,
                                                 columnNumber: 17
                                             }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-action-red border-2 border-white shadow-sm -ml-2 cursor-pointer",
-                                                style: {
-                                                    left: "".concat(Math.max(0, (priceRange[0] - 10000) / 190000 * 100), "%")
-                                                }
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                type: "range",
+                                                min: 0,
+                                                max: maxCatalogPrice,
+                                                step: 100,
+                                                value: safeMin,
+                                                "aria-label": "Minimum price",
+                                                onChange: (e)=>{
+                                                    const nextMin = Math.min(Number(e.target.value), safeMax);
+                                                    onChangePriceRange([
+                                                        nextMin,
+                                                        safeMax
+                                                    ]);
+                                                },
+                                                className: "absolute inset-0 w-full h-5 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-action-red [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-action-red [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:cursor-pointer z-20"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 285,
+                                                lineNumber: 295,
                                                 columnNumber: 17
                                             }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-action-red border-2 border-white shadow-sm -ml-2 cursor-pointer",
-                                                style: {
-                                                    left: "".concat(100 - Math.max(0, (200000 - priceRange[1]) / 190000 * 100), "%")
-                                                }
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                type: "range",
+                                                min: 0,
+                                                max: maxCatalogPrice,
+                                                step: 100,
+                                                value: safeMax,
+                                                "aria-label": "Maximum price",
+                                                onChange: (e)=>{
+                                                    const nextMax = Math.max(Number(e.target.value), safeMin);
+                                                    onChangePriceRange([
+                                                        safeMin,
+                                                        nextMax
+                                                    ]);
+                                                },
+                                                className: "absolute inset-0 w-full h-5 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-action-red [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-action-red [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:cursor-pointer z-30"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 292,
+                                                lineNumber: 308,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 276,
+                                        lineNumber: 285,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1263,26 +1217,31 @@ function ProductFilterSidebar(param) {
                                                         children: isRtl ? 'ر.ق' : 'QAR'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                        lineNumber: 303,
+                                                        lineNumber: 326,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                                         type: "number",
-                                                        value: priceRange[0],
-                                                        onChange: (e)=>onChangePriceRange([
-                                                                Number(e.target.value) || 0,
-                                                                priceRange[1]
-                                                            ]),
+                                                        min: 0,
+                                                        max: safeMax,
+                                                        value: safeMin,
+                                                        onChange: (e)=>{
+                                                            const val = Math.max(0, Math.min(Number(e.target.value) || 0, safeMax));
+                                                            onChangePriceRange([
+                                                                val,
+                                                                safeMax
+                                                            ]);
+                                                        },
                                                         className: "w-full bg-transparent pl-1 focus:outline-none text-[12px]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                        lineNumber: 304,
+                                                        lineNumber: 327,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 302,
+                                                lineNumber: 325,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1290,7 +1249,7 @@ function ProductFilterSidebar(param) {
                                                 children: "—"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 314,
+                                                lineNumber: 340,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1300,74 +1259,50 @@ function ProductFilterSidebar(param) {
                                                         children: isRtl ? 'ر.ق' : 'QAR'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                        lineNumber: 317,
+                                                        lineNumber: 343,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                                         type: "number",
-                                                        value: priceRange[1],
-                                                        onChange: (e)=>onChangePriceRange([
-                                                                priceRange[0],
-                                                                Number(e.target.value) || 200000
-                                                            ]),
+                                                        min: safeMin,
+                                                        max: maxCatalogPrice,
+                                                        value: safeMax,
+                                                        onChange: (e)=>{
+                                                            const raw = e.target.value === '' ? maxCatalogPrice : Number(e.target.value);
+                                                            const val = Math.max(safeMin, Number.isFinite(raw) ? raw : maxCatalogPrice);
+                                                            onChangePriceRange([
+                                                                safeMin,
+                                                                val
+                                                            ]);
+                                                        },
                                                         className: "w-full bg-transparent pl-1 focus:outline-none text-[12px]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                        lineNumber: 318,
+                                                        lineNumber: 344,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 316,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                type: "button",
-                                                "aria-label": "Apply price filter",
-                                                className: "w-7 h-7 rounded-lg bg-soft-grey hover:bg-action-red hover:text-white text-muted-text flex items-center justify-center transition-colors cursor-pointer shrink-0",
-                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                                    viewBox: "0 0 24 24",
-                                                    fill: "none",
-                                                    stroke: "currentColor",
-                                                    strokeWidth: "2.5",
-                                                    className: "w-3.5 h-3.5",
-                                                    "aria-hidden": "true",
-                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                                        d: "m9 18 6-6-6-6",
-                                                        strokeLinecap: "round",
-                                                        strokeLinejoin: "round"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                        lineNumber: 334,
-                                                        columnNumber: 21
-                                                    }, this)
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 333,
-                                                    columnNumber: 19
-                                                }, this)
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 328,
+                                                lineNumber: 342,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 301,
+                                        lineNumber: 324,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 274,
+                                lineNumber: 283,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                        lineNumber: 261,
+                        lineNumber: 270,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1383,20 +1318,20 @@ function ProductFilterSidebar(param) {
                                         children: isRtl ? 'الماركة' : 'Brand'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 349,
+                                        lineNumber: 369,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronIcon, {
                                         isOpen: openSections.brand
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 352,
+                                        lineNumber: 372,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 344,
+                                lineNumber: 364,
                                 columnNumber: 11
                             }, this),
                             openSections.brand && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1416,20 +1351,20 @@ function ProductFilterSidebar(param) {
                                                         className: "w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                        lineNumber: 365,
+                                                        lineNumber: 385,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: brand.label
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                        lineNumber: 371,
+                                                        lineNumber: 391,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 364,
+                                                lineNumber: 384,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1441,25 +1376,25 @@ function ProductFilterSidebar(param) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                lineNumber: 373,
+                                                lineNumber: 393,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, brand.id, true, {
                                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                        lineNumber: 360,
+                                        lineNumber: 380,
                                         columnNumber: 19
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                lineNumber: 356,
+                                lineNumber: 376,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                        lineNumber: 343,
+                        lineNumber: 363,
                         columnNumber: 9
                     }, this),
                     [
@@ -1493,149 +1428,88 @@ function ProductFilterSidebar(param) {
                                             children: isRtl ? titleAr : title
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                            lineNumber: 396,
+                                            lineNumber: 416,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronIcon, {
                                             isOpen: openSections[key]
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                            lineNumber: 399,
+                                            lineNumber: 419,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                    lineNumber: 391,
+                                    lineNumber: 411,
                                     columnNumber: 15
                                 }, this),
                                 openSections[key] && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-2.5 text-[12px] text-muted-text",
-                                    children: [
-                                        key === 'storage' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "space-y-1.5",
+                                    className: "mt-2.5 space-y-1.5",
+                                    children: (key === 'storage' ? STORAGE_FILTERS.map((val)=>({
+                                            val,
+                                            checked: selectedStorage.includes(val),
+                                            onToggle: ()=>onToggleStorage === null || onToggleStorage === void 0 ? void 0 : onToggleStorage(val)
+                                        })) : key === 'screen' ? SCREEN_FILTERS.map((val)=>({
+                                            val,
+                                            checked: selectedScreen.includes(val),
+                                            onToggle: ()=>onToggleScreen === null || onToggleScreen === void 0 ? void 0 : onToggleScreen(val)
+                                        })) : OS_FILTERS.map((val)=>({
+                                            val,
+                                            checked: selectedOs.includes(val),
+                                            onToggle: ()=>onToggleOs === null || onToggleOs === void 0 ? void 0 : onToggleOs(val)
+                                        }))).map((opt)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            className: "min-h-9 flex items-center gap-2.5 text-[12.5px] text-charcoal cursor-pointer select-none",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: "• 512 GB SSD"
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    type: "checkbox",
+                                                    checked: opt.checked,
+                                                    onChange: opt.onToggle,
+                                                    className: "w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 406,
+                                                    lineNumber: 446,
                                                     columnNumber: 23
                                                 }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: "• 1 TB SSD"
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: opt.val
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 407,
-                                                    columnNumber: 23
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: "• 2 TB SSD"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 408,
+                                                    lineNumber: 452,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
-                                        }, void 0, true, {
+                                        }, opt.val, true, {
                                             fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                            lineNumber: 405,
+                                            lineNumber: 442,
                                             columnNumber: 21
-                                        }, this),
-                                        key === 'screen' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "space-y-1.5",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: '• 13.6" Liquid Retina'
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 413,
-                                                    columnNumber: 23
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: '• 14.0" Full HD'
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 414,
-                                                    columnNumber: 23
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: '• 15.6" IPS Display'
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 415,
-                                                    columnNumber: 23
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: '• 16.0" QHD+ 165Hz'
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 416,
-                                                    columnNumber: 23
-                                                }, this)
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                            lineNumber: 412,
-                                            columnNumber: 21
-                                        }, this),
-                                        key === 'os' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "space-y-1.5",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: "• Windows 11 Home / Pro"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 421,
-                                                    columnNumber: 23
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: "• macOS Sonoma"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 422,
-                                                    columnNumber: 23
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    children: "• Ubuntu / Linux Certified"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                                    lineNumber: 423,
-                                                    columnNumber: 23
-                                                }, this)
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                            lineNumber: 420,
-                                            columnNumber: 21
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
+                                        }, this))
+                                }, void 0, false, {
                                     fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                                    lineNumber: 403,
+                                    lineNumber: 423,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, key, true, {
                             fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                            lineNumber: 390,
+                            lineNumber: 410,
                             columnNumber: 13
                         }, this);
                     })
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-                lineNumber: 157,
+                lineNumber: 166,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/products/ProductFilterSidebar.jsx",
-        lineNumber: 128,
+        lineNumber: 137,
         columnNumber: 5
     }, this);
 }
-_s(ProductFilterSidebar, "b5PMOB8B7bVNVo56jc+5ockwWws=", false, function() {
+_s(ProductFilterSidebar, "oF6SNpiV3tc90osH8f8hQQDCi30=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"]
     ];
@@ -2248,27 +2122,71 @@ function AllProductsView() {
     const { isArabic, isRtl } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"])();
     const urlSearch = (searchParams === null || searchParams === void 0 ? void 0 : searchParams.get('search')) || (searchParams === null || searchParams === void 0 ? void 0 : searchParams.get('q')) || '';
     const urlCategory = (searchParams === null || searchParams === void 0 ? void 0 : searchParams.get('category')) || (searchParams === null || searchParams === void 0 ? void 0 : searchParams.get('cat')) || '';
+    const urlBrand = (searchParams === null || searchParams === void 0 ? void 0 : searchParams.get('brand')) || '';
     const [searchQuery, setSearchQuery] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(urlSearch);
     const [products, setProducts] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
     const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(urlCategory || 'all');
     const [selectedCondition, setSelectedCondition] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('all');
-    const [selectedBrands, setSelectedBrands] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [selectedBrands, setSelectedBrands] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
+        "AllProductsView.useState": ()=>urlBrand ? urlBrand.split(',').map({
+                "AllProductsView.useState": (b)=>b.trim()
+            }["AllProductsView.useState"]).filter(Boolean) : []
+    }["AllProductsView.useState"]);
+    const [selectedStorage, setSelectedStorage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [selectedScreen, setSelectedScreen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [selectedOs, setSelectedOs] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     const [priceRange, setPriceRange] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([
         0,
-        250000
+        50000
     ]);
+    const [priceTouched, setPriceTouched] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [sortBy, setSortBy] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('popularity');
     const [viewMode, setViewMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('grid');
     const [currentPage, setCurrentPage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(1);
     const [compareSelected, setCompareSelected] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    // Sync searchQuery when URL query param changes
+    const maxCatalogPrice = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
+        "AllProductsView.useMemo[maxCatalogPrice]": ()=>{
+            if (!Array.isArray(products) || products.length === 0) return 25000;
+            const highest = products.reduce({
+                "AllProductsView.useMemo[maxCatalogPrice].highest": (max, p)=>Math.max(max, Number(p.price) || 0)
+            }["AllProductsView.useMemo[maxCatalogPrice].highest"], 0);
+            return Math.max(5000, Math.ceil(highest / 500) * 500);
+        }
+    }["AllProductsView.useMemo[maxCatalogPrice]"], [
+        products
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "AllProductsView.useEffect": ()=>{
+            if (!priceTouched) {
+                setPriceRange([
+                    0,
+                    maxCatalogPrice
+                ]);
+            }
+        }
+    }["AllProductsView.useEffect"], [
+        maxCatalogPrice,
+        priceTouched
+    ]);
+    // Sync searchQuery & brand when URL query param changes
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "AllProductsView.useEffect": ()=>{
             setSearchQuery(urlSearch);
         }
     }["AllProductsView.useEffect"], [
         urlSearch
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "AllProductsView.useEffect": ()=>{
+            if (urlBrand) {
+                setSelectedBrands(urlBrand.split(',').map({
+                    "AllProductsView.useEffect": (b)=>b.trim()
+                }["AllProductsView.useEffect"]).filter(Boolean));
+            }
+        }
+    }["AllProductsView.useEffect"], [
+        urlBrand
     ]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "AllProductsView.useEffect": ()=>{
@@ -2294,7 +2212,7 @@ function AllProductsView() {
             let isMounted = true;
             setLoading(true);
             const fetchParams = {
-                limit: 100
+                limit: 250
             };
             if (urlSearch.trim()) {
                 fetchParams.search = urlSearch.trim();
@@ -2323,13 +2241,16 @@ function AllProductsView() {
     }["AllProductsView.useEffect"], [
         urlSearch
     ]);
-    // Toggle helpers
-    const handleToggleBrand = (brand)=>{
-        setSelectedBrands((prev)=>prev.includes(brand) ? prev.filter((b)=>b !== brand) : [
-                ...prev,
-                brand
-            ]);
-    };
+    const toggleFilterValue = (setter)=>(value)=>{
+            setter((prev)=>prev.includes(value) ? prev.filter((item)=>item !== value) : [
+                    ...prev,
+                    value
+                ]);
+        };
+    const handleToggleBrand = toggleFilterValue(setSelectedBrands);
+    const handleToggleStorage = toggleFilterValue(setSelectedStorage);
+    const handleToggleScreen = toggleFilterValue(setSelectedScreen);
+    const handleToggleOs = toggleFilterValue(setSelectedOs);
     const handleSelectCategory = (catId)=>{
         const nextCat = catId || 'all';
         setSelectedCategory(nextCat);
@@ -2366,9 +2287,13 @@ function AllProductsView() {
         setSelectedCategory('all');
         setSelectedCondition('all');
         setSelectedBrands([]);
+        setSelectedStorage([]);
+        setSelectedScreen([]);
+        setSelectedOs([]);
+        setPriceTouched(false);
         setPriceRange([
             0,
-            250000
+            maxCatalogPrice
         ]);
         setCurrentPage(1);
         setSearchQuery('');
@@ -2379,15 +2304,16 @@ function AllProductsView() {
         "AllProductsView.useMemo[filteredProducts]": ()=>{
             return products.filter({
                 "AllProductsView.useMemo[filteredProducts]": (p)=>{
+                    var _p_specs, _p_specs1, _p_specs2, _p_specs3, _p_specs4;
                     // Search query filter (instant client-side filtering)
                     if (searchQuery.trim()) {
-                        var _p_specs, _p_specs1;
+                        var _p_specs5, _p_specs6;
                         const q = searchQuery.toLowerCase().trim();
                         const matchName = (p.name || p.title || '').toLowerCase().includes(q);
                         const matchBrand = (p.brand || '').toLowerCase().includes(q);
                         const matchCat = (p.categoryName || p.categorySlug || p.category && (p.category.name || p.category.slug) || '').toLowerCase().includes(q);
                         const matchDesc = (p.description || '').toLowerCase().includes(q);
-                        const matchCpu = (((_p_specs = p.specs) === null || _p_specs === void 0 ? void 0 : _p_specs.cpu) || ((_p_specs1 = p.specs) === null || _p_specs1 === void 0 ? void 0 : _p_specs1.processor) || '').toLowerCase().includes(q);
+                        const matchCpu = (((_p_specs5 = p.specs) === null || _p_specs5 === void 0 ? void 0 : _p_specs5.cpu) || ((_p_specs6 = p.specs) === null || _p_specs6 === void 0 ? void 0 : _p_specs6.processor) || '').toLowerCase().includes(q);
                         const matchSku = (p.sku || '').toLowerCase().includes(q);
                         if (!matchName && !matchBrand && !matchCat && !matchDesc && !matchCpu && !matchSku) {
                             return false;
@@ -2428,10 +2354,10 @@ function AllProductsView() {
                         }["AllProductsView.useMemo[filteredProducts]"]) || p.name && p.name.toLowerCase().includes('pre-owned') || p.brand && p.brand.toLowerCase().includes('pre-owned');
                         if (isPO) return false;
                     } else if (selectedCondition === 'gaming') {
-                        var _p_specs2;
+                        var _p_specs7;
                         const isG = p.categoryName && p.categoryName.toLowerCase().includes('gaming') || p.categorySlug && p.categorySlug.toLowerCase().includes('gaming') || Array.isArray(p.tags) && p.tags.some({
                             "AllProductsView.useMemo[filteredProducts]": (t)=>typeof t === 'string' && t.toLowerCase().includes('gaming')
-                        }["AllProductsView.useMemo[filteredProducts]"]) || p.name && p.name.toLowerCase().includes('gaming') || ((_p_specs2 = p.specs) === null || _p_specs2 === void 0 ? void 0 : _p_specs2.gpu) && p.specs.gpu.toLowerCase().includes('rtx');
+                        }["AllProductsView.useMemo[filteredProducts]"]) || p.name && p.name.toLowerCase().includes('gaming') || ((_p_specs7 = p.specs) === null || _p_specs7 === void 0 ? void 0 : _p_specs7.gpu) && p.specs.gpu.toLowerCase().includes('rtx');
                         if (!isG) return false;
                     } else if (selectedCondition === 'business') {
                         const isB = p.categoryName && (p.categoryName.toLowerCase().includes('workstation') || p.categoryName.toLowerCase().includes('desktop') || p.categoryName.toLowerCase().includes('business')) || Array.isArray(p.tags) && p.tags.some({
@@ -2439,8 +2365,38 @@ function AllProductsView() {
                         }["AllProductsView.useMemo[filteredProducts]"]) || p.name && (p.name.toLowerCase().includes('thinkpad') || p.name.toLowerCase().includes('latitude') || p.name.toLowerCase().includes('probook') || p.name.toLowerCase().includes('precision') || p.name.toLowerCase().includes('workstation'));
                         if (!isB) return false;
                     }
-                    // Brand filter
-                    if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) {
+                    // Brand filter (case-insensitive)
+                    if (selectedBrands.length > 0) {
+                        const pBrand = (p.brand || '').trim().toLowerCase();
+                        const brandMatch = selectedBrands.some({
+                            "AllProductsView.useMemo[filteredProducts].brandMatch": (b)=>b.toLowerCase() === pBrand
+                        }["AllProductsView.useMemo[filteredProducts].brandMatch"]);
+                        if (!brandMatch) return false;
+                    }
+                    // Storage, Screen Size, Operating System filters
+                    const specText = [
+                        (_p_specs = p.specs) === null || _p_specs === void 0 ? void 0 : _p_specs.storage,
+                        (_p_specs1 = p.specs) === null || _p_specs1 === void 0 ? void 0 : _p_specs1.ssd,
+                        (_p_specs2 = p.specs) === null || _p_specs2 === void 0 ? void 0 : _p_specs2.screen,
+                        (_p_specs3 = p.specs) === null || _p_specs3 === void 0 ? void 0 : _p_specs3.display,
+                        (_p_specs4 = p.specs) === null || _p_specs4 === void 0 ? void 0 : _p_specs4.os,
+                        p.name,
+                        p.title,
+                        p.description
+                    ].filter(Boolean).join(' ').toLowerCase();
+                    if (selectedStorage.length > 0 && !selectedStorage.some({
+                        "AllProductsView.useMemo[filteredProducts]": (s)=>specText.includes(s.toLowerCase())
+                    }["AllProductsView.useMemo[filteredProducts]"])) {
+                        return false;
+                    }
+                    if (selectedScreen.length > 0 && !selectedScreen.some({
+                        "AllProductsView.useMemo[filteredProducts]": (s)=>specText.includes(s.toLowerCase().replace('"', ''))
+                    }["AllProductsView.useMemo[filteredProducts]"])) {
+                        return false;
+                    }
+                    if (selectedOs.length > 0 && !selectedOs.some({
+                        "AllProductsView.useMemo[filteredProducts]": (s)=>specText.includes(s.toLowerCase())
+                    }["AllProductsView.useMemo[filteredProducts]"])) {
                         return false;
                     }
                     // Price filter
@@ -2472,6 +2428,9 @@ function AllProductsView() {
         selectedCategory,
         selectedCondition,
         selectedBrands,
+        selectedStorage,
+        selectedScreen,
+        selectedOs,
         priceRange,
         sortBy
     ]);
@@ -2486,7 +2445,11 @@ function AllProductsView() {
     }["AllProductsView.useEffect"], [
         searchQuery,
         selectedCategory,
+        selectedCondition,
         selectedBrands,
+        selectedStorage,
+        selectedScreen,
+        selectedOs,
         priceRange,
         sortBy
     ]);
@@ -2505,7 +2468,7 @@ function AllProductsView() {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$products$2f$ProductsHeroBanner$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                lineNumber: 262,
+                lineNumber: 338,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$products$2f$CategoryFilterBar$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2513,7 +2476,7 @@ function AllProductsView() {
                 onSelectCategory: handleSelectCategory
             }, void 0, false, {
                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                lineNumber: 265,
+                lineNumber: 341,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2543,16 +2506,26 @@ function AllProductsView() {
                                 selectedBrands: selectedBrands,
                                 onToggleBrand: handleToggleBrand,
                                 priceRange: priceRange,
-                                onChangePriceRange: setPriceRange,
+                                maxCatalogPrice: maxCatalogPrice,
+                                onChangePriceRange: (nextRange)=>{
+                                    setPriceTouched(true);
+                                    setPriceRange(nextRange);
+                                },
+                                selectedStorage: selectedStorage,
+                                onToggleStorage: handleToggleStorage,
+                                selectedScreen: selectedScreen,
+                                onToggleScreen: handleToggleScreen,
+                                selectedOs: selectedOs,
+                                onToggleOs: handleToggleOs,
                                 onClearAll: handleClearAll
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                lineNumber: 275,
+                                lineNumber: 351,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                            lineNumber: 274,
+                            lineNumber: 350,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2580,13 +2553,13 @@ function AllProductsView() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 303,
+                                                            lineNumber: 389,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 301,
+                                                    lineNumber: 387,
                                                     columnNumber: 17
                                                 }, this),
                                                 searchQuery.trim() && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2605,13 +2578,13 @@ function AllProductsView() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 312,
+                                                                    lineNumber: 398,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 310,
+                                                            lineNumber: 396,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2629,29 +2602,29 @@ function AllProductsView() {
                                                                     d: "M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 322,
+                                                                    lineNumber: 408,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                lineNumber: 321,
+                                                                lineNumber: 407,
                                                                 columnNumber: 23
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 314,
+                                                            lineNumber: 400,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 309,
+                                                    lineNumber: 395,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 300,
+                                            lineNumber: 386,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2665,7 +2638,7 @@ function AllProductsView() {
                                                             children: isArabic ? 'الترتيب حسب:' : 'Sort By:'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 333,
+                                                            lineNumber: 419,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2678,7 +2651,7 @@ function AllProductsView() {
                                                                     children: isArabic ? 'الأكثر شيوعاً' : 'Popularity / Best Selling'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 339,
+                                                                    lineNumber: 425,
                                                                     columnNumber: 21
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2686,7 +2659,7 @@ function AllProductsView() {
                                                                     children: isArabic ? 'وصل حديثاً' : 'Newest First'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 340,
+                                                                    lineNumber: 426,
                                                                     columnNumber: 21
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2694,7 +2667,7 @@ function AllProductsView() {
                                                                     children: isArabic ? 'السعر: من الأعلى للأقل (الأغلى أولاً)' : 'Most Expensive First (Price: High to Low)'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 341,
+                                                                    lineNumber: 427,
                                                                     columnNumber: 21
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2702,7 +2675,7 @@ function AllProductsView() {
                                                                     children: isArabic ? 'السعر: من الأقل للأعلى' : 'Price: Low to High'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 342,
+                                                                    lineNumber: 428,
                                                                     columnNumber: 21
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2710,29 +2683,29 @@ function AllProductsView() {
                                                                     children: isArabic ? 'تقييم العملاء' : 'Customer Rating'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 343,
+                                                                    lineNumber: 429,
                                                                     columnNumber: 21
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 334,
+                                                            lineNumber: 420,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 332,
+                                                    lineNumber: 418,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "flex items-center gap-1 bg-soft-grey p-1 rounded-lg",
+                                                    className: "inline-flex items-center gap-1 bg-soft-grey p-1 rounded-xl shrink-0",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                             type: "button",
                                                             onClick: ()=>setViewMode('grid'),
                                                             "aria-label": "Grid view",
-                                                            className: "p-1.5 rounded-md transition-colors cursor-pointer ".concat(viewMode === 'grid' ? 'bg-action-red text-white shadow-xs' : 'text-muted-text hover:text-charcoal'),
+                                                            className: "w-9 h-9 inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer ".concat(viewMode === 'grid' ? 'bg-action-red text-white shadow-xs' : 'text-muted-text hover:text-charcoal'),
                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                                                 viewBox: "0 0 20 20",
                                                                 fill: "currentColor",
@@ -2747,7 +2720,7 @@ function AllProductsView() {
                                                                         rx: "1.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                        lineNumber: 360,
+                                                                        lineNumber: 446,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -2758,7 +2731,7 @@ function AllProductsView() {
                                                                         rx: "1.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                        lineNumber: 361,
+                                                                        lineNumber: 447,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -2769,7 +2742,7 @@ function AllProductsView() {
                                                                         rx: "1.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                        lineNumber: 362,
+                                                                        lineNumber: 448,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -2780,25 +2753,25 @@ function AllProductsView() {
                                                                         rx: "1.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                        lineNumber: 363,
+                                                                        lineNumber: 449,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                lineNumber: 359,
+                                                                lineNumber: 445,
                                                                 columnNumber: 21
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 349,
+                                                            lineNumber: 435,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                             type: "button",
                                                             onClick: ()=>setViewMode('list'),
                                                             "aria-label": "List view",
-                                                            className: "p-1.5 rounded-md transition-colors cursor-pointer ".concat(viewMode === 'list' ? 'bg-action-red text-white shadow-xs' : 'text-muted-text hover:text-charcoal'),
+                                                            className: "w-9 h-9 inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer ".concat(viewMode === 'list' ? 'bg-action-red text-white shadow-xs' : 'text-muted-text hover:text-charcoal'),
                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                                                 viewBox: "0 0 20 20",
                                                                 fill: "currentColor",
@@ -2810,35 +2783,35 @@ function AllProductsView() {
                                                                     clipRule: "evenodd"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 378,
+                                                                    lineNumber: 464,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                lineNumber: 377,
+                                                                lineNumber: 463,
                                                                 columnNumber: 21
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 367,
+                                                            lineNumber: 453,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 348,
+                                                    lineNumber: 434,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 330,
+                                            lineNumber: 416,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 298,
+                                    lineNumber: 384,
                                     columnNumber: 13
                                 }, this),
                                 loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2850,25 +2823,25 @@ function AllProductsView() {
                                                 className: "w-5 h-5 border-2 border-action-red border-t-transparent rounded-full animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                lineNumber: 389,
+                                                lineNumber: 475,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: isArabic ? 'جاري تحميل المنتجات...' : 'Loading catalog products...'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                lineNumber: 390,
+                                                lineNumber: 476,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                        lineNumber: 388,
+                                        lineNumber: 474,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 387,
+                                    lineNumber: 473,
                                     columnNumber: 15
                                 }, this) : filteredProducts.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "bg-white rounded-2xl border border-border p-12 text-center shadow-xs",
@@ -2891,14 +2864,14 @@ function AllProductsView() {
                                                         r: "8"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 397,
+                                                        lineNumber: 483,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                         d: "m21 21-4.35-4.35"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 398,
+                                                        lineNumber: 484,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -2908,18 +2881,18 @@ function AllProductsView() {
                                                         y2: "11"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 399,
+                                                        lineNumber: 485,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                lineNumber: 396,
+                                                lineNumber: 482,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 395,
+                                            lineNumber: 481,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2927,7 +2900,7 @@ function AllProductsView() {
                                             children: searchQuery.trim() ? isArabic ? 'لا توجد منتجات تطابق "'.concat(searchQuery, '"') : 'No products found matching "'.concat(searchQuery, '"') : isArabic ? 'لا توجد منتجات تطابق الفلاتر المحددة.' : 'No products found matching your filters.'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 402,
+                                            lineNumber: 488,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2935,7 +2908,7 @@ function AllProductsView() {
                                             children: searchQuery.trim() ? isArabic ? 'تحقق من الأخطاء الإملائية أو جرب كلمات بحث بديلة مثل HP، Dell، Gaming، أو RTX.' : 'Check for typos or try searching with alternative keywords like HP, Dell, Gaming, or RTX.' : isArabic ? 'جرب ضبط نطاق السعر أو إعادة تعيين الفلاتر المحددة.' : 'Try adjusting the price range or resetting selected filters.'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 407,
+                                            lineNumber: 493,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2948,7 +2921,7 @@ function AllProductsView() {
                                                     children: isArabic ? 'مسح البحث وعرض الكل' : 'Clear Search & View All'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 414,
+                                                    lineNumber: 500,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2958,19 +2931,19 @@ function AllProductsView() {
                                                     children: isArabic ? 'إعادة تعيين جميع الفلاتر' : 'Reset All Filters'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 422,
+                                                    lineNumber: 508,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 412,
+                                            lineNumber: 498,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 394,
+                                    lineNumber: 480,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5' : 'flex flex-col gap-3.5',
@@ -2982,18 +2955,18 @@ function AllProductsView() {
                                                 product: product
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                lineNumber: 443,
+                                                lineNumber: 529,
                                                 columnNumber: 23
                                             }, this)
                                         }, pid, false, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 442,
+                                            lineNumber: 528,
                                             columnNumber: 21
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 432,
+                                    lineNumber: 518,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3012,20 +2985,20 @@ function AllProductsView() {
                                                             className: "w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 455,
+                                                            lineNumber: 541,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: isArabic ? 'مقارنة المحددة (0)' : 'Compare Selected (0)'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 462,
+                                                            lineNumber: 548,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 454,
+                                                    lineNumber: 540,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3033,13 +3006,13 @@ function AllProductsView() {
                                                     children: filteredProducts.length > 0 ? isArabic ? "عرض ".concat((safePage - 1) * PRODUCTS_PER_PAGE + 1, " إلى ").concat(Math.min(safePage * PRODUCTS_PER_PAGE, filteredProducts.length), " من أصل ").concat(filteredProducts.length, " منتج") : "Showing ".concat((safePage - 1) * PRODUCTS_PER_PAGE + 1, " to ").concat(Math.min(safePage * PRODUCTS_PER_PAGE, filteredProducts.length), " of ").concat(filteredProducts.length, " items") : isArabic ? 'عرض 0 منتج' : 'Showing 0 items'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 464,
+                                                    lineNumber: 550,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 453,
+                                            lineNumber: 539,
                                             columnNumber: 15
                                         }, this),
                                         totalPages > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3054,12 +3027,12 @@ function AllProductsView() {
                                                         children: isArabic ? 'السابق >' : '< Previous'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 491,
+                                                        lineNumber: 577,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 485,
+                                                    lineNumber: 571,
                                                     columnNumber: 19
                                                 }, this),
                                                 Array.from({
@@ -3073,7 +3046,7 @@ function AllProductsView() {
                                                         children: page
                                                     }, page, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 498,
+                                                        lineNumber: 584,
                                                         columnNumber: 23
                                                     }, this);
                                                 }),
@@ -3086,51 +3059,51 @@ function AllProductsView() {
                                                         children: isArabic ? '< التالي' : 'Next >'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 520,
+                                                        lineNumber: 606,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 514,
+                                                    lineNumber: 600,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 483,
+                                            lineNumber: 569,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 451,
+                                    lineNumber: 537,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                            lineNumber: 296,
+                            lineNumber: 382,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                    lineNumber: 272,
+                    lineNumber: 348,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                lineNumber: 271,
+                lineNumber: 347,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/products/AllProductsView.jsx",
-        lineNumber: 260,
+        lineNumber: 336,
         columnNumber: 5
     }, this);
 }
-_s(AllProductsView, "BRca6u81j+Mr8FryPdhLis25o30=", false, function() {
+_s(AllProductsView, "+C2pVgXItCKvOv1UblbdMnHvGIU=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useSearchParams"],

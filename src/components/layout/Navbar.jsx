@@ -666,8 +666,8 @@ export default function Navbar({
         {categoriesOpen && (
           <div className="max-w-[1380px] mx-auto px-4 lg:px-6 relative">
             <div className={`absolute left-4 lg:left-6 rtl:left-auto rtl:right-4 rtl:lg:right-6 top-0 pt-1.5 z-50 w-[min(92vw,780px)] ${megaProducts.length > 0 ? 'max-w-[780px]' : 'max-w-[460px]'}`}>
-            <div className="rounded-2xl bg-white shadow-2xl p-4 sm:p-5">
-              <div className={`grid gap-6 items-start ${megaProducts.length > 0 ? 'grid-cols-1 md:grid-cols-[1.15fr_1fr]' : 'grid-cols-1'}`}>
+            <div className="rounded-2xl bg-white shadow-2xl p-5">
+              <div className={`grid gap-6 items-start ${megaProducts.length > 0 ? 'grid-cols-1 md:grid-cols-[0.95fr_1.15fr]' : 'grid-cols-1'}`}>
                 {/* Left: Clean Category Links from Database */}
                 <div>
                   <div className="text-[11px] font-extrabold uppercase tracking-wider text-muted-text mb-2">
@@ -774,7 +774,7 @@ export default function Navbar({
                               key={prodId}
                               href={`/products/${prodId}`}
                               onClick={() => setCategoriesOpen(false)}
-                              className="group block"
+                              className="group !block w-full"
                             >
                               <div className="rounded-xl bg-[#F5F5F7] p-2.5 h-[108px] flex items-center justify-center overflow-hidden">
                                 {imgUrl && (

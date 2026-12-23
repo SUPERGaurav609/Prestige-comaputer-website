@@ -367,40 +367,21 @@ export default function CategoryStrip() {
             ))}
           </div>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            {/* Fixed Offers Circle on the Left (navigates to dedicated /offers page) */}
-            <Link
-              href="/offers"
-              style={{ flexShrink: 0, width: '92px' }}
-              className="group flex flex-col items-center text-center cursor-pointer"
-            >
-              <div
-                style={{
-                  width: '82px',
-                  height: '82px',
-                  borderRadius: '9999px',
-                  backgroundColor: '#101318',
-                  boxShadow: '0 6px 18px rgba(15, 23, 42, 0.25)',
-                  overflow: 'hidden',
-                }}
-                className="group-hover:scale-105 transition-transform duration-200"
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-[18px] sm:text-[20px] font-extrabold text-charcoal tracking-tight">
+                {isRtl ? 'تسوق حسب التصنيف' : 'Shop by Category'}
+              </h2>
+              <Link
+                href="/categories"
+                className="text-[13px] font-bold text-action-red hover:underline"
               >
-                <video
-                  src="/offers-circle.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-              </div>
-              <span className="mt-2 text-[12px] font-bold text-charcoal group-hover:text-action-red leading-tight transition-colors">
-                {isRtl ? 'العروض' : 'Offers'}
-              </span>
-            </Link>
+                {isRtl ? 'عرض الكل ←' : 'View All →'}
+              </Link>
+            </div>
 
-            {/* Continuous Categories Marquee Inside Remaining Space */}
-            <div className="cat-marquee-wrap flex-1 min-w-0 relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
+            {/* Continuous Categories Marquee */}
+            <div className="cat-marquee-wrap relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
               <div className={`gap-5 sm:gap-7 ${isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'}`}>
                 {[...marqueeCategories, ...marqueeCategories].map((cat, idx) => {
                   const id = cat.slug || cat._id

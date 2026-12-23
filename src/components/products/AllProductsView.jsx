@@ -17,6 +17,7 @@ export default function AllProductsView() {
 
   const urlSearch = searchParams?.get('search') || searchParams?.get('q') || ''
   const urlCategory = searchParams?.get('category') || searchParams?.get('cat') || ''
+  const urlBrand = searchParams?.get('brand') || ''
   const [searchQuery, setSearchQuery] = useState(urlSearch)
 
   const [products, setProducts] = useState([])
@@ -24,17 +25,41 @@ export default function AllProductsView() {
 
   const [selectedCategory, setSelectedCategory] = useState(urlCategory || 'all')
   const [selectedCondition, setSelectedCondition] = useState('all')
-  const [selectedBrands, setSelectedBrands] = useState([])
-  const [priceRange, setPriceRange] = useState([0, 250000])
+  const [selectedBrands, setSelectedBrands] = useState(() =>
+    urlBrand ? urlBrand.split(',').map((b) => b.trim()).filter(Boolean) : [],
+  )
+  const [selectedStorage, setSelectedStorage] = useState([])
+  const [selectedScreen, setSelectedScreen] = useState([])
+  const [selectedOs, setSelectedOs] = useState([])
+  const [priceRange, setPriceRange] = useState([0, 50000])
+  const [priceTouched, setPriceTouched] = useState(false)
   const [sortBy, setSortBy] = useState('popularity')
   const [viewMode, setViewMode] = useState('grid')
   const [currentPage, setCurrentPage] = useState(1)
   const [compareSelected, setCompareSelected] = useState(false)
 
-  // Sync searchQuery when URL query param changes
+  const maxCatalogPrice = useMemo(() => {
+    if (!Array.isArray(products) || products.length === 0) return 25000
+    const highest = products.reduce((max, p) => Math.max(max, Number(p.price) || 0), 0)
+    return Math.max(5000, Math.ceil(highest / 500) * 500)
+  }, [products])
+
+  useEffect(() => {
+    if (!priceTouched) {
+      setPriceRange([0, maxCatalogPrice])
+    }
+  }, [maxCatalogPrice, priceTouched])
+
+  // Sync searchQuery & brand when URL query param changes
   useEffect(() => {
     setSearchQuery(urlSearch)
   }, [urlSearch])
+
+  useEffect(() => {
+    if (urlBrand) {
+      setSelectedBrands(urlBrand.split(',').map((b) => b.trim()).filter(Boolean))
+    }
+  }, [urlBrand])
 
   useEffect(() => {
     const nextCat = urlCategory || 'all'
@@ -50,7 +75,7 @@ export default function AllProductsView() {
   useEffect(() => {
     let isMounted = true
     setLoading(true)
-    const fetchParams = { limit: 100 }
+    const fetchParams = { limit: 250 }
     if (urlSearch.trim()) {
       fetchParams.search = urlSearch.trim()
     }
@@ -71,12 +96,16 @@ export default function AllProductsView() {
     }
   }, [urlSearch])
 
-  // Toggle helpers
-  const handleToggleBrand = (brand) => {
-    setSelectedBrands((prev) =>
-      prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand],
+  const toggleFilterValue = (setter) => (value) => {
+    setter((prev) =>
+      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value],
     )
   }
+
+  const handleToggleBrand = toggleFilterValue(setSelectedBrands)
+  const handleToggleStorage = toggleFilterValue(setSelectedStorage)
+  const handleToggleScreen = toggleFilterValue(setSelectedScreen)
+  const handleToggleOs = toggleFilterValue(setSelectedOs)
 
   const handleSelectCategory = (catId) => {
     const nextCat = catId || 'all'
@@ -111,7 +140,11 @@ export default function AllProductsView() {
     setSelectedCategory('all')
     setSelectedCondition('all')
     setSelectedBrands([])
-    setPriceRange([0, 250000])
+    setSelectedStorage([])
+    setSelectedScreen([])
+    setSelectedOs([])
+    setPriceTouched(false)
+    setPriceRange([0, maxCatalogPrice])
     setCurrentPage(1)
     setSearchQuery('')
     router.push('/products')
@@ -200,8 +233,44 @@ export default function AllProductsView() {
           if (!isB) return false
         }
 
-        // Brand filter
-        if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) {
+        // Brand filter (case-insensitive)
+        if (selectedBrands.length > 0) {
+          const pBrand = (p.brand || '').trim().toLowerCase()
+          const brandMatch = selectedBrands.some((b) => b.toLowerCase() === pBrand)
+          if (!brandMatch) return false
+        }
+
+        // Storage, Screen Size, Operating System filters
+        const specText = [
+          p.specs?.storage,
+          p.specs?.ssd,
+          p.specs?.screen,
+          p.specs?.display,
+          p.specs?.os,
+          p.name,
+          p.title,
+          p.description,
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase()
+
+        if (
+          selectedStorage.length > 0 &&
+          !selectedStorage.some((s) => specText.includes(s.toLowerCase()))
+        ) {
+          return false
+        }
+        if (
+          selectedScreen.length > 0 &&
+          !selectedScreen.some((s) => specText.includes(s.toLowerCase().replace('"', '')))
+        ) {
+          return false
+        }
+        if (
+          selectedOs.length > 0 &&
+          !selectedOs.some((s) => specText.includes(s.toLowerCase()))
+        ) {
           return false
         }
 
@@ -231,6 +300,9 @@ export default function AllProductsView() {
     selectedCategory,
     selectedCondition,
     selectedBrands,
+    selectedStorage,
+    selectedScreen,
+    selectedOs,
     priceRange,
     sortBy,
   ])
@@ -245,7 +317,11 @@ export default function AllProductsView() {
   }, [
     searchQuery,
     selectedCategory,
+    selectedCondition,
     selectedBrands,
+    selectedStorage,
+    selectedScreen,
+    selectedOs,
     priceRange,
     sortBy,
   ])
@@ -287,7 +363,17 @@ export default function AllProductsView() {
               selectedBrands={selectedBrands}
               onToggleBrand={handleToggleBrand}
               priceRange={priceRange}
-              onChangePriceRange={setPriceRange}
+              maxCatalogPrice={maxCatalogPrice}
+              onChangePriceRange={(nextRange) => {
+                setPriceTouched(true)
+                setPriceRange(nextRange)
+              }}
+              selectedStorage={selectedStorage}
+              onToggleStorage={handleToggleStorage}
+              selectedScreen={selectedScreen}
+              onToggleScreen={handleToggleScreen}
+              selectedOs={selectedOs}
+              onToggleOs={handleToggleOs}
               onClearAll={handleClearAll}
             />
           </div>
@@ -345,12 +431,12 @@ export default function AllProductsView() {
                 </div>
 
                 {/* View Mode Toggle: Grid & List */}
-                <div className="flex items-center gap-1 bg-soft-grey p-1 rounded-lg">
+                <div className="inline-flex items-center gap-1 bg-soft-grey p-1 rounded-xl shrink-0">
                   <button
                     type="button"
                     onClick={() => setViewMode('grid')}
                     aria-label="Grid view"
-                    className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                    className={`w-9 h-9 inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                       viewMode === 'grid'
                         ? 'bg-action-red text-white shadow-xs'
                         : 'text-muted-text hover:text-charcoal'
@@ -368,7 +454,7 @@ export default function AllProductsView() {
                     type="button"
                     onClick={() => setViewMode('list')}
                     aria-label="List view"
-                    className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                    className={`w-9 h-9 inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                       viewMode === 'list'
                         ? 'bg-action-red text-white shadow-xs'
                         : 'text-muted-text hover:text-charcoal'

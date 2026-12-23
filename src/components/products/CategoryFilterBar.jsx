@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { getActiveCategories, getCategoryImageUrl } from '../../services/categoryApi'
+import { getActiveCategories } from '../../services/categoryApi'
 import { useLanguage } from '../../context/LanguageContext'
 
 const CATEGORY_TRANSLATIONS = {
@@ -11,26 +11,6 @@ const CATEGORY_TRANSLATIONS = {
   business: 'أجهزة الأعمال',
   'pre-owned': 'مستعمل مضمون',
   'genuine-pre-owned': 'مستعمل مضمون',
-}
-
-function AllProductsIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="w-6 h-6 text-action-red"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
-    </svg>
-  )
 }
 
 export default function CategoryFilterBar({
@@ -110,11 +90,11 @@ export default function CategoryFilterBar({
           </svg>
         </button>
 
-        {/* Scrollable Categories Strip */}
+        {/* Scrollable Categories Strip (Text-only clean tabs, no icons) */}
         <div
           ref={scrollRef}
           dir="ltr"
-          className="flex-1 min-w-0 flex items-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar py-1 scroll-smooth"
+          className="flex-1 min-w-0 flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1 scroll-smooth"
         >
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id
@@ -125,24 +105,13 @@ export default function CategoryFilterBar({
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
                 className={[
-                  'shrink-0 h-[68px] sm:h-[72px] min-w-[100px] sm:min-w-[110px] px-3.5 py-2 rounded-xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border text-center select-none',
+                  'shrink-0 min-h-10 px-4 sm:px-5 py-2 rounded-full flex items-center justify-center transition-all cursor-pointer text-center select-none whitespace-nowrap',
                   isActive
-                    ? 'bg-soft-grey border-action-red shadow-sm text-action-red'
-                    : 'bg-white border-border hover:border-border hover:shadow-xs text-charcoal',
+                    ? 'bg-action-red text-white shadow-sm'
+                    : 'bg-white text-charcoal hover:bg-slate-100 shadow-2xs',
                 ].join(' ')}
               >
-                <div className="h-7 flex items-center justify-center">
-                  {cat.image ? (
-                    <img
-                      src={cat.image}
-                      alt={displayLabel}
-                      className="max-h-7 max-w-[36px] object-contain "
-                    />
-                  ) : (
-                    <AllProductsIcon />
-                  )}
-                </div>
-                <span className={`text-[12px] sm:text-[12.5px] font-semibold leading-tight truncate max-w-full ${isActive ? 'text-action-red' : 'text-charcoal'}`}>
+                <span className={`text-[13px] font-semibold leading-tight ${isActive ? 'text-white' : 'text-charcoal'}`}>
                   {displayLabel}
                 </span>
               </button>
