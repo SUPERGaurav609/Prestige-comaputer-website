@@ -9,8 +9,9 @@ import {
 } from '../../constants/navigation'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
-import { getActiveCategories } from '../../services/categoryApi'
-import { getProducts } from '../../services/productApi'
+import { getActiveCategories, getCategoryImageUrl } from '../../services/categoryApi'
+import { getProducts, getProductImageUrl, isProductReadyForSale } from '../../services/productApi'
+import { formatCurrency } from '../../utils/formatCurrency'
 import HeaderSearchBar from './HeaderSearchBar'
 
 const ACCESSORY_GROUPS = [
@@ -200,12 +201,15 @@ export default function Navbar({
 
   const [country, setCountry] = useState('Qatar')
   const [countryOpen, setCountryOpen] = useState(false)
+  const [langOpen, setLangOpen] = useState(false)
   const [categoriesOpen, setCategoriesOpen] = useState(false)
   const [openDropdownId, setOpenDropdownId] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
   const [liveCategories, setLiveCategories] = useState(null)
   const [stockedAccessoryGroups, setStockedAccessoryGroups] = useState([])
+  const [megaProducts, setMegaProducts] = useState([])
+  const [megaPage, setMegaPage] = useState(0)
 
   const headerRef = useRef(null)
 
@@ -274,6 +278,7 @@ export default function Navbar({
         }),
       )
       setStockedAccessoryGroups(availableGroups)
+      setMegaProducts(stockedProducts.filter(isProductReadyForSale).slice(0, 8))
     })
     return () => {
       isMounted = false
@@ -283,6 +288,7 @@ export default function Navbar({
     const handleOutside = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
         setCountryOpen(false)
+        setLangOpen(false)
         setCategoriesOpen(false)
         setOpenDropdownId(null)
       }
@@ -303,111 +309,94 @@ export default function Navbar({
   }
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 w-full bg-white text-charcoal border-b border-border [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:inline-flex [&_a]:items-center [&_button]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center">
-      {/* TIER 1: TOP UTILITY BAR */}
-      <div className="bg-soft-grey border-b border-gray-200">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 min-h-11 py-1 sm:py-0 sm:h-11 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 sm:gap-3 text-[11.5px] sm:text-[12px] text-muted-text">
-          {/* Left Contact Info (Phone, WhatsApp & Email) */}
-          <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-3 sm:gap-4">
+    <header ref={headerRef} className="sticky top-0 z-50 w-full bg-white text-charcoal shadow-xs [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:inline-flex [&_a]:items-center [&_button]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center">
+      {/* TIER 1: TOP UTILITY BAR (Icon-only quick actions) */}
+      <div className="bg-charcoal text-gray-300">
+        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-10 flex items-center justify-between gap-3">
+          {/* Left Contact Icons (Call, WhatsApp & Email) */}
+          <div className="flex items-center gap-2">
             <a
               href="tel:+97441453868"
-              className="min-h-11 inline-flex items-center gap-1.5 text-muted-text hover:text-action-red transition-colors font-medium"
+              title="+974 4145 3868"
+              aria-label="Call +974 4145 3868"
+              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-[#FBBF24] hover:text-white transition-colors"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-action-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
-              <span className="font-medium"><bdi dir="ltr">+974 4145 3868</bdi></span>
             </a>
-            <span className="h-3 w-px bg-gray-300 hidden sm:inline" aria-hidden="true" />
             <a
               href="https://wa.me/97466919155"
               target="_blank"
               rel="noopener noreferrer"
+              title={`${t('whatsapp')} +974 6691 9155`}
               aria-label={`${t('whatsapp')} +974 6691 9155`}
-              className="min-h-11 min-w-11 justify-center inline-flex items-center gap-1.5 text-muted-text hover:text-action-red transition-colors font-medium sm:justify-start"
+              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-[#25D366] hover:text-white transition-colors"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-[#25D366]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
               </svg>
-              <span className="hidden sm:inline">{t('whatsapp')} <bdi dir="ltr">+974 6691 9155</bdi></span>
             </a>
-            <span className="h-3 w-px bg-gray-300 hidden md:inline" aria-hidden="true" />
             <a
               href="mailto:info@pcsdoha.net"
-              className="hidden md:min-h-11 md:inline-flex items-center gap-1.5 text-muted-text hover:text-action-red transition-colors font-medium"
+              title="info@pcsdoha.net"
+              aria-label="Email info@pcsdoha.net"
+              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-[#FBBF24] hover:text-white transition-colors"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-action-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
-              <span>info@pcsdoha.net</span>
             </a>
           </div>
 
-          {/* Right Links (Track Order, Need Help?, Store Locator) */}
-          <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-1 sm:gap-3 md:gap-4 text-muted-text">
+          {/* Right Quick Action Icons (Track Order, Need Help?, Store Locator) */}
+          <div className="flex items-center gap-2 text-gray-300">
             <Link
               href="/track-order"
+              title={t('trackOrder')}
               aria-label={t('trackOrder')}
-              className="min-h-11 min-w-11 justify-center hover:text-action-red transition-colors inline-flex items-center gap-1 lg:justify-start"
+              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-gray-200 hover:text-white transition-colors"
             >
-              <TruckIcon className="w-3.5 h-3.5 text-muted-text" />
-              <span className="hidden lg:inline">{t('trackOrder')}</span>
+              <TruckIcon className="w-4 h-4" />
             </Link>
-            <span className="h-3 w-px bg-gray-300 hidden sm:inline" aria-hidden="true" />
             <Link
               href="/faq"
+              title={t('needHelp')}
               aria-label={t('needHelp')}
-              className="min-h-11 min-w-11 justify-center hover:text-action-red transition-colors inline-flex items-center gap-1 lg:justify-start"
+              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-gray-200 hover:text-white transition-colors"
             >
-              <HeadsetIcon className="w-3.5 h-3.5 text-muted-text" />
-              <span className="hidden lg:inline">{t('needHelp')}</span>
+              <HeadsetIcon className="w-4 h-4" />
             </Link>
-            <span className="h-3 w-px bg-gray-300 hidden sm:inline" aria-hidden="true" />
             <Link
               href="/store-locator"
+              title={t('storeLocator')}
               aria-label={t('storeLocator')}
-              className="min-h-11 min-w-11 justify-center hover:text-action-red transition-colors inline-flex items-center gap-1 lg:justify-start"
+              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-[#FBBF24] hover:text-white transition-colors"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-action-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <span className="hidden lg:inline">{t('storeLocator')}</span>
             </Link>
-
           </div>
         </div>
       </div>
 
-      {/* TIER 2: MAIN HEADER BAR (LOGO + SEARCH + ACCOUNT / WISHLIST / CART) */}
+      {/* TIER 2: MAIN HEADER BAR (LOGO + SEARCH + ACCOUNT / CART / LANGUAGE DROPDOWN) */}
       <div className="bg-white">
         <div className="max-w-[1380px] mx-auto px-4 lg:px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-3 gap-x-4 lg:gap-x-6">
-          {/* Left: Mobile Menu + Brand Logo */}
+          {/* Left: Bigger Brand Logo (no left menu toggle) */}
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open menu"
-              className="lg:hidden min-w-11 min-h-11 p-2 -ml-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
-            >
-              <MenuIcon className="w-5 h-5" />
-            </button>
-
             <Link href="/" className="flex items-center shrink-0">
               <img
                 src="/logo.png"
                 alt="Prestige Computers — A Tiny City Full of Amazing Computers"
-                className="h-[44px] sm:h-[50px] w-auto object-contain"
-                width={160}
-                height={50}
+                className="h-[54px] sm:h-[64px] w-auto object-contain"
+                width={200}
+                height={64}
               />
             </Link>
-
-            <span
-              className="hidden lg:block h-9 w-px bg-gray-200 ml-2"
-              aria-hidden="true"
-            />
           </div>
 
           {/* Center: Pill Search Bar */}
@@ -461,56 +450,119 @@ export default function Navbar({
                 {t('cart')}
               </span>
             </Link>
+            {/* Language Dropdown (opens on hover & click) */}
             <div
-              className="inline-flex items-center rounded-md border border-border bg-soft-grey text-[11px] font-bold"
-              role="group"
-              aria-label={isArabic ? 'تغيير اللغة' : 'Switch language'}
+              className="relative"
+              onMouseEnter={() => {
+                setLangOpen(true)
+                setCategoriesOpen(false)
+                setOpenDropdownId(null)
+              }}
+              onMouseLeave={() => setLangOpen(false)}
             >
               <button
                 type="button"
-                onClick={() => setLanguage('en')}
-                aria-pressed={language === 'en'}
-                className={`min-h-11 px-2.5 rounded-l-md rtl:rounded-l-none rtl:rounded-r-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${
-                  language === 'en'
-                    ? '!bg-[#C51630] !text-white'
-                    : 'text-muted-text hover:text-charcoal'
-                }`}
+                onClick={() => {
+                  setLangOpen((prev) => !prev)
+                  setCategoriesOpen(false)
+                  setOpenDropdownId(null)
+                }}
+                aria-expanded={langOpen}
+                aria-haspopup="listbox"
+                aria-label={isArabic ? 'تغيير اللغة' : 'Switch language'}
+                className="min-h-11 inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] hover:bg-[#EAECEF] px-4 py-2 text-[12.5px] font-semibold text-charcoal transition-colors cursor-pointer"
               >
-                EN
+                <GlobeIcon className="w-4 h-4 text-action-red shrink-0" />
+                <span>{language === 'ar' ? 'العربية' : 'English'}</span>
+                <ChevronDownIcon className={`w-3.5 h-3.5 text-muted-text transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
               </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('ar')}
-                aria-pressed={language === 'ar'}
-                className={`min-h-11 px-2.5 rounded-r-md rtl:rounded-r-none rtl:rounded-l-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-red ${
-                  language === 'ar'
-                    ? '!bg-[#C51630] !text-white'
-                    : 'text-muted-text hover:text-charcoal'
-                }`}
-              >
-                العربية
-              </button>
+
+              {langOpen && (
+                <div className="absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-50">
+                  <div
+                    role="listbox"
+                    aria-label={isArabic ? 'اختر اللغة' : 'Select language'}
+                    className="w-48 rounded-2xl bg-white shadow-xl py-1.5 overflow-hidden"
+                  >
+                    <div className="px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-muted-text">
+                      {isArabic ? 'اللغة' : 'Language'}
+                    </div>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={language === 'en'}
+                      onClick={() => {
+                        setLanguage('en')
+                        setLangOpen(false)
+                      }}
+                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${
+                        language === 'en'
+                          ? 'bg-[#FEF2F2] text-action-red'
+                          : 'text-charcoal hover:bg-[#F5F5F7]'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F5F5F7] text-charcoal">EN</span>
+                        <span>English</span>
+                      </span>
+                      {language === 'en' && (
+                        <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-action-red" aria-hidden="true">
+                          <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={language === 'ar'}
+                      onClick={() => {
+                        setLanguage('ar')
+                        setLangOpen(false)
+                      }}
+                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${
+                        language === 'ar'
+                          ? 'bg-[#FEF2F2] text-action-red'
+                          : 'text-charcoal hover:bg-[#F5F5F7]'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F5F5F7] text-charcoal">AR</span>
+                        <span>العربية</span>
+                      </span>
+                      {language === 'ar' && (
+                        <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-action-red" aria-hidden="true">
+                          <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
+                        </svg>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      {/* TIER 3: MAIN NAVIGATION MENU BAR (DESKTOP) */}
-      <nav className="hidden lg:block bg-white border-t border-gray-200 border-b border-gray-200 shadow-2xs">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-[50px] flex items-center gap-6 xl:gap-8">
-          {/* Red All Categories Button + Dropdown (Opens on Mouse Hover) */}
+      {/* TIER 3: MAIN NAVIGATION MENU BAR (full-width mega-dropdown) */}
+      <nav
+        className="bg-[#E8F4F8] relative z-40"
+        onMouseLeave={() => setCategoriesOpen(false)}
+      >
+        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-[54px] flex items-center gap-4 lg:gap-7">
+          {/* Pill All Categories Button (Opens full-width mega-menu on Hover & Click) */}
           <div
-            className="relative shrink-0"
+            className="shrink-0"
             onMouseEnter={() => {
               setCategoriesOpen(true)
               setOpenDropdownId(null)
+              setLangOpen(false)
             }}
-            onMouseLeave={() => setCategoriesOpen(false)}
           >
             <button
               type="button"
               onClick={() => setCategoriesOpen((prev) => !prev)}
-              className="min-h-11 inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-action-red text-white text-[13px] font-medium shadow-sm transition-all cursor-pointer"
+              aria-expanded={categoriesOpen}
+              className="min-h-10 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-charcoal hover:bg-action-red text-white text-[13px] font-bold shadow-xs transition-all cursor-pointer"
             >
               <MenuIcon className="w-4 h-4" />
               <span>{t('allCategories')}</span>
@@ -520,79 +572,10 @@ export default function Navbar({
                 }`}
               />
             </button>
-
-            {categoriesOpen && (
-              <div className="absolute left-0 rtl:left-auto rtl:right-0 top-full pt-1.5 w-[min(90vw,640px)] z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                <div className="grid grid-cols-1 sm:grid-cols-2 rounded-2xl bg-white border border-border shadow-sm overflow-hidden">
-                  <div className="max-h-[420px] overflow-y-auto py-2">
-                    {!liveCategories ? (
-                      <div className="px-4 py-4 text-[12.5px] text-muted-text flex items-center gap-2.5">
-                        <span className="w-4 h-4 rounded-full border-2 border-border border-t-action-red animate-spin" />
-                        <span>{t('loadingCategories')}</span>
-                      </div>
-                    ) : liveCategories.length > 0 ? (
-                      liveCategories.map((cat) => (
-                        <Link
-                          key={cat.slug || cat._id}
-                          href={`/products?category=${cat.slug}`}
-                          onClick={() => setCategoriesOpen(false)}
-                          className="w-full px-4 py-2.5 flex items-center justify-between text-left rtl:text-right hover:bg-soft-grey transition-colors cursor-pointer group border-b border-border last:border-b-0"
-                        >
-                          <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-charcoal group-hover:text-action-red transition-colors">
-                            <span className="w-1.5 h-1.5 rounded-full bg-muted-text group-hover:bg-action-red transition-colors" />
-                            <span>{cat.name}</span>
-                            {cat.badge && !/\b(hot|deals?)\b/i.test(cat.badge) && (
-                              <span className="px-1.5 py-0.5 rounded-full bg-soft-grey text-muted-text text-[9.5px] font-bold leading-none">
-                                {cat.badge}
-                              </span>
-                            )}
-                          </span>
-                          <span className="text-[11px] font-medium text-muted-text bg-soft-grey px-2 py-0.5 rounded-md">
-                            {typeof cat.productCount === 'number'
-                              ? `${cat.productCount} ${isRtl ? 'منتج' : cat.productCount === 1 ? 'Product' : 'Products'}`
-                              : `${cat.count || 0} ${isRtl ? 'منتج' : 'Products'}`}
-                          </span>
-                        </Link>
-                      ))
-                    ) : (
-                      <p className="px-4 py-3 text-[12px] text-muted-text">
-                        {t('noCategoriesFound')}
-                      </p>
-                    )}
-                  </div>
-                  <section className="border-t sm:border-t-0 sm:border-l rtl:sm:border-l-0 rtl:sm:border-r border-border p-4">
-                    <h3 className="text-[13px] font-bold text-charcoal">
-                      {isRtl ? 'الملحقات المتوفرة' : 'Accessories'}
-                    </h3>
-                    <p className="mt-1 mb-2 text-[11px] text-muted-text">
-                      {isRtl ? 'المجموعات المتوفرة حالياً في المخزون' : 'Only groups with available stock'}
-                    </p>
-                    {stockedAccessoryGroups.length > 0 ? (
-                      <div className="space-y-1">
-                        {stockedAccessoryGroups.map((group) => (
-                          <Link
-                            key={group.slug}
-                            href={`/products?category=accessories&search=${encodeURIComponent(group.slug)}`}
-                            onClick={() => setCategoriesOpen(false)}
-                            className="flex min-h-11 items-center rounded-lg px-3 text-[12.5px] font-medium text-muted-text hover:bg-soft-grey hover:text-action-red transition-colors"
-                          >
-                            {isRtl ? group.ar : group.en}
-                          </Link>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="rounded-lg bg-soft-grey px-3 py-2 text-[11.5px] text-muted-text">
-                        {isRtl ? 'لا توجد مجموعات ملحقات متاحة حالياً.' : 'No accessory groups are currently in stock.'}
-                      </p>
-                    )}
-                  </section>
-                </div>
-              </div>
-            )}
           </div>
 
-          {/* MAIN MENU LINKS: Home, Products, Categories, About Us, Accessories, Contact Us */}
-          <ul className="flex items-center gap-6 xl:gap-8">
+          {/* MAIN MENU LINKS (Horizontally scrollable on small screens without clipping All Categories) */}
+          <ul className="flex items-center gap-5 lg:gap-7 overflow-x-auto lg:overflow-visible no-scrollbar">
             {MAIN_NAV_LINKS.map((link) => {
               const isOpen = openDropdownId === link.id
               const isCurrent =
@@ -625,16 +608,20 @@ export default function Navbar({
                     </div>
 
                     {isOpen && (
-                      <div className="absolute top-full left-0 rtl:left-auto rtl:right-0 pt-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                        <div className="w-56 rounded-2xl bg-white border border-gray-200 shadow-sm py-1.5">
+                      <div className="hidden lg:block absolute top-full left-0 rtl:left-auto rtl:right-0 pt-2 z-50">
+                        <div className="w-60 rounded-2xl bg-white shadow-xl py-2 overflow-hidden">
+                          <div className="px-4 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-muted-text mb-1">
+                            {displayLabel}
+                          </div>
                           {link.items.map((subItem) => (
                             <Link
                               key={subItem.label}
                               href={subItem.href}
                               onClick={() => setOpenDropdownId(null)}
-                              className="block w-full px-4 py-2.5 text-left rtl:text-right text-[13px] font-medium text-gray-700 hover:bg-red-50/80 hover:text-action-red transition-colors"
+                              className="flex items-center gap-2.5 w-full px-4 py-2.5 text-left rtl:text-right text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
                             >
-                              {subItem.label}
+                              <span className="w-1.5 h-1.5 rounded-full bg-border shrink-0" />
+                              <span>{subItem.label}</span>
                             </Link>
                           ))}
                         </div>
@@ -666,6 +653,147 @@ export default function Navbar({
             })}
           </ul>
         </div>
+
+        {/* Compact Landscape Mega-Dropdown */}
+        {categoriesOpen && (
+          <div className="max-w-[1380px] mx-auto px-4 lg:px-6 relative">
+            <div className={`absolute left-4 lg:left-6 rtl:left-auto rtl:right-4 rtl:lg:right-6 top-0 pt-1.5 z-50 w-[min(92vw,780px)] ${megaProducts.length > 0 ? 'max-w-[780px]' : 'max-w-[460px]'}`}>
+            <div className="rounded-2xl bg-white shadow-2xl p-4 sm:p-5">
+              <div className={`grid gap-6 items-start ${megaProducts.length > 0 ? 'grid-cols-1 md:grid-cols-[1.15fr_1fr]' : 'grid-cols-1'}`}>
+                {/* Left: Clean Category Links from Database */}
+                <div>
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-muted-text mb-2">
+                    {isRtl ? 'التصنيفات' : 'Categories'}
+                  </div>
+                  {!liveCategories ? (
+                    <div className="py-3 text-[13px] text-muted-text flex items-center gap-2">
+                      <span className="w-4 h-4 rounded-full border-2 border-soft-grey border-t-action-red animate-spin" />
+                      <span>{t('loadingCategories')}</span>
+                    </div>
+                  ) : liveCategories.length > 0 ? (
+                    <div className="grid grid-cols-2 gap-x-5 gap-y-1">
+                      {liveCategories.map((cat) => {
+                        const catName = isRtl ? (cat.nameAr || cat.name) : cat.name
+                        return (
+                          <Link
+                            key={cat.slug || cat._id}
+                            href={`/products?category=${cat.slug}`}
+                            onClick={() => setCategoriesOpen(false)}
+                            className="min-h-9 inline-flex items-center text-[13.5px] font-medium text-charcoal hover:text-action-red transition-colors"
+                          >
+                            {catName}
+                          </Link>
+                        )
+                      })}
+                      {stockedAccessoryGroups.map((group) => (
+                        <Link
+                          key={group.slug}
+                          href={`/products?category=accessories&search=${encodeURIComponent(group.slug)}`}
+                          onClick={() => setCategoriesOpen(false)}
+                          className="min-h-9 inline-flex items-center text-[13.5px] font-medium text-muted-text hover:text-action-red transition-colors"
+                        >
+                          {isRtl ? group.ar : group.en}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="py-2 text-[13px] text-muted-text">{t('noCategoriesFound')}</p>
+                  )}
+
+                  <div className="mt-3 pt-2.5">
+                    <Link
+                      href="/categories"
+                      onClick={() => setCategoriesOpen(false)}
+                      className="text-[12.5px] font-bold text-action-red hover:underline"
+                    >
+                      {isRtl ? 'عرض جميع التصنيفات ←' : 'View All Categories →'}
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right: Compact Featured Products Mini-Carousel */}
+                {megaProducts.length > 0 && (
+                  <div>
+                    <div className="flex items-center justify-between mb-2.5">
+                      <h3 className="text-[13.5px] font-bold text-charcoal">
+                        {isRtl ? 'الأكثر مبيعاً' : 'Featured'}
+                      </h3>
+                      {megaProducts.length > 2 && (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setMegaPage((prev) =>
+                                prev === 0 ? Math.ceil(megaProducts.length / 2) - 1 : prev - 1,
+                              )
+                            }
+                            aria-label="Previous featured products"
+                            className="w-7 h-7 min-w-7 min-h-7 rounded-full border border-border bg-white hover:border-charcoal text-charcoal flex items-center justify-center transition-colors cursor-pointer text-sm"
+                          >
+                            ‹
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setMegaPage((prev) =>
+                                (prev + 1) % Math.ceil(megaProducts.length / 2),
+                              )
+                            }
+                            aria-label="Next featured products"
+                            className="w-7 h-7 min-w-7 min-h-7 rounded-full border border-border bg-white hover:border-charcoal text-charcoal flex items-center justify-center transition-colors cursor-pointer text-sm"
+                          >
+                            ›
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      {megaProducts
+                        .slice(megaPage * 2, megaPage * 2 + 2)
+                        .map((prod) => {
+                          const prodId = prod.slug || prod.id || prod._id
+                          const rawImg =
+                            prod.image ||
+                            (typeof prod.images?.[0] === 'string'
+                              ? prod.images[0]
+                              : prod.images?.[0]?.url) ||
+                            ''
+                          const imgUrl = getProductImageUrl(rawImg)
+                          const prodName = prod.name || prod.title || 'Product'
+                          return (
+                            <Link
+                              key={prodId}
+                              href={`/products/${prodId}`}
+                              onClick={() => setCategoriesOpen(false)}
+                              className="group block"
+                            >
+                              <div className="rounded-xl bg-[#F5F5F7] p-2.5 h-[108px] flex items-center justify-center overflow-hidden">
+                                {imgUrl && (
+                                  <img
+                                    src={imgUrl}
+                                    alt={prodName}
+                                    className="max-h-[88px] max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                                  />
+                                )}
+                              </div>
+                              <div className="mt-1.5 text-[12px] font-medium text-charcoal group-hover:text-action-red line-clamp-2 leading-snug transition-colors">
+                                {prodName}
+                              </div>
+                              <div className="mt-0.5 text-[12.5px] font-extrabold text-action-red">
+                                {formatCurrency(prod.price, isArabic)}
+                              </div>
+                            </Link>
+                          )
+                        })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* MOBILE SLIDE-OVER DRAWER */}

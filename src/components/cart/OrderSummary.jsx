@@ -160,7 +160,7 @@ export default function OrderSummary() {
 
   return (
     <aside className="w-full lg:w-[380px] shrink-0" aria-label="Order Summary">
-      <div className="bg-white rounded-2xl border border-gray-150 p-5 sm:p-6 shadow-xs sticky top-24">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs sticky top-24">
         {/* Title */}
         <h2 className="text-xl font-bold text-gray-900 pb-4 border-b border-gray-100 tracking-tight">
           {isRtl ? 'ملخص الطلب' : 'Order Summary'}

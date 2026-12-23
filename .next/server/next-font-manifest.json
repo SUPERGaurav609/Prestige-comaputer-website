@@ -1,6 +1,11 @@
 {
   "app": {
-    "[project]/src/app/products/page": []
+    "[project]/src/app/cart/page": [],
+    "[project]/src/app/contact/page": [],
+    "[project]/src/app/page": [],
+    "[project]/src/app/products/[id]/page": [],
+    "[project]/src/app/products/page": [],
+    "[project]/src/app/track-order/page": []
   },
   "appUsingSizeAdjust": true,
   "pages": {},

@@ -59,8 +59,12 @@ export default async function ProductDetailPage({ params }) {
     badge: '',
     image: matched.image || '',
     images: Array.isArray(matched.images) ? matched.images : [],
-    specs: matched.specs || {},
-    customSpecs: Array.isArray(matched.customSpecs) ? matched.customSpecs : [],
+    specs: matched.specs || matched.specifications || {},
+    customSpecs: Array.isArray(matched.customSpecs)
+      ? matched.customSpecs
+      : Array.isArray(matched.specifications)
+        ? matched.specifications
+        : [],
     description: matched.description || '',
     condition: matched.condition || '',
     preOwnedGrade: matched.preOwnedGrade || '',

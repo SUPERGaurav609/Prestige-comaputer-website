@@ -55,6 +55,7 @@
 }
 
 @layer base {
+
   html,
   body {
     max-width: 100%;
@@ -119,8 +120,8 @@ select {
 
 footer a[href] {
   display: inline-flex;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 32px;
+  min-height: 32px;
   align-items: center;
 }
 
@@ -163,33 +164,40 @@ main nav[aria-label="Breadcrumb"] a[href] {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: var(--radius-control);
-  padding: 10px 16px;
-  font-size: 15px;
-  font-weight: 650;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .primary-action {
-  border: 1px solid var(--action-red);
-  background: var(--action-red);
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
   color: var(--surface);
+  box-shadow: 0 2px 6px rgb(16 19 24 / 14%);
 }
 
 .primary-action:hover {
-  background: var(--charcoal);
-  border-color: var(--charcoal);
+  background: var(--action-red);
+  box-shadow: 0 6px 16px rgb(197 22 48 / 24%);
+}
+
+.primary-action:active,
+.secondary-action:active {
+  transform: scale(0.98);
 }
 
 .secondary-action {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--charcoal);
+  box-shadow: 0 1px 2px rgb(16 19 24 / 6%);
 }
 
 .secondary-action:hover {
-  border-color: var(--action-red);
-  color: var(--action-red);
+  border-color: var(--charcoal);
+  background: var(--soft-grey);
 }
 
 .page-title {
@@ -214,7 +222,7 @@ main nav[aria-label="Breadcrumb"] a[href] {
   line-height: 1.5;
 }
 
-.home-page > section:not(:first-child) {
+.home-page>section:not(:first-child) {
   padding-block: var(--space-section);
 }
 
@@ -232,7 +240,7 @@ main nav[aria-label="Breadcrumb"] a[href] {
   min-height: 44px;
 }
 
-.home-page [aria-label^="Slide"] > span {
+.home-page [aria-label^="Slide"]>span {
   display: block;
   width: 8px;
   height: 8px;
@@ -240,7 +248,7 @@ main nav[aria-label="Breadcrumb"] a[href] {
   background: currentColor;
 }
 
-.home-page [aria-label^="Slide"][aria-current="true"] > span {
+.home-page [aria-label^="Slide"][aria-current="true"]>span {
   width: 24px;
 }
 
@@ -280,6 +288,7 @@ main nav[aria-label="Breadcrumb"] a[href] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

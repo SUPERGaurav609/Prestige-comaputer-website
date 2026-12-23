@@ -81,7 +81,7 @@ export default function ProductRecommendations({ relatedProducts = [] }) {
             return (
               <div
                 key={prod.id}
-                className="bg-white rounded-2xl border border-border p-4 flex flex-col justify-between hover:border-action-red/30 hover:shadow-sm transition-all relative group"
+                className="bg-white rounded-2xl p-4 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group"
               >
                 {/* Wishlist Heart Button */}
                 <button

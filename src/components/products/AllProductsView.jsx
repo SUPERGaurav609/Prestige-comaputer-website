@@ -6,6 +6,7 @@ import ProductsHeroBanner from './ProductsHeroBanner'
 import CategoryFilterBar from './CategoryFilterBar'
 import ProductFilterSidebar from './ProductFilterSidebar'
 import ProductGridItem from './ProductGridItem'
+import ScrollReveal from '../common/ScrollReveal'
 import { getProducts } from '../../services/productApi'
 import { useLanguage } from '../../context/LanguageContext'
 
@@ -36,7 +37,13 @@ export default function AllProductsView() {
   }, [urlSearch])
 
   useEffect(() => {
-    setSelectedCategory(urlCategory || 'all')
+    const nextCat = urlCategory || 'all'
+    setSelectedCategory(nextCat)
+    if (['all', 'gaming', 'business', 'pre-owned'].includes(nextCat)) {
+      setSelectedCondition(nextCat)
+    } else {
+      setSelectedCondition('all')
+    }
   }, [urlCategory])
 
   // Fetch live products from backend (with search query or full catalog)
@@ -71,9 +78,14 @@ export default function AllProductsView() {
     )
   }
 
-    const handleSelectCategory = (catId) => {
+  const handleSelectCategory = (catId) => {
     const nextCat = catId || 'all'
     setSelectedCategory(nextCat)
+    if (['all', 'gaming', 'business', 'pre-owned'].includes(nextCat)) {
+      setSelectedCondition(nextCat)
+    } else {
+      setSelectedCondition('all')
+    }
     setCurrentPage(1)
     const params = new URLSearchParams(searchParams?.toString() || '')
     if (nextCat && nextCat !== 'all') {
@@ -252,12 +264,6 @@ export default function AllProductsView() {
       {/* 2. Category Filter Carousel Bar */}
       <CategoryFilterBar
         selectedCategory={selectedCategory}
-              selectedCondition={selectedCondition}
-              onSelectCondition={(cond) => {
-                handleSelectCategory(cond)
-                setSelectedCondition(cond)
-                setCurrentPage(1)
-              }}
         onSelectCategory={handleSelectCategory}
       />
 
@@ -270,6 +276,14 @@ export default function AllProductsView() {
               products={products}
               selectedCategory={selectedCategory}
               onSelectCategory={handleSelectCategory}
+              selectedCondition={selectedCondition}
+              onSelectCondition={(cond) => {
+                setSelectedCondition(cond)
+                if (['all', 'gaming', 'business', 'pre-owned'].includes(cond)) {
+                  handleSelectCategory(cond)
+                }
+                setCurrentPage(1)
+              }}
               selectedBrands={selectedBrands}
               onToggleBrand={handleToggleBrand}
               priceRange={priceRange}
@@ -418,19 +432,23 @@ export default function AllProductsView() {
               <div
                 className={
                   viewMode === 'grid'
-                    ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4'
-                    : 'flex flex-col gap-3'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5'
+                    : 'flex flex-col gap-3.5'
                 }
               >
-                {paginatedProducts.map((product) => {
+                {paginatedProducts.map((product, idx) => {
                   const pid = product.slug || product._id || product.id
-                  return <ProductGridItem key={pid} product={product} />
+                  return (
+                    <ScrollReveal key={pid} delay={Math.min(idx % 4, 3) * 70}>
+                      <ProductGridItem product={product} />
+                    </ScrollReveal>
+                  )
                 })}
               </div>
             )}
 
             {/* Bottom Row: Item Count & Dynamic Pagination */}
-            <div className="mt-4 bg-white rounded-xl border border-border px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+            <div className="mt-5 bg-white rounded-2xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
               {/* Left: Product count & Compare */}
               <div className="flex items-center gap-4">
                 <label className="min-h-11 flex items-center gap-2 text-[12.5px] font-medium text-charcoal cursor-pointer select-none">

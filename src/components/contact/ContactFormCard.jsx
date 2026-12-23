@@ -69,7 +69,7 @@ export default function ContactFormCard() {
   }
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-2xl border border-border p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+    <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
       <div>
         {/* Card Header */}
         <div className="flex items-start gap-3 mb-6">

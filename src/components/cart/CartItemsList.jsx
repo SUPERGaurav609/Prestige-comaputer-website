@@ -216,7 +216,7 @@ export default function CartItemsList() {
             return (
               <article
                 key={item.id}
-                className="bg-white rounded-2xl border border-gray-150 p-4 sm:p-5 shadow-xs hover:shadow-sm transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-sm transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 {/* Left Side: Checkbox + Thumbnail + Product Info */}
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0">

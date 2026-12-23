@@ -7,6 +7,7 @@ import ContactInfoCard from './ContactInfoCard'
 import StoreLocationAndHours from './StoreLocationAndHours'
 import ContactOtherWays from './ContactOtherWays'
 import ContactBottomCta from './ContactBottomCta'
+import ScrollReveal from '../common/ScrollReveal'
 
 export default function ContactView() {
   return (
@@ -26,29 +27,29 @@ export default function ContactView() {
         </nav>
 
         {/* 1. Hero Banner with contct.png */}
-        <ContactHeroBanner />
+        <ScrollReveal><ContactHeroBanner /></ScrollReveal>
 
         {/* 2. Main Contact Grid: Form (Left) & Info + Hours (Right) */}
         <section aria-label="Contact Channels and Message Form" className="mb-14 sm:mb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left Column: Send Us a Message Card (col-span-6) */}
-            <div className="lg:col-span-6">
+            <ScrollReveal className="lg:col-span-6">
               <ContactFormCard />
-            </div>
+            </ScrollReveal>
 
             {/* Right Column: Contact Information + Location & Hours (col-span-6) */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
+            <ScrollReveal delay={100} className="lg:col-span-6 flex flex-col justify-between gap-6">
               <ContactInfoCard />
               <StoreLocationAndHours />
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
         {/* 3. Other Ways We Can Help (4 Cards) */}
-        <ContactOtherWays />
+        <ScrollReveal><ContactOtherWays /></ScrollReveal>
 
         {/* 4. Bottom Quick Assistance CTA Banner */}
-        <ContactBottomCta />
+        <ScrollReveal><ContactBottomCta /></ScrollReveal>
       </div>
     </div>
   )

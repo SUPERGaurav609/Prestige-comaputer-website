@@ -5,6 +5,7 @@ import CartItemsList from './CartItemsList'
 import OrderSummary from './OrderSummary'
 import CartTrustBadges from './CartTrustBadges'
 import CartRecommendations from './CartRecommendations'
+import ScrollReveal from '../common/ScrollReveal'
 
 export default function CartView() {
   return (
@@ -17,17 +18,17 @@ export default function CartView() {
         {/* 2-Column Cart Area */}
         <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 items-start">
           {/* Left: Cart Items List */}
-          <CartItemsList />
+          <ScrollReveal className="w-full lg:flex-1 min-w-0"><CartItemsList /></ScrollReveal>
 
           {/* Right: Order Summary Sidebar */}
-          <OrderSummary />
+          <ScrollReveal delay={100} className="w-full lg:w-[380px] lg:shrink-0"><OrderSummary /></ScrollReveal>
         </div>
 
         {/* 5 Trust Badges Row */}
-        <CartTrustBadges />
+        <ScrollReveal><CartTrustBadges /></ScrollReveal>
 
         {/* You Might Also Like */}
-        <CartRecommendations />
+        <ScrollReveal><CartRecommendations /></ScrollReveal>
       </main>
     </div>
   )

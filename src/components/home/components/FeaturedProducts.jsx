@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import ProductCard from '../../product/ProductCard'
+import ScrollReveal from '../../common/ScrollReveal'
 import { useStore } from '../../../context/StoreContext'
 import { useLanguage } from '../../../context/LanguageContext'
 import { getProducts } from '../../../services/productApi'
@@ -61,17 +62,17 @@ export default function FeaturedProducts({
   return (
     <section
       id="shop"
-      className="w-full bg-white py-6 sm:py-8 border-b border-border"
+      className="w-full bg-[#F5F6F8] py-9 sm:py-12"
       aria-label="Featured Products"
     >
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 space-y-5">
+      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 space-y-6">
         {/* Section Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div className="flex flex-wrap items-center gap-4 lg:gap-6">
             {/* Title with Red Left Accent Bar */}
             <div className="flex items-center gap-2.5">
               <span
-                className="w-1.5 h-6 rounded-full bg-action-red shrink-0"
+                className="hidden"
                 aria-hidden="true"
               />
               <h2 className="section-title font-black text-charcoal tracking-tight leading-tight">
@@ -100,17 +101,18 @@ export default function FeaturedProducts({
             </div>
           </div>
         ) : products.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            {products.map((product) => {
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            {products.map((product, idx) => {
               const prodId = product.slug || product.id || product._id
               return (
-                <ProductCard
-                  key={prodId}
-                  product={product}
-                  isWishlisted={activeWishlist?.includes(prodId)}
-                  onToggleWishlist={handleToggleWishlist}
-                  onAddToCart={handleAddToCart}
-                />
+                <ScrollReveal key={prodId} delay={Math.min(idx % 4, 3) * 80}>
+                  <ProductCard
+                    product={product}
+                    isWishlisted={activeWishlist?.includes(prodId)}
+                    onToggleWishlist={handleToggleWishlist}
+                    onAddToCart={handleAddToCart}
+                  />
+                </ScrollReveal>
               )
             })}
           </div>

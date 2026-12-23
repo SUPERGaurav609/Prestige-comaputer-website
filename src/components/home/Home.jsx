@@ -1,8 +1,11 @@
 import HeroBanner from './components/HeroBanner'
+import CategoryStrip from './components/CategoryStrip'
+import TopBrands from './components/TopBrands'
+import DualPromoBanners from './components/DualPromoBanners'
 import FeaturedProducts from './components/FeaturedProducts'
 import TrustStrip from './components/TrustStrip'
-import TopBrands from './components/TopBrands'
 import Testimonials from './components/Testimonials'
+import ScrollReveal from '../common/ScrollReveal'
 
 export default function Home({
   wishlistIds,
@@ -10,17 +13,29 @@ export default function Home({
   onAddToCart,
 }) {
   return (
-    <div className="home-page">
-      {/* Lead with the active campaign, then immediately show live products. */}
+    <div className="home-page bg-white">
+      {/* Campaign and category entry points lead into the live product catalog. */}
       <HeroBanner />
+      <ScrollReveal>
+        <CategoryStrip />
+      </ScrollReveal>
       <FeaturedProducts
         wishlistIds={wishlistIds}
         onToggleWishlist={onToggleWishlist}
         onAddToCart={onAddToCart}
       />
-      <TrustStrip />
-      <TopBrands />
-      <Testimonials />
+      <ScrollReveal delay={80}>
+        <DualPromoBanners />
+      </ScrollReveal>
+      <ScrollReveal delay={80}>
+        <TopBrands />
+      </ScrollReveal>
+      <ScrollReveal>
+        <TrustStrip />
+      </ScrollReveal>
+      <ScrollReveal>
+        <Testimonials />
+      </ScrollReveal>
     </div>
   )
 }

@@ -401,7 +401,7 @@ export default function TopBrands() {
                 key={`${id}-${idx}`}
                 href={`/products?brand=${id}`}
                 aria-label={`Shop ${name}`}
-                className="brands-card-item group bg-white rounded-2xl border border-border shadow-2xs hover:shadow-sm hover:border-action-red/40  transition-all duration-200 px-4 flex items-center justify-center cursor-pointer select-none"
+                className="brands-card-item group bg-[#F5F5F7] rounded-2xl hover:bg-white hover:shadow-md transition-all duration-200 px-4 flex items-center justify-center cursor-pointer select-none"
               >
                 <div className=" transition-transform duration-200 flex items-center justify-center w-full">
                   <Logo />

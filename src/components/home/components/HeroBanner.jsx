@@ -7,17 +7,48 @@ import { getFlyerImageUrl, getWeeklyFlyers } from '../../../services/flyerApi'
 
 const COLLECTION_SLIDES = [
   {
-    id: 'collection',
+    id: 'collection-1',
     image: '/banner/1.png',
+    video: null,
     titleLine1: 'Shop',
     titleLine1Ar: 'تسوق',
     titleLine2: 'Computers',
     titleLine2Ar: 'الكمبيوتر',
-    subtitle: 'Browse in-stock computers and accessories in Doha.',
-    subtitleAr: 'تصفح أجهزة الكمبيوتر والملحقات المتوفرة في الدوحة.',
+    subtitle: 'Browse in-stock laptops, desktops, and accessories in Doha.',
+    subtitleAr: 'تصفح أجهزة الكمبيوتر والمحمول والملحقات المتوفرة في الدوحة.',
     ctaText: 'Shop Now',
     ctaTextAr: 'تسوق الآن',
     ctaLink: '/products',
+    viewLink: null,
+  },
+  {
+    id: 'collection-2',
+    image: '/banner/2.png',
+    video: null,
+    titleLine1: 'Gaming &',
+    titleLine1Ar: 'أجهزة الألعاب',
+    titleLine2: 'Workstations',
+    titleLine2Ar: 'ومحطات العمل',
+    subtitle: 'Custom-built RTX systems and certified performance rigs at Al-Mirqab Mall.',
+    subtitleAr: 'تجميعات RTX مخصصة وأجهزة عالية الأداء في المرقاب مول.',
+    ctaText: 'Shop Now',
+    ctaTextAr: 'تسوق الآن',
+    ctaLink: '/products?category=gaming',
+    viewLink: null,
+  },
+  {
+    id: 'collection-3',
+    image: '/banner/3.png',
+    video: null,
+    titleLine1: 'Business &',
+    titleLine1Ar: 'أجهزة الأعمال',
+    titleLine2: 'Pre-Owned',
+    titleLine2Ar: 'والمستعمل المضمون',
+    subtitle: 'Tested enterprise laptops and genuine pre-owned systems with warranty.',
+    subtitleAr: 'أجهزة أعمال مفحوصة وأجهزة مستعملة أصلية مع ضمان.',
+    ctaText: 'Shop Now',
+    ctaTextAr: 'تسوق الآن',
+    ctaLink: '/products?category=business',
     viewLink: null,
   },
 ]
@@ -25,8 +56,6 @@ const COLLECTION_SLIDES = [
 export default function HeroBanner() {
   const { isArabic, isRtl } = useLanguage()
   const [currentSlide, setCurrentSlide] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-  const [isManuallyPaused, setIsManuallyPaused] = useState(false)
   const [activeFlyers, setActiveFlyers] = useState([])
   const touchStartX = useRef(null)
 
@@ -34,6 +63,7 @@ export default function HeroBanner() {
     ? activeFlyers.map((flyer) => ({
         id: flyer._id || flyer.id,
         image: getFlyerImageUrl(isArabic && flyer.coverImageAr ? flyer.coverImageAr : flyer.coverImage),
+        video: flyer.videoUrl || flyer.video || null,
         titleLine1: flyer.title || 'Current',
         titleLine1Ar: flyer.titleAr || flyer.title || 'الحملة الحالية',
         titleLine2: flyer.category || 'Campaign',
@@ -55,14 +85,14 @@ export default function HeroBanner() {
     return () => { active = false }
   }, [])
 
-  // Auto-play slider every 6 seconds
+  // Auto-play slider every 5 seconds
   useEffect(() => {
-    if (isPaused || isManuallyPaused) return
+    if (slides.length <= 1) return
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 6000)
+    }, 5000)
     return () => clearInterval(timer)
-  }, [isPaused, isManuallyPaused, slides.length])
+  }, [slides.length])
 
   useEffect(() => {
     if (currentSlide >= slides.length) setCurrentSlide(0)
@@ -79,12 +109,10 @@ export default function HeroBanner() {
   const slide = slides[currentSlide] || COLLECTION_SLIDES[0]
 
   return (
-    <section className="bg-white py-3 sm:py-5 border-b border-gray-200">
+    <section className="bg-[#F7F8FA] py-3 sm:py-5">
       <div className="site-container">
         {/* Full-bleed Hero Card matching reference screenshot */}
         <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
           onTouchStart={(event) => {
             touchStartX.current = event.changedTouches[0]?.clientX ?? null
           }}
@@ -104,14 +132,14 @@ export default function HeroBanner() {
             width: '100%',
             minHeight: '320px',
             height: 'clamp(320px, 36vw, 480px)',
-            borderRadius: 'var(--radius-card)',
+            borderRadius: '0',
             overflow: 'hidden',
             backgroundColor: 'var(--charcoal)',
-            boxShadow: 'var(--shadow-subtle)',
+            boxShadow: '0 18px 48px rgb(16 19 24 / 14%)',
           }}
           className="select-none group"
         >
-          {/* Background Images for all slides with smooth cross-fade */}
+          {/* Background Media (Video if provided, otherwise animated Image) */}
           {slides.map((s, idx) => {
             const isActive = idx === currentSlide
             return (
@@ -126,17 +154,36 @@ export default function HeroBanner() {
                   transition: 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1)',
                 }}
               >
-                <img
-                  src={s.image}
-                  alt={`${s.titleLine1} ${s.titleLine2}`}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center',
-                  }}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                />
+                {s.video ? (
+                  <video
+                    src={s.video}
+                    poster={s.image}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center',
+                    }}
+                  />
+                ) : (
+                  <img
+                    src={s.image}
+                    alt={`${s.titleLine1} ${s.titleLine2}`}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center',
+                      transform: isActive ? 'scale(1.04)' : 'scale(1)',
+                      transition: 'transform 6s ease-out',
+                    }}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                  />
+                )}
               </div>
             )
           })}
@@ -189,10 +236,10 @@ export default function HeroBanner() {
               left: isRtl ? 'auto' : 'clamp(72px, 8vw, 110px)',
               right: isRtl ? 'clamp(72px, 8vw, 110px)' : 'auto',
               maxWidth: 'min(580px, calc(100% - 144px))',
-              zIndex: 25,
+              zIndex: 40,
               display: 'flex',
               flexDirection: 'column',
-              pointerEvents: 'none',
+              pointerEvents: 'auto',
             }}
           >
             {/* Line 1: White */}
@@ -245,34 +292,36 @@ export default function HeroBanner() {
             >
               {isArabic ? slide.subtitleAr : slide.subtitle}
             </p>
-          </div>
 
-          {/* Campaign actions */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 'clamp(20px, 3.5vw, 36px)',
-              right: isRtl ? 'auto' : 'clamp(20px, 4vw, 44px)',
-              left: isRtl ? 'clamp(20px, 4vw, 44px)' : 'auto',
-              zIndex: 30,
-            }}
-          >
-            <div className="flex flex-wrap gap-2">
-              {slide.viewLink && (
-                <Link
-                  href={slide.viewLink}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white bg-white px-4 py-2 text-sm font-bold text-charcoal hover:bg-soft-grey focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  {isArabic ? 'عرض النشرة' : 'View Flyer'}
-                </Link>
-              )}
+            {/* Campaign actions right below subtitle */}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 href={slide.ctaLink}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-action-red px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                style={{
+                  backgroundColor: '#FBBF24',
+                  color: '#101318',
+                  borderRadius: '9999px',
+                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
+                }}
+                className="inline-flex min-h-11 items-center gap-2 px-6 py-2.5 text-sm font-extrabold transition-transform hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>{isArabic ? slide.ctaTextAr : slide.ctaText}</span>
                 <span aria-hidden="true" className={isRtl ? 'rotate-180' : ''}>→</span>
               </Link>
+              {slide.viewLink && (
+                <Link
+                  href={slide.viewLink}
+                  style={{
+                    backgroundColor: '#FFFFFF',
+                    color: '#101318',
+                    borderRadius: '9999px',
+                    boxShadow: '0 6px 18px rgba(0, 0, 0, 0.25)',
+                  }}
+                  className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-bold hover:bg-soft-grey focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {isArabic ? 'عرض النشرة' : 'View Flyer'}
+                </Link>
+              )}
             </div>
           </div>
 
@@ -366,29 +415,6 @@ export default function HeroBanner() {
             >
               <polyline points="9 18 15 12 9 6" />
             </svg>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsManuallyPaused((paused) => !paused)}
-            aria-pressed={isManuallyPaused}
-            aria-label={
-              isManuallyPaused
-                ? (isArabic ? 'استئناف العرض' : 'Play campaign slides')
-                : (isArabic ? 'إيقاف العرض مؤقتاً' : 'Pause campaign slides')
-            }
-            style={{
-              position: 'absolute',
-              top: '16px',
-              right: isRtl ? 'auto' : '16px',
-              left: isRtl ? '16px' : 'auto',
-              width: '44px',
-              height: '44px',
-              zIndex: 36,
-            }}
-            className="rounded-full bg-charcoal/80 text-white hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            {isManuallyPaused ? '▶' : 'Ⅱ'}
           </button>
 
           {/* Bottom Center Slide Dots Indicator */}

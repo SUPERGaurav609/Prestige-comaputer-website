@@ -323,111 +323,102 @@ export default function CategoryStrip() {
     }
   }, [])
 
+  const marqueeCategories = categories.length
+    ? Array.from({ length: Math.max(2, Math.ceil(12 / categories.length)) }).flatMap(() => categories)
+    : []
+
   return (
-    <section
-      className="w-full bg-white border-b border-border py-4 sm:py-5"
-      aria-label="Shop by Category"
-    >
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {isLoading ? (
-            Array.from({ length: 9 }).map((_, idx) => (
+    <section className="w-full bg-white py-5 sm:py-7" aria-label="Shop by Category">
+      <style>{`
+        @keyframes catMarquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        @keyframes catMarqueeRtl {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(50%); }
+        }
+        .cat-marquee-track {
+          display: flex;
+          width: max-content;
+          animation: catMarquee 32s linear infinite;
+        }
+        .cat-marquee-track-rtl {
+          display: flex;
+          width: max-content;
+          animation: catMarqueeRtl 32s linear infinite;
+        }
+        .cat-marquee-wrap:hover .cat-marquee-track,
+        .cat-marquee-wrap:hover .cat-marquee-track-rtl {
+          animation-play-state: paused;
+        }
+      `}</style>
+      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 py-4 sm:py-5">
+        {isLoading ? (
+          <div className="flex items-center gap-5 overflow-hidden py-1">
+            {Array.from({ length: 10 }).map((_, idx) => (
               <div
                 key={idx}
-                className="bg-soft-grey rounded-xl border border-border p-3 flex flex-col items-center justify-between min-h-[108px]"
+                className="shrink-0 flex flex-col items-center gap-2 w-[88px] sm:w-[98px]"
               >
-                <div className="w-12 h-10 bg-gray-200/60 rounded-lg mt-1" />
-                <div className="w-16 h-3 bg-gray-200/60 rounded-full mb-1" />
+                <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] animate-pulse" />
+                <div className="w-14 h-3 bg-[#F5F5F7] rounded-full animate-pulse" />
               </div>
-            ))
-          ) : (
-            categories.map((cat) => {
-              const id = cat.slug || cat._id
-              const label = isRtl ? (CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label) : (cat.name || cat.label)
-              const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase()
-              const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration
-              const imageUrl = cat.image ? getCategoryImageUrl(cat.image) : ''
+            ))}
+          </div>
+        ) : (
+          <div className="cat-marquee-wrap relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
+            <div className={`gap-5 sm:gap-7 ${isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'}`}>
+              {[...marqueeCategories, ...marqueeCategories].map((cat, idx) => {
+                const id = cat.slug || cat._id
+                const label = isRtl ? (CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label) : (cat.name || cat.label)
+                const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase()
+                const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration
+                const imageUrl = cat.image ? getCategoryImageUrl(cat.image) : ''
 
-              return (
-                <Link
-                  key={id}
-                  href={`/products?category=${id}`}
-                  className="group bg-white rounded-xl border border-border shadow-sm hover:shadow-sm hover:border-action-red/35  transition-all duration-200 px-2 py-3 flex flex-col items-center justify-between text-center min-h-[108px] cursor-pointer"
-                >
-                  <div className="h-[58px] w-full flex items-center justify-center  transition-transform duration-200">
-                    {imageUrl ? (
-                      <img
-                        src={imageUrl}
-                        alt={label}
-                        className="max-h-[52px] max-w-[70px] object-contain "
-                      />
-                    ) : (
-                      <Illustration />
-                    )}
+                return (
+                  <Link
+                    key={`${id}-${idx}`}
+                    href={`/products?category=${id}`}
+                    className="group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer"
+                  >
+                    <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] group-hover:bg-[#EAECEF] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center p-2.5 overflow-hidden">
+                      {imageUrl ? (
+                        <img
+                          src={imageUrl}
+                          alt={label}
+                          className="max-h-[54px] max-w-[58px] object-contain transition-transform duration-200 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="scale-90 transition-transform duration-200 group-hover:scale-100">
+                          <Illustration />
+                        </div>
+                      )}
+                    </div>
+                    <span className="mt-2 text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-2">
+                      {label}
+                    </span>
+                  </Link>
+                )
+              })}
+
+              {/* View All Categories Circle */}
+              <Link
+                href="/categories"
+                className="group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer"
+              >
+                <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#FEF2F2] group-hover:bg-[#FEE2E2] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center">
+                  <div className="transition-transform duration-200 group-hover:scale-105">
+                    <GridFourIcon />
                   </div>
-                  <span className="mt-1.5 text-[11.5px] xl:text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-1">
-                    {label}
-                  </span>
-                </Link>
-              )
-            })
-          )}
-
-          {/* 10th Card: View All Categories */}
-          <Link
-            href="/categories"
-            className="group bg-soft-grey hover:bg-soft-grey rounded-xl border border-[#f8d0d0] shadow-sm hover:shadow-sm  transition-all duration-200 px-2 py-3 flex flex-col items-center justify-center text-center min-h-[108px] cursor-pointer"
-          >
-            <div className=" transition-transform duration-200">
-              <GridFourIcon />
+                </div>
+                <span className="mt-2 text-[12px] font-bold text-action-red leading-tight">
+                  {isRtl ? 'كل التصنيفات' : 'All Categories'}
+                </span>
+              </Link>
             </div>
-            <span className="mt-2 text-[11.5px] xl:text-[12px] font-semibold text-action-red leading-snug">
-              {isRtl ? (
-                <>
-                  عرض جميع
-                  <br />
-                  <span className="inline-flex items-center gap-1">
-                    التصنيفات
-                    <svg
-                      viewBox="0 0 16 16"
-                      className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform rtl:rotate-180"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M3 8h10" />
-                      <path d="m9 4 4 4-4 4" />
-                    </svg>
-                  </span>
-                </>
-              ) : (
-                <>
-                  View All
-                  <br />
-                  <span className="inline-flex items-center gap-1">
-                    Categories
-                    <svg
-                      viewBox="0 0 16 16"
-                      className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M3 8h10" />
-                      <path d="m9 4 4 4-4 4" />
-                    </svg>
-                  </span>
-                </>
-              )}
-            </span>
-          </Link>
-        </div>
+          </div>
+        )}
       </div>
     </section>
   )

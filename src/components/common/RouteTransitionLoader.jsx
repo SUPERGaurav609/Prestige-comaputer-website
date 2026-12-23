@@ -17,12 +17,14 @@ function ProgressBar() {
 
   const rafRef = useRef(null)
   const timerRef = useRef(null)
+  const safetyRef = useRef(null)
   const currentUrlRef = useRef('')
   const activeRef = useRef(false)
 
   const clearTimers = () => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current)
     if (timerRef.current) clearTimeout(timerRef.current)
+    if (safetyRef.current) clearTimeout(safetyRef.current)
   }
 
   const start = () => {
@@ -30,6 +32,11 @@ function ProgressBar() {
     activeRef.current = true
     setVisible(true)
     setProgress(0)
+
+    // Safety fallback so the bar never hangs if navigation is cancelled
+    safetyRef.current = setTimeout(() => {
+      if (activeRef.current) finish()
+    }, 2500)
 
     // Animate progress from 0 → ~85% quickly, then slow down (never reaches 100 until done)
     let current = 0

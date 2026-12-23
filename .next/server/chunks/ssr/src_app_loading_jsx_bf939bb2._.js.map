@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///D:/DigiCoders%20Projects/E-Commerce%202/website/src/app/loading.jsx"],"sourcesContent":["export default function Loading() {\n  return (\n    <div className=\"w-full min-h-[45vh] flex items-center justify-center py-12 bg-white\">\n      <div className=\"flex flex-col items-center gap-3\">\n        <div className=\"w-8 h-8 rounded-full border-3 border-[#F5F5F7] border-t-action-red animate-spin\" />\n      </div>\n    </div>\n  )\n}\n"],"names":[],"mappings":";;;;;;AAAe,SAAS;IACtB,qBACE,8OAAC;QAAI,WAAU;kBACb,cAAA,8OAAC;YAAI,WAAU;sBACb,cAAA,8OAAC;gBAAI,WAAU;;;;;;;;;;;;;;;;AAIvB","debugId":null}}]
+}

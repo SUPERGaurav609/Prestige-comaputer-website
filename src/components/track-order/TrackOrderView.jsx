@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { trackOrder } from '../../services/orderApi'
 import { getProductImageUrl } from '../../services/productApi'
 import { useLanguage } from '../../context/LanguageContext'
+import ScrollReveal from '../common/ScrollReveal'
 
 const STATUS_CONFIG = {
   Confirmed: {
@@ -157,7 +158,7 @@ export default function TrackOrderView() {
         </nav>
 
         {/* Hero Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-soft-grey text-action-red mb-3 border border-border">
             <span className="w-2 h-2 rounded-full bg-action-red " />
             {isRtl ? 'حالة الطلب المباشرة' : 'Live Order Status'}
@@ -174,10 +175,10 @@ export default function TrackOrderView() {
               ? 'أدخل رقم الطلب للتحقق من حالة التأكيد والتجهيز والشحن في دولة قطر.'
               : 'Enter your Order ID to check real-time order confirmation, assembly QC, and delivery schedule.'}
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Unified Sleek Search Bar */}
-        <div className="max-w-xl mx-auto mb-10">
+        <ScrollReveal delay={100} className="max-w-xl mx-auto mb-10">
           <form
             onSubmit={handleTrackSubmit}
             className="bg-white rounded-2xl shadow-sm border border-border p-2 flex flex-col sm:flex-row items-center gap-2 transition-all focus-within:border-action-red focus-within:ring-2 focus-within:ring-action-red/15"
@@ -251,7 +252,7 @@ export default function TrackOrderView() {
               <span>{errorMsg}</span>
             </div>
           )}
-        </div>
+        </ScrollReveal>
 
         {/* Empty State Banner (when no order tracked yet) */}
         {!trackedOrder && !isSearching && (
@@ -289,7 +290,7 @@ export default function TrackOrderView() {
 
         {/* Dynamic Order Details View */}
         {trackedOrder && (
-          <div className="space-y-6 max-w-4xl mx-auto">
+          <ScrollReveal className="space-y-6 max-w-4xl mx-auto">
             {/* Order Header Card */}
             <div className="bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
@@ -592,7 +593,7 @@ export default function TrackOrderView() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         )}
       </div>
     </div>
