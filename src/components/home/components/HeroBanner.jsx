@@ -57,33 +57,36 @@ export default function HeroBanner() {
   const { isArabic, isRtl } = useLanguage()
   const [currentSlide, setCurrentSlide] = useState(0)
   const [activeFlyers, setActiveFlyers] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
   const [isPaused, setIsPaused] = useState(false)
   const touchStartX = useRef(null)
 
-  const slides = activeFlyers.length
-    ? activeFlyers.map((flyer) => ({
-        id: flyer._id || flyer.id,
-        isPureBanner: Boolean(flyer.isBanner),
-        image: getFlyerImageUrl(isArabic && flyer.coverImageAr ? flyer.coverImageAr : flyer.coverImage),
-        video: flyer.videoUrl || flyer.video || null,
-        titleLine1: flyer.isBanner && (!flyer.title || flyer.title === 'Home Banner') ? '' : (flyer.title || 'Current'),
-        titleLine1Ar: flyer.titleAr || flyer.title || '',
-        titleLine2: flyer.isBanner && (!flyer.title || flyer.title === 'Home Banner') ? '' : (flyer.category || 'Campaign'),
-        titleLine2Ar: flyer.categoryAr || '',
-        subtitle: flyer.isBanner ? (flyer.subtitle || '') : (flyer.subtitle || 'Explore the current Prestige Computers collection.'),
-        subtitleAr: flyer.isBanner ? (flyer.subtitleAr || '') : (flyer.subtitleAr || 'اكتشف حملة بريستيج كمبيوترز الحالية.'),
-        ctaText: 'Shop Now',
-        ctaTextAr: 'تسوق الآن',
-        ctaLink: flyer.link || `/products?category=${flyer.categorySlug || ''}`,
-        viewLink: flyer.isBanner ? null : `/flyers/${flyer._id || flyer.id}`,
-      }))
-    : COLLECTION_SLIDES
+  const slides = activeFlyers.map((flyer) => ({
+    id: flyer._id || flyer.id,
+    isPureBanner: Boolean(flyer.isBanner),
+    image: getFlyerImageUrl(isArabic && flyer.coverImageAr ? flyer.coverImageAr : flyer.coverImage),
+    video: flyer.videoUrl || flyer.video || null,
+    titleLine1: flyer.isBanner && (!flyer.title || flyer.title === 'Home Banner') ? '' : (flyer.title || 'Current'),
+    titleLine1Ar: flyer.titleAr || flyer.title || '',
+    titleLine2: flyer.isBanner && (!flyer.title || flyer.title === 'Home Banner') ? '' : (flyer.category || 'Campaign'),
+    titleLine2Ar: flyer.categoryAr || '',
+    subtitle: flyer.isBanner ? (flyer.subtitle || '') : (flyer.subtitle || 'Explore the current Prestige Computers collection.'),
+    subtitleAr: flyer.isBanner ? (flyer.subtitleAr || '') : (flyer.subtitleAr || 'اكتشف حملة بريستيج كمبيوترز الحالية.'),
+    ctaText: 'Shop Now',
+    ctaTextAr: 'تسوق الآن',
+    ctaLink: flyer.link || `/products?category=${flyer.categorySlug || ''}`,
+    viewLink: flyer.isBanner ? null : `/flyers/${flyer._id || flyer.id}`,
+  }))
 
   useEffect(() => {
     let active = true
-    getWeeklyFlyers().then((items) => {
-      if (active) setActiveFlyers(items)
-    })
+    getWeeklyFlyers()
+      .then((items) => {
+        if (active) setActiveFlyers(items)
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
     return () => { active = false }
   }, [])
 
@@ -108,7 +111,28 @@ export default function HeroBanner() {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
   }
 
-  const slide = slides[currentSlide] || COLLECTION_SLIDES[0]
+  const slide = slides[currentSlide]
+
+  if (isLoading) {
+    return (
+      <section className="bg-[#F7F8FA] py-3 sm:py-5">
+        <div className="site-container">
+          <div
+            style={{
+              width: '100%',
+              minHeight: '320px',
+              height: 'clamp(320px, 38vw, 520px)',
+            }}
+            className="bg-slate-200/80 animate-pulse"
+          />
+        </div>
+      </section>
+    )
+  }
+
+  if (!slide) {
+    return null
+  }
 
   return (
     <section className="bg-[#F7F8FA] py-3 sm:py-5">

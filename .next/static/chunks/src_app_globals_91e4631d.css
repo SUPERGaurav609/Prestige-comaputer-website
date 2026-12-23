@@ -3473,6 +3473,16 @@
     background-color: var(--color-slate-100);
   }
 
+  .bg-slate-200\/80 {
+    background-color: rgba(226, 232, 240, .8);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-200\/80 {
+      background-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
+  }
+
   .bg-slate-300\/80 {
     background-color: rgba(202, 213, 226, .8);
   }

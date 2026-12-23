@@ -501,11 +501,10 @@ export default function Navbar({
                         setLanguage('en')
                         setLangOpen(false)
                       }}
-                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${
-                        language === 'en'
-                          ? 'bg-[#FEF2F2] text-action-red'
-                          : 'text-charcoal hover:bg-[#F5F5F7]'
-                      }`}
+                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${language === 'en'
+                        ? 'bg-[#FEF2F2] text-action-red'
+                        : 'text-charcoal hover:bg-[#F5F5F7]'
+                        }`}
                     >
                       <span className="inline-flex items-center gap-2">
                         <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F5F5F7] text-charcoal">EN</span>
@@ -525,11 +524,10 @@ export default function Navbar({
                         setLanguage('ar')
                         setLangOpen(false)
                       }}
-                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${
-                        language === 'ar'
-                          ? 'bg-[#FEF2F2] text-action-red'
-                          : 'text-charcoal hover:bg-[#F5F5F7]'
-                      }`}
+                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${language === 'ar'
+                        ? 'bg-[#FEF2F2] text-action-red'
+                        : 'text-charcoal hover:bg-[#F5F5F7]'
+                        }`}
                     >
                       <span className="inline-flex items-center gap-2">
                         <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F5F5F7] text-charcoal">AR</span>
@@ -573,9 +571,8 @@ export default function Navbar({
               <MenuIcon className="w-4 h-4" />
               <span>{t('allCategories')}</span>
               <ChevronDownIcon
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  categoriesOpen ? 'rotate-180' : ''
-                }`}
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${categoriesOpen ? 'rotate-180' : ''
+                  }`}
               />
             </button>
           </div>
@@ -604,11 +601,10 @@ export default function Navbar({
                     <div className="flex items-center">
                       <Link
                         href={link.href}
-                        className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                          isCurrent
-                            ? 'text-action-red bg-white shadow-2xs'
-                            : 'text-slate-700 hover:text-action-red hover:bg-white/80'
-                        }`}
+                        className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap transition-colors ${isCurrent
+                          ? 'text-action-red bg-white shadow-2xs'
+                          : 'text-slate-700 hover:text-action-red hover:bg-white/80'
+                          }`}
                       >
                         <span>{displayLabel}</span>
                         <ChevronDownIcon className="w-3 h-3 text-muted-text" />
@@ -643,11 +639,10 @@ export default function Navbar({
                 <li key={link.id} className="shrink-0">
                   <Link
                     href={link.href}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                      isCurrent
-                        ? 'text-action-red bg-white shadow-2xs'
-                        : 'text-slate-700 hover:text-action-red hover:bg-white/80'
-                    }`}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap transition-colors ${isCurrent
+                      ? 'text-action-red bg-white shadow-2xs'
+                      : 'text-slate-700 hover:text-action-red hover:bg-white/80'
+                      }`}
                   >
                     <span>{displayLabel}</span>
                     {link.badge && (
@@ -666,139 +661,139 @@ export default function Navbar({
         {categoriesOpen && (
           <div className="max-w-[1380px] mx-auto px-4 lg:px-6 relative">
             <div className={`absolute left-4 lg:left-6 rtl:left-auto rtl:right-4 rtl:lg:right-6 top-0 pt-1.5 z-50 w-[min(92vw,780px)] ${megaProducts.length > 0 ? 'max-w-[780px]' : 'max-w-[460px]'}`}>
-            <div className="rounded-2xl bg-white shadow-2xl p-5">
-              <div className={`grid gap-6 items-start ${megaProducts.length > 0 ? 'grid-cols-1 md:grid-cols-[0.95fr_1.15fr]' : 'grid-cols-1'}`}>
-                {/* Left: Clean Category Links from Database */}
-                <div>
-                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-muted-text mb-2">
-                    {isRtl ? 'التصنيفات' : 'Categories'}
-                  </div>
-                  {!liveCategories ? (
-                    <div className="py-3 text-[13px] text-muted-text flex items-center gap-2">
-                      <span className="w-4 h-4 rounded-full border-2 border-soft-grey border-t-action-red animate-spin" />
-                      <span>{t('loadingCategories')}</span>
-                    </div>
-                  ) : liveCategories.length > 0 ? (
-                    <div className="grid grid-cols-2 gap-x-5 gap-y-1">
-                      {liveCategories.map((cat) => {
-                        const catName = isRtl ? (cat.nameAr || cat.name) : cat.name
-                        return (
-                          <Link
-                            key={cat.slug || cat._id}
-                            href={`/products?category=${cat.slug}`}
-                            onClick={() => setCategoriesOpen(false)}
-                            className="min-h-9 inline-flex items-center text-[13.5px] font-medium text-charcoal hover:text-action-red transition-colors"
-                          >
-                            {catName}
-                          </Link>
-                        )
-                      })}
-                      {stockedAccessoryGroups.map((group) => (
-                        <Link
-                          key={group.slug}
-                          href={`/products?category=accessories&search=${encodeURIComponent(group.slug)}`}
-                          onClick={() => setCategoriesOpen(false)}
-                          className="min-h-9 inline-flex items-center text-[13.5px] font-medium text-muted-text hover:text-action-red transition-colors"
-                        >
-                          {isRtl ? group.ar : group.en}
-                        </Link>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="py-2 text-[13px] text-muted-text">{t('noCategoriesFound')}</p>
-                  )}
-
-                  <div className="mt-3 pt-2.5">
-                    <Link
-                      href="/categories"
-                      onClick={() => setCategoriesOpen(false)}
-                      className="text-[12.5px] font-bold text-action-red hover:underline"
-                    >
-                      {isRtl ? 'عرض جميع التصنيفات ←' : 'View All Categories →'}
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right: Compact Featured Products Mini-Carousel */}
-                {megaProducts.length > 0 && (
+              <div className="rounded-2xl bg-white shadow-2xl p-5">
+                <div className={`grid gap-6 items-start ${megaProducts.length > 0 ? 'grid-cols-1 md:grid-cols-[0.95fr_1.15fr]' : 'grid-cols-1'}`}>
+                  {/* Left: Clean Category Links from Database */}
                   <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <h3 className="text-[13.5px] font-bold text-charcoal">
-                        {isRtl ? 'الأكثر مبيعاً' : 'Featured'}
-                      </h3>
-                      {megaProducts.length > 2 && (
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setMegaPage((prev) =>
-                                prev === 0 ? Math.ceil(megaProducts.length / 2) - 1 : prev - 1,
-                              )
-                            }
-                            aria-label="Previous featured products"
-                            className="w-7 h-7 min-w-7 min-h-7 rounded-full border border-border bg-white hover:border-charcoal text-charcoal flex items-center justify-center transition-colors cursor-pointer text-sm"
-                          >
-                            ‹
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setMegaPage((prev) =>
-                                (prev + 1) % Math.ceil(megaProducts.length / 2),
-                              )
-                            }
-                            aria-label="Next featured products"
-                            className="w-7 h-7 min-w-7 min-h-7 rounded-full border border-border bg-white hover:border-charcoal text-charcoal flex items-center justify-center transition-colors cursor-pointer text-sm"
-                          >
-                            ›
-                          </button>
-                        </div>
-                      )}
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-muted-text mb-2">
+                      {isRtl ? 'التصنيفات' : 'Categories'}
                     </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      {megaProducts
-                        .slice(megaPage * 2, megaPage * 2 + 2)
-                        .map((prod) => {
-                          const prodId = prod.slug || prod.id || prod._id
-                          const rawImg =
-                            prod.image ||
-                            (typeof prod.images?.[0] === 'string'
-                              ? prod.images[0]
-                              : prod.images?.[0]?.url) ||
-                            ''
-                          const imgUrl = getProductImageUrl(rawImg)
-                          const prodName = prod.name || prod.title || 'Product'
+                    {!liveCategories ? (
+                      <div className="py-3 text-[13px] text-muted-text flex items-center gap-2">
+                        <span className="w-4 h-4 rounded-full border-2 border-soft-grey border-t-action-red animate-spin" />
+                        <span>{t('loadingCategories')}</span>
+                      </div>
+                    ) : liveCategories.length > 0 ? (
+                      <div className="grid grid-cols-2 gap-x-5 gap-y-1">
+                        {liveCategories.map((cat) => {
+                          const catName = isRtl ? (cat.nameAr || cat.name) : cat.name
                           return (
                             <Link
-                              key={prodId}
-                              href={`/products/${prodId}`}
+                              key={cat.slug || cat._id}
+                              href={`/products?category=${cat.slug}`}
                               onClick={() => setCategoriesOpen(false)}
-                              className="group !block w-full"
+                              className="min-h-9 inline-flex items-center text-[13.5px] font-medium text-charcoal hover:text-action-red transition-colors"
                             >
-                              <div className="rounded-xl bg-[#F5F5F7] p-2.5 h-[108px] flex items-center justify-center overflow-hidden">
-                                {imgUrl && (
-                                  <img
-                                    src={imgUrl}
-                                    alt={prodName}
-                                    className="max-h-[88px] max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                                  />
-                                )}
-                              </div>
-                              <div className="mt-1.5 text-[12px] font-medium text-charcoal group-hover:text-action-red line-clamp-2 leading-snug transition-colors">
-                                {prodName}
-                              </div>
-                              <div className="mt-0.5 text-[12.5px] font-extrabold text-action-red">
-                                {formatCurrency(prod.price, isArabic)}
-                              </div>
+                              {catName}
                             </Link>
                           )
                         })}
+                        {stockedAccessoryGroups.map((group) => (
+                          <Link
+                            key={group.slug}
+                            href={`/products?category=accessories&search=${encodeURIComponent(group.slug)}`}
+                            onClick={() => setCategoriesOpen(false)}
+                            className="min-h-9 inline-flex items-center text-[13.5px] font-medium text-muted-text hover:text-action-red transition-colors"
+                          >
+                            {isRtl ? group.ar : group.en}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="py-2 text-[13px] text-muted-text">{t('noCategoriesFound')}</p>
+                    )}
+
+                    <div className="mt-3 pt-2.5">
+                      <Link
+                        href="/categories"
+                        onClick={() => setCategoriesOpen(false)}
+                        className="text-[12.5px] font-bold text-action-red hover:underline"
+                      >
+                        {isRtl ? 'عرض جميع التصنيفات ←' : 'View All Categories →'}
+                      </Link>
                     </div>
                   </div>
-                )}
+
+                  {/* Right: Compact Featured Products Mini-Carousel */}
+                  {megaProducts.length > 0 && (
+                    <div>
+                      <div className="flex items-center justify-between mb-2.5">
+                        <h3 className="text-[13.5px] font-bold text-charcoal">
+                          {isRtl ? 'الأكثر مبيعاً' : 'Featured'}
+                        </h3>
+                        {megaProducts.length > 2 && (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setMegaPage((prev) =>
+                                  prev === 0 ? Math.ceil(megaProducts.length / 2) - 1 : prev - 1,
+                                )
+                              }
+                              aria-label="Previous featured products"
+                              className="w-7 h-7 min-w-7 min-h-7 rounded-full border border-border bg-white hover:border-charcoal text-charcoal flex items-center justify-center transition-colors cursor-pointer text-sm"
+                            >
+                              ‹
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setMegaPage((prev) =>
+                                  (prev + 1) % Math.ceil(megaProducts.length / 2),
+                                )
+                              }
+                              aria-label="Next featured products"
+                              className="w-7 h-7 min-w-7 min-h-7 rounded-full border border-border bg-white hover:border-charcoal text-charcoal flex items-center justify-center transition-colors cursor-pointer text-sm"
+                            >
+                              ›
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        {megaProducts
+                          .slice(megaPage * 2, megaPage * 2 + 2)
+                          .map((prod) => {
+                            const prodId = prod.slug || prod.id || prod._id
+                            const rawImg =
+                              prod.image ||
+                              (typeof prod.images?.[0] === 'string'
+                                ? prod.images[0]
+                                : prod.images?.[0]?.url) ||
+                              ''
+                            const imgUrl = getProductImageUrl(rawImg)
+                            const prodName = prod.name || prod.title || 'Product'
+                            return (
+                              <Link
+                                key={prodId}
+                                href={`/products/${prodId}`}
+                                onClick={() => setCategoriesOpen(false)}
+                                className="group !block w-full"
+                              >
+                                <div className="rounded-xl bg-[#F5F5F7] p-2.5 h-[108px] flex items-center justify-center overflow-hidden">
+                                  {imgUrl && (
+                                    <img
+                                      src={imgUrl}
+                                      alt={prodName}
+                                      className="max-h-[88px] max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                                    />
+                                  )}
+                                </div>
+                                <div className="mt-1.5 text-[12px] font-medium text-charcoal group-hover:text-action-red line-clamp-2 leading-snug transition-colors">
+                                  {prodName}
+                                </div>
+                                <div className="mt-0.5 text-[12.5px] font-extrabold text-action-red">
+                                  {formatCurrency(prod.price, isArabic)}
+                                </div>
+                              </Link>
+                            )
+                          })}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
             </div>
           </div>
         )}
@@ -850,7 +845,7 @@ export default function Navbar({
                 <p className="text-[11.5px] text-muted-text">
                   {isArabic ? 'رقم الطلب والبريد الإلكتروني' : 'Order number and email'}
                 </p>
-            </div>
+              </div>
             </Link>
 
             {/* Mobile Navigation Links */}
@@ -866,11 +861,10 @@ export default function Navbar({
                     key={link.id}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${
-                      pathname === link.href
-                        ? 'bg-action-red/20 text-action-red'
-                        : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
-                    }`}
+                    className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${pathname === link.href
+                      ? 'bg-action-red/20 text-action-red'
+                      : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
+                      }`}
                   >
                     <span className="inline-flex items-center gap-2">
                       <span>{displayLabel}</span>
@@ -887,11 +881,10 @@ export default function Navbar({
               <Link
                 href="/cart"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${
-                  pathname === '/cart'
-                    ? 'bg-action-red/20 text-action-red'
-                    : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
-                }`}
+                className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${pathname === '/cart'
+                  ? 'bg-action-red/20 text-action-red'
+                  : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
+                  }`}
               >
                 <span className="inline-flex items-center gap-2">
                   <span>My Cart</span>
