@@ -1,7 +1,12 @@
 {
   "app": {
+    "[project]/src/app/categories/page": [],
+    "[project]/src/app/offers/page": [],
     "[project]/src/app/page": [],
-    "[project]/src/app/products/page": []
+    "[project]/src/app/policies/page": [],
+    "[project]/src/app/products/[id]/page": [],
+    "[project]/src/app/products/page": [],
+    "[project]/src/app/terms/page": []
   },
   "appUsingSizeAdjust": true,
   "pages": {},

@@ -310,16 +310,17 @@ export default function Navbar({
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 w-full bg-white text-charcoal shadow-xs [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:inline-flex [&_a]:items-center [&_button]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center">
-      {/* TIER 1: TOP UTILITY BAR (Icon-only quick actions) */}
-      <div className="bg-charcoal text-gray-300">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-10 flex items-center justify-between gap-3">
+      {/* TIER 1: TOP UTILITY BAR (Light slate background with crisp icon pills) */}
+      <div style={{ backgroundColor: '#F1F5F9', color: '#101318' }} className="w-full">
+        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-11 flex items-center justify-between gap-3">
           {/* Left Contact Icons (Call, WhatsApp & Email) */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <a
               href="tel:+97441453868"
               title="+974 4145 3868"
               aria-label="Call +974 4145 3868"
-              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-[#FBBF24] hover:text-white transition-colors"
+              style={{ backgroundColor: '#FFFFFF', color: '#C51630' }}
+              className="w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -331,17 +332,19 @@ export default function Navbar({
               rel="noopener noreferrer"
               title={`${t('whatsapp')} +974 6691 9155`}
               aria-label={`${t('whatsapp')} +974 6691 9155`}
-              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-[#25D366] hover:text-white transition-colors"
+              style={{ backgroundColor: '#FFFFFF', color: '#25D366' }}
+              className="w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4.5 h-4.5" aria-hidden="true">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
               </svg>
             </a>
             <a
               href="mailto:info@pcsdoha.net"
               title="info@pcsdoha.net"
               aria-label="Email info@pcsdoha.net"
-              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-[#FBBF24] hover:text-white transition-colors"
+              style={{ backgroundColor: '#FFFFFF', color: '#1D4ED8' }}
+              className="w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -351,12 +354,13 @@ export default function Navbar({
           </div>
 
           {/* Right Quick Action Icons (Track Order, Need Help?, Store Locator) */}
-          <div className="flex items-center gap-2 text-gray-300">
+          <div className="flex items-center gap-2.5">
             <Link
               href="/track-order"
               title={t('trackOrder')}
               aria-label={t('trackOrder')}
-              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-gray-200 hover:text-white transition-colors"
+              style={{ backgroundColor: '#FFFFFF', color: '#101318' }}
+              className="w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform"
             >
               <TruckIcon className="w-4 h-4" />
             </Link>
@@ -364,7 +368,8 @@ export default function Navbar({
               href="/faq"
               title={t('needHelp')}
               aria-label={t('needHelp')}
-              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-gray-200 hover:text-white transition-colors"
+              style={{ backgroundColor: '#FFFFFF', color: '#101318' }}
+              className="w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform"
             >
               <HeadsetIcon className="w-4 h-4" />
             </Link>
@@ -372,7 +377,8 @@ export default function Navbar({
               href="/store-locator"
               title={t('storeLocator')}
               aria-label={t('storeLocator')}
-              className="w-9 h-9 min-w-9 min-h-9 rounded-full hover:bg-white/10 inline-flex items-center justify-center text-[#FBBF24] hover:text-white transition-colors"
+              style={{ backgroundColor: '#FFFFFF', color: '#C51630' }}
+              className="w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
@@ -392,9 +398,9 @@ export default function Navbar({
               <img
                 src="/logo.png"
                 alt="Prestige Computers — A Tiny City Full of Amazing Computers"
-                className="h-[54px] sm:h-[64px] w-auto object-contain"
-                width={200}
-                height={64}
+                className="h-[64px] sm:h-[76px] w-auto object-contain"
+                width={240}
+                height={76}
               />
             </Link>
           </div>

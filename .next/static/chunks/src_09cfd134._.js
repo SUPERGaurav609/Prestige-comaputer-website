@@ -2423,109 +2423,176 @@ function CategoryStrip() {
                     lineNumber: 358,
                     columnNumber: 11
                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "cat-marquee-wrap relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "gap-5 sm:gap-7 ".concat(isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'),
-                        children: [
-                            [
-                                ...marqueeCategories,
-                                ...marqueeCategories
-                            ].map((cat, idx)=>{
-                                const id = cat.slug || cat._id;
-                                const label = isRtl ? CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label : cat.name || cat.label;
-                                const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase();
-                                const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration;
-                                const imageUrl = cat.image ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$categoryApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCategoryImageUrl"])(cat.image) : '';
-                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                    href: "/products?category=".concat(id),
-                                    className: "group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] group-hover:bg-[#EAECEF] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center p-2.5 overflow-hidden",
-                                            children: imageUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                                src: imageUrl,
-                                                alt: label,
-                                                className: "max-h-[54px] max-w-[58px] object-contain transition-transform duration-200 group-hover:scale-105"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                lineNumber: 387,
-                                                columnNumber: 25
-                                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "scale-90 transition-transform duration-200 group-hover:scale-100",
-                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Illustration, {}, void 0, false, {
+                    style: {
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '20px'
+                    },
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                            href: "/offers",
+                            style: {
+                                flexShrink: 0,
+                                width: '92px'
+                            },
+                            className: "group flex flex-col items-center text-center cursor-pointer",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    style: {
+                                        width: '82px',
+                                        height: '82px',
+                                        borderRadius: '9999px',
+                                        backgroundColor: '#101318',
+                                        boxShadow: '0 6px 18px rgba(15, 23, 42, 0.25)',
+                                        overflow: 'hidden'
+                                    },
+                                    className: "group-hover:scale-105 transition-transform duration-200",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
+                                        src: "/offers-circle.mp4",
+                                        autoPlay: true,
+                                        muted: true,
+                                        loop: true,
+                                        playsInline: true,
+                                        style: {
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: 'cover',
+                                            display: 'block'
+                                        }
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                        lineNumber: 388,
+                                        columnNumber: 17
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                    lineNumber: 377,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "mt-2 text-[12px] font-bold text-charcoal group-hover:text-action-red leading-tight transition-colors",
+                                    children: isRtl ? 'العروض' : 'Offers'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                    lineNumber: 397,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                            lineNumber: 372,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "cat-marquee-wrap flex-1 min-w-0 relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "gap-5 sm:gap-7 ".concat(isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'),
+                                children: [
+                                    [
+                                        ...marqueeCategories,
+                                        ...marqueeCategories
+                                    ].map((cat, idx)=>{
+                                        const id = cat.slug || cat._id;
+                                        const label = isRtl ? CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label : cat.name || cat.label;
+                                        const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase();
+                                        const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration;
+                                        const imageUrl = cat.image ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$categoryApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCategoryImageUrl"])(cat.image) : '';
+                                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                            href: "/products?category=".concat(id),
+                                            className: "group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] group-hover:bg-[#EAECEF] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center p-2.5 overflow-hidden",
+                                                    children: imageUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                        src: imageUrl,
+                                                        alt: label,
+                                                        className: "max-h-[54px] max-w-[58px] object-contain transition-transform duration-200 group-hover:scale-105"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                                        lineNumber: 420,
+                                                        columnNumber: 27
+                                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "scale-90 transition-transform duration-200 group-hover:scale-100",
+                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Illustration, {}, void 0, false, {
+                                                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                                            lineNumber: 427,
+                                                            columnNumber: 29
+                                                        }, this)
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                                        lineNumber: 426,
+                                                        columnNumber: 27
+                                                    }, this)
+                                                }, void 0, false, {
                                                     fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                    lineNumber: 394,
-                                                    columnNumber: 27
+                                                    lineNumber: 418,
+                                                    columnNumber: 23
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "mt-2 text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-2",
+                                                    children: label
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                                    lineNumber: 431,
+                                                    columnNumber: 23
+                                                }, this)
+                                            ]
+                                        }, "".concat(id, "-").concat(idx), true, {
+                                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                            lineNumber: 413,
+                                            columnNumber: 21
+                                        }, this);
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                        href: "/categories",
+                                        className: "group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#FEF2F2] group-hover:bg-[#FEE2E2] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "transition-transform duration-200 group-hover:scale-105",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(GridFourIcon, {}, void 0, false, {
+                                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                                        lineNumber: 445,
+                                                        columnNumber: 23
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                                                    lineNumber: 444,
+                                                    columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                lineNumber: 393,
-                                                columnNumber: 25
-                                            }, this)
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                            lineNumber: 385,
-                                            columnNumber: 21
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "mt-2 text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-2",
-                                            children: label
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                            lineNumber: 398,
-                                            columnNumber: 21
-                                        }, this)
-                                    ]
-                                }, "".concat(id, "-").concat(idx), true, {
-                                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                    lineNumber: 380,
-                                    columnNumber: 19
-                                }, this);
-                            }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                href: "/categories",
-                                className: "group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#FEF2F2] group-hover:bg-[#FEE2E2] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "transition-transform duration-200 group-hover:scale-105",
-                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(GridFourIcon, {}, void 0, false, {
+                                                lineNumber: 443,
+                                                columnNumber: 19
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "mt-2 text-[12px] font-bold text-action-red leading-tight",
+                                                children: isRtl ? 'كل التصنيفات' : 'All Categories'
+                                            }, void 0, false, {
                                                 fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                lineNumber: 412,
-                                                columnNumber: 21
+                                                lineNumber: 448,
+                                                columnNumber: 19
                                             }, this)
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                            lineNumber: 411,
-                                            columnNumber: 19
-                                        }, this)
-                                    }, void 0, false, {
+                                        ]
+                                    }, void 0, true, {
                                         fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                        lineNumber: 410,
-                                        columnNumber: 17
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "mt-2 text-[12px] font-bold text-action-red leading-tight",
-                                        children: isRtl ? 'كل التصنيفات' : 'All Categories'
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                        lineNumber: 415,
+                                        lineNumber: 439,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                lineNumber: 406,
+                                lineNumber: 404,
                                 columnNumber: 15
                             }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                        lineNumber: 371,
-                        columnNumber: 13
-                    }, this)
-                }, void 0, false, {
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                            lineNumber: 403,
+                            columnNumber: 13
+                        }, this)
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
                     lineNumber: 370,
                     columnNumber: 11
@@ -4060,12 +4127,18 @@ function ProductCard(param) {
                                         disabled: !canPurchase,
                                         onClick: handleBuy,
                                         "aria-label": isArabic ? 'أضف إلى السلة' : 'Add to cart',
-                                        className: "w-11 h-11 rounded-full shadow-md flex items-center justify-center transition-all duration-200 active:scale-95 ".concat(!canPurchase ? 'bg-white/90 text-muted-text opacity-70 cursor-not-allowed' : isAdded ? 'bg-[#047857] text-white cursor-pointer' : 'bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white cursor-pointer'),
+                                        style: {
+                                            backgroundColor: isAdded ? '#047857' : '#101318',
+                                            color: '#FFFFFF',
+                                            boxShadow: '0 8px 20px rgba(0, 0, 0, 0.22)',
+                                            opacity: !canPurchase ? 0.65 : 1
+                                        },
+                                        className: "w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-200 active:scale-95 ".concat(!canPurchase ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-105'),
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                             viewBox: "0 0 24 24",
                                             fill: "none",
                                             stroke: "currentColor",
-                                            strokeWidth: "1.9",
+                                            strokeWidth: "2",
                                             strokeLinecap: "round",
                                             strokeLinejoin: "round",
                                             className: "w-[18px] h-[18px]",
@@ -4075,27 +4148,27 @@ function ProductCard(param) {
                                                     d: "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                                    lineNumber: 186,
+                                                    lineNumber: 188,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                     d: "M3 6h18"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                                    lineNumber: 187,
+                                                    lineNumber: 189,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                     d: "M16 10a4 4 0 0 1-8 0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                                    lineNumber: 188,
+                                                    lineNumber: 190,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/product/ProductCard.jsx",
-                                            lineNumber: 185,
+                                            lineNumber: 187,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
@@ -4106,12 +4179,17 @@ function ProductCard(param) {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                         href: "/products/".concat(prodId),
                                         "aria-label": isArabic ? 'عرض المنتج' : 'Quick view',
-                                        className: "w-11 h-11 rounded-full bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white shadow-md flex items-center justify-center transition-all duration-200 active:scale-95",
+                                        style: {
+                                            backgroundColor: '#FFFFFF',
+                                            color: '#101318',
+                                            boxShadow: '0 8px 20px rgba(0, 0, 0, 0.18)'
+                                        },
+                                        className: "w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                             viewBox: "0 0 24 24",
                                             fill: "none",
                                             stroke: "currentColor",
-                                            strokeWidth: "1.9",
+                                            strokeWidth: "2",
                                             strokeLinecap: "round",
                                             strokeLinejoin: "round",
                                             className: "w-[18px] h-[18px]",
@@ -4121,7 +4199,7 @@ function ProductCard(param) {
                                                     d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                                    lineNumber: 198,
+                                                    lineNumber: 205,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -4130,18 +4208,18 @@ function ProductCard(param) {
                                                     r: "3"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                                    lineNumber: 199,
+                                                    lineNumber: 206,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/product/ProductCard.jsx",
-                                            lineNumber: 197,
+                                            lineNumber: 204,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product/ProductCard.jsx",
-                                        lineNumber: 192,
+                                        lineNumber: 194,
                                         columnNumber: 13
                                     }, this)
                                 ]
@@ -4164,7 +4242,7 @@ function ProductCard(param) {
                                 children: product.brand
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                                lineNumber: 208,
+                                lineNumber: 215,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -4175,12 +4253,12 @@ function ProductCard(param) {
                                     children: prodName
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                    lineNumber: 214,
+                                    lineNumber: 221,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                                lineNumber: 213,
+                                lineNumber: 220,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4192,26 +4270,26 @@ function ProductCard(param) {
                                             className: "h-2 w-2 rounded-full bg-emerald-600"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product/ProductCard.jsx",
-                                            lineNumber: 222,
+                                            lineNumber: 229,
                                             columnNumber: 17
                                         }, this),
                                         isArabic ? 'متوفر' : 'In Stock'
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                    lineNumber: 221,
+                                    lineNumber: 228,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     className: "text-xs text-muted-text",
                                     children: isArabic ? 'تفاصيل البيع قيد التحقق' : 'Sale details being verified'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                    lineNumber: 226,
+                                    lineNumber: 233,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                                lineNumber: 219,
+                                lineNumber: 226,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4223,23 +4301,23 @@ function ProductCard(param) {
                                         children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$formatCurrency$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatCurrency"])(displayPrice, isArabic)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product/ProductCard.jsx",
-                                        lineNumber: 235,
+                                        lineNumber: 242,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                    lineNumber: 234,
+                                    lineNumber: 241,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                                lineNumber: 233,
+                                lineNumber: 240,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product/ProductCard.jsx",
-                        lineNumber: 206,
+                        lineNumber: 213,
                         columnNumber: 9
                     }, this)
                 ]
@@ -4263,27 +4341,27 @@ function ProductCard(param) {
                                     children: isArabic ? 'تمت الإضافة' : 'Added'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                    lineNumber: 258,
+                                    lineNumber: 265,
                                     columnNumber: 17
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(MiniCartIcon, {}, void 0, false, {
                                             fileName: "[project]/src/components/product/ProductCard.jsx",
-                                            lineNumber: 261,
+                                            lineNumber: 268,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: isOutOfStock ? isArabic ? 'غير متوفر' : 'Out of Stock' : isArabic ? 'أضف للسلة' : 'Add to Cart'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product/ProductCard.jsx",
-                                            lineNumber: 262,
+                                            lineNumber: 269,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                                lineNumber: 246,
+                                lineNumber: 253,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4294,7 +4372,7 @@ function ProductCard(param) {
                                 children: isArabic ? 'اشترِ الآن' : 'Buy Now'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                                lineNumber: 266,
+                                lineNumber: 273,
                                 columnNumber: 13
                             }, this)
                         ]
@@ -4306,7 +4384,7 @@ function ProductCard(param) {
                                 children: isArabic ? 'عرض التفاصيل' : 'View Details'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                                lineNumber: 276,
+                                lineNumber: 283,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4316,19 +4394,19 @@ function ProductCard(param) {
                                 children: isOutOfStock ? isArabic ? 'غير متوفر' : 'Out of Stock' : isArabic ? 'التفاصيل مطلوبة' : 'Details Required'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                                lineNumber: 282,
+                                lineNumber: 289,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true)
                 }, void 0, false, {
                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                    lineNumber: 244,
+                    lineNumber: 251,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/product/ProductCard.jsx",
-                lineNumber: 243,
+                lineNumber: 250,
                 columnNumber: 7
             }, this)
         ]

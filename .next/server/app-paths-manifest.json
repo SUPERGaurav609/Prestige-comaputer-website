@@ -1,5 +1,12 @@
 {
   "/api/google-reviews/route": "app/api/google-reviews/route.js",
+  "/api/offer-pdf/route": "app/api/offer-pdf/route.js",
+  "/categories/page": "app/categories/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/offers/page": "app/offers/page.js",
   "/page": "app/page.js",
-  "/products/page": "app/products/page.js"
+  "/policies/page": "app/policies/page.js",
+  "/products/[id]/page": "app/products/[id]/page.js",
+  "/products/page": "app/products/page.js",
+  "/terms/page": "app/terms/page.js"
 }

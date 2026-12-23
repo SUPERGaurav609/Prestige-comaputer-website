@@ -1855,12 +1855,18 @@ function ProductGridItem(param) {
                                         disabled: !canPurchase,
                                         onClick: handleAddToCart,
                                         "aria-label": isArabic ? 'أضف إلى السلة' : 'Add to cart',
-                                        className: "w-11 h-11 rounded-full shadow-md flex items-center justify-center transition-all duration-200 active:scale-95 ".concat(!canPurchase ? 'bg-white/90 text-muted-text opacity-70 cursor-not-allowed' : isAdded ? 'bg-[#047857] text-white cursor-pointer' : 'bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white cursor-pointer'),
+                                        style: {
+                                            backgroundColor: isAdded ? '#047857' : '#101318',
+                                            color: '#FFFFFF',
+                                            boxShadow: '0 8px 20px rgba(0, 0, 0, 0.22)',
+                                            opacity: !canPurchase ? 0.65 : 1
+                                        },
+                                        className: "w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-200 active:scale-95 ".concat(!canPurchase ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-105'),
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                             viewBox: "0 0 24 24",
                                             fill: "none",
                                             stroke: "currentColor",
-                                            strokeWidth: "1.9",
+                                            strokeWidth: "2",
                                             strokeLinecap: "round",
                                             strokeLinejoin: "round",
                                             className: "w-[18px] h-[18px]",
@@ -1870,27 +1876,27 @@ function ProductGridItem(param) {
                                                     d: "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                                    lineNumber: 151,
+                                                    lineNumber: 153,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                     d: "M3 6h18"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                                    lineNumber: 152,
+                                                    lineNumber: 154,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                     d: "M16 10a4 4 0 0 1-8 0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                                    lineNumber: 153,
+                                                    lineNumber: 155,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                            lineNumber: 150,
+                                            lineNumber: 152,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
@@ -1901,12 +1907,17 @@ function ProductGridItem(param) {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                         href: "/products/".concat(productId),
                                         "aria-label": isArabic ? 'عرض المنتج' : 'Quick view',
-                                        className: "w-11 h-11 rounded-full bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white shadow-md flex items-center justify-center transition-all duration-200 active:scale-95",
+                                        style: {
+                                            backgroundColor: '#FFFFFF',
+                                            color: '#101318',
+                                            boxShadow: '0 8px 20px rgba(0, 0, 0, 0.18)'
+                                        },
+                                        className: "w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                             viewBox: "0 0 24 24",
                                             fill: "none",
                                             stroke: "currentColor",
-                                            strokeWidth: "1.9",
+                                            strokeWidth: "2",
                                             strokeLinecap: "round",
                                             strokeLinejoin: "round",
                                             className: "w-[18px] h-[18px]",
@@ -1916,7 +1927,7 @@ function ProductGridItem(param) {
                                                     d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                                    lineNumber: 163,
+                                                    lineNumber: 170,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -1925,18 +1936,18 @@ function ProductGridItem(param) {
                                                     r: "3"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                                    lineNumber: 164,
+                                                    lineNumber: 171,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                            lineNumber: 162,
+                                            lineNumber: 169,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                        lineNumber: 157,
+                                        lineNumber: 159,
                                         columnNumber: 13
                                     }, this)
                                 ]
@@ -1958,7 +1969,7 @@ function ProductGridItem(param) {
                                 children: product.brand
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                lineNumber: 173,
+                                lineNumber: 180,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1969,12 +1980,12 @@ function ProductGridItem(param) {
                                     children: productName
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                    lineNumber: 179,
+                                    lineNumber: 186,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                lineNumber: 178,
+                                lineNumber: 185,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1986,26 +1997,26 @@ function ProductGridItem(param) {
                                             className: "w-1.5 h-1.5 rounded-full bg-emerald-500"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                            lineNumber: 187,
+                                            lineNumber: 194,
                                             columnNumber: 17
                                         }, this),
                                         isArabic ? 'متوفر بالمعرض' : 'In Stock'
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                    lineNumber: 186,
+                                    lineNumber: 193,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     className: "text-[10.5px] text-muted-text",
                                     children: isArabic ? 'تفاصيل البيع قيد التحقق' : 'Sale details being verified'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                    lineNumber: 191,
+                                    lineNumber: 198,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                lineNumber: 184,
+                                lineNumber: 191,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2017,23 +2028,23 @@ function ProductGridItem(param) {
                                         children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$formatCurrency$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatCurrency"])(product.price, isArabic)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                        lineNumber: 200,
+                                        lineNumber: 207,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                    lineNumber: 199,
+                                    lineNumber: 206,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                                lineNumber: 198,
+                                lineNumber: 205,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                        lineNumber: 171,
+                        lineNumber: 178,
                         columnNumber: 9
                     }, this)
                 ]
@@ -2053,7 +2064,7 @@ function ProductGridItem(param) {
                         children: isOutOfStock ? isArabic ? 'نفد المخزون' : 'Out of Stock' : !canPurchase ? isArabic ? 'التفاصيل مطلوبة' : 'Details Required' : isAdded ? isArabic ? 'تمت الإضافة' : 'Added' : isArabic ? 'أضف للسلة' : 'Add to Cart'
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                        lineNumber: 209,
+                        lineNumber: 216,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2064,13 +2075,13 @@ function ProductGridItem(param) {
                         children: isArabic ? 'اشترِ الآن' : 'Buy Now'
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                        lineNumber: 228,
+                        lineNumber: 235,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                lineNumber: 208,
+                lineNumber: 215,
                 columnNumber: 7
             }, this)
         ]

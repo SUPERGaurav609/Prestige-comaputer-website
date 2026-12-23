@@ -152,9 +152,9 @@ export default function FooterClient() {
               <img
                 src="/logo.png"
                 alt="Prestige Computers"
-                className="h-14 w-auto object-contain"
-                width={200}
-                height={56}
+                className="h-20 sm:h-24 w-auto object-contain"
+                width={280}
+                height={96}
               />
             </Link>
             <p className="mt-3 text-[13px] leading-relaxed text-muted-text max-w-[300px]">

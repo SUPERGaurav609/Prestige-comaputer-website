@@ -8,8 +8,17 @@ import { getWhatsAppInquiryUrl } from '../../utils/whatsapp'
 export default function ProductGallery({ product }) {
   const { isArabic } = useLanguage()
   const [activeImageIndex, setActiveImageIndex] = useState(0)
-  const [isZoomed, setIsZoomed] = useState(false)
+  const [isHoverZoom, setIsHoverZoom] = useState(false)
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 })
   const [productLink, setProductLink] = useState('')
+
+  const handleImageMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const x = Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100))
+    const y = Math.min(100, Math.max(0, ((e.clientY - rect.top) / rect.height) * 100))
+    setZoomOrigin({ x, y })
+  }
 
   useEffect(() => {
     setProductLink(`${window.location.origin}/products/${encodeURIComponent(product?.slug || product?.id || '')}`)
@@ -87,21 +96,16 @@ export default function ProductGallery({ product }) {
           </div>
         )}
 
-        {/* Main Showcase Stage (#F3F3F3) */}
-        <div className="flex-1 bg-[#F3F3F3] rounded-xl p-4 sm:p-6 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[430px] select-none group overflow-hidden">
-          {/* Zoom In Overlay Button */}
-          <button
-            type="button"
-            onClick={() => setIsZoomed((z) => !z)}
-            title={isArabic ? 'تكبير الصورة' : 'Zoom in'}
-            className="absolute top-3 right-3 rtl:right-auto rtl:left-3 z-10 min-h-9 px-3 rounded-full bg-white/95 hover:bg-white text-charcoal text-xs font-semibold shadow-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-            aria-label={isArabic ? 'تكبير الصورة' : 'Zoom in'}
-          >
-            <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
-              <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clipRule="evenodd" />
-            </svg>
-            <span>{isZoomed ? (isArabic ? 'تصغير' : 'Reset') : (isArabic ? 'تكبير' : 'Zoom in')}</span>
-          </button>
+        {/* Main Showcase Stage (#F3F3F3 with Flipkart-style hover zoom) */}
+        <div
+          onMouseEnter={() => setIsHoverZoom(true)}
+          onMouseMove={handleImageMouseMove}
+          onMouseLeave={() => {
+            setIsHoverZoom(false)
+            setZoomOrigin({ x: 50, y: 50 })
+          }}
+          className="flex-1 bg-[#F3F3F3] rounded-xl p-4 sm:p-6 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[430px] select-none group overflow-hidden cursor-zoom-in"
+        >
 
           {/* Left Nav Arrow */}
           {totalViewsCount > 1 && (
@@ -125,12 +129,14 @@ export default function ProductGallery({ product }) {
                   src={viewsList[activeImageIndex].url}
                   alt={`${productName} ${viewsList[activeImageIndex].label}`}
                   style={{
-                    transform: isZoomed
-                      ? 'scale(1.35)'
+                    transform: isHoverZoom
+                      ? 'scale(2)'
                       : viewsList[activeImageIndex].transform,
-                    transformOrigin: viewsList[activeImageIndex].origin,
+                    transformOrigin: isHoverZoom
+                      ? `${zoomOrigin.x}% ${zoomOrigin.y}%`
+                      : viewsList[activeImageIndex].origin,
                   }}
-                  className="w-full max-h-[340px] object-contain transition-transform duration-300"
+                  className="w-full max-h-[340px] object-contain transition-transform duration-150 ease-out"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                     const fallback = e.currentTarget.parentElement?.querySelector('.gallery-photo-fallback')

@@ -216,8 +216,22 @@ function ProductGallery(param) {
     _s();
     const { isArabic } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"])();
     const [activeImageIndex, setActiveImageIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
-    const [isZoomed, setIsZoomed] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [isHoverZoom, setIsHoverZoom] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [zoomOrigin, setZoomOrigin] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
+        x: 50,
+        y: 50
+    });
     const [productLink, setProductLink] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const handleImageMouseMove = (e)=>{
+        const rect = e.currentTarget.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = Math.min(100, Math.max(0, (e.clientX - rect.left) / rect.width * 100));
+        const y = Math.min(100, Math.max(0, (e.clientY - rect.top) / rect.height * 100));
+        setZoomOrigin({
+            x,
+            y
+        });
+    };
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "ProductGallery.useEffect": ()=>{
             setProductLink("".concat(window.location.origin, "/products/").concat(encodeURIComponent((product === null || product === void 0 ? void 0 : product.slug) || (product === null || product === void 0 ? void 0 : product.id) || '')));
@@ -298,62 +312,32 @@ function ProductGallery(param) {
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                    lineNumber: 77,
+                                    lineNumber: 86,
                                     columnNumber: 19
                                 }, this)
                             }, idx, false, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 66,
+                                lineNumber: 75,
                                 columnNumber: 17
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                        lineNumber: 62,
+                        lineNumber: 71,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex-1 bg-[#F3F3F3] rounded-xl p-4 sm:p-6 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[430px] select-none group overflow-hidden",
+                        onMouseEnter: ()=>setIsHoverZoom(true),
+                        onMouseMove: handleImageMouseMove,
+                        onMouseLeave: ()=>{
+                            setIsHoverZoom(false);
+                            setZoomOrigin({
+                                x: 50,
+                                y: 50
+                            });
+                        },
+                        className: "flex-1 bg-[#F3F3F3] rounded-xl p-4 sm:p-6 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[430px] select-none group overflow-hidden cursor-zoom-in",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                type: "button",
-                                onClick: ()=>setIsZoomed((z)=>!z),
-                                title: isArabic ? 'تكبير الصورة' : 'Zoom in',
-                                className: "absolute top-3 right-3 rtl:right-auto rtl:left-3 z-10 min-h-9 px-3 rounded-full bg-white/95 hover:bg-white text-charcoal text-xs font-semibold shadow-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer",
-                                "aria-label": isArabic ? 'تكبير الصورة' : 'Zoom in',
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                        viewBox: "0 0 20 20",
-                                        fill: "currentColor",
-                                        className: "w-3.5 h-3.5",
-                                        "aria-hidden": "true",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            fillRule: "evenodd",
-                                            d: "M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z",
-                                            clipRule: "evenodd"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 101,
-                                            columnNumber: 15
-                                        }, this)
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 100,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        children: isZoomed ? isArabic ? 'تصغير' : 'Reset' : isArabic ? 'تكبير' : 'Zoom in'
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 103,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 93,
-                                columnNumber: 11
-                            }, this),
                             totalViewsCount > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: handlePrev,
@@ -369,17 +353,17 @@ function ProductGallery(param) {
                                         clipRule: "evenodd"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 115,
+                                        lineNumber: 119,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                    lineNumber: 114,
+                                    lineNumber: 118,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 108,
+                                lineNumber: 112,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -390,10 +374,10 @@ function ProductGallery(param) {
                                             src: viewsList[activeImageIndex].url,
                                             alt: "".concat(productName, " ").concat(viewsList[activeImageIndex].label),
                                             style: {
-                                                transform: isZoomed ? 'scale(1.35)' : viewsList[activeImageIndex].transform,
-                                                transformOrigin: viewsList[activeImageIndex].origin
+                                                transform: isHoverZoom ? 'scale(2)' : viewsList[activeImageIndex].transform,
+                                                transformOrigin: isHoverZoom ? "".concat(zoomOrigin.x, "% ").concat(zoomOrigin.y, "%") : viewsList[activeImageIndex].origin
                                             },
-                                            className: "w-full max-h-[340px] object-contain transition-transform duration-300",
+                                            className: "w-full max-h-[340px] object-contain transition-transform duration-150 ease-out",
                                             onError: (e)=>{
                                                 var _e_currentTarget_parentElement;
                                                 e.currentTarget.style.display = 'none';
@@ -402,7 +386,7 @@ function ProductGallery(param) {
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 124,
+                                            lineNumber: 128,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -410,7 +394,7 @@ function ProductGallery(param) {
                                             children: isArabic ? 'الصورة غير متاحة' : 'This product photo is unavailable'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 140,
+                                            lineNumber: 146,
                                             columnNumber: 17
                                         }, this)
                                     ]
@@ -419,12 +403,12 @@ function ProductGallery(param) {
                                     children: isArabic ? "لا تتوفر صور لهذا المنتج: ".concat(productName) : "No product photos are available for ".concat(productName, ".")
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                    lineNumber: 145,
+                                    lineNumber: 151,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 121,
+                                lineNumber: 125,
                                 columnNumber: 11
                             }, this),
                             totalViewsCount > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -442,29 +426,29 @@ function ProductGallery(param) {
                                         clipRule: "evenodd"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 160,
+                                        lineNumber: 166,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                    lineNumber: 159,
+                                    lineNumber: 165,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 153,
+                                lineNumber: 159,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                        lineNumber: 91,
+                        lineNumber: 100,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                lineNumber: 60,
+                lineNumber: 69,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -490,25 +474,25 @@ function ProductGallery(param) {
                             d: "M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29"
                         }, void 0, false, {
                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                            lineNumber: 176,
+                            lineNumber: 182,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                        lineNumber: 175,
+                        lineNumber: 181,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                         children: isArabic ? 'استفسر عبر واتساب عن هذا المنتج' : 'Ask on WhatsApp about this stock code'
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                        lineNumber: 178,
+                        lineNumber: 184,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                lineNumber: 168,
+                lineNumber: 174,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -533,7 +517,7 @@ function ProductGallery(param) {
                                             d: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 186,
+                                            lineNumber: 192,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -542,18 +526,18 @@ function ProductGallery(param) {
                                             r: "3"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 187,
+                                            lineNumber: 193,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                    lineNumber: 185,
+                                    lineNumber: 191,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 184,
+                                lineNumber: 190,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -563,7 +547,7 @@ function ProductGallery(param) {
                                         children: isArabic ? 'معرض المرقاب مول' : 'Al-Mirqab Mall'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 191,
+                                        lineNumber: 197,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -571,19 +555,19 @@ function ProductGallery(param) {
                                         children: isArabic ? 'استلام وفحص بالمعرض' : 'Showroom pickup & check'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 192,
+                                        lineNumber: 198,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 190,
+                                lineNumber: 196,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                        lineNumber: 183,
+                        lineNumber: 189,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -605,25 +589,25 @@ function ProductGallery(param) {
                                             d: "M12 3 5 6v6c0 4.5 3 8 7 9.3 4-1.3 7-4.8 7-9.3V6l-7-3Z"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 199,
+                                            lineNumber: 205,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                             d: "m9 12.2 2 2 4-4.2"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 200,
+                                            lineNumber: 206,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                    lineNumber: 198,
+                                    lineNumber: 204,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 197,
+                                lineNumber: 203,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -633,7 +617,7 @@ function ProductGallery(param) {
                                         children: isArabic ? 'ضمان وسياسات واضحة' : 'Warranty & Policy'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 204,
+                                        lineNumber: 210,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -641,19 +625,19 @@ function ProductGallery(param) {
                                         children: isArabic ? 'شروط إرجاع واستبدال واضحة' : 'Clear return & warranty terms'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 205,
+                                        lineNumber: 211,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 203,
+                                lineNumber: 209,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                        lineNumber: 196,
+                        lineNumber: 202,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -675,7 +659,7 @@ function ProductGallery(param) {
                                             d: "M4 13a8 8 0 0 1 16 0"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 212,
+                                            lineNumber: 218,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -686,7 +670,7 @@ function ProductGallery(param) {
                                             rx: "1.4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 213,
+                                            lineNumber: 219,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -697,18 +681,18 @@ function ProductGallery(param) {
                                             rx: "1.4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 214,
+                                            lineNumber: 220,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                    lineNumber: 211,
+                                    lineNumber: 217,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 210,
+                                lineNumber: 216,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -718,7 +702,7 @@ function ProductGallery(param) {
                                         children: isArabic ? 'دعم مباشر بالدوحة' : 'Doha Support'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 218,
+                                        lineNumber: 224,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -728,40 +712,40 @@ function ProductGallery(param) {
                                             children: "+974 4145 3868"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                            lineNumber: 219,
+                                            lineNumber: 225,
                                             columnNumber: 53
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                        lineNumber: 219,
+                                        lineNumber: 225,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                                lineNumber: 217,
+                                lineNumber: 223,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                        lineNumber: 209,
+                        lineNumber: 215,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-                lineNumber: 182,
+                lineNumber: 188,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/product-details/ProductGallery.jsx",
-        lineNumber: 58,
+        lineNumber: 67,
         columnNumber: 5
     }, this);
 }
-_s(ProductGallery, "zhQ4mlnRsxGxCu6wNVbF/ZJ5RCA=", false, function() {
+_s(ProductGallery, "uZEchZ8BnevowIcymzwHB57U8Ao=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"]
     ];

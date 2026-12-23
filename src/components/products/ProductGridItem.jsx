@@ -139,15 +139,17 @@ export default function ProductGridItem({ product }) {
               disabled={!canPurchase}
               onClick={handleAddToCart}
               aria-label={isArabic ? 'أضف إلى السلة' : 'Add to cart'}
-              className={`w-11 h-11 rounded-full shadow-md flex items-center justify-center transition-all duration-200 active:scale-95 ${
-                !canPurchase
-                  ? 'bg-white/90 text-muted-text opacity-70 cursor-not-allowed'
-                  : isAdded
-                    ? 'bg-[#047857] text-white cursor-pointer'
-                    : 'bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white cursor-pointer'
+              style={{
+                backgroundColor: isAdded ? '#047857' : '#101318',
+                color: '#FFFFFF',
+                boxShadow: '0 8px 20px rgba(0, 0, 0, 0.22)',
+                opacity: !canPurchase ? 0.65 : 1,
+              }}
+              className={`w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-200 active:scale-95 ${
+                !canPurchase ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-105'
               }`}
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]" aria-hidden="true">
                 <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
                 <path d="M3 6h18" />
                 <path d="M16 10a4 4 0 0 1-8 0" />
@@ -157,9 +159,14 @@ export default function ProductGridItem({ product }) {
             <Link
               href={`/products/${productId}`}
               aria-label={isArabic ? 'عرض المنتج' : 'Quick view'}
-              className="w-11 h-11 rounded-full bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white shadow-md flex items-center justify-center transition-all duration-200 active:scale-95"
+              style={{
+                backgroundColor: '#FFFFFF',
+                color: '#101318',
+                boxShadow: '0 8px 20px rgba(0, 0, 0, 0.18)',
+              }}
+              className="w-11 h-11 rounded-full flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]" aria-hidden="true">
                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>

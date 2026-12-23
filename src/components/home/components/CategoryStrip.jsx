@@ -367,55 +367,89 @@ export default function CategoryStrip() {
             ))}
           </div>
         ) : (
-          <div className="cat-marquee-wrap relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
-            <div className={`gap-5 sm:gap-7 ${isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'}`}>
-              {[...marqueeCategories, ...marqueeCategories].map((cat, idx) => {
-                const id = cat.slug || cat._id
-                const label = isRtl ? (CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label) : (cat.name || cat.label)
-                const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase()
-                const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration
-                const imageUrl = cat.image ? getCategoryImageUrl(cat.image) : ''
-
-                return (
-                  <Link
-                    key={`${id}-${idx}`}
-                    href={`/products?category=${id}`}
-                    className="group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer"
-                  >
-                    <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] group-hover:bg-[#EAECEF] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center p-2.5 overflow-hidden">
-                      {imageUrl ? (
-                        <img
-                          src={imageUrl}
-                          alt={label}
-                          className="max-h-[54px] max-w-[58px] object-contain transition-transform duration-200 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="scale-90 transition-transform duration-200 group-hover:scale-100">
-                          <Illustration />
-                        </div>
-                      )}
-                    </div>
-                    <span className="mt-2 text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-2">
-                      {label}
-                    </span>
-                  </Link>
-                )
-              })}
-
-              {/* View All Categories Circle */}
-              <Link
-                href="/categories"
-                className="group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer"
+          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            {/* Fixed Offers Circle on the Left (navigates to dedicated /offers page) */}
+            <Link
+              href="/offers"
+              style={{ flexShrink: 0, width: '92px' }}
+              className="group flex flex-col items-center text-center cursor-pointer"
+            >
+              <div
+                style={{
+                  width: '82px',
+                  height: '82px',
+                  borderRadius: '9999px',
+                  backgroundColor: '#101318',
+                  boxShadow: '0 6px 18px rgba(15, 23, 42, 0.25)',
+                  overflow: 'hidden',
+                }}
+                className="group-hover:scale-105 transition-transform duration-200"
               >
-                <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#FEF2F2] group-hover:bg-[#FEE2E2] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center">
-                  <div className="transition-transform duration-200 group-hover:scale-105">
-                    <GridFourIcon />
+                <video
+                  src="/offers-circle.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              </div>
+              <span className="mt-2 text-[12px] font-bold text-charcoal group-hover:text-action-red leading-tight transition-colors">
+                {isRtl ? 'العروض' : 'Offers'}
+              </span>
+            </Link>
+
+            {/* Continuous Categories Marquee Inside Remaining Space */}
+            <div className="cat-marquee-wrap flex-1 min-w-0 relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
+              <div className={`gap-5 sm:gap-7 ${isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'}`}>
+                {[...marqueeCategories, ...marqueeCategories].map((cat, idx) => {
+                  const id = cat.slug || cat._id
+                  const label = isRtl ? (CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label) : (cat.name || cat.label)
+                  const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase()
+                  const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration
+                  const imageUrl = cat.image ? getCategoryImageUrl(cat.image) : ''
+
+                  return (
+                    <Link
+                      key={`${id}-${idx}`}
+                      href={`/products?category=${id}`}
+                      className="group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer"
+                    >
+                      <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] group-hover:bg-[#EAECEF] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center p-2.5 overflow-hidden">
+                        {imageUrl ? (
+                          <img
+                            src={imageUrl}
+                            alt={label}
+                            className="max-h-[54px] max-w-[58px] object-contain transition-transform duration-200 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div className="scale-90 transition-transform duration-200 group-hover:scale-100">
+                            <Illustration />
+                          </div>
+                        )}
+                      </div>
+                      <span className="mt-2 text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-2">
+                        {label}
+                      </span>
+                    </Link>
+                  )
+                })}
+
+                {/* View All Categories Circle */}
+                <Link
+                  href="/categories"
+                  className="group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer"
+                >
+                  <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#FEF2F2] group-hover:bg-[#FEE2E2] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center">
+                    <div className="transition-transform duration-200 group-hover:scale-105">
+                      <GridFourIcon />
+                    </div>
                   </div>
-                </div>
-                <span className="mt-2 text-[12px] font-bold text-action-red leading-tight">
-                  {isRtl ? 'كل التصنيفات' : 'All Categories'}
-                </span>
-              </Link>
+                  <span className="mt-2 text-[12px] font-bold text-action-red leading-tight">
+                    {isRtl ? 'كل التصنيفات' : 'All Categories'}
+                  </span>
+                </Link>
+              </div>
             </div>
           </div>
         )}
