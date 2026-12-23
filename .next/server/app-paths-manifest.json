@@ -1,10 +1,5 @@
 {
   "/api/google-reviews/route": "app/api/google-reviews/route.js",
-  "/cart/page": "app/cart/page.js",
-  "/contact/page": "app/contact/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
-  "/page": "app/page.js",
-  "/products/[id]/page": "app/products/[id]/page.js",
-  "/products/page": "app/products/page.js",
-  "/track-order/page": "app/track-order/page.js"
+  "/page": "app/page.js"
 }

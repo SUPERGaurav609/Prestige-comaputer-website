@@ -80,6 +80,7 @@ export default function ProductCard({
   const displayPrice = Number(product.price ?? 0)
 
   const [isAdded, setIsAdded] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
 
   const handleBuy = () => {
     if (!canPurchase) return
@@ -103,7 +104,11 @@ export default function ProductCard({
   }
 
   return (
-    <article className="group bg-white rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative">
+    <article
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="group bg-white rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative"
+    >
       <div>
         {/* Product Image Well (#F5F5F7 like iConnectQatar) with Top Badges & Wishlist */}
         <div className="relative rounded-xl bg-[#F5F5F7] p-3 mb-3 overflow-hidden">
@@ -154,54 +159,46 @@ export default function ProductCard({
             )}
           </Link>
 
-          {/* Bottom Slide-Up Circular Hover Actions with Tooltips (iConnectQatar style) */}
-          <div className="pcs-card-actions absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-2.5">
-            <div className="pcs-action-wrap">
-              <span className="pcs-action-tooltip px-2.5 py-1 rounded-md bg-[#1E1E1E] text-white text-[11px] font-semibold shadow-md after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-[#1E1E1E]">
-                {isOutOfStock
-                  ? (isArabic ? 'غير متوفر' : 'Out of stock')
-                  : !canPurchase
-                    ? (isArabic ? 'التفاصيل مطلوبة' : 'Details required')
-                    : isAdded
-                      ? (isArabic ? 'تمت الإضافة' : 'Added!')
-                      : (isArabic ? 'أضف إلى السلة' : 'Add to cart')}
-              </span>
-              <button
-                type="button"
-                disabled={!canPurchase}
-                onClick={handleBuy}
-                aria-label={isArabic ? 'أضف إلى السلة' : 'Add to cart'}
-                className={`w-11 h-11 rounded-full shadow-md flex items-center justify-center transition-all duration-200 active:scale-95 ${
-                  !canPurchase
-                    ? 'bg-white/90 text-muted-text opacity-70 cursor-not-allowed'
-                    : isAdded
-                      ? 'bg-[#047857] text-white cursor-pointer'
-                      : 'bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white cursor-pointer'
-                }`}
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]" aria-hidden="true">
-                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                  <path d="M3 6h18" />
-                  <path d="M16 10a4 4 0 0 1-8 0" />
-                </svg>
-              </button>
-            </div>
+          {/* Bottom Slide-Up Circular Hover Actions (no tooltips) */}
+          <div
+            style={{
+              opacity: isHovered ? 1 : 0,
+              transform: isHovered ? 'translateY(0)' : 'translateY(14px)',
+              pointerEvents: isHovered ? 'auto' : 'none',
+              transition: 'opacity 250ms ease, transform 250ms ease',
+            }}
+            className="absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-2.5"
+          >
+            <button
+              type="button"
+              disabled={!canPurchase}
+              onClick={handleBuy}
+              aria-label={isArabic ? 'أضف إلى السلة' : 'Add to cart'}
+              className={`w-11 h-11 rounded-full shadow-md flex items-center justify-center transition-all duration-200 active:scale-95 ${
+                !canPurchase
+                  ? 'bg-white/90 text-muted-text opacity-70 cursor-not-allowed'
+                  : isAdded
+                    ? 'bg-[#047857] text-white cursor-pointer'
+                    : 'bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white cursor-pointer'
+              }`}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </button>
 
-            <div className="pcs-action-wrap">
-              <span className="pcs-action-tooltip px-2.5 py-1 rounded-md bg-[#1E1E1E] text-white text-[11px] font-semibold shadow-md after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-[#1E1E1E]">
-                {isArabic ? 'عرض المنتج' : 'Quick view'}
-              </span>
-              <Link
-                href={`/products/${prodId}`}
-                aria-label={isArabic ? 'عرض المنتج' : 'Quick view'}
-                className="w-11 h-11 rounded-full bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white shadow-md flex items-center justify-center transition-all duration-200 active:scale-95"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]" aria-hidden="true">
-                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              </Link>
-            </div>
+            <Link
+              href={`/products/${prodId}`}
+              aria-label={isArabic ? 'عرض المنتج' : 'Quick view'}
+              className="w-11 h-11 rounded-full bg-white text-charcoal hover:bg-[#1E1E1E] hover:text-white shadow-md flex items-center justify-center transition-all duration-200 active:scale-95"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </Link>
           </div>
         </div>
 
