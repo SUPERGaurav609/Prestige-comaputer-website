@@ -57,6 +57,7 @@ export default function HeroBanner() {
   const { isArabic, isRtl } = useLanguage()
   const [currentSlide, setCurrentSlide] = useState(0)
   const [activeFlyers, setActiveFlyers] = useState([])
+  const [isPaused, setIsPaused] = useState(false)
   const touchStartX = useRef(null)
 
   const slides = activeFlyers.length
@@ -86,14 +87,14 @@ export default function HeroBanner() {
     return () => { active = false }
   }, [])
 
-  // Auto-play slider every 5 seconds
+  // Fast Flipkart-style auto-play slider every 2 seconds (pauses on hover)
   useEffect(() => {
-    if (slides.length <= 1) return
+    if (slides.length <= 1 || isPaused) return
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 5000)
+    }, 2000)
     return () => clearInterval(timer)
-  }, [slides.length])
+  }, [slides.length, isPaused])
 
   useEffect(() => {
     if (currentSlide >= slides.length) setCurrentSlide(0)
@@ -114,6 +115,8 @@ export default function HeroBanner() {
       <div className="site-container">
         {/* Full-bleed Hero Card matching reference screenshot */}
         <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
           onTouchStart={(event) => {
             touchStartX.current = event.changedTouches[0]?.clientX ?? null
           }}
@@ -140,54 +143,64 @@ export default function HeroBanner() {
           }}
           className="select-none group"
         >
-          {/* Background Media (Video if provided, otherwise animated Image) */}
-          {slides.map((s, idx) => {
-            const isActive = idx === currentSlide
-            return (
-              <div
-                key={s.id}
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  opacity: isActive ? 1 : 0,
-                  pointerEvents: isActive ? 'auto' : 'none',
-                  zIndex: isActive ? 2 : 1,
-                  transition: 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1)',
-                }}
-              >
-                {s.video ? (
-                  <video
-                    src={s.video}
-                    poster={s.image}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center',
-                    }}
-                  />
-                ) : (
-                  <img
-                    src={s.image}
-                    alt={`${s.titleLine1} ${s.titleLine2}`}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: s.isPureBanner ? 'fill' : 'cover',
-                      objectPosition: 'center',
-                      transform: s.isPureBanner ? 'none' : (isActive ? 'scale(1.04)' : 'scale(1)'),
-                      transition: 'transform 6s ease-out',
-                    }}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                  />
-                )}
-              </div>
-            )
-          })}
+          {/* Horizontal Flipkart-style Sliding Track */}
+          <div
+            style={{
+              display: 'flex',
+              width: '100%',
+              height: '100%',
+              transform: `translateX(${isRtl ? currentSlide * 100 : -currentSlide * 100}%)`,
+              transition: 'transform 300ms cubic-bezier(0.25, 1, 0.5, 1)',
+              willChange: 'transform',
+            }}
+          >
+            {slides.map((s, idx) => {
+              const isActive = idx === currentSlide
+              return (
+                <div
+                  key={s.id}
+                  style={{
+                    flex: '0 0 100%',
+                    width: '100%',
+                    height: '100%',
+                    position: 'relative',
+                    overflow: 'hidden',
+                  }}
+                >
+                  {s.video ? (
+                    <video
+                      src={s.video}
+                      poster={s.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center',
+                      }}
+                    />
+                  ) : (
+                    <img
+                      src={s.image}
+                      alt={`${s.titleLine1} ${s.titleLine2}`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: s.isPureBanner ? 'fill' : 'cover',
+                        objectPosition: 'center',
+                        transform: s.isPureBanner ? 'none' : (isActive ? 'scale(1.03)' : 'scale(1)'),
+                        transition: 'transform 4s ease-out',
+                      }}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                    />
+                  )}
+                </div>
+              )
+            })}
+          </div>
 
           {/* Deep dark gradient scrim for crystal clear readability (hidden on pure uploaded banners) */}
           {!slide.isPureBanner && (

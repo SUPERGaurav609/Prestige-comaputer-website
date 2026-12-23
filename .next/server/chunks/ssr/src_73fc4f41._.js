@@ -145,6 +145,7 @@ function HeroBanner() {
     const { isArabic, isRtl } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLanguage"])();
     const [currentSlide, setCurrentSlide] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     const [activeFlyers, setActiveFlyers] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [isPaused, setIsPaused] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const touchStartX = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
     const slides = activeFlyers.length ? activeFlyers.map((flyer)=>({
             id: flyer._id || flyer.id,
@@ -171,15 +172,16 @@ function HeroBanner() {
             active = false;
         };
     }, []);
-    // Auto-play slider every 5 seconds
+    // Fast Flipkart-style auto-play slider every 2 seconds (pauses on hover)
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        if (slides.length <= 1) return;
+        if (slides.length <= 1 || isPaused) return;
         const timer = setInterval(()=>{
             setCurrentSlide((prev)=>(prev + 1) % slides.length);
-        }, 5000);
+        }, 2000);
         return ()=>clearInterval(timer);
     }, [
-        slides.length
+        slides.length,
+        isPaused
     ]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         if (currentSlide >= slides.length) setCurrentSlide(0);
@@ -199,6 +201,8 @@ function HeroBanner() {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "site-container",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                onMouseEnter: ()=>setIsPaused(true),
+                onMouseLeave: ()=>setIsPaused(false),
                 onTouchStart: (event)=>{
                     touchStartX.current = event.changedTouches[0]?.clientX ?? null;
                 },
@@ -225,57 +229,70 @@ function HeroBanner() {
                 },
                 className: "select-none group",
                 children: [
-                    slides.map((s, idx)=>{
-                        const isActive = idx === currentSlide;
-                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            style: {
-                                position: 'absolute',
-                                inset: 0,
-                                opacity: isActive ? 1 : 0,
-                                pointerEvents: isActive ? 'auto' : 'none',
-                                zIndex: isActive ? 2 : 1,
-                                transition: 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1)'
-                            },
-                            children: s.video ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
-                                src: s.video,
-                                poster: s.image,
-                                autoPlay: true,
-                                muted: true,
-                                loop: true,
-                                playsInline: true,
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        style: {
+                            display: 'flex',
+                            width: '100%',
+                            height: '100%',
+                            transform: `translateX(${isRtl ? currentSlide * 100 : -currentSlide * 100}%)`,
+                            transition: 'transform 300ms cubic-bezier(0.25, 1, 0.5, 1)',
+                            willChange: 'transform'
+                        },
+                        children: slides.map((s, idx)=>{
+                            const isActive = idx === currentSlide;
+                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 style: {
+                                    flex: '0 0 100%',
                                     width: '100%',
                                     height: '100%',
-                                    objectFit: 'cover',
-                                    objectPosition: 'center'
-                                }
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 159,
-                                columnNumber: 19
-                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                src: s.image,
-                                alt: `${s.titleLine1} ${s.titleLine2}`,
-                                style: {
-                                    width: '100%',
-                                    height: '100%',
-                                    objectFit: s.isPureBanner ? 'fill' : 'cover',
-                                    objectPosition: 'center',
-                                    transform: s.isPureBanner ? 'none' : isActive ? 'scale(1.04)' : 'scale(1)',
-                                    transition: 'transform 6s ease-out'
+                                    position: 'relative',
+                                    overflow: 'hidden'
                                 },
-                                loading: idx === 0 ? 'eager' : 'lazy'
-                            }, void 0, false, {
+                                children: s.video ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
+                                    src: s.video,
+                                    poster: s.image,
+                                    autoPlay: true,
+                                    muted: true,
+                                    loop: true,
+                                    playsInline: true,
+                                    style: {
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'cover',
+                                        objectPosition: 'center'
+                                    }
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 171,
+                                    columnNumber: 21
+                                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                    src: s.image,
+                                    alt: `${s.titleLine1} ${s.titleLine2}`,
+                                    style: {
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: s.isPureBanner ? 'fill' : 'cover',
+                                        objectPosition: 'center',
+                                        transform: s.isPureBanner ? 'none' : isActive ? 'scale(1.03)' : 'scale(1)',
+                                        transition: 'transform 4s ease-out'
+                                    },
+                                    loading: idx === 0 ? 'eager' : 'lazy'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 186,
+                                    columnNumber: 21
+                                }, this)
+                            }, s.id, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 174,
-                                columnNumber: 19
-                            }, this)
-                        }, s.id, false, {
-                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                            lineNumber: 147,
-                            columnNumber: 15
-                        }, this);
-                    }),
+                                lineNumber: 160,
+                                columnNumber: 17
+                            }, this);
+                        })
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                        lineNumber: 147,
+                        columnNumber: 11
+                    }, this),
                     !slide.isPureBanner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         style: {
                             position: 'absolute',
@@ -286,7 +303,7 @@ function HeroBanner() {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 194,
+                        lineNumber: 207,
                         columnNumber: 13
                     }, this),
                     !slide.isPureBanner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -313,17 +330,17 @@ function HeroBanner() {
                                 height: 44
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 219,
+                                lineNumber: 232,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                            lineNumber: 218,
+                            lineNumber: 231,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 209,
+                        lineNumber: 222,
                         columnNumber: 13
                     }, this),
                     slide.isPureBanner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -332,7 +349,7 @@ function HeroBanner() {
                         className: "absolute inset-0 z-15"
                     }, void 0, false, {
                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 237,
+                        lineNumber: 250,
                         columnNumber: 13
                     }, this),
                     (!slide.isPureBanner || slide.titleLine1) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -364,7 +381,7 @@ function HeroBanner() {
                                 children: isArabic ? slide.titleLine1Ar : slide.titleLine1
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 261,
+                                lineNumber: 274,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -383,7 +400,7 @@ function HeroBanner() {
                                 children: isArabic ? slide.titleLine2Ar : slide.titleLine2
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 278,
+                                lineNumber: 291,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -400,7 +417,7 @@ function HeroBanner() {
                                 children: isArabic ? slide.subtitleAr : slide.subtitle
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 296,
+                                lineNumber: 309,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -420,7 +437,7 @@ function HeroBanner() {
                                                 children: isArabic ? slide.ctaTextAr : slide.ctaText
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                                lineNumber: 323,
+                                                lineNumber: 336,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -429,13 +446,13 @@ function HeroBanner() {
                                                 children: "→"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                                lineNumber: 324,
+                                                lineNumber: 337,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                        lineNumber: 313,
+                                        lineNumber: 326,
                                         columnNumber: 15
                                     }, this),
                                     slide.viewLink && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -450,19 +467,19 @@ function HeroBanner() {
                                         children: isArabic ? 'عرض النشرة' : 'View Flyer'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                        lineNumber: 327,
+                                        lineNumber: 340,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 312,
+                                lineNumber: 325,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 246,
+                        lineNumber: 259,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -507,17 +524,17 @@ function HeroBanner() {
                                 points: "15 18 9 12 15 6"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 385,
+                                lineNumber: 398,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                            lineNumber: 370,
+                            lineNumber: 383,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 345,
+                        lineNumber: 358,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -562,17 +579,17 @@ function HeroBanner() {
                                 points: "9 18 15 12 9 6"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 430,
+                                lineNumber: 443,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                            lineNumber: 415,
+                            lineNumber: 428,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 390,
+                        lineNumber: 403,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -618,34 +635,34 @@ function HeroBanner() {
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                    lineNumber: 470,
+                                    lineNumber: 483,
                                     columnNumber: 19
                                 }, this)
                             }, s.id, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 449,
+                                lineNumber: 462,
                                 columnNumber: 17
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 435,
+                        lineNumber: 448,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                lineNumber: 116,
+                lineNumber: 117,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-            lineNumber: 114,
+            lineNumber: 115,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-        lineNumber: 113,
+        lineNumber: 114,
         columnNumber: 5
     }, this);
 }
