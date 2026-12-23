@@ -1,11 +1,6 @@
 {
-  "app": {
-    "[project]/src/app/contact/page": [],
-    "[project]/src/app/offers/page": [],
-    "[project]/src/app/page": [],
-    "[project]/src/app/products/page": []
-  },
-  "appUsingSizeAdjust": true,
+  "app": {},
+  "appUsingSizeAdjust": false,
   "pages": {},
   "pagesUsingSizeAdjust": false
 }

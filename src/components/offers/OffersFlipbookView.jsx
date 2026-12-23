@@ -29,60 +29,87 @@ const OFFER_SECTIONS = [
   },
 ]
 
-function PdfPageCanvas({ pdfDoc, pageNumber }) {
-  const canvasRef = useRef(null)
+function usePdfPageRenderer(pdfDoc) {
+  const cacheRef = useRef(new Map())
+  const inFlightRef = useRef(new Map())
 
   useEffect(() => {
-    let cancelled = false
-    let renderTask = null
+    cacheRef.current.clear()
+    inFlightRef.current.clear()
+  }, [pdfDoc])
 
-    async function renderPage() {
-      const canvas = canvasRef.current
-      if (!canvas || !pdfDoc || !pageNumber || pageNumber > pdfDoc.numPages) {
-        if (canvas) {
-          const ctx = canvas.getContext('2d')
-          ctx?.clearRect(0, 0, canvas.width, canvas.height)
-        }
-        return
-      }
+  const renderPageToDataUrl = (pageNumber) => {
+    if (!pdfDoc || !pageNumber || pageNumber < 1 || pageNumber > pdfDoc.numPages) {
+      return Promise.resolve(null)
+    }
 
+    const cached = cacheRef.current.get(pageNumber)
+    if (cached) return Promise.resolve(cached)
+
+    const existingPromise = inFlightRef.current.get(pageNumber)
+    if (existingPromise) return existingPromise
+
+    const promise = (async () => {
       try {
         const page = await pdfDoc.getPage(pageNumber)
-        if (cancelled) return
         const unscaledViewport = page.getViewport({ scale: 1 })
         const targetWidth = 540
         const scale = targetWidth / unscaledViewport.width
         const viewport = page.getViewport({ scale })
 
-        const outputScale = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1
-        canvas.width = Math.floor(viewport.width * outputScale)
-        canvas.height = Math.floor(viewport.height * outputScale)
-        canvas.style.width = '100%'
-        canvas.style.height = 'auto'
+        const outputScale = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.75) : 1
+        const offscreen = document.createElement('canvas')
+        offscreen.width = Math.floor(viewport.width * outputScale)
+        offscreen.height = Math.floor(viewport.height * outputScale)
 
-        const ctx = canvas.getContext('2d')
-        if (!ctx) return
+        const ctx = offscreen.getContext('2d')
+        if (!ctx) return null
         ctx.setTransform(outputScale, 0, 0, outputScale, 0, 0)
 
-        renderTask = page.render({ canvasContext: ctx, viewport })
-        await renderTask.promise
+        await page.render({ canvasContext: ctx, viewport }).promise
+        const dataUrl = offscreen.toDataURL('image/webp', 0.9)
+        cacheRef.current.set(pageNumber, dataUrl)
+        return dataUrl
       } catch {
-        // Ignore cancelled render
+        return null
+      } finally {
+        inFlightRef.current.delete(pageNumber)
       }
+    })()
+
+    inFlightRef.current.set(pageNumber, promise)
+    return promise
+  }
+
+  const getCachedPage = (pageNumber) => cacheRef.current.get(pageNumber) || null
+
+  return { renderPageToDataUrl, getCachedPage }
+}
+
+function PdfPageView({ pdfDoc, pageNumber, renderPageToDataUrl, getCachedPage }) {
+  const [src, setSrc] = useState(() => getCachedPage(pageNumber))
+
+  useEffect(() => {
+    let active = true
+    const cached = getCachedPage(pageNumber)
+    if (cached) {
+      setSrc(cached)
+      return () => { active = false }
     }
 
-    renderPage()
-    return () => {
-      cancelled = true
-      if (renderTask?.cancel) {
-        try {
-          renderTask.cancel()
-        } catch {
-          // ignore
-        }
-      }
+    if (!pdfDoc || !pageNumber || pageNumber > pdfDoc.numPages) {
+      setSrc(null)
+      return () => { active = false }
     }
-  }, [pdfDoc, pageNumber])
+
+    renderPageToDataUrl(pageNumber).then((dataUrl) => {
+      if (active && dataUrl) setSrc(dataUrl)
+    })
+
+    return () => {
+      active = false
+    }
+  }, [pdfDoc, pageNumber, renderPageToDataUrl, getCachedPage])
 
   if (!pdfDoc || !pageNumber || pageNumber > pdfDoc.numPages) {
     return (
@@ -92,7 +119,23 @@ function PdfPageCanvas({ pdfDoc, pageNumber }) {
     )
   }
 
-  return <canvas ref={canvasRef} className="block w-full h-auto max-h-[66vh] object-contain mx-auto bg-white" />
+  if (!src) {
+    return (
+      <div className="w-full aspect-[3/4] max-h-[66vh] bg-[#F8F9FB] flex items-center justify-center">
+        <div className="w-6 h-6 rounded-full border-2 border-[#E2E8F0] border-t-action-red animate-spin" />
+      </div>
+    )
+  }
+
+  return (
+    <img
+      src={src}
+      alt={`Catalog page ${pageNumber}`}
+      decoding="sync"
+      className="block w-full h-auto max-h-[66vh] object-contain mx-auto bg-white select-none"
+      draggable={false}
+    />
+  )
 }
 
 function PdfNotebookSection({ section, doc, isArabic }) {
@@ -104,6 +147,8 @@ function PdfNotebookSection({ section, doc, isArabic }) {
   const [loadingPdf, setLoadingPdf] = useState(false)
   const [pdfError, setPdfError] = useState('')
   const [flipDirection, setFlipDirection] = useState(null)
+  const [flipTick, setFlipTick] = useState(0)
+  const { renderPageToDataUrl, getCachedPage } = usePdfPageRenderer(pdfDoc)
 
   const pdfUrl = doc?.pdfUrl
     ? doc.pdfUrl.startsWith('http')
@@ -167,8 +212,28 @@ function PdfNotebookSection({ section, doc, isArabic }) {
   const leftPage = spreadIndex * 2 + 1
   const rightPage = spreadIndex * 2 + 2
 
+  // Pre-render adjacent spreads in the background so first flip never blinks
+  useEffect(() => {
+    if (!pdfDoc || numPages <= 0) return
+    const nextSpread = spreadIndex + 1 < totalSpreads ? spreadIndex + 1 : 0
+    const prevSpread = spreadIndex - 1 >= 0 ? spreadIndex - 1 : totalSpreads - 1
+    const pagesToWarm = [
+      leftPage,
+      rightPage,
+      nextSpread * 2 + 1,
+      nextSpread * 2 + 2,
+      prevSpread * 2 + 1,
+      prevSpread * 2 + 2,
+    ].filter((p) => p >= 1 && p <= numPages)
+
+    pagesToWarm.forEach((p) => {
+      renderPageToDataUrl(p)
+    })
+  }, [pdfDoc, numPages, spreadIndex, totalSpreads, leftPage, rightPage, renderPageToDataUrl])
+
   const goSpread = (nextIdx, dir) => {
     setFlipDirection(dir)
+    setFlipTick((t) => t + 1)
     setSpreadIndex(nextIdx)
   }
 
@@ -277,14 +342,19 @@ function PdfNotebookSection({ section, doc, isArabic }) {
             </button>
           )}
 
-          {/* Open 2-Page Notebook Spread */}
-          <div
-            key={`${spreadIndex}-${flipDirection || 'init'}`}
-            className="relative rounded-xl overflow-hidden bg-white shadow-2xl grid grid-cols-1 md:grid-cols-2"
-          >
+          {/* Open 2-Page Notebook Spread (no remount key so cached pages never blink) */}
+          <div className="relative rounded-xl overflow-hidden bg-white shadow-2xl grid grid-cols-1 md:grid-cols-2">
             {/* Left Page */}
-            <div className={`relative bg-white p-2 sm:p-4 ${flipDirection === 'prev' ? 'pcs-flip-prev' : ''}`}>
-              <PdfPageCanvas pdfDoc={pdfDoc} pageNumber={leftPage} />
+            <div
+              key={flipDirection === 'prev' ? `left-${flipTick}` : 'left-static'}
+              className={`relative bg-white p-2 sm:p-4 ${flipDirection === 'prev' ? 'pcs-flip-prev' : ''}`}
+            >
+              <PdfPageView
+                pdfDoc={pdfDoc}
+                pageNumber={leftPage}
+                renderPageToDataUrl={renderPageToDataUrl}
+                getCachedPage={getCachedPage}
+              />
             </div>
 
             {/* Center Notebook Spine Shadow (Desktop) */}
@@ -298,8 +368,16 @@ function PdfNotebookSection({ section, doc, isArabic }) {
             />
 
             {/* Right Page */}
-            <div className={`relative bg-white p-2 sm:p-4 ${flipDirection === 'next' ? 'pcs-flip-next' : ''}`}>
-              <PdfPageCanvas pdfDoc={pdfDoc} pageNumber={rightPage} />
+            <div
+              key={flipDirection === 'next' ? `right-${flipTick}` : 'right-static'}
+              className={`relative bg-white p-2 sm:p-4 ${flipDirection === 'next' ? 'pcs-flip-next' : ''}`}
+            >
+              <PdfPageView
+                pdfDoc={pdfDoc}
+                pageNumber={rightPage}
+                renderPageToDataUrl={renderPageToDataUrl}
+                getCachedPage={getCachedPage}
+              />
             </div>
           </div>
 
