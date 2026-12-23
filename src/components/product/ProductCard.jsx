@@ -254,11 +254,11 @@ export default function ProductCard({
               type="button"
               disabled={!canPurchase}
               onClick={handleBuy}
-              className={`min-h-11 whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-bold inline-flex items-center justify-center gap-1 shadow-xs hover:shadow-md active:scale-[0.98] transition-all cursor-pointer ${isOutOfStock
-                ? 'bg-soft-grey text-muted-text cursor-not-allowed shadow-none'
+              className={`min-h-10 whitespace-nowrap rounded-xl px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${isOutOfStock
+                ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                 : isAdded
-                  ? 'bg-[#ECFDF5] text-[#047857]'
-                  : 'bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] hover:from-[#F59E0B] hover:to-[#D97706] text-charcoal'
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : 'bg-slate-50 hover:bg-charcoal text-charcoal hover:text-white border border-slate-200 hover:border-charcoal'
                 }`}
             >
               {isAdded ? (
@@ -274,7 +274,7 @@ export default function ProductCard({
               type="button"
               disabled={!canPurchase}
               onClick={handleBuyNow}
-              className="min-h-11 whitespace-nowrap rounded-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-action-red hover:to-[#9F1239] px-2 py-2 text-[11px] font-bold text-white shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="min-h-10 whitespace-nowrap rounded-xl bg-action-red hover:bg-[#a81228] px-2.5 py-2 text-[12px] font-semibold text-white shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               {isArabic ? 'اشترِ الآن' : 'Buy Now'}
             </button>
@@ -282,14 +282,14 @@ export default function ProductCard({
             <>
               <Link
                 href={`/products/${prodId}`}
-                className="min-h-11 whitespace-nowrap rounded-full border border-border px-2 py-2 text-[11px] font-semibold inline-flex items-center justify-center text-charcoal hover:bg-soft-grey"
+                className="min-h-10 whitespace-nowrap rounded-xl bg-charcoal hover:bg-action-red px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center text-white transition-colors"
               >
                 {isArabic ? 'عرض التفاصيل' : 'View Details'}
               </Link>
               <button
                 type="button"
                 disabled
-                className="min-h-11 whitespace-nowrap rounded-full bg-soft-grey px-2 py-2 text-[11px] font-semibold text-muted-text"
+                className="min-h-10 whitespace-nowrap rounded-xl bg-slate-100 px-2.5 py-2 text-[12px] font-medium text-slate-500 cursor-not-allowed"
               >
                 {isOutOfStock
                   ? (isArabic ? 'غير متوفر' : 'Out of Stock')

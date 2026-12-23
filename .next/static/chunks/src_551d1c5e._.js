@@ -3488,22 +3488,21 @@ function Navbar(param) {
                     backgroundColor: '#F1F5F9',
                     color: '#101318'
                 },
-                className: "w-full",
+                className: "w-full border-b border-slate-200/70",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "max-w-[1380px] mx-auto px-4 lg:px-6 h-11 flex items-center justify-between gap-3",
+                    className: "max-w-[1380px] mx-auto px-4 lg:px-6 h-10 flex items-center justify-between gap-3",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center gap-2.5",
+                            className: "flex items-center gap-1.5",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                                     href: "tel:+97441453868",
                                     title: "+974 4145 3868",
                                     "aria-label": "Call +974 4145 3868",
                                     style: {
-                                        backgroundColor: '#FFFFFF',
                                         color: '#C51630'
                                     },
-                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform",
+                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                         viewBox: "0 0 24 24",
                                         fill: "none",
@@ -3537,10 +3536,9 @@ function Navbar(param) {
                                     title: "".concat(t('whatsapp'), " +974 6691 9155"),
                                     "aria-label": "".concat(t('whatsapp'), " +974 6691 9155"),
                                     style: {
-                                        backgroundColor: '#FFFFFF',
                                         color: '#25D366'
                                     },
-                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform",
+                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                         viewBox: "0 0 24 24",
                                         fill: "currentColor",
@@ -3568,10 +3566,9 @@ function Navbar(param) {
                                     title: "info@pcsdoha.net",
                                     "aria-label": "Email info@pcsdoha.net",
                                     style: {
-                                        backgroundColor: '#FFFFFF',
                                         color: '#1D4ED8'
                                     },
-                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform",
+                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                         viewBox: "0 0 24 24",
                                         fill: "none",
@@ -3618,17 +3615,16 @@ function Navbar(param) {
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center gap-2.5",
+                            className: "flex items-center gap-1.5",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                     href: "/track-order",
                                     title: t('trackOrder'),
                                     "aria-label": t('trackOrder'),
                                     style: {
-                                        backgroundColor: '#FFFFFF',
                                         color: '#101318'
                                     },
-                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform",
+                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(TruckIcon, {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
@@ -3646,10 +3642,9 @@ function Navbar(param) {
                                     title: t('needHelp'),
                                     "aria-label": t('needHelp'),
                                     style: {
-                                        backgroundColor: '#FFFFFF',
                                         color: '#101318'
                                     },
-                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform",
+                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(HeadsetIcon, {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
@@ -3667,10 +3662,9 @@ function Navbar(param) {
                                     title: t('storeLocator'),
                                     "aria-label": t('storeLocator'),
                                     style: {
-                                        backgroundColor: '#FFFFFF',
                                         color: '#C51630'
                                     },
-                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full shadow-2xs inline-flex items-center justify-center hover:scale-105 transition-transform",
+                                    className: "w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                         viewBox: "0 0 24 24",
                                         fill: "none",
@@ -4108,11 +4102,11 @@ function Navbar(param) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
-                className: "bg-[#E8F4F8] relative z-40",
+                className: "bg-[#F8FAFC] border-t border-b border-slate-200/80 relative z-40",
                 onMouseLeave: ()=>setCategoriesOpen(false),
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "max-w-[1380px] mx-auto px-4 lg:px-6 h-[54px] flex items-center gap-4 lg:gap-7",
+                        className: "max-w-[1380px] mx-auto px-4 lg:px-6 h-[52px] flex items-center gap-3 lg:gap-5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "shrink-0",
@@ -4125,7 +4119,7 @@ function Navbar(param) {
                                     type: "button",
                                     onClick: ()=>setCategoriesOpen((prev)=>!prev),
                                     "aria-expanded": categoriesOpen,
-                                    className: "min-h-10 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-charcoal hover:bg-action-red text-white text-[13px] font-bold shadow-xs transition-all cursor-pointer",
+                                    className: "min-h-9 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-charcoal hover:bg-action-red text-white text-[13px] font-bold shadow-2xs transition-colors whitespace-nowrap cursor-pointer",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(MenuIcon, {
                                             className: "w-4 h-4"
@@ -4159,8 +4153,16 @@ function Navbar(param) {
                                 lineNumber: 559,
                                 columnNumber: 11
                             }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "hidden lg:block h-5 w-px bg-slate-300/80 shrink-0",
+                                "aria-hidden": "true"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/layout/Navbar.jsx",
+                                lineNumber: 583,
+                                columnNumber: 11
+                            }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                                className: "flex items-center gap-5 lg:gap-7 overflow-x-auto lg:overflow-visible no-scrollbar",
+                                className: "flex-1 flex items-center gap-1 lg:gap-2 overflow-x-auto lg:overflow-visible no-scrollbar",
                                 children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$constants$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MAIN_NAV_LINKS"].map((link)=>{
                                     const isOpen = openDropdownId === link.id;
                                     const isCurrent = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
@@ -4168,39 +4170,39 @@ function Navbar(param) {
                                     const displayBadge = isRtl && link.badgeAr ? link.badgeAr : link.badge;
                                     if (link.hasDropdown) {
                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                            className: "relative",
+                                            className: "relative shrink-0",
                                             onMouseEnter: ()=>setOpenDropdownId(link.id),
                                             onMouseLeave: ()=>setOpenDropdownId(null),
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "flex items-center gap-1",
+                                                    className: "flex items-center",
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                                         href: link.href,
-                                                        className: "inline-flex items-center gap-1.5 py-2 text-[13.5px] font-medium transition-colors ".concat(isCurrent ? 'text-action-red' : 'text-gray-800 hover:text-action-red'),
+                                                        className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap transition-colors ".concat(isCurrent ? 'text-action-red bg-white shadow-2xs' : 'text-slate-700 hover:text-action-red hover:bg-white/80'),
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: displayLabel
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                lineNumber: 611,
+                                                                lineNumber: 613,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronDownIcon, {
                                                                 className: "w-3 h-3 text-muted-text"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                lineNumber: 612,
+                                                                lineNumber: 614,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                        lineNumber: 603,
+                                                        lineNumber: 605,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 602,
+                                                    lineNumber: 604,
                                                     columnNumber: 21
                                                 }, this),
                                                 isOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4213,7 +4215,7 @@ function Navbar(param) {
                                                                 children: displayLabel
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                lineNumber: 619,
+                                                                lineNumber: 621,
                                                                 columnNumber: 27
                                                             }, this),
                                                             link.items.map((subItem)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -4225,50 +4227,51 @@ function Navbar(param) {
                                                                             className: "w-1.5 h-1.5 rounded-full bg-border shrink-0"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                            lineNumber: 629,
+                                                                            lineNumber: 631,
                                                                             columnNumber: 31
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             children: subItem.label
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                            lineNumber: 630,
+                                                                            lineNumber: 632,
                                                                             columnNumber: 31
                                                                         }, this)
                                                                     ]
                                                                 }, subItem.label, true, {
                                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                    lineNumber: 623,
+                                                                    lineNumber: 625,
                                                                     columnNumber: 29
                                                                 }, this))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                        lineNumber: 618,
+                                                        lineNumber: 620,
                                                         columnNumber: 25
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 617,
+                                                    lineNumber: 619,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, link.id, true, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                            lineNumber: 596,
+                                            lineNumber: 598,
                                             columnNumber: 19
                                         }, this);
                                     }
                                     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                        className: "shrink-0",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                             href: link.href,
-                                            className: "inline-flex items-center gap-1.5 py-2 text-[13.5px] font-medium transition-colors ".concat(isCurrent ? 'text-action-red' : 'text-gray-800 hover:text-action-red'),
+                                            className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap transition-colors ".concat(isCurrent ? 'text-action-red bg-white shadow-2xs' : 'text-slate-700 hover:text-action-red hover:bg-white/80'),
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: displayLabel
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 650,
+                                                    lineNumber: 652,
                                                     columnNumber: 21
                                                 }, this),
                                                 link.badge && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4276,24 +4279,24 @@ function Navbar(param) {
                                                     children: displayBadge
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 652,
+                                                    lineNumber: 654,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                            lineNumber: 642,
+                                            lineNumber: 644,
                                             columnNumber: 19
                                         }, this)
                                     }, link.id, false, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 641,
+                                        lineNumber: 643,
                                         columnNumber: 17
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                lineNumber: 584,
+                                lineNumber: 586,
                                 columnNumber: 11
                             }, this)
                         ]
@@ -4318,7 +4321,7 @@ function Navbar(param) {
                                                     children: isRtl ? 'التصنيفات' : 'Categories'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 671,
+                                                    lineNumber: 673,
                                                     columnNumber: 19
                                                 }, this),
                                                 !liveCategories ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4328,20 +4331,20 @@ function Navbar(param) {
                                                             className: "w-4 h-4 rounded-full border-2 border-soft-grey border-t-action-red animate-spin"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 676,
+                                                            lineNumber: 678,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: t('loadingCategories')
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 677,
+                                                            lineNumber: 679,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 675,
+                                                    lineNumber: 677,
                                                     columnNumber: 21
                                                 }, this) : liveCategories.length > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "grid grid-cols-2 gap-x-5 gap-y-1",
@@ -4355,7 +4358,7 @@ function Navbar(param) {
                                                                 children: catName
                                                             }, cat.slug || cat._id, false, {
                                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                lineNumber: 684,
+                                                                lineNumber: 686,
                                                                 columnNumber: 27
                                                             }, this);
                                                         }),
@@ -4366,20 +4369,20 @@ function Navbar(param) {
                                                                 children: isRtl ? group.ar : group.en
                                                             }, group.slug, false, {
                                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                lineNumber: 695,
+                                                                lineNumber: 697,
                                                                 columnNumber: 25
                                                             }, this))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 680,
+                                                    lineNumber: 682,
                                                     columnNumber: 21
                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                     className: "py-2 text-[13px] text-muted-text",
                                                     children: t('noCategoriesFound')
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 706,
+                                                    lineNumber: 708,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4391,18 +4394,18 @@ function Navbar(param) {
                                                         children: isRtl ? 'عرض جميع التصنيفات ←' : 'View All Categories →'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                        lineNumber: 710,
+                                                        lineNumber: 712,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 709,
+                                                    lineNumber: 711,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                            lineNumber: 670,
+                                            lineNumber: 672,
                                             columnNumber: 17
                                         }, this),
                                         megaProducts.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4415,7 +4418,7 @@ function Navbar(param) {
                                                             children: isRtl ? 'الأكثر مبيعاً' : 'Featured'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 724,
+                                                            lineNumber: 726,
                                                             columnNumber: 23
                                                         }, this),
                                                         megaProducts.length > 2 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4429,7 +4432,7 @@ function Navbar(param) {
                                                                     children: "‹"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                    lineNumber: 729,
+                                                                    lineNumber: 731,
                                                                     columnNumber: 27
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4440,19 +4443,19 @@ function Navbar(param) {
                                                                     children: "›"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                    lineNumber: 741,
+                                                                    lineNumber: 743,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 728,
+                                                            lineNumber: 730,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 723,
+                                                    lineNumber: 725,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4476,12 +4479,12 @@ function Navbar(param) {
                                                                         className: "max-h-[88px] max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                        lineNumber: 779,
+                                                                        lineNumber: 781,
                                                                         columnNumber: 35
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                    lineNumber: 777,
+                                                                    lineNumber: 779,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4489,7 +4492,7 @@ function Navbar(param) {
                                                                     children: prodName
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                    lineNumber: 786,
+                                                                    lineNumber: 788,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4497,46 +4500,46 @@ function Navbar(param) {
                                                                     children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$formatCurrency$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatCurrency"])(prod.price, isArabic)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                                    lineNumber: 789,
+                                                                    lineNumber: 791,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             ]
                                                         }, prodId, true, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 771,
+                                                            lineNumber: 773,
                                                             columnNumber: 29
                                                         }, this);
                                                     })
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 757,
+                                                    lineNumber: 759,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                            lineNumber: 722,
+                                            lineNumber: 724,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                    lineNumber: 668,
+                                    lineNumber: 670,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                lineNumber: 667,
+                                lineNumber: 669,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                            lineNumber: 666,
+                            lineNumber: 668,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                        lineNumber: 665,
+                        lineNumber: 667,
                         columnNumber: 11
                     }, this)
                 ]
@@ -4554,7 +4557,7 @@ function Navbar(param) {
                         "aria-hidden": "true"
                     }, void 0, false, {
                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                        lineNumber: 808,
+                        lineNumber: 810,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
@@ -4574,12 +4577,12 @@ function Navbar(param) {
                                             height: 36
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                            lineNumber: 817,
+                                            lineNumber: 819,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 816,
+                                        lineNumber: 818,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4591,18 +4594,18 @@ function Navbar(param) {
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                            lineNumber: 831,
+                                            lineNumber: 833,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 825,
+                                        lineNumber: 827,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                lineNumber: 815,
+                                lineNumber: 817,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -4616,12 +4619,12 @@ function Navbar(param) {
                                             className: "w-5 h-5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                            lineNumber: 842,
+                                            lineNumber: 844,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 841,
+                                        lineNumber: 843,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4632,7 +4635,7 @@ function Navbar(param) {
                                                 children: isArabic ? 'تتبع طلبك' : 'Track Order'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 845,
+                                                lineNumber: 847,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4640,19 +4643,19 @@ function Navbar(param) {
                                                 children: isArabic ? 'رقم الطلب والبريد الإلكتروني' : 'Order number and email'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 848,
+                                                lineNumber: 850,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 844,
+                                        lineNumber: 846,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                lineNumber: 836,
+                                lineNumber: 838,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4663,7 +4666,7 @@ function Navbar(param) {
                                         children: isRtl ? 'القائمة الرئيسية' : 'Main Navigation'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 856,
+                                        lineNumber: 858,
                                         columnNumber: 15
                                     }, this),
                                     __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$constants$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MAIN_NAV_LINKS"].map((link)=>{
@@ -4681,7 +4684,7 @@ function Navbar(param) {
                                                             children: displayLabel
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 874,
+                                                            lineNumber: 876,
                                                             columnNumber: 23
                                                         }, this),
                                                         displayBadge && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4689,26 +4692,26 @@ function Navbar(param) {
                                                             children: displayBadge
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 876,
+                                                            lineNumber: 878,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 873,
+                                                    lineNumber: 875,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronDownIcon, {
                                                     className: "w-3.5 h-3.5 ".concat(isRtl ? 'rotate-90' : '-rotate-90', " text-muted-text")
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 881,
+                                                    lineNumber: 883,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, link.id, true, {
                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                            lineNumber: 863,
+                                            lineNumber: 865,
                                             columnNumber: 19
                                         }, this);
                                     }),
@@ -4724,7 +4727,7 @@ function Navbar(param) {
                                                         children: "My Cart"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                        lineNumber: 895,
+                                                        lineNumber: 897,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4732,26 +4735,26 @@ function Navbar(param) {
                                                         children: displayCart
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                        lineNumber: 896,
+                                                        lineNumber: 898,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 894,
+                                                lineNumber: 896,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronDownIcon, {
                                                 className: "w-3.5 h-3.5 -rotate-90 text-muted-text"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 900,
+                                                lineNumber: 902,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 885,
+                                        lineNumber: 887,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4762,7 +4765,7 @@ function Navbar(param) {
                                                 children: "Explore Categories"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 905,
+                                                lineNumber: 907,
                                                 columnNumber: 17
                                             }, this),
                                             liveCategories && liveCategories.length > 0 ? liveCategories.slice(0, 6).map((c)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -4774,7 +4777,7 @@ function Navbar(param) {
                                                             children: c.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 916,
+                                                            lineNumber: 918,
                                                             columnNumber: 23
                                                         }, this),
                                                         c.productCount ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4785,13 +4788,13 @@ function Navbar(param) {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                            lineNumber: 918,
+                                                            lineNumber: 920,
                                                             columnNumber: 25
                                                         }, this) : null
                                                     ]
                                                 }, c.slug || c._id, true, {
                                                     fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                    lineNumber: 910,
+                                                    lineNumber: 912,
                                                     columnNumber: 21
                                                 }, this)) : null,
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -4803,32 +4806,32 @@ function Navbar(param) {
                                                         children: "View All Categories"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                        lineNumber: 930,
+                                                        lineNumber: 932,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: "→"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                        lineNumber: 931,
+                                                        lineNumber: 933,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 925,
+                                                lineNumber: 927,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 904,
+                                        lineNumber: 906,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                lineNumber: 855,
+                                lineNumber: 857,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4841,20 +4844,20 @@ function Navbar(param) {
                                                 className: "w-3.5 h-3.5 text-action-red"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 939,
+                                                lineNumber: 941,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: isArabic ? 'شروط التوصيل حسب المنطقة' : 'Delivery terms vary by Qatar area'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 940,
+                                                lineNumber: 942,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 938,
+                                        lineNumber: 940,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4864,38 +4867,38 @@ function Navbar(param) {
                                                 className: "w-3.5 h-3.5 text-action-red"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 943,
+                                                lineNumber: 945,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: isArabic ? 'تختلف شروط الضمان والإرجاع حسب المنتج' : 'Warranty and returns vary by product'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                                lineNumber: 944,
+                                                lineNumber: 946,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                                        lineNumber: 942,
+                                        lineNumber: 944,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                                lineNumber: 937,
+                                lineNumber: 939,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/layout/Navbar.jsx",
-                        lineNumber: 813,
+                        lineNumber: 815,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/layout/Navbar.jsx",
-                lineNumber: 807,
+                lineNumber: 809,
                 columnNumber: 9
             }, this)
         ]

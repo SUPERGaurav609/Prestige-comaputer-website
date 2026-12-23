@@ -109,7 +109,7 @@ function PdfPageCanvas({ pdfDoc, pageNumber }) {
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("canvas", {
         ref: canvasRef,
-        className: "block w-full h-auto bg-white"
+        className: "block w-full h-auto max-h-[66vh] object-contain mx-auto bg-white"
     }, void 0, false, {
         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
         lineNumber: 95,
@@ -117,6 +117,8 @@ function PdfPageCanvas({ pdfDoc, pageNumber }) {
     }, this);
 }
 function PdfNotebookSection({ section, doc, isArabic }) {
+    const sectionRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [shouldLoad, setShouldLoad] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(section.slug === 'gaming');
     const [pdfDoc, setPdfDoc] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [numPages, setNumPages] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     const [spreadIndex, setSpreadIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
@@ -124,24 +126,36 @@ function PdfNotebookSection({ section, doc, isArabic }) {
     const [pdfError, setPdfError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
     const [flipDirection, setFlipDirection] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const pdfUrl = doc?.pdfUrl ? doc.pdfUrl.startsWith('http') ? doc.pdfUrl : `${__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$categoryApi$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BACKEND_URL"]}${doc.pdfUrl}` : '';
-    const proxyUrl = doc?.pdfUrl && doc.pdfUrl.startsWith('/uploads/offers/') ? `/api/offer-pdf?path=${encodeURIComponent(doc.pdfUrl)}` : pdfUrl;
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
-        if (!proxyUrl) return;
+        if (shouldLoad || !sectionRef.current) return;
+        const el = sectionRef.current;
+        const observer = new IntersectionObserver((entries)=>{
+            if (entries.some((entry)=>entry.isIntersecting)) {
+                setShouldLoad(true);
+                observer.disconnect();
+            }
+        }, {
+            rootMargin: '400px 0px'
+        });
+        observer.observe(el);
+        return ()=>observer.disconnect();
+    }, [
+        shouldLoad
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!pdfUrl || !shouldLoad) return;
         let active = true;
+        let loadingTask = null;
         setLoadingPdf(true);
         setPdfError('');
-        Promise.all([
-            __turbopack_context__.A("[project]/node_modules/pdfjs-dist/legacy/build/pdf.mjs [app-ssr] (ecmascript, async loader)"),
-            fetch(proxyUrl, {
-                cache: 'no-store'
-            }).then((r)=>{
-                if (!r.ok) throw new Error(`HTTP ${r.status}`);
-                return r.arrayBuffer();
-            })
-        ]).then(async ([pdfjsLib, buffer])=>{
+        __turbopack_context__.A("[project]/node_modules/pdfjs-dist/legacy/build/pdf.mjs [app-ssr] (ecmascript, async loader)").then(async (pdfjsLib)=>{
+            if (!active) return;
             pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
-            const loadingTask = pdfjsLib.getDocument({
-                data: new Uint8Array(buffer)
+            loadingTask = pdfjsLib.getDocument({
+                url: pdfUrl,
+                rangeChunkSize: 524288,
+                disableAutoFetch: true,
+                disableStream: false
             });
             const loaded = await loadingTask.promise;
             if (!active) return;
@@ -155,9 +169,11 @@ function PdfNotebookSection({ section, doc, isArabic }) {
         });
         return ()=>{
             active = false;
+            loadingTask?.destroy?.().catch(()=>{});
         };
     }, [
-        proxyUrl
+        pdfUrl,
+        shouldLoad
     ]);
     const totalSpreads = Math.max(1, Math.ceil(numPages / 2));
     const leftPage = spreadIndex * 2 + 1;
@@ -175,6 +191,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
         goSpread(next, 'next');
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        ref: sectionRef,
         id: `offer-${section.slug}`,
         className: "py-8 sm:py-10",
         children: [
@@ -189,7 +206,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                 "aria-hidden": "true"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 174,
+                                lineNumber: 190,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -199,7 +216,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                         children: isArabic ? section.titleAr : section.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                        lineNumber: 176,
+                                        lineNumber: 192,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -207,19 +224,19 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                         children: isArabic ? section.subtitleAr : section.subtitle
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                        lineNumber: 179,
+                                        lineNumber: 195,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 175,
+                                lineNumber: 191,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 173,
+                        lineNumber: 189,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -230,7 +247,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                 children: isArabic ? `صفحة ${leftPage}${rightPage <= numPages ? `–${rightPage}` : ''} من ${numPages}` : `Pages ${leftPage}${rightPage <= numPages ? `–${rightPage}` : ''} of ${numPages}`
                             }, void 0, false, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 187,
+                                lineNumber: 203,
                                 columnNumber: 13
                             }, this),
                             pdfUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -246,24 +263,24 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                     children: isArabic ? 'فتح PDF كامل' : 'Open Full PDF'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                    lineNumber: 201,
+                                    lineNumber: 217,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 194,
+                                lineNumber: 210,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 185,
+                        lineNumber: 201,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                lineNumber: 172,
+                lineNumber: 188,
                 columnNumber: 7
             }, this),
             !pdfUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -271,7 +288,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                 children: isArabic ? 'لم يتم رفع ملف العروض لهذا القسم بعد.' : 'No Offer PDF has been uploaded for this category yet.'
             }, void 0, false, {
                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                lineNumber: 209,
+                lineNumber: 225,
                 columnNumber: 9
             }, this) : loadingPdf ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "rounded-2xl bg-[#F8F9FB] p-16 flex flex-col items-center justify-center gap-3",
@@ -280,7 +297,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                         className: "w-8 h-8 rounded-full border-3 border-[#E2E8F0] border-t-action-red animate-spin"
                     }, void 0, false, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 216,
+                        lineNumber: 232,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -288,31 +305,31 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                         children: isArabic ? 'جاري تحميل صفحات الكتالوج...' : 'Loading catalog pages...'
                     }, void 0, false, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 217,
+                        lineNumber: 233,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                lineNumber: 215,
+                lineNumber: 231,
                 columnNumber: 9
             }, this) : pdfError ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "rounded-2xl bg-white p-4 shadow-md",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("iframe", {
-                    src: proxyUrl,
+                    src: pdfUrl,
                     title: section.title,
-                    className: "w-full h-[640px] rounded-xl border-0"
+                    className: "w-full h-[540px] rounded-xl border-0"
                 }, void 0, false, {
                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                    lineNumber: 223,
+                    lineNumber: 239,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                lineNumber: 222,
+                lineNumber: 238,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "relative mx-auto max-w-[1140px]",
+                className: "relative mx-auto max-w-[820px] lg:max-w-[880px]",
                 style: {
                     perspective: '1800px'
                 },
@@ -338,7 +355,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
           `
                     }, void 0, false, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 231,
+                        lineNumber: 247,
                         columnNumber: 11
                     }, this),
                     totalSpreads > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -363,17 +380,17 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                 d: "m15 18-6-6 6-6"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 259,
+                                lineNumber: 275,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                            lineNumber: 258,
+                            lineNumber: 274,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 251,
+                        lineNumber: 267,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -386,12 +403,12 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                     pageNumber: leftPage
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                    lineNumber: 271,
+                                    lineNumber: 287,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 270,
+                                lineNumber: 286,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -402,7 +419,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                 "aria-hidden": "true"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 275,
+                                lineNumber: 291,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -412,18 +429,18 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                     pageNumber: rightPage
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                    lineNumber: 286,
+                                    lineNumber: 302,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 285,
+                                lineNumber: 301,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, `${spreadIndex}-${flipDirection || 'init'}`, true, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 265,
+                        lineNumber: 281,
                         columnNumber: 11
                     }, this),
                     totalSpreads > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -448,29 +465,29 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                                 d: "m9 18 6-6-6-6"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                lineNumber: 300,
+                                lineNumber: 316,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                            lineNumber: 299,
+                            lineNumber: 315,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 292,
+                        lineNumber: 308,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                lineNumber: 230,
+                lineNumber: 246,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-        lineNumber: 170,
+        lineNumber: 186,
         columnNumber: 5
     }, this);
 }
@@ -513,12 +530,12 @@ function OffersFlipbookView() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                        lineNumber: 343,
+                                        lineNumber: 359,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                    lineNumber: 339,
+                                    lineNumber: 355,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -526,13 +543,13 @@ function OffersFlipbookView() {
                                     children: isArabic ? 'كتالوجات العروض الأسبوعية' : 'Category Offer Catalogs'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                    lineNumber: 345,
+                                    lineNumber: 361,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                            lineNumber: 338,
+                            lineNumber: 354,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -543,18 +560,18 @@ function OffersFlipbookView() {
                                     children: isArabic ? sec.titleAr : sec.title
                                 }, sec.slug, false, {
                                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                                    lineNumber: 352,
+                                    lineNumber: 368,
                                     columnNumber: 15
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                            lineNumber: 350,
+                            lineNumber: 366,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                    lineNumber: 337,
+                    lineNumber: 353,
                     columnNumber: 9
                 }, this),
                 loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -563,12 +580,12 @@ function OffersFlipbookView() {
                         className: "w-8 h-8 rounded-full border-3 border-white border-t-action-red animate-spin"
                     }, void 0, false, {
                         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                        lineNumber: 366,
+                        lineNumber: 382,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                    lineNumber: 365,
+                    lineNumber: 381,
                     columnNumber: 11
                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "divide-y divide-[#D8E1EB]",
@@ -580,24 +597,24 @@ function OffersFlipbookView() {
                             isArabic: isArabic
                         }, section.slug, false, {
                             fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                            lineNumber: 373,
+                            lineNumber: 389,
                             columnNumber: 17
                         }, this);
                     })
                 }, void 0, false, {
                     fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-                    lineNumber: 369,
+                    lineNumber: 385,
                     columnNumber: 11
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-            lineNumber: 335,
+            lineNumber: 351,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/offers/OffersFlipbookView.jsx",
-        lineNumber: 334,
+        lineNumber: 350,
         columnNumber: 5
     }, this);
 }

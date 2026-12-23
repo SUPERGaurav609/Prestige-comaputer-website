@@ -92,10 +92,12 @@ function PdfPageCanvas({ pdfDoc, pageNumber }) {
     )
   }
 
-  return <canvas ref={canvasRef} className="block w-full h-auto bg-white" />
+  return <canvas ref={canvasRef} className="block w-full h-auto max-h-[66vh] object-contain mx-auto bg-white" />
 }
 
 function PdfNotebookSection({ section, doc, isArabic }) {
+  const sectionRef = useRef(null)
+  const [shouldLoad, setShouldLoad] = useState(section.slug === 'gaming')
   const [pdfDoc, setPdfDoc] = useState(null)
   const [numPages, setNumPages] = useState(0)
   const [spreadIndex, setSpreadIndex] = useState(0)
@@ -109,26 +111,39 @@ function PdfNotebookSection({ section, doc, isArabic }) {
       : `${BACKEND_URL}${doc.pdfUrl}`
     : ''
 
-  const proxyUrl = doc?.pdfUrl && doc.pdfUrl.startsWith('/uploads/offers/')
-    ? `/api/offer-pdf?path=${encodeURIComponent(doc.pdfUrl)}`
-    : pdfUrl
+  useEffect(() => {
+    if (shouldLoad || !sectionRef.current) return
+    const el = sectionRef.current
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '400px 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [shouldLoad])
 
   useEffect(() => {
-    if (!proxyUrl) return
+    if (!pdfUrl || !shouldLoad) return
     let active = true
+    let loadingTask = null
     setLoadingPdf(true)
     setPdfError('')
 
-    Promise.all([
-      import('pdfjs-dist/legacy/build/pdf.mjs'),
-      fetch(proxyUrl, { cache: 'no-store' }).then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.arrayBuffer()
-      }),
-    ])
-      .then(async ([pdfjsLib, buffer]) => {
+    import('pdfjs-dist/legacy/build/pdf.mjs')
+      .then(async (pdfjsLib) => {
+        if (!active) return
         pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
-        const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer) })
+        loadingTask = pdfjsLib.getDocument({
+          url: pdfUrl,
+          rangeChunkSize: 524288,
+          disableAutoFetch: true,
+          disableStream: false,
+        })
         const loaded = await loadingTask.promise
         if (!active) return
         setPdfDoc(loaded)
@@ -144,8 +159,9 @@ function PdfNotebookSection({ section, doc, isArabic }) {
 
     return () => {
       active = false
+      loadingTask?.destroy?.().catch(() => {})
     }
-  }, [proxyUrl])
+  }, [pdfUrl, shouldLoad])
 
   const totalSpreads = Math.max(1, Math.ceil(numPages / 2))
   const leftPage = spreadIndex * 2 + 1
@@ -167,7 +183,7 @@ function PdfNotebookSection({ section, doc, isArabic }) {
   }
 
   return (
-    <section id={`offer-${section.slug}`} className="py-8 sm:py-10">
+    <section ref={sectionRef} id={`offer-${section.slug}`} className="py-8 sm:py-10">
       {/* Section Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3">
@@ -221,13 +237,13 @@ function PdfNotebookSection({ section, doc, isArabic }) {
       ) : pdfError ? (
         <div className="rounded-2xl bg-white p-4 shadow-md">
           <iframe
-            src={proxyUrl}
+            src={pdfUrl}
             title={section.title}
-            className="w-full h-[640px] rounded-xl border-0"
+            className="w-full h-[540px] rounded-xl border-0"
           />
         </div>
       ) : (
-        <div className="relative mx-auto max-w-[1140px]" style={{ perspective: '1800px' }}>
+        <div className="relative mx-auto max-w-[820px] lg:max-w-[880px]" style={{ perspective: '1800px' }}>
           <style>{`
             @keyframes pcsFlipNext {
               0% { transform: rotateY(42deg) translateX(28px); opacity: 0.55; }

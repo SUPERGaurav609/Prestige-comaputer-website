@@ -4248,7 +4248,7 @@ function ProductCard({ product, isWishlisted, onToggleWishlist, onAddToCart }) {
                                 type: "button",
                                 disabled: !canPurchase,
                                 onClick: handleBuy,
-                                className: `min-h-11 whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-bold inline-flex items-center justify-center gap-1 shadow-xs hover:shadow-md active:scale-[0.98] transition-all cursor-pointer ${isOutOfStock ? 'bg-soft-grey text-muted-text cursor-not-allowed shadow-none' : isAdded ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] hover:from-[#F59E0B] hover:to-[#D97706] text-charcoal'}`,
+                                className: `min-h-10 whitespace-nowrap rounded-xl px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${isOutOfStock ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : isAdded ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-50 hover:bg-charcoal text-charcoal hover:text-white border border-slate-200 hover:border-charcoal'}`,
                                 children: isAdded ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     children: isArabic ? 'تمت الإضافة' : 'Added'
                                 }, void 0, false, {
@@ -4280,7 +4280,7 @@ function ProductCard({ product, isWishlisted, onToggleWishlist, onAddToCart }) {
                                 type: "button",
                                 disabled: !canPurchase,
                                 onClick: handleBuyNow,
-                                className: "min-h-11 whitespace-nowrap rounded-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-action-red hover:to-[#9F1239] px-2 py-2 text-[11px] font-bold text-white shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
+                                className: "min-h-10 whitespace-nowrap rounded-xl bg-action-red hover:bg-[#a81228] px-2.5 py-2 text-[12px] font-semibold text-white shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
                                 children: isArabic ? 'اشترِ الآن' : 'Buy Now'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
@@ -4292,7 +4292,7 @@ function ProductCard({ product, isWishlisted, onToggleWishlist, onAddToCart }) {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                 href: `/products/${prodId}`,
-                                className: "min-h-11 whitespace-nowrap rounded-full border border-border px-2 py-2 text-[11px] font-semibold inline-flex items-center justify-center text-charcoal hover:bg-soft-grey",
+                                className: "min-h-10 whitespace-nowrap rounded-xl bg-charcoal hover:bg-action-red px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center text-white transition-colors",
                                 children: isArabic ? 'عرض التفاصيل' : 'View Details'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",
@@ -4302,7 +4302,7 @@ function ProductCard({ product, isWishlisted, onToggleWishlist, onAddToCart }) {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 disabled: true,
-                                className: "min-h-11 whitespace-nowrap rounded-full bg-soft-grey px-2 py-2 text-[11px] font-semibold text-muted-text",
+                                className: "min-h-10 whitespace-nowrap rounded-xl bg-slate-100 px-2.5 py-2 text-[12px] font-medium text-slate-500 cursor-not-allowed",
                                 children: isOutOfStock ? isArabic ? 'غير متوفر' : 'Out of Stock' : isArabic ? 'التفاصيل مطلوبة' : 'Details Required'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product/ProductCard.jsx",

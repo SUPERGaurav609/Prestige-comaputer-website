@@ -422,46 +422,62 @@ const CATEGORY_TRANSLATIONS = {
     'genuine-pre-owned': 'مستعمل مضمون'
 };
 function AllProductsIcon() {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "w-7 h-7 rounded-md flex items-center justify-center",
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "grid grid-cols-2 gap-1 w-5 h-5",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "rounded-[2px] bg-action-red"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 20,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "rounded-[2px] bg-action-red"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 21,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "rounded-[2px] bg-action-red"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 22,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "rounded-[2px] bg-action-red"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 23,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-            lineNumber: 19,
-            columnNumber: 7
-        }, this)
-    }, void 0, false, {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "1.9",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className: "w-6 h-6 text-action-red",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
+                x: "3",
+                y: "3",
+                width: "7",
+                height: "7",
+                rx: "1.5"
+            }, void 0, false, {
+                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
+                lineNumber: 28,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
+                x: "14",
+                y: "3",
+                width: "7",
+                height: "7",
+                rx: "1.5"
+            }, void 0, false, {
+                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
+                lineNumber: 29,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
+                x: "3",
+                y: "14",
+                width: "7",
+                height: "7",
+                rx: "1.5"
+            }, void 0, false, {
+                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
+                lineNumber: 30,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
+                x: "14",
+                y: "14",
+                width: "7",
+                height: "7",
+                rx: "1.5"
+            }, void 0, false, {
+                fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
+                lineNumber: 31,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
         lineNumber: 18,
         columnNumber: 5
@@ -508,7 +524,7 @@ function CategoryFilterBar(param) {
                             {
                                 id: 'all',
                                 label: 'All Products',
-                                image: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$categoryApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCategoryImageUrl"])('/uploads/category-all-products.svg'),
+                                image: '',
                                 count: totalCount || 0
                             },
                             ...liveData.map({
@@ -563,17 +579,17 @@ function CategoryFilterBar(param) {
                             strokeLinejoin: "round"
                         }, void 0, false, {
                             fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                            lineNumber: 102,
+                            lineNumber: 109,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                        lineNumber: 101,
+                        lineNumber: 108,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 95,
+                    lineNumber: 102,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -599,16 +615,16 @@ function CategoryFilterBar(param) {
                                         className: "max-h-7 max-w-[36px] object-contain "
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                                        lineNumber: 129,
+                                        lineNumber: 136,
                                         columnNumber: 21
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(AllProductsIcon, {}, void 0, false, {
                                         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                                        lineNumber: 135,
+                                        lineNumber: 142,
                                         columnNumber: 21
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                                    lineNumber: 127,
+                                    lineNumber: 134,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -616,19 +632,19 @@ function CategoryFilterBar(param) {
                                     children: displayLabel
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                                    lineNumber: 138,
+                                    lineNumber: 145,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, cat.id, true, {
                             fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                            lineNumber: 116,
+                            lineNumber: 123,
                             columnNumber: 15
                         }, this);
                     })
                 }, void 0, false, {
                     fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 107,
+                    lineNumber: 114,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -649,28 +665,28 @@ function CategoryFilterBar(param) {
                             strokeLinejoin: "round"
                         }, void 0, false, {
                             fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                            lineNumber: 154,
+                            lineNumber: 161,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                        lineNumber: 153,
+                        lineNumber: 160,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-                    lineNumber: 147,
+                    lineNumber: 154,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-            lineNumber: 93,
+            lineNumber: 100,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/products/CategoryFilterBar.jsx",
-        lineNumber: 92,
+        lineNumber: 99,
         columnNumber: 5
     }, this);
 }
@@ -2055,31 +2071,53 @@ function ProductGridItem(param) {
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mt-3.5 pt-1 grid grid-cols-2 gap-2",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                        type: "button",
-                        disabled: !canPurchase,
-                        onClick: handleAddToCart,
-                        className: "min-h-11 whitespace-nowrap text-[11px] font-bold py-2 px-2 rounded-full flex items-center justify-center gap-1 shadow-xs hover:shadow-md active:scale-[0.98] transition-all cursor-pointer ".concat(isOutOfStock ? 'bg-gray-100 text-gray-400 cursor-not-allowed shadow-none' : isAdded ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] hover:from-[#F59E0B] hover:to-[#D97706] text-charcoal'),
-                        children: isOutOfStock ? isArabic ? 'نفد المخزون' : 'Out of Stock' : !canPurchase ? isArabic ? 'التفاصيل مطلوبة' : 'Details Required' : isAdded ? isArabic ? 'تمت الإضافة' : 'Added' : isArabic ? 'أضف للسلة' : 'Add to Cart'
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                        lineNumber: 216,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                        type: "button",
-                        disabled: !canPurchase,
-                        onClick: handleBuyNow,
-                        className: "min-h-11 whitespace-nowrap rounded-full bg-gradient-to-r from-[#1E293B] to-[#0F172A] hover:from-action-red hover:to-[#9F1239] px-2 py-2 text-[11px] font-bold text-white shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
-                        children: isArabic ? 'اشترِ الآن' : 'Buy Now'
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/products/ProductGridItem.jsx",
-                        lineNumber: 235,
-                        columnNumber: 9
-                    }, this)
-                ]
-            }, void 0, true, {
+                children: canPurchase ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            onClick: handleAddToCart,
+                            className: "min-h-10 whitespace-nowrap text-[12px] font-semibold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer ".concat(isAdded ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-50 hover:bg-charcoal text-charcoal hover:text-white border border-slate-200 hover:border-charcoal'),
+                            children: isAdded ? isArabic ? 'تمت الإضافة' : 'Added' : isArabic ? 'أضف للسلة' : 'Add to Cart'
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/products/ProductGridItem.jsx",
+                            lineNumber: 218,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            onClick: handleBuyNow,
+                            className: "min-h-10 whitespace-nowrap rounded-xl bg-action-red hover:bg-[#a81228] px-2.5 py-2 text-[12px] font-semibold text-white shadow-xs hover:shadow-md active:scale-[0.98] transition-all cursor-pointer",
+                            children: isArabic ? 'اشترِ الآن' : 'Buy Now'
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/products/ProductGridItem.jsx",
+                            lineNumber: 231,
+                            columnNumber: 13
+                        }, this)
+                    ]
+                }, void 0, true) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                            href: "/products/".concat(productId),
+                            className: "min-h-10 whitespace-nowrap rounded-xl bg-charcoal hover:bg-action-red px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center text-white transition-colors",
+                            children: isArabic ? 'عرض التفاصيل' : 'View Details'
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/products/ProductGridItem.jsx",
+                            lineNumber: 241,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            disabled: true,
+                            className: "min-h-10 whitespace-nowrap rounded-xl bg-slate-100 px-2.5 py-2 text-[12px] font-medium text-slate-500 cursor-not-allowed",
+                            children: isOutOfStock ? isArabic ? 'نفد المخزون' : 'Out of Stock' : isArabic ? 'التفاصيل مطلوبة' : 'Details Required'
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/products/ProductGridItem.jsx",
+                            lineNumber: 247,
+                            columnNumber: 13
+                        }, this)
+                    ]
+                }, void 0, true)
+            }, void 0, false, {
                 fileName: "[project]/src/components/products/ProductGridItem.jsx",
                 lineNumber: 215,
                 columnNumber: 7

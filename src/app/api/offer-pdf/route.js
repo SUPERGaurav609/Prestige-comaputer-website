@@ -6,7 +6,11 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url)
   const pdfPath = searchParams.get('path') || ''
 
-  if (!pdfPath.startsWith('/uploads/offers/')) {
+  const isAllowedPath =
+    pdfPath.startsWith('/uploads/offers/') ||
+    pdfPath.startsWith('/api/v1/offers/pdfs/file/')
+
+  if (!isAllowedPath) {
     return NextResponse.json({ error: 'Invalid PDF path' }, { status: 400 })
   }
 
@@ -16,8 +20,7 @@ export async function GET(request) {
     if (!upstream.ok) {
       return NextResponse.json({ error: 'Failed to fetch PDF' }, { status: upstream.status })
     }
-    const buffer = await upstream.arrayBuffer()
-    return new NextResponse(buffer, {
+    return new NextResponse(upstream.body, {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',

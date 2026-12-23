@@ -15,14 +15,21 @@ const CATEGORY_TRANSLATIONS = {
 
 function AllProductsIcon() {
   return (
-    <div className="w-7 h-7 rounded-md flex items-center justify-center">
-      <div className="grid grid-cols-2 gap-1 w-5 h-5">
-        <span className="rounded-[2px] bg-action-red" />
-        <span className="rounded-[2px] bg-action-red" />
-        <span className="rounded-[2px] bg-action-red" />
-        <span className="rounded-[2px] bg-action-red" />
-      </div>
-    </div>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="w-6 h-6 text-action-red"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </svg>
   )
 }
 
@@ -64,7 +71,7 @@ export default function CategoryFilterBar({
           {
             id: 'all',
             label: 'All Products',
-            image: getCategoryImageUrl('/uploads/category-all-products.svg'),
+            image: '',
             count: totalCount || 0,
           },
           ...liveData.map((c) => ({

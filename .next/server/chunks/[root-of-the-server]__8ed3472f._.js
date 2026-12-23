@@ -75,7 +75,8 @@ const BACKEND_URL = ("TURBOPACK compile-time value", "http://localhost:5000") ||
 async function GET(request) {
     const { searchParams } = new URL(request.url);
     const pdfPath = searchParams.get('path') || '';
-    if (!pdfPath.startsWith('/uploads/offers/')) {
+    const isAllowedPath = pdfPath.startsWith('/uploads/offers/') || pdfPath.startsWith('/api/v1/offers/pdfs/file/');
+    if (!isAllowedPath) {
         return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
             error: 'Invalid PDF path'
         }, {
@@ -94,8 +95,7 @@ async function GET(request) {
                 status: upstream.status
             });
         }
-        const buffer = await upstream.arrayBuffer();
-        return new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"](buffer, {
+        return new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"](upstream.body, {
             status: 200,
             headers: {
                 'Content-Type': 'application/pdf',
