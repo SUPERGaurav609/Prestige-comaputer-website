@@ -7,6 +7,7 @@ import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
 import { normalizeCartItem } from './CartItemsList'
 import { validateCouponApi, getActiveCouponsApi } from '../../services/couponApi'
+import AnimatedCounter from '../common/AnimatedCounter'
 
 function LockIcon({ className = 'w-4 h-4' }) {
   return (
@@ -170,9 +171,17 @@ export default function OrderSummary() {
         <div className="py-4 space-y-3 text-[13.5px]">
           <div className="flex items-center justify-between text-gray-700">
             <span>
-              {isRtl
-                ? `المجموع الفرعي (${totalCount} ${totalCount === 1 ? 'منتج' : 'منتجات'})`
-                : `Subtotal (${totalCount} ${totalCount === 1 ? 'Item' : 'Items'})`}
+              {isRtl ? (
+                <>
+                  المجموع الفرعي (<AnimatedCounter value={totalCount} />{' '}
+                  {totalCount === 1 ? 'منتج' : 'منتجات'})
+                </>
+              ) : (
+                <>
+                  Subtotal (<AnimatedCounter value={totalCount} />{' '}
+                  {totalCount === 1 ? 'Item' : 'Items'})
+                </>
+              )}
             </span>
             <span className="font-bold text-gray-900">
               {formatCurrency(subtotal, isArabic)}
@@ -209,7 +218,7 @@ export default function OrderSummary() {
                 {isRtl ? '(تضاف رسوم التوصيل حسب المنطقة عند إتمام الطلب)' : '(Area-based delivery fee added at checkout)'}
               </span>
             </div>
-            <span className="text-2xl font-black text-action-red tracking-tight">
+            <span className="text-2xl font-black text-action-red tracking-tight whitespace-nowrap shrink-0">
               {formatCurrency(finalTotal, isArabic)}
             </span>
           </div>

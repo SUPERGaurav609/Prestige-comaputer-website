@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getToken, removeToken, getWishlist, syncWishlistToDb, toggleWishlistItemApi } from '../services/authApi'
 
 const DEFAULT_WISHLIST = []
@@ -12,8 +12,11 @@ const StoreContext = createContext({
   cartItems: DEFAULT_CART_ITEMS,
   currentUser: null,
   cartToast: { show: false, product: null, message: '' },
+  undoToast: { show: false, type: null, label: '' },
   showCartToast: () => {},
   hideCartToast: () => {},
+  undoLastAction: () => {},
+  dismissUndoToast: () => {},
   toggleWishlist: () => {},
   removeFromWishlist: () => {},
   clearWishlist: () => {},
@@ -35,6 +38,24 @@ export function StoreProvider({ children }) {
   const [cartCount, setCartCount] = useState(0)
   const [currentUser, setCurrentUser] = useState(null)
   const [cartToast, setCartToast] = useState({ show: false, product: null, message: '' })
+  const [undoToast, setUndoToast] = useState({ show: false, type: null, label: '', id: 0 })
+  const lastAddTapRef = useRef(new Map())
+  const undoPayloadRef = useRef(null)
+  const cartItemsRef = useRef(DEFAULT_CART_ITEMS)
+  const wishlistIdsRef = useRef(DEFAULT_WISHLIST)
+
+  const commitWishlistIds = (nextIds) => {
+    wishlistIdsRef.current = nextIds
+    setWishlistIds(nextIds)
+    try {
+      localStorage.setItem('pcs_website_wishlist', JSON.stringify(nextIds))
+    } catch { /* ignore */ }
+  }
+
+  const dismissUndoToast = useCallback(() => {
+    undoPayloadRef.current = null
+    setUndoToast({ show: false, type: null, label: '', id: 0 })
+  }, [])
 
   const hideCartToast = () => {
     setCartToast((prev) => ({ ...prev, show: false }))
@@ -64,15 +85,14 @@ export function StoreProvider({ children }) {
             try {
               const dbWishlist = await getWishlist()
               if (Array.isArray(dbWishlist) && dbWishlist.length > 0) {
-                setWishlistIds(dbWishlist.map(String))
-                localStorage.setItem('pcs_website_wishlist', JSON.stringify(dbWishlist.map(String)))
+                commitWishlistIds(dbWishlist.map(String))
               } else {
                 // Fallback to localStorage if DB returns empty
                 const savedWishlist = localStorage.getItem('pcs_website_wishlist')
                 if (savedWishlist) {
                   const parsed = JSON.parse(savedWishlist)
                   if (Array.isArray(parsed) && parsed.length > 0) {
-                    setWishlistIds(parsed)
+                    commitWishlistIds(parsed)
                     // Sync localStorage wishlist up to DB
                     await syncWishlistToDb(parsed)
                   }
@@ -83,7 +103,7 @@ export function StoreProvider({ children }) {
               const savedWishlist = localStorage.getItem('pcs_website_wishlist')
               if (savedWishlist) {
                 const parsed = JSON.parse(savedWishlist)
-                if (Array.isArray(parsed)) setWishlistIds(parsed)
+                if (Array.isArray(parsed)) commitWishlistIds(parsed)
               }
             }
 
@@ -92,6 +112,7 @@ export function StoreProvider({ children }) {
             if (savedCartItems) {
               const parsed = JSON.parse(savedCartItems)
               if (Array.isArray(parsed)) {
+                cartItemsRef.current = parsed
                 setCartItems(parsed)
                 const total = parsed.reduce((acc, it) => acc + (it.quantity || 1), 0)
                 setCartCount(total)
@@ -103,10 +124,11 @@ export function StoreProvider({ children }) {
         } else {
           const savedWishlist = localStorage.getItem('pcs_website_wishlist')
           const parsedWishlist = savedWishlist ? JSON.parse(savedWishlist) : []
-          setWishlistIds(Array.isArray(parsedWishlist) ? parsedWishlist : [])
+          commitWishlistIds(Array.isArray(parsedWishlist) ? parsedWishlist : [])
           const savedCartItems = localStorage.getItem('pcs_website_cart_items')
           const parsedCart = savedCartItems ? JSON.parse(savedCartItems) : []
           if (Array.isArray(parsedCart)) {
+            cartItemsRef.current = parsedCart
             setCartItems(parsedCart)
             setCartCount(parsedCart.reduce((acc, item) => acc + (item.quantity || 1), 0))
           }
@@ -120,17 +142,12 @@ export function StoreProvider({ children }) {
 
   // ================= WISHLIST =================
   const toggleWishlist = async (productId) => {
-    // Optimistic update locally first
-    let nextIds
-    setWishlistIds((prev) => {
-      nextIds = prev.includes(String(productId))
-        ? prev.filter((id) => id !== String(productId))
-        : [...prev, String(productId)]
-      try {
-        localStorage.setItem('pcs_website_wishlist', JSON.stringify(nextIds))
-      } catch { /* ignore */ }
-      return nextIds
-    })
+    const idStr = String(productId)
+    const prevIds = wishlistIdsRef.current
+    const nextIds = prevIds.includes(idStr)
+      ? prevIds.filter((id) => id !== idStr)
+      : [...prevIds, idStr]
+    commitWishlistIds(nextIds)
 
     if (!currentUser) return true
 
@@ -138,44 +155,42 @@ export function StoreProvider({ children }) {
     try {
       await toggleWishlistItemApi(productId)
     } catch {
-      // If DB fails, revert optimistic update
-      setWishlistIds((prev) => {
-        const reverted = prev.includes(String(productId))
-          ? prev.filter((id) => id !== String(productId))
-          : [...prev, String(productId)]
-        try {
-          localStorage.setItem('pcs_website_wishlist', JSON.stringify(reverted))
-        } catch { /* ignore */ }
-        return reverted
-      })
+      const current = wishlistIdsRef.current
+      const reverted = current.includes(idStr)
+        ? current.filter((id) => id !== idStr)
+        : [...current, idStr]
+      commitWishlistIds(reverted)
     }
     return true
   }
 
-  const removeFromWishlist = (productId) => {
+  const removeFromWishlist = (productId, label = '') => {
     const idStr = String(productId)
-    setWishlistIds((prev) => {
-      const next = prev.filter((id) => String(id) !== idStr)
-      try {
-        localStorage.setItem('pcs_website_wishlist', JSON.stringify(next))
-      } catch { /* ignore */ }
-      // Sync to DB in background
-      if (currentUser) syncWishlistToDb(next).catch(() => {})
-      return next
+    const prev = wishlistIdsRef.current
+    const removedIndex = prev.findIndex((id) => String(id) === idStr)
+    if (removedIndex === -1) return
+    const next = prev.filter((id) => String(id) !== idStr)
+    commitWishlistIds(next)
+
+    undoPayloadRef.current = { type: 'wishlist', productId: idStr, index: removedIndex }
+    setUndoToast({
+      show: true,
+      type: 'wishlist',
+      label: label || 'Wishlist item',
+      id: Date.now(),
     })
+
+    if (currentUser) syncWishlistToDb(next).catch(() => {})
   }
 
   const clearWishlist = () => {
-    setWishlistIds([])
-    try {
-      localStorage.setItem('pcs_website_wishlist', JSON.stringify([]))
-    } catch { /* ignore */ }
-    // Sync to DB in background
+    commitWishlistIds([])
     if (currentUser) syncWishlistToDb([]).catch(() => {})
   }
 
   // ================= CART =================
   const syncCart = (nextItems) => {
+    cartItemsRef.current = nextItems
     setCartItems(nextItems)
     const count = nextItems.reduce((acc, it) => acc + (it.quantity || 1), 0)
     setCartCount(count)
@@ -195,7 +210,16 @@ export function StoreProvider({ children }) {
       ? productOrId.id || productOrId.slug || productOrId._id || `item-${Date.now()}`
       : productOrId
 
-    const currentList = Array.isArray(cartItems) ? cartItems : []
+    // Block rapid duplicate double-taps on the same item within 450ms
+    const key = String(id)
+    const now = Date.now()
+    const prevTap = lastAddTapRef.current.get(key) || 0
+    if (now - prevTap < 450) {
+      return false
+    }
+    lastAddTapRef.current.set(key, now)
+
+    const currentList = Array.isArray(cartItemsRef.current) ? cartItemsRef.current : []
     const existingIndex = currentList.findIndex((it) => it.id === id)
     let next
     if (existingIndex > -1) {
@@ -250,7 +274,7 @@ export function StoreProvider({ children }) {
 
     const quantity = Math.max(1, Number(product.quantity) || 1)
     const item = { ...product, id, quantity, selected: true }
-    const currentList = Array.isArray(cartItems) ? cartItems : []
+    const currentList = Array.isArray(cartItemsRef.current) ? cartItemsRef.current : []
     const next = [
       ...currentList
         .filter((cartItem) => cartItem.id !== id && cartItem.slug !== id && cartItem._id !== id)
@@ -266,17 +290,82 @@ export function StoreProvider({ children }) {
       removeFromCart(productId)
       return
     }
-    const next = cartItems.map((it) =>
+    const next = (Array.isArray(cartItemsRef.current) ? cartItemsRef.current : []).map((it) =>
       it.id === productId ? { ...it, quantity: newQty } : it
     )
     syncCart(next)
   }
 
   const removeFromCart = (productId) => {
-    const next = cartItems.filter(
-      (it) => it.id !== productId && it._id !== productId && it.slug !== productId
+    const currentList = Array.isArray(cartItemsRef.current) ? cartItemsRef.current : []
+    const removedIndex = currentList.findIndex(
+      (it) => it.id === productId || it._id === productId || it.slug === productId
     )
+    if (removedIndex === -1) return
+
+    const removedItem = currentList[removedIndex]
+    const next = currentList.filter((_, idx) => idx !== removedIndex)
     syncCart(next)
+
+    undoPayloadRef.current = {
+      type: 'cart',
+      item: removedItem,
+      index: removedIndex,
+    }
+    setUndoToast({
+      show: true,
+      type: 'cart',
+      label: removedItem.name || removedItem.title || 'Cart item',
+      id: Date.now(),
+    })
+  }
+
+  const undoLastAction = () => {
+    const payload = undoPayloadRef.current
+    if (!payload) {
+      dismissUndoToast()
+      return
+    }
+    undoPayloadRef.current = null
+    setUndoToast({ show: false, type: null, label: '', id: 0 })
+
+    if (payload.type === 'cart' && payload.item) {
+      const currentList = Array.isArray(cartItemsRef.current) ? cartItemsRef.current : []
+      const itemId = payload.item.id || payload.item._id || payload.item.slug
+      const existsIdx = currentList.findIndex(
+        (it) => it.id === itemId || it._id === itemId || it.slug === itemId
+      )
+      let restored
+      if (existsIdx > -1) {
+        restored = currentList.map((it, idx) =>
+          idx === existsIdx
+            ? { ...payload.item, quantity: (it.quantity || 1) + (payload.item.quantity || 1) }
+            : it
+        )
+      } else {
+        const insertAt = Math.min(Math.max(0, payload.index), currentList.length)
+        restored = [
+          ...currentList.slice(0, insertAt),
+          payload.item,
+          ...currentList.slice(insertAt),
+        ]
+      }
+      syncCart(restored)
+      return
+    }
+
+    if (payload.type === 'wishlist' && payload.productId) {
+      const prev = wishlistIdsRef.current
+      if (prev.includes(payload.productId)) return
+      const insertAt = Math.min(Math.max(0, payload.index), prev.length)
+      const restored = [
+        ...prev.slice(0, insertAt),
+        payload.productId,
+        ...prev.slice(insertAt),
+      ]
+      commitWishlistIds(restored)
+      if (currentUser) syncWishlistToDb(restored).catch(() => {})
+    }
   }
 
   const clearCart = () => {
@@ -284,14 +373,17 @@ export function StoreProvider({ children }) {
   }
 
   const toggleCartItemSelection = (productId) => {
-    const next = cartItems.map((it) =>
+    const next = (Array.isArray(cartItemsRef.current) ? cartItemsRef.current : []).map((it) =>
       it.id === productId ? { ...it, selected: !it.selected } : it
     )
     syncCart(next)
   }
 
   const selectAllCartItems = (selected = true) => {
-    const next = cartItems.map((it) => ({ ...it, selected }))
+    const next = (Array.isArray(cartItemsRef.current) ? cartItemsRef.current : []).map((it) => ({
+      ...it,
+      selected,
+    }))
     syncCart(next)
   }
 
@@ -359,8 +451,11 @@ export function StoreProvider({ children }) {
       cartItems,
       currentUser,
       cartToast,
+      undoToast,
       showCartToast,
       hideCartToast,
+      undoLastAction,
+      dismissUndoToast,
       toggleWishlist,
       removeFromWishlist,
       clearWishlist,
@@ -382,6 +477,7 @@ export function StoreProvider({ children }) {
       cartItems,
       currentUser,
       cartToast,
+      undoToast,
     ]
   )
 

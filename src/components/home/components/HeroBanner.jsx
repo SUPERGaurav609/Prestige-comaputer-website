@@ -5,6 +5,103 @@ import Link from 'next/link'
 import { useLanguage } from '../../../context/LanguageContext'
 import { getFlyerImageUrl, getWeeklyFlyers } from '../../../services/flyerApi'
 
+const DIVISION_LINK_MAP = {
+  gaming: '/products?category=gaming',
+  business: '/products?category=business',
+  'pre-owned': '/products?category=pre-owned',
+  accessories: '/products?category=accessories',
+  all: '/products',
+}
+
+function inferBannerDivision(flyer) {
+  const titleAndCategory = [
+    flyer?.title,
+    flyer?.titleAr,
+    flyer?.category,
+    flyer?.categoryAr,
+    flyer?.subtitle,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  if (/pre-?owned|certified\s+pre-?owned|مستعمل/i.test(titleAndCategory)) {
+    return 'pre-owned'
+  }
+  if (/business|enterprise|workstation|أعمال/i.test(titleAndCategory)) {
+    return 'business'
+  }
+  if (/accessor|peripheral|ملحقات/i.test(titleAndCategory)) {
+    return 'accessories'
+  }
+  if (/gaming|rtx|ألعاب|جيمنج/i.test(titleAndCategory)) {
+    return 'gaming'
+  }
+
+  const slug = String(flyer?.categorySlug || '').trim().toLowerCase()
+  if (slug && DIVISION_LINK_MAP[slug]) return slug
+  return slug && slug !== 'banner' ? slug : ''
+}
+
+function resolveHeroBannerLink(flyer) {
+  const rawLink = String(flyer?.link || '').trim()
+  const inferredSlug = inferBannerDivision(flyer)
+  const inferredLink = inferredSlug
+    ? DIVISION_LINK_MAP[inferredSlug] || `/products?category=${encodeURIComponent(inferredSlug)}`
+    : '/products'
+
+  if (!rawLink || rawLink === '/products' || rawLink === '/shop') {
+    return inferredLink
+  }
+
+  const catMatch = rawLink.match(/^\/(?:products|shop)\?(?:.*&)?category=([^&#]+)/i)
+  if (catMatch) {
+    const linkCategory = decodeURIComponent(catMatch[1]).trim().toLowerCase()
+    if (inferredSlug && linkCategory !== inferredSlug) {
+      return inferredLink
+    }
+    return rawLink
+  }
+
+  return rawLink
+}
+
+function MagneticPromoLink({ href, style, className, children }) {
+  const [offset, setOffset] = useState({ x: 0, y: 0 })
+
+  const handlePointerMove = (e) => {
+    if (e.pointerType !== 'mouse') return
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)
+    const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)
+    setOffset({
+      x: Math.max(-4, Math.min(4, relX * 4)),
+      y: Math.max(-3, Math.min(3, relY * 3)),
+    })
+  }
+
+  return (
+    <Link
+      href={href}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setOffset({ x: 0, y: 0 })}
+      className="inline-block rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      <span
+        style={{
+          ...style,
+          transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+          transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+        className={className}
+      >
+        {children}
+      </span>
+    </Link>
+  )
+}
+
 const COLLECTION_SLIDES = [
   {
     id: 'collection-1',
@@ -74,7 +171,7 @@ export default function HeroBanner() {
     subtitleAr: flyer.isBanner ? (flyer.subtitleAr || '') : (flyer.subtitleAr || 'اكتشف حملة بريستيج كمبيوترز الحالية.'),
     ctaText: 'Shop Now',
     ctaTextAr: 'تسوق الآن',
-    ctaLink: flyer.link || `/products?category=${flyer.categorySlug || ''}`,
+    ctaLink: resolveHeroBannerLink(flyer),
     viewLink: flyer.isBanner ? null : `/flyers/${flyer._id || flyer.id}`,
   }))
 
@@ -269,14 +366,17 @@ export default function HeroBanner() {
             </div>
           )}
 
-          {/* Pure uploaded banner clickable link */}
-          {slide.isPureBanner && (
-            <Link
-              href={slide.ctaLink}
-              aria-label={isArabic ? 'تسوق الآن' : 'Shop Now'}
-              className="absolute inset-0 z-15"
-            />
-          )}
+          {/* Banner dedicated page link */}
+          <Link
+            href={slide.ctaLink}
+            aria-label={
+              slide.titleLine1
+                ? `${isArabic ? slide.titleLine1Ar : slide.titleLine1} ${isArabic ? slide.titleLine2Ar : slide.titleLine2}`
+                : (isArabic ? 'تسوق الآن' : 'Shop Now')
+            }
+            style={{ zIndex: 15 }}
+            className="absolute inset-0 block"
+          />
 
           {/* Left Column: Big Bold Typography & Subtitle (hidden on pure uploaded banners unless custom title added) */}
           {(!slide.isPureBanner || slide.titleLine1) && (
@@ -345,23 +445,23 @@ export default function HeroBanner() {
               {isArabic ? slide.subtitleAr : slide.subtitle}
             </p>
 
-            {/* Campaign actions right below subtitle */}
+            {/* Campaign actions right below subtitle (promotional buttons with fixed click target) */}
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Link
+              <MagneticPromoLink
                 href={slide.ctaLink}
                 style={{
-                  backgroundColor: '#FBBF24',
-                  color: '#101318',
+                  backgroundColor: '#C51630',
+                  color: '#FFFFFF',
                   borderRadius: '9999px',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
+                  boxShadow: '0 6px 18px rgba(16, 19, 24, 0.28)',
                 }}
-                className="inline-flex min-h-11 items-center gap-2 px-6 py-2.5 text-sm font-extrabold transition-transform hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-11 items-center gap-2 px-6 py-2.5 text-sm font-extrabold hover:bg-[#a81228] hover:scale-[1.02]"
               >
                 <span>{isArabic ? slide.ctaTextAr : slide.ctaText}</span>
                 <span aria-hidden="true" className={isRtl ? 'rotate-180' : ''}>→</span>
-              </Link>
+              </MagneticPromoLink>
               {slide.viewLink && (
-                <Link
+                <MagneticPromoLink
                   href={slide.viewLink}
                   style={{
                     backgroundColor: '#FFFFFF',
@@ -369,10 +469,10 @@ export default function HeroBanner() {
                     borderRadius: '9999px',
                     boxShadow: '0 6px 18px rgba(0, 0, 0, 0.25)',
                   }}
-                  className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-bold hover:bg-soft-grey focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-bold hover:bg-soft-grey"
                 >
                   {isArabic ? 'عرض النشرة' : 'View Flyer'}
-                </Link>
+                </MagneticPromoLink>
               )}
             </div>
           </div>

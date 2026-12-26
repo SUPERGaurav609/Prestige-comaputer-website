@@ -7,8 +7,99 @@ import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
 import { isProductReadyForSale } from '../../services/productApi'
 import { getWhatsAppInquiryUrl } from '../../utils/whatsapp'
+import AnimatedCounter from '../common/AnimatedCounter'
+import { CartAddMorphIcon, MorphHeartIcon } from '../common/MorphIcons'
 
 const normalizeSpecKey = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+
+const SPEC_HEADING_AR = {
+  specifications: 'المواصفات',
+  display: 'الشاشة',
+  connectivityports: 'الاتصال والمنافذ',
+  physicalbattery: 'المواصفات الفيزيائية والطاقة',
+  chassispower: 'الهيكل والتبريد',
+  additionaldetails: 'تفاصيل إضافية',
+  displayspecifications: 'مواصفات الشاشة',
+  general: 'عام',
+  performance: 'الأداء',
+  storage: 'التخزين',
+  memory: 'الذاكرة',
+  ports: 'المنافذ',
+  battery: 'البطارية',
+  warranty: 'الضمان',
+}
+
+const SPEC_LABEL_AR = {
+  cpu: 'المعالج',
+  processor: 'المعالج',
+  cpumodel: 'طراز المعالج',
+  gpu: 'بطاقة الرسومات',
+  graphics: 'بطاقة الرسومات',
+  gpuvram: 'بطاقة الرسومات وذاكرتها',
+  ram: 'الذاكرة العشوائية',
+  memory: 'الذاكرة',
+  ramtype: 'نوع الذاكرة',
+  ramspeed: 'سرعة الذاكرة',
+  ramtypespeed: 'نوع وسرعة الذاكرة',
+  storage: 'التخزين',
+  ssd: 'قرص التخزين SSD',
+  hdd: 'القرص الصلب HDD',
+  storagetype: 'نوع التخزين',
+  storagecapacity: 'سعة التخزين',
+  storagetypecapacity: 'نوع وسعة التخزين',
+  display: 'الشاشة',
+  screen: 'الشاشة',
+  screensize: 'حجم الشاشة',
+  resolution: 'الدقة',
+  refreshrate: 'معدل التحديث',
+  panel: 'نوع اللوحة',
+  paneltype: 'نوع اللوحة',
+  os: 'نظام التشغيل',
+  operatingsystem: 'نظام التشغيل',
+  osedition: 'إصدار نظام التشغيل',
+  warranty: 'الضمان',
+  durability: 'المتانة',
+  keyboard: 'لوحة المفاتيح',
+  battery: 'البطارية',
+  ports: 'المنافذ',
+  connectivity: 'الاتصال',
+  weight: 'الوزن',
+  motherboard: 'اللوحة الأم',
+  psu: 'مزود الطاقة',
+  powersupply: 'مزود الطاقة',
+  case: 'الصندوق',
+  cooling: 'التبريد',
+  inputs: 'المداخل',
+  connector: 'الموصل',
+  connectors: 'الموصلات',
+  compatibility: 'التوافق',
+  dimensions: 'الأبعاد',
+  includeditems: 'المحتويات المرفقة',
+  boxcontents: 'محتويات الصندوق',
+  color: 'اللون',
+  colour: 'اللون',
+  condition: 'الحالة',
+  webcam: 'كاميرا الويب',
+  camera: 'الكاميرا',
+  audio: 'الصوت',
+  speakers: 'مكبرات الصوت',
+  wifi: 'واي فاي',
+  bluetooth: 'بلوتوث',
+  network: 'الشبكة',
+  ethernet: 'إيثرنت',
+  touchscreen: 'شاشة لمس',
+  fingerprint: 'بصمة الإصبع',
+  charger: 'الشاحن',
+  adapter: 'محول الطاقة',
+  model: 'الموديل',
+  series: 'السلسلة',
+  brand: 'العلامة التجارية',
+  generation: 'الجيل',
+  chipset: 'مجموعة الشرائح',
+  cardreader: 'قارئ البطاقات',
+  security: 'الأمان',
+  microphone: 'الميكروفون',
+}
 
 export function ProductSpecificationTable({ product = {} }) {
   const { isArabic } = useLanguage()
@@ -26,10 +117,31 @@ export function ProductSpecificationTable({ product = {} }) {
     ...structuredSpecRows,
     ...customSpecs.filter((entry) => entry?.key && entry?.value).map((entry) => [entry.key, entry.value]),
   ]
+  const inferSpecComponentGroup = (label) => {
+    const key = normalizeSpecKey(label)
+    if (/(cpu|processor|gpu|graphics|vram|ram|memory|storage|ssd|hdd|os|operating)/.test(key)) {
+      return 'Specifications'
+    }
+    if (/(screen|display|resolution|refresh|panel)/.test(key)) {
+      return 'Display'
+    }
+    if (/(port|connectivity|wifi|bluetooth|ethernet|network|input|connector)/.test(key)) {
+      return 'Connectivity & Ports'
+    }
+    if (/(motherboard|psu|powersupply|case|cooling)/.test(key)) {
+      return 'Chassis & Power'
+    }
+    if (/(battery|weight|keyboard|webcam|camera|audio|speaker|microphone|security|fingerprint|touchscreen|dimension|included|box)/.test(key)) {
+      return 'Physical & Battery'
+    }
+    return 'Additional Details'
+  }
+
   const specGroups = []
   allSpecRows.forEach(([label, value]) => {
-    const group = typeof label === 'string' && label.includes('::') ? label.split('::')[0].trim() : 'Specifications'
-    const cleanLabel = typeof label === 'string' && label.includes('::') ? label.split('::').slice(1).join('::').trim() : label
+    const hasExplicitGroup = typeof label === 'string' && label.includes('::')
+    const cleanLabel = hasExplicitGroup ? label.split('::').slice(1).join('::').trim() : label
+    const group = hasExplicitGroup ? label.split('::')[0].trim() : inferSpecComponentGroup(cleanLabel)
     let found = specGroups.find((item) => item.heading === group)
     if (!found) {
       found = { heading: group, items: [] }
@@ -143,6 +255,10 @@ export function ProductSpecificationTable({ product = {} }) {
   }
 
   const formatSpecLabel = (key) => {
+    const normalized = normalizeSpecKey(key)
+    if (isArabic && SPEC_LABEL_AR[normalized]) {
+      return SPEC_LABEL_AR[normalized]
+    }
     const map = {
       cpu: isArabic ? 'المعالج' : 'CPU',
       processor: isArabic ? 'المعالج' : 'Processor',
@@ -163,6 +279,11 @@ export function ProductSpecificationTable({ product = {} }) {
       .replace(/\b\w/g, (c) => c.toUpperCase())
   }
 
+  const formatGroupHeading = (heading) => {
+    if (!isArabic) return heading
+    return SPEC_HEADING_AR[normalizeSpecKey(heading)] || heading
+  }
+
   return (
     <section dir={isArabic ? 'rtl' : 'ltr'} className="divide-y divide-[#EEF2F6]">
       {!saleReady && (
@@ -180,7 +301,7 @@ export function ProductSpecificationTable({ product = {} }) {
           <div className="flex items-center gap-2.5 pt-1">
             <span className="w-1.5 h-5 rounded-full bg-action-red shrink-0" aria-hidden="true" />
             <h3 className="text-[16px] font-bold text-charcoal">
-              {group.heading}
+              {formatGroupHeading(group.heading)}
             </h3>
           </div>
           <div className="overflow-hidden rounded-2xl bg-white shadow-xs">
@@ -192,7 +313,7 @@ export function ProductSpecificationTable({ product = {} }) {
                   return (
                     <tr key={label} className={idx % 2 === 0 ? 'bg-[#F8F9FB]' : 'bg-white'}>
                       <th scope="row" className="w-[38%] px-4 sm:px-5 py-3.5 text-start align-top font-semibold text-charcoal">
-                        {isArabic ? labelAr : formatSpecLabel(label)}
+                        {isArabic && labelAr !== label ? labelAr : formatSpecLabel(label)}
                       </th>
                       <td className={`px-4 sm:px-5 py-3.5 break-words ${isMissing ? 'text-muted-text italic text-xs sm:text-[13px]' : 'text-charcoal font-medium'}`} dir="auto">
                         {displayVal}
@@ -322,15 +443,13 @@ export default function ProductConfigurator({ product = {} }) {
                 : 'text-charcoal bg-[#F5F5F7] hover:bg-[#EAECEF]'
             }`}
           >
-            <svg viewBox="0 0 24 24" fill={isWishlisted ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" className="w-5 h-5" aria-hidden="true">
-              <path d="M12 20.4s-7.5-4.8-9.3-9.3C1.4 7.8 3.6 4.5 7.1 4.5c2 0 3.7 1.1 4.9 2.7 1.2-1.6 2.9-2.7 4.9-2.7 3.5 0 5.7 3.3 4.4 6.6-1.8 4.5-9.3 9.3-9.3 9.3Z" />
-            </svg>
+            <MorphHeartIcon filled={isWishlisted} className="w-5 h-5" />
           </button>
         </div>
       </div>
 
-      {/* 2. Sale Price (Red) */}
-      <div className="text-[26px] sm:text-[30px] font-extrabold text-[#D91E18] tracking-tight leading-none" dir="ltr">
+      {/* 2. Sale Price (Brand Red, Prominent) */}
+      <div className="text-[32px] sm:text-[38px] font-black text-action-red tracking-tight leading-none" dir="ltr">
         {formatCurrency(price, isArabic)}
       </div>
 
@@ -343,75 +462,38 @@ export default function ProductConfigurator({ product = {} }) {
         </p>
         {stockCode && (
           <div>
-            <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#F2F2F2] text-charcoal text-[12.5px] font-bold">
+            <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#F4F5F7] border border-[#E2E5E9] text-charcoal text-[12.5px] font-bold">
               {isArabic ? `رمز الصنف: ${stockCode}` : `Item Code: ${stockCode}`}
             </span>
           </div>
         )}
       </div>
 
-      {/* 4. Two Stacked Info Cards (Showroom & Condition/Returns) */}
-      <div className="space-y-2.5">
-        <div className="rounded-xl bg-[#F3F7FA] p-3.5 flex items-center gap-3">
-          <span className="w-9 h-9 rounded-full bg-white text-charcoal flex items-center justify-center shrink-0 shadow-2xs">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-          </span>
-          <div className="text-[12.5px] leading-snug">
-            <div className="font-bold text-charcoal">
-              {isArabic ? 'الاستلام من المعرض أو التوصيل' : 'Al-Mirqab Mall Showroom & Delivery'}
-            </div>
-            <div className="text-muted-text">
-              {product.deliveryTerms || (isArabic ? 'تظهر رسوم ومدة التوصيل حسب المنطقة عند إتمام الطلب.' : 'Area-specific delivery fee and window shown at checkout.')}
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-xl bg-[#E5F6FD] p-3.5 flex items-center gap-3">
-          <span className="w-9 h-9 rounded-full bg-white text-[#0369A1] flex items-center justify-center shrink-0 shadow-2xs">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5" aria-hidden="true">
-              <path d="M12 3 5 6v6c0 4.5 3 8 7 9.3 4-1.3 7-4.8 7-9.3V6l-7-3Z" />
-              <path d="m9 12.2 2 2 4-4.2" />
-            </svg>
-          </span>
-          <div className="text-[12.5px] leading-snug">
-            <div className="font-bold text-charcoal">
-              {conditionLabel}
-            </div>
-            <div className="text-muted-text">
-              {product.returnsTerms || notProvided}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 5. Quantity Stepper + Outlined Add to Cart (Row) + Solid Black Buy It Now (Full Width) */}
-      <div className="space-y-2.5 pt-1">
+      {/* 4. Quantity Stepper + Brand Red Add to Cart + Charcoal Buy It Now */}
+      <div className="space-y-2.5 pt-2">
         <label className="block text-xs font-semibold text-muted-text">
           {isArabic ? 'الكمية' : 'Quantity'}
         </label>
         <div className="flex items-center gap-3">
-          <div className="inline-flex items-center rounded-full bg-[#F5F5F7] px-1.5 h-11 shrink-0">
+          <div className="inline-flex items-center rounded-full bg-[#F4F5F7] border border-[#E2E5E9] px-1.5 h-11 shrink-0">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={quantity <= 1}
               aria-label={isArabic ? 'تقليل الكمية' : 'Decrease quantity'}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-charcoal hover:bg-soft-grey disabled:opacity-40 cursor-pointer transition-colors"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-charcoal hover:bg-white disabled:opacity-40 cursor-pointer transition-colors"
             >
               −
             </button>
             <span className="w-8 text-center text-sm font-bold text-charcoal select-none">
-              {quantity}
+              <AnimatedCounter value={quantity} />
             </span>
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}
               disabled={quantity >= maxQty}
               aria-label={isArabic ? 'زيادة الكمية' : 'Increase quantity'}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-charcoal hover:bg-soft-grey disabled:opacity-40 cursor-pointer transition-colors"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-charcoal hover:bg-white disabled:opacity-40 cursor-pointer transition-colors"
             >
               +
             </button>
@@ -421,10 +503,11 @@ export default function ProductConfigurator({ product = {} }) {
             type="button"
             onClick={handleAdd}
             disabled={!canPurchase}
-            style={{ backgroundColor: '#FBBF24', color: '#101318' }}
-            className="flex-1 h-11 px-6 rounded-full hover:opacity-90 text-sm font-bold inline-flex items-center justify-center shadow-xs transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{ backgroundColor: '#C51630', color: '#FFFFFF' }}
+            className="flex-1 h-11 px-6 rounded-full hover:opacity-92 text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {added ? (isArabic ? 'تمت الإضافة' : 'Added to cart') : (isArabic ? 'أضف إلى السلة' : 'Add to cart')}
+            <CartAddMorphIcon added={added} className="w-4 h-4 shrink-0" />
+            <span>{added ? (isArabic ? 'تمت الإضافة' : 'Added to cart') : (isArabic ? 'أضف إلى السلة' : 'Add to cart')}</span>
           </button>
         </div>
 
@@ -433,7 +516,7 @@ export default function ProductConfigurator({ product = {} }) {
           onClick={handleBuyNow}
           disabled={!canPurchase}
           style={{ backgroundColor: '#101318', color: '#FFFFFF' }}
-          className="w-full h-12 rounded-full hover:opacity-90 text-sm font-bold inline-flex items-center justify-center transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full h-12 rounded-full hover:opacity-92 text-sm font-bold inline-flex items-center justify-center shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isArabic ? 'اشتري الآن' : 'Buy it now'}
         </button>
@@ -447,15 +530,15 @@ export default function ProductConfigurator({ product = {} }) {
         </p>
       )}
 
-      {/* 6. Check In-Store Availability Pill (Expands Live Stock & Pre-Purchase Info) */}
+      {/* 5. Check In-Store Availability Pill (Brand Neutral) */}
       <div>
         <button
           type="button"
           onClick={() => setShowPrePurchase((prev) => !prev)}
-          style={{ backgroundColor: '#EBF5FF', color: '#1D4ED8' }}
-          className="w-full h-11 rounded-full hover:opacity-95 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-opacity cursor-pointer"
+          style={{ backgroundColor: '#F4F5F7', color: '#101318' }}
+          className="w-full h-11 rounded-full border border-[#E2E5E9] hover:border-[#101318]/30 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-action-red" aria-hidden="true">
             <path d="M3 9l2.4-4.8A2 2 0 0 1 7.2 3h9.6a2 2 0 0 1 1.8 1.2L21 9" />
             <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" />
           </svg>
@@ -467,7 +550,7 @@ export default function ProductConfigurator({ product = {} }) {
         </button>
 
         {showPrePurchase && (
-          <dl className="mt-2.5 rounded-xl bg-[#F8F9FB] p-4 grid gap-2 text-xs sm:text-[13px]">
+          <dl className="mt-2.5 rounded-xl bg-[#F4F5F7] border border-[#E2E5E9] p-4 grid gap-2 text-xs sm:text-[13px]">
             {prePurchaseRows.map(([label, value]) => (
               <div key={label} className="grid grid-cols-1 sm:grid-cols-[175px_1fr] gap-0.5 sm:gap-3">
                 <dt className="font-semibold text-muted-text">{label}</dt>
@@ -478,14 +561,14 @@ export default function ProductConfigurator({ product = {} }) {
         )}
       </div>
 
-      {/* 7. Order By Call & WhatsApp Us (2-column solid buttons) */}
+      {/* 6. Order By Call & WhatsApp Us (Unified Brand Theme Outlined Buttons) */}
       <div className="grid grid-cols-2 gap-3 pt-1">
         <a
           href="tel:+97441453868"
-          style={{ backgroundColor: '#2563EB', color: '#FFFFFF' }}
-          className="h-11 rounded-lg hover:opacity-95 text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity"
+          style={{ backgroundColor: '#FFFFFF', color: '#101318' }}
+          className="h-11 rounded-full border border-[#E2E5E9] hover:border-charcoal text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-2xs"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-action-red" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
           <span>{isArabic ? 'اطلب عبر الاتصال' : 'Order By Call'}</span>
@@ -495,10 +578,10 @@ export default function ProductConfigurator({ product = {} }) {
           href={getWhatsAppInquiryUrl({ ...product, stockCode, productLink })}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ backgroundColor: '#25D366', color: '#FFFFFF' }}
-          className="h-11 rounded-lg hover:opacity-95 text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity"
+          style={{ backgroundColor: '#FFFFFF', color: '#101318' }}
+          className="h-11 rounded-full border border-[#E2E5E9] hover:border-charcoal text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-2xs"
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" className="w-4.5 h-4.5" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-action-red" aria-hidden="true">
             <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
           </svg>
           <span>{isArabic ? 'واتساب' : 'WhatsApp Us'}</span>

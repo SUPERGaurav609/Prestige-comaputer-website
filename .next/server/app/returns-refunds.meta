@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/returns-refunds/layout,_N_T_/returns-refunds/page,_N_T_/returns-refunds"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/6b18bc3576dbdfe74caac531f7271f2de675beea9b7acead62cae80a5a4f2a24/$/returns-refunds",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/returns-refunds/page"
+    },
+    "isFallback": false
+  }
+}

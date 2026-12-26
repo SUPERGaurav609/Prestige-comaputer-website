@@ -56,7 +56,7 @@ export default function DualPromoBanners() {
                 }}
               />
               <div className="relative z-10 max-w-[380px] text-white">
-                <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#FBBF24] mb-1.5">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-action-red text-white text-[10.5px] font-extrabold uppercase tracking-wider mb-2">
                   {promo.eyebrow}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-extrabold leading-tight">
@@ -65,7 +65,7 @@ export default function DualPromoBanners() {
                 <p className="mt-1.5 text-xs sm:text-sm text-gray-200 line-clamp-2">
                   {promo.subtitle}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-charcoal text-xs font-bold group-hover:bg-[#FBBF24] transition-colors">
+                <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-charcoal text-xs font-bold group-hover:bg-action-red group-hover:text-white transition-colors">
                   <span>{promo.cta}</span>
                   <span aria-hidden="true" className={isRtl ? 'rotate-180' : ''}>→</span>
                 </span>

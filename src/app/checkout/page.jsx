@@ -3,7 +3,7 @@ import CheckoutView from '../../components/checkout/CheckoutView'
 export const metadata = {
   title: 'Checkout | Complete Your Order | Prestige Computers',
   description:
-    'Secure checkout for genuine laptops, desktops, and accessories. Fast delivery across India with 100% genuine warranty.',
+    'Secure guest checkout for in-stock computers, laptops, and accessories from Prestige Computers in Doha, Qatar.',
   alternates: {
     canonical: '/checkout',
   },

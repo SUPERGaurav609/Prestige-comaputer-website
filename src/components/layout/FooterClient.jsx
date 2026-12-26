@@ -218,14 +218,12 @@ export default function FooterClient() {
 
           {/* Column 2: Shop & Links */}
           <div>
-            <h4 className="text-[12.5px] font-black uppercase tracking-wider text-charcoal mb-3">
-              {isArabic ? 'التسوق والروابط' : 'Shop & Links'}
-            </h4>
             <ul className="space-y-1 text-[13.5px] font-medium text-muted-text">
               <li><Link href="/products" className="hover:text-action-red transition-colors">{isArabic ? 'جميع المنتجات' : 'All Products'}</Link></li>
               <li><Link href="/products?category=gaming" className="hover:text-action-red transition-colors">{isArabic ? 'أجهزة الألعاب' : 'Gaming'}</Link></li>
               <li><Link href="/products?category=business" className="hover:text-action-red transition-colors">{isArabic ? 'أجهزة الأعمال' : 'Business'}</Link></li>
               <li><Link href="/products?category=pre-owned" className="hover:text-action-red transition-colors">{isArabic ? 'مستعمل مضمون' : 'Pre-Owned'}</Link></li>
+              <li><Link href="/products?category=accessories" className="hover:text-action-red transition-colors">{isArabic ? 'الملحقات' : 'Accessories'}</Link></li>
               <li><Link href="/track-order" className="hover:text-action-red transition-colors">{isArabic ? 'تتبع الطلب' : 'Track Order'}</Link></li>
               <li><Link href="/contact" className="hover:text-action-red transition-colors">{isArabic ? 'اتصل بنا' : 'Contact Us'}</Link></li>
             </ul>
@@ -233,13 +231,10 @@ export default function FooterClient() {
 
           {/* Column 3: Policies & Support */}
           <div>
-            <h4 className="text-[12.5px] font-black uppercase tracking-wider text-charcoal mb-3">
-              {isArabic ? 'السياسات والدعم' : 'Policies'}
-            </h4>
             <ul className="space-y-1 text-[13.5px] font-medium text-muted-text">
               <li><Link href="/about" className="hover:text-action-red transition-colors">{isArabic ? 'عن المتجر' : 'About PCS'}</Link></li>
-              <li><Link href="/policies" className="hover:text-action-red transition-colors">{isArabic ? 'السياسات الرسمية' : 'Official Policies'}</Link></li>
               <li><Link href="/warranty" className="hover:text-action-red transition-colors">{isArabic ? 'الضمان' : 'Warranty'}</Link></li>
+              <li><Link href="/policies" className="hover:text-action-red transition-colors">{isArabic ? 'السياسات' : 'Policies'}</Link></li>
               <li><Link href="/refund-policy" className="hover:text-action-red transition-colors">{isArabic ? 'الاستبدال والإرجاع' : 'Refund & Return'}</Link></li>
               <li><Link href="/shipping-policy" className="hover:text-action-red transition-colors">{isArabic ? 'سياسة التوصيل' : 'Delivery Policy'}</Link></li>
               <li><Link href="/faq" className="hover:text-action-red transition-colors">{isArabic ? 'الأسئلة الشائعة' : 'FAQ'}</Link></li>

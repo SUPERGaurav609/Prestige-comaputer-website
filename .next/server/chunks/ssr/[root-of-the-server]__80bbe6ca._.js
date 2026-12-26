@@ -75,8 +75,8 @@ __turbopack_context__.s([
     "isProductReadyForSale",
     ()=>isProductReadyForSale
 ]);
-const BACKEND_URL = ("TURBOPACK compile-time value", "http://localhost:5000") || 'http://localhost:5000';
-const API_URL = ("TURBOPACK compile-time value", "http://localhost:5000/api/v1") || 'http://localhost:5000/api/v1';
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 function getProductImageUrl(imagePath) {
     if (!imagePath) return '';
     if (imagePath.startsWith('http://') || imagePath.startsWith('https://') || imagePath.startsWith('data:')) {
@@ -91,17 +91,10 @@ function getProductImageUrl(imagePath) {
     return `${BACKEND_URL}${cleanPath}`;
 }
 function isProductReadyForSale(product) {
-    const hasText = (value)=>typeof value === 'string' && value.trim().length > 0;
-    const conditionIsValid = [
-        'Brand-New',
-        'Pre-Owned'
-    ].includes(product?.condition);
-    const images = Array.isArray(product?.images) ? product.images.filter(Boolean) : [];
-    const commonDetailsAreComplete = hasText(product?.sku || product?.stockCode) && conditionIsValid && hasText(product?.description) && hasText(product?.warrantyProvider) && hasText(product?.warranty) && hasText(product?.returnsTerms) && hasText(product?.boxContents) && images.length >= 4;
-    if (!commonDetailsAreComplete) return false;
-    if (product.condition === 'Pre-Owned') {
-        return hasText(product.preOwnedGrade) && hasText(product.testedCondition) && hasText(product.knownDefects);
-    }
+    if (!product) return false;
+    if (product.status === 'Inactive' || product.isActive === false) return false;
+    const price = Number(product.price);
+    if (!Number.isFinite(price) || price <= 0) return false;
     return true;
 }
 async function getProducts(params = {}) {

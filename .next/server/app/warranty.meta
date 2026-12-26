@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/warranty/layout,_N_T_/warranty/page,_N_T_/warranty"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/b3929600b7f002d4230f86d71e9de9fbc9889a495059e4dca45812a8697dc376/$/warranty",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/warranty/page"
+    },
+    "isFallback": false
+  }
+}

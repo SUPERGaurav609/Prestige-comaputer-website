@@ -1,25 +1,18 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import Link from 'next/link'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
 import { getProducts, getProductImageUrl, isProductReadyForSale } from '../../services/productApi'
+import { CartAddMorphIcon } from '../common/MorphIcons'
 
 /* ── Icons ── */
 function TrashIcon({ className = 'w-4 h-4' }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-    </svg>
-  )
-}
-
-function CartIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.7 2.822-7.1H5.106m2.394 7.1L5.106 5.272M7.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm10.5 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
     </svg>
   )
 }
@@ -69,6 +62,32 @@ export default function WishlistItemsList() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(false)
   const [addedItem, setAddedItem] = useState(null)
+  const [removingIds, setRemovingIds] = useState([])
+  const removeTimersRef = useRef(new Map())
+
+  useEffect(() => {
+    const timers = removeTimersRef.current
+    return () => {
+      timers.forEach((timerId) => window.clearTimeout(timerId))
+      timers.clear()
+    }
+  }, [])
+
+  const handleAnimatedRemoveWishlist = (product, title) => {
+    const slugId = product.slug ? String(product.slug) : ''
+    const mongoId = product._id ? String(product._id) : ''
+    const storedId = wishlistIds.find((id) => String(id) === slugId || String(id) === mongoId) || slugId || mongoId
+    const key = String(slugId || mongoId)
+    if (!storedId || removingIds.includes(key)) return
+
+    setRemovingIds((prev) => [...prev, key])
+    const timerId = window.setTimeout(() => {
+      removeTimersRef.current.delete(key)
+      removeFromWishlist(storedId, title)
+      setRemovingIds((prev) => prev.filter((id) => id !== key))
+    }, 220)
+    removeTimersRef.current.set(key, timerId)
+  }
 
   /* Fetch all products and filter by wishlistIds (supports _id, slug, or legacy string IDs) */
   const fetchWishlistProducts = useCallback(async () => {
@@ -191,24 +210,26 @@ export default function WishlistItemsList() {
             const imgUrl = getProductImageUrl(rawImg)
             const isAdded = addedItem === prodId
             const canPurchase = isProductReadyForSale(product)
+            const isRemoving = removingIds.includes(String(prodId))
 
             return (
               <article
                 key={prodId}
-                className="bg-white rounded-2xl border border-gray-150 p-4 sm:p-5 shadow-xs hover:shadow-sm transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className={`bg-white rounded-2xl border border-gray-150 p-4 sm:p-5 shadow-xs hover:shadow-sm transition-all duration-220 flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                  isRemoving
+                    ? 'opacity-0 -translate-x-5 rtl:translate-x-5 scale-[0.98] pointer-events-none'
+                    : 'opacity-100 translate-x-0 scale-100'
+                }`}
               >
                 {/* Left: Heart + Image + Info */}
                 <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                  {/* Remove from wishlist - try both slug and _id */}
+                  {/* Remove from wishlist with exit animation + undo */}
                   <button
                     type="button"
-                    onClick={() => {
-                      removeFromWishlist(product.slug || String(product._id))
-                      removeFromWishlist(String(product._id))
-                    }}
+                    onClick={() => handleAnimatedRemoveWishlist(product, title)}
                     aria-label={`Remove ${title} from wishlist`}
                     title="Remove from wishlist"
-                    className="p-1 rounded-full   transition-transform shrink-0 cursor-pointer"
+                    className="p-1 rounded-full transition-transform shrink-0 cursor-pointer"
                   >
                     <HeartSolidIcon className="w-5 h-5" />
                   </button>
@@ -270,7 +291,7 @@ export default function WishlistItemsList() {
                           : 'bg-soft-grey text-muted-text border border-border'
                     }`}
                   >
-                    <CartIcon className="w-4 h-4 shrink-0" />
+                    <CartAddMorphIcon added={isAdded} className="w-4 h-4 shrink-0" />
                     <span>
                       {isAdded
                         ? isArabic

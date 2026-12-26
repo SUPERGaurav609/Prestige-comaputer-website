@@ -53,7 +53,7 @@ function usePdfPageRenderer(pdfDoc) {
       try {
         const page = await pdfDoc.getPage(pageNumber)
         const unscaledViewport = page.getViewport({ scale: 1 })
-        const targetWidth = 540
+        const targetWidth = 760
         const scale = targetWidth / unscaledViewport.width
         const viewport = page.getViewport({ scale })
 
@@ -121,7 +121,7 @@ function PdfPageView({ pdfDoc, pageNumber, renderPageToDataUrl, getCachedPage })
 
   if (!src) {
     return (
-      <div className="w-full aspect-[3/4] max-h-[66vh] bg-[#F8F9FB] flex items-center justify-center">
+      <div className="w-full aspect-[3/4] max-h-[82vh] bg-[#F8F9FB] flex items-center justify-center">
         <div className="w-6 h-6 rounded-full border-2 border-[#E2E8F0] border-t-action-red animate-spin" />
       </div>
     )
@@ -132,7 +132,7 @@ function PdfPageView({ pdfDoc, pageNumber, renderPageToDataUrl, getCachedPage })
       src={src}
       alt={`Catalog page ${pageNumber}`}
       decoding="sync"
-      className="block w-full h-auto max-h-[66vh] object-contain mx-auto bg-white select-none"
+      className="block w-full h-auto max-h-[82vh] object-contain mx-auto bg-white select-none"
       draggable={false}
     />
   )
@@ -146,8 +146,8 @@ function PdfNotebookSection({ section, doc, isArabic }) {
   const [spreadIndex, setSpreadIndex] = useState(0)
   const [loadingPdf, setLoadingPdf] = useState(false)
   const [pdfError, setPdfError] = useState('')
-  const [flipDirection, setFlipDirection] = useState(null)
-  const [flipTick, setFlipTick] = useState(0)
+  const [flipState, setFlipState] = useState(null)
+  const flipTimerRef = useRef(null)
   const { renderPageToDataUrl, getCachedPage } = usePdfPageRenderer(pdfDoc)
 
   const pdfUrl = doc?.pdfUrl
@@ -231,10 +231,27 @@ function PdfNotebookSection({ section, doc, isArabic }) {
     })
   }, [pdfDoc, numPages, spreadIndex, totalSpreads, leftPage, rightPage, renderPageToDataUrl])
 
+  useEffect(() => {
+    return () => {
+      if (flipTimerRef.current) clearTimeout(flipTimerRef.current)
+    }
+  }, [])
+
   const goSpread = (nextIdx, dir) => {
-    setFlipDirection(dir)
-    setFlipTick((t) => t + 1)
+    if (nextIdx === spreadIndex) return
+    const fromSpread = spreadIndex
+    if (flipTimerRef.current) clearTimeout(flipTimerRef.current)
     setSpreadIndex(nextIdx)
+    setFlipState({
+      dir,
+      fromSpread,
+      toSpread: nextIdx,
+      tick: Date.now(),
+    })
+    flipTimerRef.current = setTimeout(() => {
+      setFlipState(null)
+      flipTimerRef.current = null
+    }, 650)
   }
 
   const handlePrev = () => {
@@ -246,6 +263,19 @@ function PdfNotebookSection({ section, doc, isArabic }) {
     const next = spreadIndex >= totalSpreads - 1 ? 0 : spreadIndex + 1
     goSpread(next, 'next')
   }
+
+  const displayLeftPage = flipState
+    ? (flipState.dir === 'next' ? flipState.fromSpread * 2 + 1 : flipState.toSpread * 2 + 1)
+    : leftPage
+  const displayRightPage = flipState
+    ? (flipState.dir === 'next' ? flipState.toSpread * 2 + 2 : flipState.fromSpread * 2 + 2)
+    : rightPage
+  const leafFrontPage = flipState
+    ? (flipState.dir === 'next' ? flipState.fromSpread * 2 + 2 : flipState.fromSpread * 2 + 1)
+    : null
+  const leafBackPage = flipState
+    ? (flipState.dir === 'next' ? flipState.toSpread * 2 + 1 : flipState.toSpread * 2 + 2)
+    : null
 
   return (
     <section ref={sectionRef} id={`offer-${section.slug}`} className="py-8 sm:py-10">
@@ -308,89 +338,158 @@ function PdfNotebookSection({ section, doc, isArabic }) {
           />
         </div>
       ) : (
-        <div className="relative mx-auto max-w-[820px] lg:max-w-[880px]" style={{ perspective: '1800px' }}>
+        <div className="relative w-full" style={{ perspective: '2200px' }}>
           <style>{`
-            @keyframes pcsFlipNext {
-              0% { transform: rotateY(42deg) translateX(28px); opacity: 0.55; }
-              100% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+            @keyframes pcsBookFlipNext {
+              0% { transform: rotateY(0deg); }
+              100% { transform: rotateY(-180deg); }
             }
-            @keyframes pcsFlipPrev {
-              0% { transform: rotateY(-42deg) translateX(-28px); opacity: 0.55; }
-              100% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+            @keyframes pcsBookFlipPrev {
+              0% { transform: rotateY(0deg); }
+              100% { transform: rotateY(180deg); }
             }
-            .pcs-flip-next {
+            @keyframes pcsBookShadowSweep {
+              0% { opacity: 0.06; }
+              50% { opacity: 0.28; }
+              100% { opacity: 0.06; }
+            }
+            .pcs-book-leaf {
+              transform-style: preserve-3d;
+              will-change: transform;
+            }
+            .pcs-book-leaf-next {
               transform-origin: left center;
-              animation: pcsFlipNext 460ms cubic-bezier(0.22, 1, 0.36, 1);
+              animation: pcsBookFlipNext 650ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
             }
-            .pcs-flip-prev {
+            .pcs-book-leaf-prev {
               transform-origin: right center;
-              animation: pcsFlipPrev 460ms cubic-bezier(0.22, 1, 0.36, 1);
+              animation: pcsBookFlipPrev 650ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+            }
+            .pcs-book-face {
+              backface-visibility: hidden;
+              -webkit-backface-visibility: hidden;
+            }
+            .pcs-book-face-back-next {
+              transform: rotateY(180deg);
+            }
+            .pcs-book-face-back-prev {
+              transform: rotateY(-180deg);
+            }
+            .pcs-book-shadow-sweep {
+              animation: pcsBookShadowSweep 650ms ease-in-out forwards;
             }
           `}</style>
-          {/* Left Prev Arrow */}
+          {/* Left Prev Arrow (Clean Arrow Only — No Circle Background) */}
           {totalSpreads > 1 && (
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous pages"
-              style={{ backgroundColor: '#101318', color: '#FFFFFF' }}
-              className="absolute left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+              className="absolute left-1 sm:left-2.5 top-1/2 -translate-y-1/2 z-30 min-w-11 min-h-11 bg-transparent border-0 shadow-none text-charcoal/85 hover:text-action-red hover:-translate-x-0.5 active:scale-95 transition-all cursor-pointer inline-flex items-center justify-center drop-shadow-[0_1px_3px_rgba(255,255,255,0.95)]"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 sm:w-8 sm:h-8" aria-hidden="true">
                 <path d="m15 18-6-6 6-6" />
               </svg>
             </button>
           )}
 
-          {/* Open 2-Page Notebook Spread (no remount key so cached pages never blink) */}
-          <div className="relative rounded-xl overflow-hidden bg-white shadow-2xl grid grid-cols-1 md:grid-cols-2">
-            {/* Left Page */}
-            <div
-              key={flipDirection === 'prev' ? `left-${flipTick}` : 'left-static'}
-              className={`relative bg-white p-2 sm:p-4 ${flipDirection === 'prev' ? 'pcs-flip-prev' : ''}`}
-            >
+          {/* Full-Width Open 2-Page Book Spread */}
+          <div
+            className="relative w-full rounded-xl overflow-visible bg-white shadow-2xl grid grid-cols-1 md:grid-cols-2"
+            style={{ transformStyle: 'preserve-3d' }}
+          >
+            {/* Left Static / Base Page */}
+            <div className="relative bg-white p-1.5 sm:p-3 rounded-l-xl overflow-hidden">
               <PdfPageView
                 pdfDoc={pdfDoc}
-                pageNumber={leftPage}
+                pageNumber={displayLeftPage}
                 renderPageToDataUrl={renderPageToDataUrl}
                 getCachedPage={getCachedPage}
               />
             </div>
 
-            {/* Center Notebook Spine Shadow (Desktop) */}
+            {/* Center Book Spine Shadow (Desktop) */}
             <div
-              className="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-6 z-10"
+              className="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 z-10"
               style={{
                 background:
-                  'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.14) 48%, rgba(0,0,0,0.22) 50%, rgba(0,0,0,0.14) 52%, rgba(0,0,0,0) 100%)',
+                  'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.22) 50%, rgba(0,0,0,0.12) 55%, rgba(0,0,0,0) 100%)',
               }}
               aria-hidden="true"
             />
 
-            {/* Right Page */}
-            <div
-              key={flipDirection === 'next' ? `right-${flipTick}` : 'right-static'}
-              className={`relative bg-white p-2 sm:p-4 ${flipDirection === 'next' ? 'pcs-flip-next' : ''}`}
-            >
+            {/* Right Static / Base Page */}
+            <div className="relative bg-white p-1.5 sm:p-3 rounded-r-xl overflow-hidden">
               <PdfPageView
                 pdfDoc={pdfDoc}
-                pageNumber={rightPage}
+                pageNumber={displayRightPage}
                 renderPageToDataUrl={renderPageToDataUrl}
                 getCachedPage={getCachedPage}
               />
             </div>
+
+            {/* Animated 3D Turning Book Leaf (Desktop 2-Page Spread) */}
+            {flipState && (
+              <div
+                key={`leaf-${flipState.tick}`}
+                className={`hidden md:block pointer-events-none absolute top-0 bottom-0 w-1/2 z-20 pcs-book-leaf ${
+                  flipState.dir === 'next' ? 'left-1/2 pcs-book-leaf-next' : 'left-0 pcs-book-leaf-prev'
+                }`}
+              >
+                {/* Front Face of Turning Page */}
+                <div className="pcs-book-face absolute inset-0 bg-white p-1.5 sm:p-3 shadow-lg overflow-hidden">
+                  <PdfPageView
+                    pdfDoc={pdfDoc}
+                    pageNumber={leafFrontPage}
+                    renderPageToDataUrl={renderPageToDataUrl}
+                    getCachedPage={getCachedPage}
+                  />
+                  <div
+                    className="pcs-book-shadow-sweep pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        flipState.dir === 'next'
+                          ? 'linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0))'
+                          : 'linear-gradient(to left, rgba(0,0,0,0.18), rgba(0,0,0,0))',
+                    }}
+                  />
+                </div>
+
+                {/* Back Face of Turning Page */}
+                <div
+                  className={`pcs-book-face absolute inset-0 bg-white p-1.5 sm:p-3 shadow-lg overflow-hidden ${
+                    flipState.dir === 'next' ? 'pcs-book-face-back-next' : 'pcs-book-face-back-prev'
+                  }`}
+                >
+                  <PdfPageView
+                    pdfDoc={pdfDoc}
+                    pageNumber={leafBackPage}
+                    renderPageToDataUrl={renderPageToDataUrl}
+                    getCachedPage={getCachedPage}
+                  />
+                  <div
+                    className="pcs-book-shadow-sweep pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        flipState.dir === 'next'
+                          ? 'linear-gradient(to left, rgba(0,0,0,0.18), rgba(0,0,0,0))'
+                          : 'linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0))',
+                    }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Right Next Arrow */}
+          {/* Right Next Arrow (Clean Arrow Only — No Circle Background) */}
           {totalSpreads > 1 && (
             <button
               type="button"
               onClick={handleNext}
               aria-label="Next pages"
-              style={{ backgroundColor: '#101318', color: '#FFFFFF' }}
-              className="absolute right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+              className="absolute right-1 sm:right-2.5 top-1/2 -translate-y-1/2 z-30 min-w-11 min-h-11 bg-transparent border-0 shadow-none text-charcoal/85 hover:text-action-red hover:translate-x-0.5 active:scale-95 transition-all cursor-pointer inline-flex items-center justify-center drop-shadow-[0_1px_3px_rgba(255,255,255,0.95)]"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 sm:w-8 sm:h-8" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>

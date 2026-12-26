@@ -9,18 +9,10 @@ import {
 } from '../../constants/navigation'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
-import { getActiveCategories, getCategoryImageUrl } from '../../services/categoryApi'
-import { getProducts, getProductImageUrl, isProductReadyForSale } from '../../services/productApi'
-import { formatCurrency } from '../../utils/formatCurrency'
+import { getActiveCategories } from '../../services/categoryApi'
 import HeaderSearchBar from './HeaderSearchBar'
-
-const ACCESSORY_GROUPS = [
-  { slug: 'keyboards', en: 'Keyboards', ar: 'لوحات المفاتيح', terms: ['keyboard', 'لوحة مفاتيح'] },
-  { slug: 'mice', en: 'Mice', ar: 'الفأرات', terms: ['mouse', 'mice', 'فأرة', 'ماوس'] },
-  { slug: 'chargers', en: 'Chargers', ar: 'الشواحن', terms: ['charger', 'شاحن'] },
-  { slug: 'bags', en: 'Bags', ar: 'الحقائب', terms: ['bag', 'backpack', 'حقيبة'] },
-  { slug: 'cables', en: 'Cables', ar: 'الكابلات', terms: ['cable', 'كابل', 'سلك'] },
-]
+import AnimatedCounter from '../common/AnimatedCounter'
+import { MenuMorphIcon } from '../common/MorphIcons'
 
 function GlobeIcon({ className = 'w-4 h-4' }) {
   return (
@@ -202,16 +194,16 @@ export default function Navbar({
   const [country, setCountry] = useState('Qatar')
   const [countryOpen, setCountryOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
-  const [categoriesOpen, setCategoriesOpen] = useState(false)
   const [openDropdownId, setOpenDropdownId] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
   const [liveCategories, setLiveCategories] = useState(null)
-  const [stockedAccessoryGroups, setStockedAccessoryGroups] = useState([])
-  const [megaProducts, setMegaProducts] = useState([])
-  const [megaPage, setMegaPage] = useState(0)
+  const [showUtilityBar, setShowUtilityBar] = useState(true)
+  const [utilityHeight, setUtilityHeight] = useState(32)
 
   const headerRef = useRef(null)
+  const utilityBarRef = useRef(null)
+  const lastScrollYRef = useRef(0)
 
   useEffect(() => {
     let isMounted = true
@@ -242,59 +234,74 @@ export default function Navbar({
   }, [])
 
   useEffect(() => {
-    let isMounted = true
-    getProducts({ limit: 100 }).then((result) => {
-      if (!isMounted) return
-      const products = Array.isArray(result?.products) ? result.products : []
-      const stockedProducts = products.filter(
-        (product) =>
-          product.isActive !== false &&
-          product.inStock !== false &&
-          Number(product.stock ?? product.stockQuantity ?? 0) > 0,
-      )
-      const availableGroups = ACCESSORY_GROUPS.filter((group) =>
-        stockedProducts.some((product) => {
-          const category = `${product.categorySlug || ''} ${product.categoryName || ''}`.toLowerCase()
-          const listingText = [
-            product.name,
-            product.title,
-            product.subtitle,
-            product.description,
-            product.categorySlug,
-            product.categoryName,
-          ]
-            .filter(Boolean)
-            .join(' ')
-            .toLowerCase()
-          const isAccessoryListing =
-            /\b(accessor(y|ies)|peripheral)\b/i.test(category) ||
-            ACCESSORY_GROUPS.some((candidate) =>
-              candidate.terms.some((term) => category.includes(term)),
-            )
-          return (
-            isAccessoryListing &&
-            group.terms.some((term) => listingText.includes(term.toLowerCase()))
-          )
-        }),
-      )
-      setStockedAccessoryGroups(availableGroups)
-      setMegaProducts(stockedProducts.filter(isProductReadyForSale).slice(0, 8))
-    })
-    return () => {
-      isMounted = false
+    const updateHeight = () => {
+      if (utilityBarRef.current) {
+        setUtilityHeight(utilityBarRef.current.offsetHeight || 32)
+      }
     }
+    updateHeight()
+    window.addEventListener('resize', updateHeight)
+    return () => window.removeEventListener('resize', updateHeight)
   }, [])
+
+  useEffect(() => {
+    let rafId = null
+
+    const updateVisibility = () => {
+      rafId = null
+      const currentY = Math.max(0, window.scrollY || 0)
+      const lastY = lastScrollYRef.current
+      const diff = currentY - lastY
+
+      if (currentY <= 16) {
+        setShowUtilityBar(true)
+        lastScrollYRef.current = currentY
+        return
+      }
+
+      if (diff > 10 && currentY > utilityHeight + 40) {
+        setShowUtilityBar(false)
+        lastScrollYRef.current = currentY
+      } else if (diff < -12) {
+        setShowUtilityBar(true)
+        lastScrollYRef.current = currentY
+      }
+    }
+
+    const handleScroll = () => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(updateVisibility)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+    }
+  }, [utilityHeight])
+
   useEffect(() => {
     const handleOutside = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
         setCountryOpen(false)
         setLangOpen(false)
-        setCategoriesOpen(false)
         setOpenDropdownId(null)
       }
     }
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        setCountryOpen(false)
+        setLangOpen(false)
+        setOpenDropdownId(null)
+        setMobileMenuOpen(false)
+      }
+    }
     document.addEventListener('mousedown', handleOutside)
-    return () => document.removeEventListener('mousedown', handleOutside)
+    document.addEventListener('keydown', handleEsc)
+    return () => {
+      document.removeEventListener('mousedown', handleOutside)
+      document.removeEventListener('keydown', handleEsc)
+    }
   }, [])
 
   const handleSearchSubmit = (e) => {
@@ -309,20 +316,36 @@ export default function Navbar({
   }
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 w-full bg-white text-charcoal shadow-xs [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:inline-flex [&_a]:items-center [&_button]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center">
-      {/* TIER 1: TOP UTILITY BAR (Light slate background with matching icon buttons) */}
-      <div style={{ backgroundColor: '#F1F5F9', color: '#101318' }} className="w-full border-b border-slate-200/70">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-10 flex items-center justify-between gap-3">
+    <>
+    <header
+      ref={headerRef}
+      style={
+        showUtilityBar
+          ? undefined
+          : { transform: `translateY(-${utilityHeight}px)` }
+      }
+      className="sticky top-0 z-50 w-full bg-white text-charcoal shadow-xs transition-transform duration-200 ease-out will-change-transform [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:inline-flex [&_a]:items-center [&_button]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center"
+    >
+      {/* TIER 1: TOP UTILITY BAR (Light slate background with compact icon buttons, hides on scroll down) */}
+      <div
+        ref={utilityBarRef}
+        aria-hidden={!showUtilityBar}
+        style={{ backgroundColor: '#F1F5F9', color: '#101318' }}
+        className={`w-full border-b border-slate-200/70 transition-opacity duration-200 [&_a]:!min-h-7 [&_a]:!min-w-7 ${
+          showUtilityBar ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-8 flex items-center justify-between gap-3">
           {/* Left Contact Icons (Call, WhatsApp & Email) */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <a
               href="tel:+97441453868"
               title="+974 4145 3868"
               aria-label="Call +974 4145 3868"
               style={{ color: '#C51630' }}
-              className="w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
             </a>
@@ -333,9 +356,9 @@ export default function Navbar({
               title={`${t('whatsapp')} +974 6691 9155`}
               aria-label={`${t('whatsapp')} +974 6691 9155`}
               style={{ color: '#25D366' }}
-              className="w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4.5 h-4.5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
                 <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
               </svg>
             </a>
@@ -344,9 +367,9 @@ export default function Navbar({
               title="info@pcsdoha.net"
               aria-label="Email info@pcsdoha.net"
               style={{ color: '#1D4ED8' }}
-              className="w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
@@ -354,33 +377,33 @@ export default function Navbar({
           </div>
 
           {/* Right Quick Action Icons (Track Order, Need Help?, Store Locator) */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <Link
               href="/track-order"
               title={t('trackOrder')}
               aria-label={t('trackOrder')}
               style={{ color: '#101318' }}
-              className="w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
             >
-              <TruckIcon className="w-4 h-4" />
+              <TruckIcon className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/faq"
               title={t('needHelp')}
               aria-label={t('needHelp')}
               style={{ color: '#101318' }}
-              className="w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
             >
-              <HeadsetIcon className="w-4 h-4" />
+              <HeadsetIcon className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/store-locator"
               title={t('storeLocator')}
               aria-label={t('storeLocator')}
               style={{ color: '#C51630' }}
-              className="w-8 h-8 min-w-8 min-h-8 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
@@ -417,7 +440,6 @@ export default function Navbar({
                 href="/track-order"
                 onClick={() => {
                   setCountryOpen(false)
-                  setCategoriesOpen(false)
                 }}
                 className="min-h-11 flex items-center gap-2.5 text-left rtl:text-right group cursor-pointer"
               >
@@ -449,7 +471,7 @@ export default function Navbar({
               <span className="relative inline-flex items-center">
                 <CartIcon className="w-[23px] h-[23px]" />
                 <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-action-red text-white text-[10.5px] font-semibold flex items-center justify-center leading-none shadow-xs">
-                  {displayCart}
+                  <AnimatedCounter value={displayCart} />
                 </span>
               </span>
               <span className="hidden lg:inline text-[12.5px] font-medium">
@@ -461,7 +483,6 @@ export default function Navbar({
               className="relative"
               onMouseEnter={() => {
                 setLangOpen(true)
-                setCategoriesOpen(false)
                 setOpenDropdownId(null)
               }}
               onMouseLeave={() => setLangOpen(false)}
@@ -470,7 +491,6 @@ export default function Navbar({
                 type="button"
                 onClick={() => {
                   setLangOpen((prev) => !prev)
-                  setCategoriesOpen(false)
                   setOpenDropdownId(null)
                 }}
                 aria-expanded={langOpen}
@@ -484,7 +504,7 @@ export default function Navbar({
               </button>
 
               {langOpen && (
-                <div className="absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-50">
+                <div className="pcs-menu-enter absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-50">
                   <div
                     role="listbox"
                     aria-label={isArabic ? 'اختر اللغة' : 'Select language'}
@@ -547,40 +567,13 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* TIER 3: MAIN NAVIGATION MENU BAR (full-width mega-dropdown) */}
+      {/* TIER 3: MAIN NAVIGATION MENU BAR */}
       <nav
-        className="bg-[#F8FAFC] border-t border-b border-slate-200/80 relative z-40"
-        onMouseLeave={() => setCategoriesOpen(false)}
+        className="bg-white border-t border-b border-slate-200/80 relative z-40"
       >
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-[52px] flex items-center gap-3 lg:gap-5">
-          {/* All Categories Button (Opens full-width mega-menu on Hover & Click) */}
-          <div
-            className="shrink-0"
-            onMouseEnter={() => {
-              setCategoriesOpen(true)
-              setOpenDropdownId(null)
-              setLangOpen(false)
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setCategoriesOpen((prev) => !prev)}
-              aria-expanded={categoriesOpen}
-              className="min-h-9 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-charcoal hover:bg-action-red text-white text-[13px] font-bold shadow-2xs transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <MenuIcon className="w-4 h-4" />
-              <span>{t('allCategories')}</span>
-              <ChevronDownIcon
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${categoriesOpen ? 'rotate-180' : ''
-                  }`}
-              />
-            </button>
-          </div>
-
-          <span className="hidden lg:block h-5 w-px bg-slate-300/80 shrink-0" aria-hidden="true" />
-
-          {/* MAIN MENU LINKS (Horizontally scrollable on small screens without clipping All Categories) */}
-          <ul className="flex-1 flex items-center gap-1 lg:gap-2 overflow-x-auto lg:overflow-visible no-scrollbar">
+        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-[58px] flex items-center gap-3 lg:gap-5">
+          {/* MAIN MENU LINKS */}
+          <ul className="flex-1 flex items-center gap-1.5 lg:gap-2.5 overflow-x-auto lg:overflow-visible no-scrollbar">
             {MAIN_NAV_LINKS.map((link) => {
               const isOpen = openDropdownId === link.id
               const isCurrent =
@@ -601,18 +594,25 @@ export default function Navbar({
                     <div className="flex items-center">
                       <Link
                         href={link.href}
-                        className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap transition-colors ${isCurrent
-                          ? 'text-action-red bg-white shadow-2xs'
-                          : 'text-slate-700 hover:text-action-red hover:bg-white/80'
+                        className={`group relative inline-flex items-center gap-1.5 px-4 pt-2 pb-3 rounded-xl border border-transparent text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 hover:bg-[#FDF2F4]/80 hover:border-[#C51630]/20 hover:shadow-2xs ${isCurrent
+                          ? 'text-action-red font-bold'
+                          : 'text-charcoal'
                           }`}
                       >
                         <span>{displayLabel}</span>
-                        <ChevronDownIcon className="w-3 h-3 text-muted-text" />
+                        <ChevronDownIcon className="w-3 h-3 text-muted-text transition-transform duration-200 group-hover:translate-y-0.5" />
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            background: 'linear-gradient(90deg, #101318 0%, #C51630 100%)',
+                          }}
+                          className="pointer-events-none absolute left-3.5 right-3.5 bottom-[6px] h-[2px] rounded-full scale-x-0 group-hover:scale-x-100 origin-left rtl:origin-right transition-transform duration-250 ease-out"
+                        />
                       </Link>
                     </div>
 
                     {isOpen && (
-                      <div className="hidden lg:block absolute top-full left-0 rtl:left-auto rtl:right-0 pt-2 z-50">
+                      <div className="pcs-menu-enter hidden lg:block absolute top-full left-0 rtl:left-auto rtl:right-0 pt-2 z-50">
                         <div className="w-60 rounded-2xl bg-white shadow-xl py-2 overflow-hidden">
                           <div className="px-4 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-muted-text mb-1">
                             {displayLabel}
@@ -639,9 +639,9 @@ export default function Navbar({
                 <li key={link.id} className="shrink-0">
                   <Link
                     href={link.href}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-semibold whitespace-nowrap transition-colors ${isCurrent
-                      ? 'text-action-red bg-white shadow-2xs'
-                      : 'text-slate-700 hover:text-action-red hover:bg-white/80'
+                    className={`group relative inline-flex items-center gap-1.5 px-4 pt-2 pb-3 rounded-xl border border-transparent text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 hover:bg-[#FDF2F4]/80 hover:border-[#C51630]/20 hover:shadow-2xs ${isCurrent
+                      ? 'text-action-red font-bold'
+                      : 'text-charcoal'
                       }`}
                   >
                     <span>{displayLabel}</span>
@@ -650,154 +650,21 @@ export default function Navbar({
                         {displayBadge}
                       </span>
                     )}
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        background: 'linear-gradient(90deg, #101318 0%, #C51630 100%)',
+                      }}
+                      className="pointer-events-none absolute left-3.5 right-3.5 bottom-[6px] h-[2px] rounded-full scale-x-0 group-hover:scale-x-100 origin-left rtl:origin-right transition-transform duration-250 ease-out"
+                    />
                   </Link>
                 </li>
               )
             })}
           </ul>
         </div>
-
-        {/* Compact Landscape Mega-Dropdown */}
-        {categoriesOpen && (
-          <div className="max-w-[1380px] mx-auto px-4 lg:px-6 relative">
-            <div className={`absolute left-4 lg:left-6 rtl:left-auto rtl:right-4 rtl:lg:right-6 top-0 pt-1.5 z-50 w-[min(92vw,780px)] ${megaProducts.length > 0 ? 'max-w-[780px]' : 'max-w-[460px]'}`}>
-              <div className="rounded-2xl bg-white shadow-2xl p-5">
-                <div className={`grid gap-6 items-start ${megaProducts.length > 0 ? 'grid-cols-1 md:grid-cols-[0.95fr_1.15fr]' : 'grid-cols-1'}`}>
-                  {/* Left: Clean Category Links from Database */}
-                  <div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-muted-text mb-2">
-                      {isRtl ? 'التصنيفات' : 'Categories'}
-                    </div>
-                    {!liveCategories ? (
-                      <div className="py-3 text-[13px] text-muted-text flex items-center gap-2">
-                        <span className="w-4 h-4 rounded-full border-2 border-soft-grey border-t-action-red animate-spin" />
-                        <span>{t('loadingCategories')}</span>
-                      </div>
-                    ) : liveCategories.length > 0 ? (
-                      <div className="grid grid-cols-2 gap-x-5 gap-y-1">
-                        {liveCategories.map((cat) => {
-                          const catName = isRtl ? (cat.nameAr || cat.name) : cat.name
-                          return (
-                            <Link
-                              key={cat.slug || cat._id}
-                              href={`/products?category=${cat.slug}`}
-                              onClick={() => setCategoriesOpen(false)}
-                              className="min-h-9 inline-flex items-center text-[13.5px] font-medium text-charcoal hover:text-action-red transition-colors"
-                            >
-                              {catName}
-                            </Link>
-                          )
-                        })}
-                        {stockedAccessoryGroups.map((group) => (
-                          <Link
-                            key={group.slug}
-                            href={`/products?category=accessories&search=${encodeURIComponent(group.slug)}`}
-                            onClick={() => setCategoriesOpen(false)}
-                            className="min-h-9 inline-flex items-center text-[13.5px] font-medium text-muted-text hover:text-action-red transition-colors"
-                          >
-                            {isRtl ? group.ar : group.en}
-                          </Link>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="py-2 text-[13px] text-muted-text">{t('noCategoriesFound')}</p>
-                    )}
-
-                    <div className="mt-3 pt-2.5">
-                      <Link
-                        href="/categories"
-                        onClick={() => setCategoriesOpen(false)}
-                        className="text-[12.5px] font-bold text-action-red hover:underline"
-                      >
-                        {isRtl ? 'عرض جميع التصنيفات ←' : 'View All Categories →'}
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Right: Compact Featured Products Mini-Carousel */}
-                  {megaProducts.length > 0 && (
-                    <div>
-                      <div className="flex items-center justify-between mb-2.5">
-                        <h3 className="text-[13.5px] font-bold text-charcoal">
-                          {isRtl ? 'الأكثر مبيعاً' : 'Featured'}
-                        </h3>
-                        {megaProducts.length > 2 && (
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setMegaPage((prev) =>
-                                  prev === 0 ? Math.ceil(megaProducts.length / 2) - 1 : prev - 1,
-                                )
-                              }
-                              aria-label="Previous featured products"
-                              className="w-7 h-7 min-w-7 min-h-7 rounded-full border border-border bg-white hover:border-charcoal text-charcoal flex items-center justify-center transition-colors cursor-pointer text-sm"
-                            >
-                              ‹
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setMegaPage((prev) =>
-                                  (prev + 1) % Math.ceil(megaProducts.length / 2),
-                                )
-                              }
-                              aria-label="Next featured products"
-                              className="w-7 h-7 min-w-7 min-h-7 rounded-full border border-border bg-white hover:border-charcoal text-charcoal flex items-center justify-center transition-colors cursor-pointer text-sm"
-                            >
-                              ›
-                            </button>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3">
-                        {megaProducts
-                          .slice(megaPage * 2, megaPage * 2 + 2)
-                          .map((prod) => {
-                            const prodId = prod.slug || prod.id || prod._id
-                            const rawImg =
-                              prod.image ||
-                              (typeof prod.images?.[0] === 'string'
-                                ? prod.images[0]
-                                : prod.images?.[0]?.url) ||
-                              ''
-                            const imgUrl = getProductImageUrl(rawImg)
-                            const prodName = prod.name || prod.title || 'Product'
-                            return (
-                              <Link
-                                key={prodId}
-                                href={`/products/${prodId}`}
-                                onClick={() => setCategoriesOpen(false)}
-                                className="group !block w-full"
-                              >
-                                <div className="rounded-xl bg-[#F5F5F7] p-2.5 h-[108px] flex items-center justify-center overflow-hidden">
-                                  {imgUrl && (
-                                    <img
-                                      src={imgUrl}
-                                      alt={prodName}
-                                      className="max-h-[88px] max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                                    />
-                                  )}
-                                </div>
-                                <div className="mt-1.5 text-[12px] font-medium text-charcoal group-hover:text-action-red line-clamp-2 leading-snug transition-colors">
-                                  {prodName}
-                                </div>
-                                <div className="mt-0.5 text-[12.5px] font-extrabold text-action-red">
-                                  {formatCurrency(prod.price, isArabic)}
-                                </div>
-                              </Link>
-                            )
-                          })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </nav>
+    </header>
 
       {/* MOBILE SLIDE-OVER DRAWER */}
       {mobileMenuOpen && (
@@ -823,9 +690,9 @@ export default function Navbar({
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close menu"
-                className="p-1.5 rounded-lg text-muted-text hover:text-white hover:bg-white/10 cursor-pointer"
+                className="p-1.5 rounded-lg text-muted-text hover:text-charcoal hover:bg-slate-100 cursor-pointer"
               >
-                <CloseIcon className="w-5 h-5" />
+                <MenuMorphIcon open={mobileMenuOpen} className="w-5 h-5" />
               </button>
             </div>
 
@@ -889,7 +756,7 @@ export default function Navbar({
                 <span className="inline-flex items-center gap-2">
                   <span>My Cart</span>
                   <span className="px-2 py-0.5 rounded-full bg-action-red text-white text-[10px] font-semibold leading-none">
-                    {displayCart}
+                    <AnimatedCounter value={displayCart} />
                   </span>
                 </span>
                 <ChevronDownIcon className="w-3.5 h-3.5 -rotate-90 text-muted-text" />
@@ -942,6 +809,6 @@ export default function Navbar({
           </aside>
         </div>
       )}
-    </header>
+    </>
   )
 }

@@ -9,7 +9,7 @@ __turbopack_context__.s([
     ()=>submitEnquiry
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
-const API_URL = ("TURBOPACK compile-time value", "http://localhost:5000/api/v1") || 'http://localhost:5000/api/v1';
+const API_URL = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 async function submitEnquiry(formData) {
     const res = await fetch("".concat(API_URL, "/enquiries"), {
         method: 'POST',
@@ -1018,7 +1018,7 @@ function ContactFormCard() {
         columnNumber: 5
     }, this);
 }
-_s(ContactFormCard, "E/Lm+OpJXI85Wl9uMlJmxTg7/Fg=", false, function() {
+_s(ContactFormCard, "iYFkZXLBoUeaChpplpgjG8cQ5gw=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"]
     ];
@@ -1304,7 +1304,7 @@ function ContactView() {
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                     className: "mt-1 text-[12.5px] text-slate-300",
-                                                                    children: "Bulk supply and leasing"
+                                                                    children: "Bulk supply and quotes"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/contact/ContactView.jsx",
                                                                     lineNumber: 66,
@@ -1781,7 +1781,7 @@ function ContactView() {
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                                 className: "mt-1 text-[13.5px] text-muted-text",
-                                                                children: "Quotes, leasing, bulk orders, and procurement"
+                                                                children: "Quotes, bulk orders, and procurement"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/contact/ContactView.jsx",
                                                                 lineNumber: 206,
@@ -2292,7 +2292,7 @@ function ContactView() {
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 className: "text-[15.5px] font-bold text-charcoal",
-                                                                children: "IT Leasing"
+                                                                children: "Custom Systems"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/contact/ContactView.jsx",
                                                                 lineNumber: 364,
@@ -2300,7 +2300,7 @@ function ContactView() {
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 className: "text-[13px] text-muted-text mt-1",
-                                                                children: "Flexible solutions"
+                                                                children: "Tailored hardware builds"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/contact/ContactView.jsx",
                                                                 lineNumber: 365,

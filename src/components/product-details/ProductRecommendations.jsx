@@ -104,18 +104,18 @@ export default function ProductRecommendations({ relatedProducts = [] }) {
                 {/* Product Visual */}
                 <Link
                   href={prod.href}
-                  className="w-full flex items-center justify-center py-3 min-h-[110px]  transition-transform"
+                  className="w-full rounded-xl bg-[#F5F5F7] flex items-center justify-center p-2.5 min-h-[180px] sm:min-h-[195px] overflow-hidden mb-2"
                 >
                   {prod.imgUrl ? (
                     <img
                       src={prod.imgUrl}
                       alt={prod.name}
-                      className="w-full h-24 object-contain "
+                      className="w-full h-[165px] sm:h-[180px] object-contain transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
                     />
                   ) : (
-                    <div className="w-full h-24 flex items-center justify-center text-gray-300">
-                      <svg className="w-8 h-8 stroke-current" fill="none" viewBox="0 0 24 24">
+                    <div className="w-full h-[165px] sm:h-[180px] flex items-center justify-center text-gray-300">
+                      <svg className="w-10 h-10 stroke-current" fill="none" viewBox="0 0 24 24">
                         <rect x="3" y="4" width="18" height="12" rx="2" strokeWidth="1.5" />
                         <path d="M7 20h10M12 16v4" strokeWidth="1.5" strokeLinecap="round" />
                       </svg>

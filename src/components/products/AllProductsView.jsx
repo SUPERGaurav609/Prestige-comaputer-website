@@ -1,14 +1,17 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import ProductsHeroBanner from './ProductsHeroBanner'
 import CategoryFilterBar from './CategoryFilterBar'
 import ProductFilterSidebar from './ProductFilterSidebar'
 import ProductGridItem from './ProductGridItem'
-import ScrollReveal from '../common/ScrollReveal'
+import ProductCardSkeleton from '../common/ProductCardSkeleton'
+import AnimatedCounter from '../common/AnimatedCounter'
 import { getProducts } from '../../services/productApi'
 import { useLanguage } from '../../context/LanguageContext'
+
+const CATALOG_STATE_KEY = 'pcs_catalog_view_state'
 
 export default function AllProductsView() {
   const router = useRouter()
@@ -18,6 +21,7 @@ export default function AllProductsView() {
   const urlSearch = searchParams?.get('search') || searchParams?.get('q') || ''
   const urlCategory = searchParams?.get('category') || searchParams?.get('cat') || ''
   const urlBrand = searchParams?.get('brand') || ''
+  const urlSort = searchParams?.get('sort') || 'popularity'
   const [searchQuery, setSearchQuery] = useState(urlSearch)
 
   const [products, setProducts] = useState([])
@@ -33,10 +37,120 @@ export default function AllProductsView() {
   const [selectedOs, setSelectedOs] = useState([])
   const [priceRange, setPriceRange] = useState([0, 50000])
   const [priceTouched, setPriceTouched] = useState(false)
-  const [sortBy, setSortBy] = useState('popularity')
+  const [sortBy, setSortBy] = useState(urlSort)
   const [viewMode, setViewMode] = useState('grid')
   const [currentPage, setCurrentPage] = useState(1)
   const [compareSelected, setCompareSelected] = useState(false)
+
+  const itemRefs = useRef(new Map())
+  const prevPositionsRef = useRef(new Map())
+  const activeFlipAnimsRef = useRef(new Map())
+  const hasRestoredRef = useRef(false)
+  const pendingScrollRestoreRef = useRef(null)
+  const prevFilterSignatureRef = useRef('')
+
+  // Restore saved filters, sort, page, and scroll when returning via browser Back
+  useEffect(() => {
+    if (typeof window === 'undefined' || hasRestoredRef.current) return
+    hasRestoredRef.current = true
+    try {
+      const navEntries = window.performance?.getEntriesByType?.('navigation')
+      const navType = navEntries?.[0]?.type
+      const popNav = sessionStorage.getItem('pcs_last_nav_pop') === '1'
+      if (popNav || navType === 'back_forward') {
+        sessionStorage.removeItem('pcs_last_nav_pop')
+        const raw = sessionStorage.getItem(CATALOG_STATE_KEY)
+        if (raw) {
+          const saved = JSON.parse(raw)
+          const currentQs = searchParams?.toString() || ''
+          if (saved && saved.qs === currentQs) {
+            if (Array.isArray(saved.selectedBrands)) setSelectedBrands(saved.selectedBrands)
+            if (Array.isArray(saved.selectedStorage)) setSelectedStorage(saved.selectedStorage)
+            if (Array.isArray(saved.selectedScreen)) setSelectedScreen(saved.selectedScreen)
+            if (Array.isArray(saved.selectedOs)) setSelectedOs(saved.selectedOs)
+            if (Array.isArray(saved.priceRange) && saved.priceRange.length === 2) {
+              setPriceRange(saved.priceRange)
+              setPriceTouched(Boolean(saved.priceTouched))
+            }
+            if (saved.sortBy) setSortBy(saved.sortBy)
+            if (saved.viewMode) setViewMode(saved.viewMode)
+            if (typeof saved.currentPage === 'number' && saved.currentPage >= 1) {
+              setCurrentPage(saved.currentPage)
+            }
+            if (typeof saved.scrollY === 'number' && saved.scrollY > 0) {
+              pendingScrollRestoreRef.current = saved.scrollY
+            }
+          }
+        }
+      }
+    } catch {
+      // ignore storage failures
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Persist catalog filters, sort, page, and scroll position for Back navigation
+  useEffect(() => {
+    if (typeof window === 'undefined' || loading) return undefined
+    const saveState = () => {
+      if (pendingScrollRestoreRef.current !== null) return
+      try {
+        sessionStorage.setItem(
+          CATALOG_STATE_KEY,
+          JSON.stringify({
+            qs: searchParams?.toString() || '',
+            selectedBrands,
+            selectedStorage,
+            selectedScreen,
+            selectedOs,
+            priceRange,
+            priceTouched,
+            sortBy,
+            viewMode,
+            currentPage,
+            scrollY: window.scrollY || 0,
+          })
+        )
+      } catch {
+        // ignore storage failures
+      }
+    }
+
+    saveState()
+    let scrollTimer = null
+    const onScroll = () => {
+      if (scrollTimer) return
+      scrollTimer = window.setTimeout(() => {
+        scrollTimer = null
+        saveState()
+      }, 150)
+    }
+    const saveOnLeave = (e) => {
+      const link = e.target?.closest?.('a[href*="/products/"]')
+      if (link) {
+        saveState()
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    document.addEventListener('click', saveOnLeave, true)
+    return () => {
+      if (scrollTimer) window.clearTimeout(scrollTimer)
+      window.removeEventListener('scroll', onScroll)
+      document.removeEventListener('click', saveOnLeave, true)
+    }
+  }, [
+    loading,
+    searchParams,
+    selectedBrands,
+    selectedStorage,
+    selectedScreen,
+    selectedOs,
+    priceRange,
+    priceTouched,
+    sortBy,
+    viewMode,
+    currentPage,
+  ])
 
   const maxCatalogPrice = useMemo(() => {
     if (!Array.isArray(products) || products.length === 0) return 25000
@@ -49,6 +163,22 @@ export default function AllProductsView() {
       setPriceRange([0, maxCatalogPrice])
     }
   }, [maxCatalogPrice, priceTouched])
+
+  useEffect(() => {
+    setSortBy(urlSort || 'popularity')
+  }, [urlSort])
+
+  const handleSortChange = (nextSort) => {
+    setSortBy(nextSort)
+    const params = new URLSearchParams(searchParams?.toString() || '')
+    if (nextSort && nextSort !== 'popularity') {
+      params.set('sort', nextSort)
+    } else {
+      params.delete('sort')
+    }
+    const qs = params.toString()
+    router.replace(qs ? `/products?${qs}` : '/products', { scroll: false })
+  }
 
   // Sync searchQuery & brand when URL query param changes
   useEffect(() => {
@@ -311,9 +441,23 @@ export default function AllProductsView() {
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE))
   const safePage = Math.min(Math.max(1, currentPage), totalPages)
 
-  // Reset to first page when any filter changes
+  // Reset to first page when filter values change (without wiping restored page on mount)
   useEffect(() => {
-    setCurrentPage(1)
+    const signature = JSON.stringify({
+      searchQuery,
+      selectedCategory,
+      selectedCondition,
+      selectedBrands,
+      selectedStorage,
+      selectedScreen,
+      selectedOs,
+      priceRange,
+      sortBy,
+    })
+    if (prevFilterSignatureRef.current && prevFilterSignatureRef.current !== signature) {
+      setCurrentPage(1)
+    }
+    prevFilterSignatureRef.current = signature
   }, [
     searchQuery,
     selectedCategory,
@@ -331,6 +475,84 @@ export default function AllProductsView() {
     const start = (safePage - 1) * PRODUCTS_PER_PAGE
     return filteredProducts.slice(start, start + PRODUCTS_PER_PAGE)
   }, [filteredProducts, safePage])
+
+  // Restore scroll position once products finish loading after Back navigation
+  useEffect(() => {
+    if (loading || pendingScrollRestoreRef.current === null) return undefined
+    const targetY = pendingScrollRestoreRef.current
+    const applyScroll = () => {
+      window.scrollTo({ top: targetY, behavior: 'auto' })
+    }
+    const rafId = window.requestAnimationFrame(applyScroll)
+    const timerId = window.setTimeout(() => {
+      applyScroll()
+      pendingScrollRestoreRef.current = null
+    }, 90)
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      window.clearTimeout(timerId)
+    }
+  }, [loading, paginatedProducts])
+
+  // FLIP animation when sort/filter reorders visible products (interruptible)
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined' || loading) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const scrollX = window.scrollX || 0
+    const scrollY = window.scrollY || 0
+    const nextPositions = new Map()
+
+    itemRefs.current.forEach((node, id) => {
+      if (!node || !node.isConnected) return
+      const rect = node.getBoundingClientRect()
+      nextPositions.set(id, {
+        left: rect.left + scrollX,
+        top: rect.top + scrollY,
+      })
+    })
+
+    if (!reducedMotion && prevPositionsRef.current.size > 0) {
+      nextPositions.forEach((nextRect, id) => {
+        const node = itemRefs.current.get(id)
+        const prevRect = prevPositionsRef.current.get(id)
+        if (!node || typeof node.animate !== 'function') return
+
+        activeFlipAnimsRef.current.get(id)?.cancel()
+
+        if (prevRect) {
+          const dx = prevRect.left - nextRect.left
+          const dy = prevRect.top - nextRect.top
+          if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+            const anim = node.animate(
+              [
+                { transform: `translate3d(${dx}px, ${dy}px, 0)` },
+                { transform: 'translate3d(0, 0, 0)' },
+              ],
+              {
+                duration: 280,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              }
+            )
+            activeFlipAnimsRef.current.set(id, anim)
+          }
+        } else {
+          const anim = node.animate(
+            [
+              { opacity: 0, transform: 'scale(0.97)' },
+              { opacity: 1, transform: 'scale(1)' },
+            ],
+            {
+              duration: 210,
+              easing: 'ease-out',
+            }
+          )
+          activeFlipAnimsRef.current.set(id, anim)
+        }
+      })
+    }
+
+    prevPositionsRef.current = nextPositions
+  }, [paginatedProducts, loading, viewMode])
 
   return (
     <div className={`w-full max-w-full overflow-x-hidden bg-soft-grey/60 min-h-screen pb-14 ${isRtl ? 'rtl' : 'ltr'}`}>
@@ -385,9 +607,17 @@ export default function AllProductsView() {
               {/* Left Title + Count + Search Chip */}
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-[17px] sm:text-[18px] font-bold text-charcoal">
-                  {isArabic ? 'جميع المنتجات' : 'All Products'}{' '}
+                  {selectedCategory === 'gaming'
+                    ? (isArabic ? 'قسم الألعاب' : 'Gaming')
+                    : selectedCategory === 'business'
+                      ? (isArabic ? 'أجهزة الأعمال' : 'Business')
+                      : selectedCategory === 'pre-owned'
+                        ? (isArabic ? 'مستعمل مضمون' : 'Genuine Pre-Owned')
+                        : selectedCategory === 'accessories'
+                          ? (isArabic ? 'الملحقات' : 'Accessories')
+                          : (isArabic ? 'جميع المنتجات' : 'All Products')}{' '}
                   <span className="text-[13px] font-normal text-muted-text">
-                    ({filteredProducts.length} {isArabic ? 'عنصر' : 'Items'})
+                    (<AnimatedCounter value={filteredProducts.length} /> {isArabic ? 'عنصر' : 'Items'})
                   </span>
                 </h2>
 
@@ -419,8 +649,8 @@ export default function AllProductsView() {
                   <span className="whitespace-nowrap font-medium">{isArabic ? 'الترتيب حسب:' : 'Sort By:'}</span>
                   <select
                     value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
-                    className="max-w-[170px] min-w-0 bg-white border border-border rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-charcoal focus:outline-none focus:ring-1 focus:ring-action-red cursor-pointer"
+                    onChange={(e) => handleSortChange(e.target.value)}
+                    className="max-w-[240px] min-w-0 bg-white border border-border rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-charcoal focus:outline-none focus:ring-1 focus:ring-action-red cursor-pointer"
                   >
                     <option value="popularity">{isArabic ? 'الأكثر شيوعاً' : 'Popularity / Best Selling'}</option>
                     <option value="newest">{isArabic ? 'وصل حديثاً' : 'Newest First'}</option>
@@ -470,12 +700,14 @@ export default function AllProductsView() {
 
             {/* Product Cards Grid */}
             {loading ? (
-              <div className="bg-white rounded-2xl border border-border p-12 text-center">
-                <div className="inline-flex items-center gap-2 text-[14px] text-muted-text">
-                  <div className="w-5 h-5 border-2 border-action-red border-t-transparent rounded-full animate-spin" />
-                  <span>{isArabic ? 'جاري تحميل المنتجات...' : 'Loading catalog products...'}</span>
-                </div>
-              </div>
+              <ProductCardSkeleton
+                count={8}
+                gridClass={
+                  viewMode === 'grid'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5'
+                    : 'flex flex-col gap-3.5'
+                }
+              />
             ) : filteredProducts.length === 0 ? (
               <div className="bg-white rounded-2xl border border-border p-12 text-center shadow-xs">
                 <div className="w-14 h-14 mx-auto mb-3.5 rounded-full bg-red-50 text-action-red flex items-center justify-center">
@@ -522,12 +754,19 @@ export default function AllProductsView() {
                     : 'flex flex-col gap-3.5'
                 }
               >
-                {paginatedProducts.map((product, idx) => {
+                {paginatedProducts.map((product) => {
                   const pid = product.slug || product._id || product.id
                   return (
-                    <ScrollReveal key={pid} delay={Math.min(idx % 4, 3) * 70}>
+                    <div
+                      key={pid}
+                      className="h-full"
+                      ref={(el) => {
+                        if (el) itemRefs.current.set(pid, el)
+                        else itemRefs.current.delete(pid)
+                      }}
+                    >
                       <ProductGridItem product={product} />
-                    </ScrollReveal>
+                    </div>
                   )
                 })}
               </div>

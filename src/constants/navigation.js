@@ -51,13 +51,6 @@ export const MAIN_NAV_LINKS = [
     hasDropdown: false,
   },
   {
-    id: 'policies',
-    label: 'Policies',
-    labelAr: 'السياسات',
-    href: '/policies',
-    hasDropdown: false,
-  },
-  {
     id: 'contact',
     label: 'Contact Us',
     labelAr: 'اتصل بنا',

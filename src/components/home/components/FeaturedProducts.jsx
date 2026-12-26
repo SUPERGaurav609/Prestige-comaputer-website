@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import ProductCard from '../../product/ProductCard'
+import ProductCardSkeleton from '../../common/ProductCardSkeleton'
 import ScrollReveal from '../../common/ScrollReveal'
 import { useStore } from '../../../context/StoreContext'
 import { useLanguage } from '../../../context/LanguageContext'
@@ -94,18 +95,13 @@ export default function FeaturedProducts({
 
         {/* Products Grid */}
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 py-8 text-center text-muted-text">
-            <div className="col-span-full py-12 flex items-center justify-center gap-2">
-              <div className="w-5 h-5 border-2 border-action-red border-t-transparent rounded-full animate-spin" />
-              <span className="text-[13px] font-medium">{isArabic ? 'جاري تحميل الأجهزة...' : 'Loading products...'}</span>
-            </div>
-          </div>
+          <ProductCardSkeleton count={8} />
         ) : products.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {products.map((product, idx) => {
               const prodId = product.slug || product.id || product._id
               return (
-                <ScrollReveal key={prodId} delay={Math.min(idx % 4, 3) * 80}>
+                <ScrollReveal key={prodId} delay={Math.min(idx % 4, 3) * 80} className="h-full">
                   <ProductCard
                     product={product}
                     isWishlisted={activeWishlist?.includes(prodId)}

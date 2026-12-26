@@ -1,9 +1,12 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
+import AnimatedCounter from '../common/AnimatedCounter'
+import { MorphHeartIcon } from '../common/MorphIcons'
 
 /* Micro Spec Icons */
 function CpuIcon({ className = 'w-3.5 h-3.5' }) {
@@ -59,22 +62,6 @@ function TrashIcon({ className = 'w-4 h-4' }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-    </svg>
-  )
-}
-
-function HeartNavIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-    </svg>
-  )
-}
-
-function HeartSolidIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="var(--action-red)" stroke="var(--action-red)" strokeWidth="1" className={className}>
-      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
     </svg>
   )
 }
@@ -160,6 +147,29 @@ export default function CartItemsList() {
     .map(normalizeCartItem)
     .filter(Boolean)
 
+  const [removingIds, setRemovingIds] = useState([])
+  const removeTimersRef = useRef(new Map())
+
+  useEffect(() => {
+    const timers = removeTimersRef.current
+    return () => {
+      timers.forEach((timerId) => window.clearTimeout(timerId))
+      timers.clear()
+    }
+  }, [])
+
+  const handleAnimatedRemove = (itemId) => {
+    const key = String(itemId)
+    if (removingIds.includes(key)) return
+    setRemovingIds((prev) => [...prev, key])
+    const timerId = window.setTimeout(() => {
+      removeTimersRef.current.delete(key)
+      removeFromCart(itemId)
+      setRemovingIds((prev) => prev.filter((id) => id !== key))
+    }, 220)
+    removeTimersRef.current.set(key, timerId)
+  }
+
   return (
     <section className="flex-1 min-w-0" aria-label="Cart Items">
       {/* Top Bar: "Cart Items (X)" + "Clear Cart" */}
@@ -167,7 +177,7 @@ export default function CartItemsList() {
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
           {isArabic ? 'عناصر السلة' : 'Cart Items'}{' '}
           <span className="text-action-red font-semibold text-lg sm:text-xl">
-            ({items.length})
+            (<AnimatedCounter value={items.length} />)
           </span>
         </h2>
 
@@ -212,14 +222,19 @@ export default function CartItemsList() {
         <div className="space-y-3.5">
           {items.map((item) => {
             const isWishlisted = wishlistIds.includes(item.id)
+            const isRemoving = removingIds.includes(String(item.id))
 
             return (
               <article
                 key={item.id}
-                className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-sm transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className={`bg-white rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-sm transition-all duration-220 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 overflow-hidden ${
+                  isRemoving
+                    ? 'opacity-0 -translate-x-5 rtl:translate-x-5 scale-[0.98] pointer-events-none'
+                    : 'opacity-100 translate-x-0 scale-100'
+                }`}
               >
                 {/* Left Side: Checkbox + Thumbnail + Product Info */}
-                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                <div className="flex-1 flex items-center gap-3 sm:gap-4 min-w-0 overflow-hidden">
                   {/* Red Square Checkbox */}
                   <button
                     type="button"
@@ -287,13 +302,13 @@ export default function CartItemsList() {
 
                     {/* Specs */}
                     {item.specs.length > 0 && (
-                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] sm:text-[12px] text-gray-600 font-medium">
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] sm:text-[12px] text-gray-600 font-medium max-w-full overflow-hidden">
                       {item.specs.map((spec, sIdx) => {
                         const SpecIcon = spec.icon || CpuIcon
                         return (
-                          <div key={sIdx} className="inline-flex items-center gap-1 shrink-0">
-                            <SpecIcon className="w-3.5 h-3.5 text-gray-500" />
-                            <span>{spec.label}</span>
+                          <div key={sIdx} className="inline-flex items-center gap-1 max-w-full min-w-0">
+                            <SpecIcon className="w-3.5 h-3.5 text-gray-500 shrink-0" />
+                            <span className="truncate">{spec.label}</span>
                           </div>
                         )
                       })}
@@ -305,12 +320,12 @@ export default function CartItemsList() {
                 {/* Right Side: Price + Quantity Stepper + Heart / Trash Actions */}
                 <div className="flex items-center justify-between md:justify-end gap-3 sm:gap-4 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-gray-100">
                   {/* Pricing */}
-                  <div className="text-left md:text-right">
-                    <div className="text-lg sm:text-xl font-black text-action-red leading-tight">
+                  <div className="text-left md:text-right shrink-0">
+                    <div className="text-lg sm:text-xl font-black text-action-red leading-tight whitespace-nowrap">
                       {formatCurrency(item.price, isArabic)}
                     </div>
-                    <span className="text-[11px] font-medium text-muted-text block mt-0.5">
-                      {isArabic ? 'رسوم التوصيل تُحسب عند إتمام الطلب' : 'Delivery fee calculated at checkout'}
+                    <span className="text-[11px] font-medium text-muted-text block mt-0.5 whitespace-nowrap">
+                      {isArabic ? 'رسوم التوصيل عند الدفع' : 'Delivery at checkout'}
                     </span>
                   </div>
 
@@ -325,7 +340,7 @@ export default function CartItemsList() {
                       &minus;
                     </button>
                     <span className="w-8 text-center text-xs sm:text-sm font-bold text-gray-900 select-none">
-                      {item.quantity}
+                      <AnimatedCounter value={item.quantity} />
                     </span>
                     <button
                       type="button"
@@ -337,30 +352,36 @@ export default function CartItemsList() {
                     </button>
                   </div>
 
-                  {/* Wishlist Heart Icon Button */}
+                  {/* Wishlist Heart Icon Button (expands label on hover/focus) */}
                   <button
                     type="button"
                     onClick={() => toggleWishlist(item.id)}
                     aria-label={`Save ${item.title} to wishlist`}
-                    title={isArabic ? 'إضافة إلى المفضلة' : 'Save to wishlist'}
-                    className="p-2 rounded-xl border border-gray-200 text-gray-400 hover:text-action-red hover:bg-red-50/50 transition-colors cursor-pointer"
+                    className={`group/expand inline-flex items-center justify-center px-2.5 py-2 rounded-xl border transition-colors cursor-pointer ${
+                      isWishlisted
+                        ? 'border-action-red/30 bg-red-50/60 text-action-red'
+                        : 'border-gray-200 text-gray-500 hover:text-action-red hover:bg-red-50/50'
+                    }`}
                   >
-                    {isWishlisted ? (
-                      <HeartSolidIcon className="w-4 h-4 text-action-red" />
-                    ) : (
-                      <HeartNavIcon className="w-4 h-4" />
-                    )}
+                    <MorphHeartIcon filled={isWishlisted} className="w-4 h-4 shrink-0" />
+                    <span className="pcs-expand-label text-[11.5px] font-semibold">
+                      {isWishlisted
+                        ? (isArabic ? 'محفوظ' : 'Saved')
+                        : (isArabic ? 'حفظ' : 'Save')}
+                    </span>
                   </button>
 
-                  {/* Trash Icon Button */}
+                  {/* Trash Icon Button (expands label on hover/focus) */}
                   <button
                     type="button"
-                    onClick={() => removeFromCart(item.id)}
+                    onClick={() => handleAnimatedRemove(item.id)}
                     aria-label={`Remove ${item.title} from cart`}
-                    title={isArabic ? 'حذف من السلة' : 'Remove from cart'}
-                    className="p-2 rounded-xl border border-red-200 text-action-red hover:bg-red-50 transition-colors cursor-pointer"
+                    className="group/expand inline-flex items-center justify-center px-2.5 py-2 rounded-xl border border-red-200 text-action-red hover:bg-red-50 transition-colors cursor-pointer"
                   >
-                    <TrashIcon className="w-4 h-4" />
+                    <TrashIcon className="w-4 h-4 shrink-0" />
+                    <span className="pcs-expand-label text-[11.5px] font-semibold">
+                      {isArabic ? 'حذف' : 'Remove'}
+                    </span>
                   </button>
                 </div>
               </article>

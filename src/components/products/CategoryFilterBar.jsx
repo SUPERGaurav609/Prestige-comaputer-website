@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { getActiveCategories } from '../../services/categoryApi'
 import { useLanguage } from '../../context/LanguageContext'
 
@@ -19,6 +19,8 @@ export default function CategoryFilterBar({
 }) {
   const { isRtl } = useLanguage()
   const scrollRef = useRef(null)
+  const tabRefs = useRef({})
+  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0, opacity: 0 })
   const [categories, setCategories] = useState([
     {
       id: 'all',
@@ -69,6 +71,31 @@ export default function CategoryFilterBar({
     }
   }, [])
 
+  const updateIndicator = () => {
+    const activeEl = tabRefs.current[selectedCategory]
+    const containerEl = scrollRef.current
+    if (!containerEl) return
+    if (!activeEl) {
+      setIndicatorStyle((prev) => ({ ...prev, opacity: 0 }))
+      return
+    }
+    setIndicatorStyle({
+      left: activeEl.offsetLeft,
+      width: activeEl.offsetWidth,
+      opacity: 1,
+    })
+  }
+
+  useLayoutEffect(() => {
+    updateIndicator()
+    const containerEl = scrollRef.current
+    if (!containerEl || typeof ResizeObserver === 'undefined') return undefined
+    const ro = new ResizeObserver(() => updateIndicator())
+    ro.observe(containerEl)
+    return () => ro.disconnect()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedCategory, categories, isRtl])
+
   const handleScroll = (direction) => {
     if (!scrollRef.current) return
     const offset = direction === 'left' ? -280 : 280
@@ -90,28 +117,42 @@ export default function CategoryFilterBar({
           </svg>
         </button>
 
-        {/* Scrollable Categories Strip (Text-only clean tabs, no icons) */}
+        {/* Scrollable Categories Strip (Text-only clean tabs, sliding indicator) */}
         <div
           ref={scrollRef}
           dir="ltr"
-          className="flex-1 min-w-0 flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1 scroll-smooth"
+          className="relative flex-1 min-w-0 flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1 scroll-smooth"
         >
+          <span
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(${indicatorStyle.left}px, 0, 0)`,
+              width: `${indicatorStyle.width}px`,
+              opacity: indicatorStyle.opacity,
+              transition:
+                'transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease',
+            }}
+            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-action-red shadow-sm z-0"
+          />
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id
             const displayLabel = isRtl ? (CATEGORY_TRANSLATIONS[cat.id] || cat.label) : cat.label
             return (
               <button
                 key={cat.id}
+                ref={(el) => {
+                  if (el) tabRefs.current[cat.id] = el
+                }}
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
                 className={[
-                  'shrink-0 min-h-10 px-4 sm:px-5 py-2 rounded-full flex items-center justify-center transition-all cursor-pointer text-center select-none whitespace-nowrap',
+                  'relative z-10 shrink-0 min-h-10 px-4 sm:px-5 py-2 rounded-full flex items-center justify-center transition-colors duration-200 cursor-pointer text-center select-none whitespace-nowrap',
                   isActive
-                    ? 'bg-action-red text-white shadow-sm'
-                    : 'bg-white text-charcoal hover:bg-slate-100 shadow-2xs',
+                    ? 'text-white'
+                    : 'bg-white/90 text-charcoal hover:bg-slate-100 shadow-2xs',
                 ].join(' ')}
               >
-                <span className={`text-[13px] font-semibold leading-tight ${isActive ? 'text-white' : 'text-charcoal'}`}>
+                <span className={`text-[13px] font-semibold leading-tight transition-colors duration-200 ${isActive ? 'text-white' : 'text-charcoal'}`}>
                   {displayLabel}
                 </span>
               </button>

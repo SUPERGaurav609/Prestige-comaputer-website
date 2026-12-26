@@ -2,9 +2,12 @@ import './globals.css'
 import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
 import CartToastNotification from '../components/common/CartToastNotification'
+import UndoToastNotification from '../components/common/UndoToastNotification'
+import ProductQuickViewModal from '../components/common/ProductQuickViewModal'
 import RouteTransitionLoader from '../components/common/RouteTransitionLoader'
 import { StoreProvider } from '../context/StoreContext'
 import { LanguageProvider } from '../context/LanguageContext'
+import { QuickViewProvider } from '../context/QuickViewContext'
 
 export const metadata = {
   metadataBase: new URL('https://pcsdoha.net'),
@@ -142,11 +145,15 @@ export default function RootLayout({ children }) {
         />
         <StoreProvider>
           <LanguageProvider>
-            <RouteTransitionLoader />
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-            <CartToastNotification />
+            <QuickViewProvider>
+              <RouteTransitionLoader />
+              <Navbar />
+              <main>{children}</main>
+              <Footer />
+              <CartToastNotification />
+              <UndoToastNotification />
+              <ProductQuickViewModal />
+            </QuickViewProvider>
           </LanguageProvider>
         </StoreProvider>
       </body>

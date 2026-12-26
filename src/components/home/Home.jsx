@@ -15,17 +15,17 @@ export default function Home({
 }) {
   return (
     <div className="home-page bg-white">
-      {/* Campaign and brand entry points lead into the live product catalog. */}
+      {/* Campaign, category, and brand entry points lead into the live product catalog. */}
       <HeroBanner />
+      <div className="border-b border-slate-100">
+        <CategoryStrip />
+      </div>
       <BrandMarquee />
       <FeaturedProducts
         wishlistIds={wishlistIds}
         onToggleWishlist={onToggleWishlist}
         onAddToCart={onAddToCart}
       />
-      <ScrollReveal>
-        <CategoryStrip />
-      </ScrollReveal>
       <ScrollReveal delay={80}>
         <DualPromoBanners />
       </ScrollReveal>

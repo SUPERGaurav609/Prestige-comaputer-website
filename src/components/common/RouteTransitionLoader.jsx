@@ -20,6 +20,18 @@ function ProgressBar() {
   const safetyRef = useRef(null)
   const currentUrlRef = useRef('')
   const activeRef = useRef(false)
+  const isPopNavigationRef = useRef(false)
+
+  useEffect(() => {
+    const onPopState = () => {
+      isPopNavigationRef.current = true
+      try {
+        sessionStorage.setItem('pcs_last_nav_pop', '1')
+      } catch {}
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   const clearTimers = () => {
     if (rafRef.current) cancelAnimationFrame(rafRef.current)
@@ -63,11 +75,22 @@ function ProgressBar() {
     }, 300)
   }
 
-  // Complete bar when route actually changes
+  // Complete bar and reset scroll to top on fresh navigation (keep scroll on Back/Forward popstate)
   useEffect(() => {
     const newUrl = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '')
     if (currentUrlRef.current && currentUrlRef.current !== newUrl) {
       finish()
+      const isPop = isPopNavigationRef.current
+      isPopNavigationRef.current = false
+      if (!isPop && typeof window !== 'undefined' && !window.location.hash) {
+        window.scrollTo(0, 0)
+        document.documentElement.scrollTop = 0
+        window.requestAnimationFrame(() => {
+          if (!window.location.hash) {
+            window.scrollTo(0, 0)
+          }
+        })
+      }
     }
     currentUrlRef.current = newUrl
   }, [pathname, searchParams])
@@ -92,6 +115,9 @@ function ProgressBar() {
       try {
         const url = new URL(href, window.location.href)
         if (url.origin !== window.location.origin) return
+        try {
+          sessionStorage.removeItem('pcs_last_nav_pop')
+        } catch {}
         const current = window.location.pathname + window.location.search
         const target = url.pathname + url.search
         if (current === target && !url.hash) return

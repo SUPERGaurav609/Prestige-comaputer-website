@@ -63,7 +63,7 @@ export default function ContactView() {
                     </div>
                     <div className="rounded-2xl bg-white/8 backdrop-blur-xs p-5">
                       <div className="text-[14px] font-bold text-white">Business Ready</div>
-                      <div className="mt-1 text-[12.5px] text-slate-300">Bulk supply and leasing</div>
+                      <div className="mt-1 text-[12.5px] text-slate-300">Bulk supply and quotes</div>
                     </div>
                   </div>
                 </div>
@@ -204,7 +204,7 @@ export default function ContactView() {
                     <h3 className="text-[17px] font-bold text-charcoal">Business Sales / B2B</h3>
                     <p className="mt-1 text-[14.5px] font-semibold text-charcoal">b2bsales@pcsdoha.net</p>
                     <p className="mt-1 text-[13.5px] text-muted-text">
-                      Quotes, leasing, bulk orders, and procurement
+                      Quotes, bulk orders, and procurement
                     </p>
                   </div>
                 </div>
@@ -361,8 +361,8 @@ export default function ContactView() {
                       <div className="text-[13px] text-muted-text mt-1">Volume pricing</div>
                     </div>
                     <div className="rounded-2xl bg-[#F8FAFC] p-5">
-                      <div className="text-[15.5px] font-bold text-charcoal">IT Leasing</div>
-                      <div className="text-[13px] text-muted-text mt-1">Flexible solutions</div>
+                      <div className="text-[15.5px] font-bold text-charcoal">Custom Systems</div>
+                      <div className="text-[13px] text-muted-text mt-1">Tailored hardware builds</div>
                     </div>
                     <div className="rounded-2xl bg-[#F8FAFC] p-5">
                       <div className="text-[15.5px] font-bold text-charcoal">Quote Requests</div>

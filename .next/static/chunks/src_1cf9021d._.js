@@ -298,7 +298,7 @@ function ProductGallery(param) {
                                 type: "button",
                                 onClick: ()=>setActiveImageIndex(idx),
                                 "aria-label": "".concat(productName, " ").concat(view.label),
-                                className: "w-16 h-16 shrink-0 rounded-lg p-1.5 bg-[#F3F3F3] overflow-hidden transition-all cursor-pointer ".concat(isActive ? 'bg-white shadow-sm ring-2 ring-charcoal/80' : 'opacity-75 hover:opacity-100'),
+                                className: "w-[72px] h-[72px] shrink-0 rounded-lg p-1 bg-[#F3F3F3] overflow-hidden transition-all cursor-pointer ".concat(isActive ? 'bg-white shadow-sm ring-2 ring-charcoal/80' : 'opacity-75 hover:opacity-100'),
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                     src: view.url,
                                     alt: "".concat(productName, " ").concat(view.label),
@@ -336,7 +336,7 @@ function ProductGallery(param) {
                                 y: 50
                             });
                         },
-                        className: "flex-1 bg-[#F3F3F3] rounded-xl p-4 sm:p-6 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[430px] select-none group overflow-hidden cursor-zoom-in",
+                        className: "flex-1 bg-[#F3F3F3] rounded-xl p-2 sm:p-3 relative flex flex-col items-center justify-center min-h-[380px] sm:min-h-[480px] select-none group overflow-hidden cursor-zoom-in",
                         children: [
                             totalViewsCount > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
@@ -367,7 +367,7 @@ function ProductGallery(param) {
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "w-full max-w-[420px] mx-auto flex items-center justify-center relative min-h-[280px] sm:min-h-[340px] overflow-hidden",
+                                className: "w-full mx-auto flex items-center justify-center relative min-h-[340px] sm:min-h-[440px] overflow-hidden",
                                 children: viewsList[activeImageIndex] ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -377,7 +377,7 @@ function ProductGallery(param) {
                                                 transform: isHoverZoom ? 'scale(2)' : viewsList[activeImageIndex].transform,
                                                 transformOrigin: isHoverZoom ? "".concat(zoomOrigin.x, "% ").concat(zoomOrigin.y, "%") : viewsList[activeImageIndex].origin
                                             },
-                                            className: "w-full max-h-[340px] object-contain transition-transform duration-150 ease-out",
+                                            className: "w-full max-h-[430px] object-contain transition-transform duration-150 ease-out",
                                             onError: (e)=>{
                                                 var _e_currentTarget_parentElement;
                                                 e.currentTarget.style.display = 'none';
@@ -460,15 +460,15 @@ function ProductGallery(param) {
                 target: "_blank",
                 rel: "noopener noreferrer",
                 style: {
-                    backgroundColor: '#25D366',
+                    backgroundColor: '#101318',
                     color: '#FFFFFF'
                 },
-                className: "w-full min-h-11 rounded-xl hover:opacity-95 text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-opacity",
+                className: "w-full min-h-11 rounded-full hover:bg-action-red text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-colors",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                         viewBox: "0 0 24 24",
                         fill: "currentColor",
-                        className: "w-4.5 h-4.5",
+                        className: "w-4 h-4 text-action-red",
                         "aria-hidden": "true",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                             d: "M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29"
@@ -496,13 +496,13 @@ function ProductGallery(param) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "rounded-2xl bg-[#F8F9FB] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs",
+                className: "rounded-2xl bg-[#F4F5F7] border border-[#E2E5E9] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "flex items-start gap-2.5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "w-8 h-8 rounded-full bg-white text-action-red flex items-center justify-center shrink-0 shadow-2xs",
+                                className: "w-8 h-8 rounded-full bg-white border border-[#E2E5E9] text-action-red flex items-center justify-center shrink-0",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                     viewBox: "0 0 24 24",
                                     fill: "none",
@@ -574,7 +574,7 @@ function ProductGallery(param) {
                         className: "flex items-start gap-2.5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "w-8 h-8 rounded-full bg-white text-[#15803D] flex items-center justify-center shrink-0 shadow-2xs",
+                                className: "w-8 h-8 rounded-full bg-white border border-[#E2E5E9] text-action-red flex items-center justify-center shrink-0",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                     viewBox: "0 0 24 24",
                                     fill: "none",
@@ -644,7 +644,7 @@ function ProductGallery(param) {
                         className: "flex items-start gap-2.5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "w-8 h-8 rounded-full bg-white text-[#1D4ED8] flex items-center justify-center shrink-0 shadow-2xs",
+                                className: "w-8 h-8 rounded-full bg-white border border-[#E2E5E9] text-action-red flex items-center justify-center shrink-0",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                     viewBox: "0 0 24 24",
                                     fill: "none",
@@ -774,6 +774,8 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageCo
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$formatCurrency$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/utils/formatCurrency.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$productApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/services/productApi.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$whatsapp$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/utils/whatsapp.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$AnimatedCounter$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/common/AnimatedCounter.jsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$MorphIcons$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/common/MorphIcons.jsx [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature();
 'use client';
@@ -784,7 +786,96 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 ;
 ;
 ;
+;
+;
 const normalizeSpecKey = (value)=>String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const SPEC_HEADING_AR = {
+    specifications: 'المواصفات',
+    display: 'الشاشة',
+    connectivityports: 'الاتصال والمنافذ',
+    physicalbattery: 'المواصفات الفيزيائية والطاقة',
+    chassispower: 'الهيكل والتبريد',
+    additionaldetails: 'تفاصيل إضافية',
+    displayspecifications: 'مواصفات الشاشة',
+    general: 'عام',
+    performance: 'الأداء',
+    storage: 'التخزين',
+    memory: 'الذاكرة',
+    ports: 'المنافذ',
+    battery: 'البطارية',
+    warranty: 'الضمان'
+};
+const SPEC_LABEL_AR = {
+    cpu: 'المعالج',
+    processor: 'المعالج',
+    cpumodel: 'طراز المعالج',
+    gpu: 'بطاقة الرسومات',
+    graphics: 'بطاقة الرسومات',
+    gpuvram: 'بطاقة الرسومات وذاكرتها',
+    ram: 'الذاكرة العشوائية',
+    memory: 'الذاكرة',
+    ramtype: 'نوع الذاكرة',
+    ramspeed: 'سرعة الذاكرة',
+    ramtypespeed: 'نوع وسرعة الذاكرة',
+    storage: 'التخزين',
+    ssd: 'قرص التخزين SSD',
+    hdd: 'القرص الصلب HDD',
+    storagetype: 'نوع التخزين',
+    storagecapacity: 'سعة التخزين',
+    storagetypecapacity: 'نوع وسعة التخزين',
+    display: 'الشاشة',
+    screen: 'الشاشة',
+    screensize: 'حجم الشاشة',
+    resolution: 'الدقة',
+    refreshrate: 'معدل التحديث',
+    panel: 'نوع اللوحة',
+    paneltype: 'نوع اللوحة',
+    os: 'نظام التشغيل',
+    operatingsystem: 'نظام التشغيل',
+    osedition: 'إصدار نظام التشغيل',
+    warranty: 'الضمان',
+    durability: 'المتانة',
+    keyboard: 'لوحة المفاتيح',
+    battery: 'البطارية',
+    ports: 'المنافذ',
+    connectivity: 'الاتصال',
+    weight: 'الوزن',
+    motherboard: 'اللوحة الأم',
+    psu: 'مزود الطاقة',
+    powersupply: 'مزود الطاقة',
+    case: 'الصندوق',
+    cooling: 'التبريد',
+    inputs: 'المداخل',
+    connector: 'الموصل',
+    connectors: 'الموصلات',
+    compatibility: 'التوافق',
+    dimensions: 'الأبعاد',
+    includeditems: 'المحتويات المرفقة',
+    boxcontents: 'محتويات الصندوق',
+    color: 'اللون',
+    colour: 'اللون',
+    condition: 'الحالة',
+    webcam: 'كاميرا الويب',
+    camera: 'الكاميرا',
+    audio: 'الصوت',
+    speakers: 'مكبرات الصوت',
+    wifi: 'واي فاي',
+    bluetooth: 'بلوتوث',
+    network: 'الشبكة',
+    ethernet: 'إيثرنت',
+    touchscreen: 'شاشة لمس',
+    fingerprint: 'بصمة الإصبع',
+    charger: 'الشاحن',
+    adapter: 'محول الطاقة',
+    model: 'الموديل',
+    series: 'السلسلة',
+    brand: 'العلامة التجارية',
+    generation: 'الجيل',
+    chipset: 'مجموعة الشرائح',
+    cardreader: 'قارئ البطاقات',
+    security: 'الأمان',
+    microphone: 'الميكروفون'
+};
 function ProductSpecificationTable(param) {
     let { product = {} } = param;
     _s();
@@ -817,11 +908,31 @@ function ProductSpecificationTable(param) {
                 entry.value
             ])
     ];
+    const inferSpecComponentGroup = (label)=>{
+        const key = normalizeSpecKey(label);
+        if (/(cpu|processor|gpu|graphics|vram|ram|memory|storage|ssd|hdd|os|operating)/.test(key)) {
+            return 'Specifications';
+        }
+        if (/(screen|display|resolution|refresh|panel)/.test(key)) {
+            return 'Display';
+        }
+        if (/(port|connectivity|wifi|bluetooth|ethernet|network|input|connector)/.test(key)) {
+            return 'Connectivity & Ports';
+        }
+        if (/(motherboard|psu|powersupply|case|cooling)/.test(key)) {
+            return 'Chassis & Power';
+        }
+        if (/(battery|weight|keyboard|webcam|camera|audio|speaker|microphone|security|fingerprint|touchscreen|dimension|included|box)/.test(key)) {
+            return 'Physical & Battery';
+        }
+        return 'Additional Details';
+    };
     const specGroups = [];
     allSpecRows.forEach((param)=>{
         let [label, value] = param;
-        const group = typeof label === 'string' && label.includes('::') ? label.split('::')[0].trim() : 'Specifications';
-        const cleanLabel = typeof label === 'string' && label.includes('::') ? label.split('::').slice(1).join('::').trim() : label;
+        const hasExplicitGroup = typeof label === 'string' && label.includes('::');
+        const cleanLabel = hasExplicitGroup ? label.split('::').slice(1).join('::').trim() : label;
+        const group = hasExplicitGroup ? label.split('::')[0].trim() : inferSpecComponentGroup(cleanLabel);
         let found = specGroups.find((item)=>item.heading === group);
         if (!found) {
             found = {
@@ -1140,6 +1251,10 @@ function ProductSpecificationTable(param) {
         });
     }
     const formatSpecLabel = (key)=>{
+        const normalized = normalizeSpecKey(key);
+        if (isArabic && SPEC_LABEL_AR[normalized]) {
+            return SPEC_LABEL_AR[normalized];
+        }
         const map = {
             cpu: isArabic ? 'المعالج' : 'CPU',
             processor: isArabic ? 'المعالج' : 'Processor',
@@ -1156,6 +1271,10 @@ function ProductSpecificationTable(param) {
         if (map[lower]) return map[lower];
         return String(key || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').replace(/\b\w/g, (c)=>c.toUpperCase());
     };
+    const formatGroupHeading = (heading)=>{
+        if (!isArabic) return heading;
+        return SPEC_HEADING_AR[normalizeSpecKey(heading)] || heading;
+    };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         dir: isArabic ? 'rtl' : 'ltr',
         className: "divide-y divide-[#EEF2F6]",
@@ -1167,20 +1286,20 @@ function ProductSpecificationTable(param) {
                         className: "w-2 h-2 rounded-full bg-[#EAB308] shrink-0"
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 170,
+                        lineNumber: 291,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                         children: isArabic ? 'بعض المواصفات بانتظار التحقق النهائي من المتجر. يمكنك التواصل معنا عبر واتساب للتأكيد.' : 'Full specification details are awaiting final store verification. Contact us on WhatsApp to confirm.'
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 171,
+                        lineNumber: 292,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 169,
+                lineNumber: 290,
                 columnNumber: 9
             }, this),
             (specGroups.length ? specGroups : groups).map((group)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1194,21 +1313,21 @@ function ProductSpecificationTable(param) {
                                     "aria-hidden": "true"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 181,
+                                    lineNumber: 302,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                                     className: "text-[16px] font-bold text-charcoal",
-                                    children: group.heading
+                                    children: formatGroupHeading(group.heading)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 182,
+                                    lineNumber: 303,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                            lineNumber: 180,
+                            lineNumber: 301,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1226,10 +1345,10 @@ function ProductSpecificationTable(param) {
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                                     scope: "row",
                                                     className: "w-[38%] px-4 sm:px-5 py-3.5 text-start align-top font-semibold text-charcoal",
-                                                    children: isArabic ? labelAr : formatSpecLabel(label)
+                                                    children: isArabic && labelAr !== label ? labelAr : formatSpecLabel(label)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                                    lineNumber: 194,
+                                                    lineNumber: 315,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1238,41 +1357,41 @@ function ProductSpecificationTable(param) {
                                                     children: displayVal
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                                    lineNumber: 197,
+                                                    lineNumber: 318,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, label, true, {
                                             fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                            lineNumber: 193,
+                                            lineNumber: 314,
                                             columnNumber: 21
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 188,
+                                    lineNumber: 309,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 187,
+                                lineNumber: 308,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                            lineNumber: 186,
+                            lineNumber: 307,
                             columnNumber: 11
                         }, this)
                     ]
                 }, group.heading, true, {
                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                    lineNumber: 179,
+                    lineNumber: 300,
                     columnNumber: 9
                 }, this))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-        lineNumber: 167,
+        lineNumber: 288,
         columnNumber: 5
     }, this);
 }
@@ -1407,7 +1526,7 @@ function ProductConfigurator(param) {
                         children: product.brand
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 307,
+                        lineNumber: 428,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1418,7 +1537,7 @@ function ProductConfigurator(param) {
                                 children: product.name || product.title
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 312,
+                                lineNumber: 433,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1426,49 +1545,38 @@ function ProductConfigurator(param) {
                                 onClick: ()=>toggleWishlist === null || toggleWishlist === void 0 ? void 0 : toggleWishlist(productId),
                                 "aria-label": isWishlisted ? 'Remove from wishlist' : 'Add to wishlist',
                                 className: "w-11 h-11 shrink-0 rounded-full flex items-center justify-center transition-colors cursor-pointer ".concat(isWishlisted ? 'text-action-red bg-[#FEF2F2]' : 'text-charcoal bg-[#F5F5F7] hover:bg-[#EAECEF]'),
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                    viewBox: "0 0 24 24",
-                                    fill: isWishlisted ? 'currentColor' : 'none',
-                                    stroke: "currentColor",
-                                    strokeWidth: "1.9",
-                                    className: "w-5 h-5",
-                                    "aria-hidden": "true",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                        d: "M12 20.4s-7.5-4.8-9.3-9.3C1.4 7.8 3.6 4.5 7.1 4.5c2 0 3.7 1.1 4.9 2.7 1.2-1.6 2.9-2.7 4.9-2.7 3.5 0 5.7 3.3 4.4 6.6-1.8 4.5-9.3 9.3-9.3 9.3Z"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 326,
-                                        columnNumber: 15
-                                    }, this)
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$MorphIcons$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MorphHeartIcon"], {
+                                    filled: isWishlisted,
+                                    className: "w-5 h-5"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 325,
+                                    lineNumber: 446,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 315,
+                                lineNumber: 436,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 311,
+                        lineNumber: 432,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 305,
+                lineNumber: 426,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "text-[26px] sm:text-[30px] font-extrabold text-[#D91E18] tracking-tight leading-none",
+                className: "text-[32px] sm:text-[38px] font-black text-action-red tracking-tight leading-none",
                 dir: "ltr",
                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$formatCurrency$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatCurrency"])(price, isArabic)
             }, void 0, false, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 333,
+                lineNumber: 452,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1479,217 +1587,70 @@ function ProductConfigurator(param) {
                         children: product.warrantyProvider && product.warranty ? "".concat(product.warrantyProvider, " · ").concat(product.warranty) : conditionLabel
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 339,
+                        lineNumber: 458,
                         columnNumber: 9
                     }, this),
                     stockCode && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "inline-flex items-center px-3 py-1 rounded-md bg-[#F2F2F2] text-charcoal text-[12.5px] font-bold",
+                            className: "inline-flex items-center px-3 py-1 rounded-md bg-[#F4F5F7] border border-[#E2E5E9] text-charcoal text-[12.5px] font-bold",
                             children: isArabic ? "رمز الصنف: ".concat(stockCode) : "Item Code: ".concat(stockCode)
                         }, void 0, false, {
                             fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                            lineNumber: 346,
+                            lineNumber: 465,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 345,
+                        lineNumber: 464,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 338,
+                lineNumber: 457,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "space-y-2.5",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "rounded-xl bg-[#F3F7FA] p-3.5 flex items-center gap-3",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "w-9 h-9 rounded-full bg-white text-charcoal flex items-center justify-center shrink-0 shadow-2xs",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                    viewBox: "0 0 24 24",
-                                    fill: "none",
-                                    stroke: "currentColor",
-                                    strokeWidth: "1.9",
-                                    strokeLinecap: "round",
-                                    strokeLinejoin: "round",
-                                    className: "w-4.5 h-4.5",
-                                    "aria-hidden": "true",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                            lineNumber: 358,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "12",
-                                            cy: "10",
-                                            r: "3"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                            lineNumber: 359,
-                                            columnNumber: 15
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 357,
-                                    columnNumber: 13
-                                }, this)
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 356,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "text-[12.5px] leading-snug",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "font-bold text-charcoal",
-                                        children: isArabic ? 'الاستلام من المعرض أو التوصيل' : 'Al-Mirqab Mall Showroom & Delivery'
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 363,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "text-muted-text",
-                                        children: product.deliveryTerms || (isArabic ? 'تظهر رسوم ومدة التوصيل حسب المنطقة عند إتمام الطلب.' : 'Area-specific delivery fee and window shown at checkout.')
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 366,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 362,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 355,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "rounded-xl bg-[#E5F6FD] p-3.5 flex items-center gap-3",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "w-9 h-9 rounded-full bg-white text-[#0369A1] flex items-center justify-center shrink-0 shadow-2xs",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                    viewBox: "0 0 24 24",
-                                    fill: "none",
-                                    stroke: "currentColor",
-                                    strokeWidth: "1.9",
-                                    strokeLinecap: "round",
-                                    strokeLinejoin: "round",
-                                    className: "w-4.5 h-4.5",
-                                    "aria-hidden": "true",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M12 3 5 6v6c0 4.5 3 8 7 9.3 4-1.3 7-4.8 7-9.3V6l-7-3Z"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                            lineNumber: 375,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "m9 12.2 2 2 4-4.2"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                            lineNumber: 376,
-                                            columnNumber: 15
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 374,
-                                    columnNumber: 13
-                                }, this)
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 373,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "text-[12.5px] leading-snug",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "font-bold text-charcoal",
-                                        children: conditionLabel
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 380,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "text-muted-text",
-                                        children: product.returnsTerms || notProvided
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 383,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 379,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 372,
-                        columnNumber: 9
-                    }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 354,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "space-y-2.5 pt-1",
+                className: "space-y-2.5 pt-2",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                         className: "block text-xs font-semibold text-muted-text",
                         children: isArabic ? 'الكمية' : 'Quantity'
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 392,
+                        lineNumber: 474,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "flex items-center gap-3",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "inline-flex items-center rounded-full bg-[#F5F5F7] px-1.5 h-11 shrink-0",
+                                className: "inline-flex items-center rounded-full bg-[#F4F5F7] border border-[#E2E5E9] px-1.5 h-11 shrink-0",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
                                         onClick: ()=>setQuantity((q)=>Math.max(1, q - 1)),
                                         disabled: quantity <= 1,
                                         "aria-label": isArabic ? 'تقليل الكمية' : 'Decrease quantity',
-                                        className: "w-8 h-8 rounded-full flex items-center justify-center text-charcoal hover:bg-soft-grey disabled:opacity-40 cursor-pointer transition-colors",
+                                        className: "w-8 h-8 rounded-full flex items-center justify-center text-charcoal hover:bg-white disabled:opacity-40 cursor-pointer transition-colors",
                                         children: "−"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 397,
+                                        lineNumber: 479,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: "w-8 text-center text-sm font-bold text-charcoal select-none",
-                                        children: quantity
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$AnimatedCounter$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                            value: quantity
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
+                                            lineNumber: 489,
+                                            columnNumber: 15
+                                        }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 406,
+                                        lineNumber: 488,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1697,17 +1658,17 @@ function ProductConfigurator(param) {
                                         onClick: ()=>setQuantity((q)=>Math.min(maxQty, q + 1)),
                                         disabled: quantity >= maxQty,
                                         "aria-label": isArabic ? 'زيادة الكمية' : 'Increase quantity',
-                                        className: "w-8 h-8 rounded-full flex items-center justify-center text-charcoal hover:bg-soft-grey disabled:opacity-40 cursor-pointer transition-colors",
+                                        className: "w-8 h-8 rounded-full flex items-center justify-center text-charcoal hover:bg-white disabled:opacity-40 cursor-pointer transition-colors",
                                         children: "+"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 409,
+                                        lineNumber: 491,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 396,
+                                lineNumber: 478,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1715,20 +1676,36 @@ function ProductConfigurator(param) {
                                 onClick: handleAdd,
                                 disabled: !canPurchase,
                                 style: {
-                                    backgroundColor: '#FBBF24',
-                                    color: '#101318'
+                                    backgroundColor: '#C51630',
+                                    color: '#FFFFFF'
                                 },
-                                className: "flex-1 h-11 px-6 rounded-full hover:opacity-90 text-sm font-bold inline-flex items-center justify-center shadow-xs transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
-                                children: added ? isArabic ? 'تمت الإضافة' : 'Added to cart' : isArabic ? 'أضف إلى السلة' : 'Add to cart'
-                            }, void 0, false, {
+                                className: "flex-1 h-11 px-6 rounded-full hover:opacity-92 text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$MorphIcons$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CartAddMorphIcon"], {
+                                        added: added,
+                                        className: "w-4 h-4 shrink-0"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
+                                        lineNumber: 509,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        children: added ? isArabic ? 'تمت الإضافة' : 'Added to cart' : isArabic ? 'أضف إلى السلة' : 'Add to cart'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
+                                        lineNumber: 510,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 420,
+                                lineNumber: 502,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 395,
+                        lineNumber: 477,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1739,17 +1716,17 @@ function ProductConfigurator(param) {
                             backgroundColor: '#101318',
                             color: '#FFFFFF'
                         },
-                        className: "w-full h-12 rounded-full hover:opacity-90 text-sm font-bold inline-flex items-center justify-center transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+                        className: "w-full h-12 rounded-full hover:opacity-92 text-sm font-bold inline-flex items-center justify-center shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
                         children: isArabic ? 'اشتري الآن' : 'Buy it now'
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 431,
+                        lineNumber: 514,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 391,
+                lineNumber: 473,
                 columnNumber: 7
             }, this),
             inStock && !canPurchase && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1758,7 +1735,7 @@ function ProductConfigurator(param) {
                 children: isArabic ? 'هذا المنتج غير متاح للطلب عبر الإنترنت حتى يتم التحقق من الصور والحالة والضمان وشروط الإرجاع. يمكنك الاستفسار عبر واتساب.' : 'This item cannot be ordered online until its photos, condition, warranty, and return terms are verified. You can enquire on WhatsApp.'
             }, void 0, false, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 443,
+                lineNumber: 526,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1767,10 +1744,10 @@ function ProductConfigurator(param) {
                         type: "button",
                         onClick: ()=>setShowPrePurchase((prev)=>!prev),
                         style: {
-                            backgroundColor: '#EBF5FF',
-                            color: '#1D4ED8'
+                            backgroundColor: '#F4F5F7',
+                            color: '#101318'
                         },
-                        className: "w-full h-11 rounded-full hover:opacity-95 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-opacity cursor-pointer",
+                        className: "w-full h-11 rounded-full border border-[#E2E5E9] hover:border-[#101318]/30 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                 viewBox: "0 0 24 24",
@@ -1779,44 +1756,44 @@ function ProductConfigurator(param) {
                                 strokeWidth: "1.9",
                                 strokeLinecap: "round",
                                 strokeLinejoin: "round",
-                                className: "w-4 h-4",
+                                className: "w-4 h-4 text-action-red",
                                 "aria-hidden": "true",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                         d: "M3 9l2.4-4.8A2 2 0 0 1 7.2 3h9.6a2 2 0 0 1 1.8 1.2L21 9"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 459,
+                                        lineNumber: 542,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                         d: "M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 460,
+                                        lineNumber: 543,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 458,
+                                lineNumber: 541,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: inStock ? isArabic ? "التحقق من التوفر بالمعرض (".concat(stock, " متوفر)") : "Check In-Store Availability (".concat(stock, " in stock)") : isArabic ? 'التحقق من التوفر بالمعرض (غير متوفر)' : 'Check In-Store Availability (Out of stock)'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 462,
+                                lineNumber: 545,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 452,
+                        lineNumber: 535,
                         columnNumber: 9
                     }, this),
                     showPrePurchase && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dl", {
-                        className: "mt-2.5 rounded-xl bg-[#F8F9FB] p-4 grid gap-2 text-xs sm:text-[13px]",
+                        className: "mt-2.5 rounded-xl bg-[#F4F5F7] border border-[#E2E5E9] p-4 grid gap-2 text-xs sm:text-[13px]",
                         children: prePurchaseRows.map((param)=>{
                             let [label, value] = param;
                             return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1827,7 +1804,7 @@ function ProductConfigurator(param) {
                                         children: label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 473,
+                                        lineNumber: 556,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dd", {
@@ -1835,25 +1812,25 @@ function ProductConfigurator(param) {
                                         children: value
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                        lineNumber: 474,
+                                        lineNumber: 557,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, label, true, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 472,
+                                lineNumber: 555,
                                 columnNumber: 15
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 470,
+                        lineNumber: 553,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 451,
+                lineNumber: 534,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1862,10 +1839,10 @@ function ProductConfigurator(param) {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                         href: "tel:+97441453868",
                         style: {
-                            backgroundColor: '#2563EB',
-                            color: '#FFFFFF'
+                            backgroundColor: '#FFFFFF',
+                            color: '#101318'
                         },
-                        className: "h-11 rounded-lg hover:opacity-95 text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity",
+                        className: "h-11 rounded-full border border-[#E2E5E9] hover:border-charcoal text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-2xs",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                 viewBox: "0 0 24 24",
@@ -1874,31 +1851,31 @@ function ProductConfigurator(param) {
                                 strokeWidth: "2.1",
                                 strokeLinecap: "round",
                                 strokeLinejoin: "round",
-                                className: "w-4 h-4",
+                                className: "w-4 h-4 text-action-red",
                                 "aria-hidden": "true",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                     d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 489,
+                                    lineNumber: 572,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 488,
+                                lineNumber: 571,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: isArabic ? 'اطلب عبر الاتصال' : 'Order By Call'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 491,
+                                lineNumber: 574,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 483,
+                        lineNumber: 566,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1910,45 +1887,45 @@ function ProductConfigurator(param) {
                         target: "_blank",
                         rel: "noopener noreferrer",
                         style: {
-                            backgroundColor: '#25D366',
-                            color: '#FFFFFF'
+                            backgroundColor: '#FFFFFF',
+                            color: '#101318'
                         },
-                        className: "h-11 rounded-lg hover:opacity-95 text-sm font-bold inline-flex items-center justify-center gap-2 transition-opacity",
+                        className: "h-11 rounded-full border border-[#E2E5E9] hover:border-charcoal text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-2xs",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                 viewBox: "0 0 24 24",
                                 fill: "currentColor",
-                                className: "w-4.5 h-4.5",
+                                className: "w-4 h-4 text-action-red",
                                 "aria-hidden": "true",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                     d: "M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 502,
+                                    lineNumber: 585,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 501,
+                                lineNumber: 584,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: isArabic ? 'واتساب' : 'WhatsApp Us'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                lineNumber: 504,
+                                lineNumber: 587,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                        lineNumber: 494,
+                        lineNumber: 577,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 482,
+                lineNumber: 565,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1956,7 +1933,7 @@ function ProductConfigurator(param) {
                 children: productDescription
             }, void 0, false, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 509,
+                lineNumber: 592,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1982,7 +1959,7 @@ function ProductConfigurator(param) {
                                     r: "3"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 520,
+                                    lineNumber: 603,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -1991,7 +1968,7 @@ function ProductConfigurator(param) {
                                     r: "3"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 521,
+                                    lineNumber: 604,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -2000,7 +1977,7 @@ function ProductConfigurator(param) {
                                     r: "3"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 522,
+                                    lineNumber: 605,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -2010,7 +1987,7 @@ function ProductConfigurator(param) {
                                     y2: "17.49"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 523,
+                                    lineNumber: 606,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -2020,37 +1997,37 @@ function ProductConfigurator(param) {
                                     y2: "10.49"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                                    lineNumber: 524,
+                                    lineNumber: 607,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                            lineNumber: 519,
+                            lineNumber: 602,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                             children: copiedLink ? isArabic ? 'تم النسخ' : 'Link copied' : isArabic ? 'مشاركة' : 'Share'
                         }, void 0, false, {
                             fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                            lineNumber: 526,
+                            lineNumber: 609,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                    lineNumber: 514,
+                    lineNumber: 597,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-                lineNumber: 513,
+                lineNumber: 596,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/product-details/ProductConfigurator.jsx",
-        lineNumber: 303,
+        lineNumber: 424,
         columnNumber: 5
     }, this);
 }
@@ -2085,7 +2062,7 @@ __turbopack_context__.s([
     ()=>submitReview
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
-const API_URL = ("TURBOPACK compile-time value", "http://localhost:5000/api/v1") || 'http://localhost:5000/api/v1';
+const API_URL = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 function getAuthHeaders() {
     const token = ("TURBOPACK compile-time truthy", 1) ? localStorage.getItem('pcs_token') || localStorage.getItem('token') : "TURBOPACK unreachable";
     const headers = {
@@ -3850,20 +3827,20 @@ function ProductRecommendations(param) {
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                     href: prod.href,
-                                    className: "w-full flex items-center justify-center py-3 min-h-[110px]  transition-transform",
+                                    className: "w-full rounded-xl bg-[#F5F5F7] flex items-center justify-center p-2.5 min-h-[180px] sm:min-h-[195px] overflow-hidden mb-2",
                                     children: prod.imgUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                         src: prod.imgUrl,
                                         alt: prod.name,
-                                        className: "w-full h-24 object-contain ",
+                                        className: "w-full h-[165px] sm:h-[180px] object-contain transition-transform duration-300 group-hover:scale-105",
                                         loading: "lazy"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/product-details/ProductRecommendations.jsx",
                                         lineNumber: 110,
                                         columnNumber: 21
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "w-full h-24 flex items-center justify-center text-gray-300",
+                                        className: "w-full h-[165px] sm:h-[180px] flex items-center justify-center text-gray-300",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                            className: "w-8 h-8 stroke-current",
+                                            className: "w-10 h-10 stroke-current",
                                             fill: "none",
                                             viewBox: "0 0 24 24",
                                             children: [
@@ -4010,6 +3987,48 @@ function ProductDetailsView(param) {
     _s();
     const { isArabic } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"])();
     const [activeTab, setActiveTab] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('description');
+    const [tabDirection, setTabDirection] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('next');
+    const tabsWrapRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const descTabRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const revTabRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [indicator, setIndicator] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
+        left: 0,
+        width: 0,
+        ready: false
+    });
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLayoutEffect"])({
+        "ProductDetailsView.useLayoutEffect": ()=>{
+            const measure = {
+                "ProductDetailsView.useLayoutEffect.measure": ()=>{
+                    const activeEl = activeTab === 'description' ? descTabRef.current : revTabRef.current;
+                    if (!activeEl) return;
+                    setIndicator({
+                        left: activeEl.offsetLeft,
+                        width: activeEl.offsetWidth,
+                        ready: true
+                    });
+                }
+            }["ProductDetailsView.useLayoutEffect.measure"];
+            measure();
+            const wrapEl = tabsWrapRef.current;
+            if (!wrapEl || typeof ResizeObserver === 'undefined') return undefined;
+            const ro = new ResizeObserver({
+                "ProductDetailsView.useLayoutEffect": ()=>measure()
+            }["ProductDetailsView.useLayoutEffect"]);
+            ro.observe(wrapEl);
+            return ({
+                "ProductDetailsView.useLayoutEffect": ()=>ro.disconnect()
+            })["ProductDetailsView.useLayoutEffect"];
+        }
+    }["ProductDetailsView.useLayoutEffect"], [
+        activeTab,
+        isArabic
+    ]);
+    const switchTab = (nextTab)=>{
+        if (nextTab === activeTab) return;
+        setTabDirection(nextTab === 'reviews' ? 'next' : 'prev');
+        setActiveTab(nextTab);
+    };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "py-5 sm:py-8 min-h-screen bg-white text-charcoal",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4022,7 +4041,7 @@ function ProductDetailsView(param) {
                     productName: product.name
                 }, void 0, false, {
                     fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                    lineNumber: 19,
+                    lineNumber: 48,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4034,12 +4053,12 @@ function ProductDetailsView(param) {
                                 product: product
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                                lineNumber: 29,
+                                lineNumber: 58,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                            lineNumber: 28,
+                            lineNumber: 57,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4048,98 +4067,122 @@ function ProductDetailsView(param) {
                                 product: product
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                                lineNumber: 33,
+                                lineNumber: 62,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                            lineNumber: 32,
+                            lineNumber: 61,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                    lineNumber: 27,
+                    lineNumber: 56,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "mt-12 sm:mt-14",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-center gap-3",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    type: "button",
-                                    onClick: ()=>setActiveTab('description'),
-                                    className: "px-6 py-2.5 rounded-full text-[14px] font-bold transition-all cursor-pointer ".concat(activeTab === 'description' ? 'bg-charcoal text-white shadow-xs' : 'bg-[#F5F5F7] text-muted-text hover:text-charcoal'),
-                                    children: isArabic ? 'وصف المنتج والمواصفات' : 'Product description'
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                                    lineNumber: 40,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    type: "button",
-                                    onClick: ()=>setActiveTab('reviews'),
-                                    className: "px-6 py-2.5 rounded-full text-[14px] font-bold transition-all cursor-pointer ".concat(activeTab === 'reviews' ? 'bg-charcoal text-white shadow-xs' : 'bg-[#F5F5F7] text-muted-text hover:text-charcoal'),
-                                    children: isArabic ? 'تقييمات العملاء' : 'Product reviews'
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                                    lineNumber: 51,
-                                    columnNumber: 13
-                                }, this)
-                            ]
-                        }, void 0, true, {
+                            className: "flex justify-center",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                ref: tabsWrapRef,
+                                className: "relative inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] p-1",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        "aria-hidden": "true",
+                                        style: {
+                                            transform: "translate3d(".concat(indicator.left, "px, 0, 0)"),
+                                            width: "".concat(indicator.width, "px"),
+                                            opacity: indicator.ready ? 1 : 0,
+                                            transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1)'
+                                        },
+                                        className: "pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-charcoal shadow-xs z-0"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
+                                        lineNumber: 70,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        ref: descTabRef,
+                                        type: "button",
+                                        onClick: ()=>switchTab('description'),
+                                        className: "relative z-10 px-6 py-2.5 rounded-full text-[14px] font-bold transition-colors duration-200 cursor-pointer ".concat(activeTab === 'description' ? 'text-white' : 'text-muted-text hover:text-charcoal'),
+                                        children: isArabic ? 'وصف المنتج والمواصفات' : 'Product description'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
+                                        lineNumber: 81,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        ref: revTabRef,
+                                        type: "button",
+                                        onClick: ()=>switchTab('reviews'),
+                                        className: "relative z-10 px-6 py-2.5 rounded-full text-[14px] font-bold transition-colors duration-200 cursor-pointer ".concat(activeTab === 'reviews' ? 'text-white' : 'text-muted-text hover:text-charcoal'),
+                                        children: isArabic ? 'تقييمات العملاء' : 'Product reviews'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
+                                        lineNumber: 93,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
+                                lineNumber: 69,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
                             fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                            lineNumber: 39,
+                            lineNumber: 68,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "pt-6 sm:pt-8",
+                            className: "pt-6 sm:pt-8 ".concat(tabDirection === 'next' ? 'pcs-panel-next' : 'pcs-panel-prev'),
                             children: activeTab === 'description' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$product$2d$details$2f$ProductConfigurator$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ProductSpecificationTable"], {
                                 product: product
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                                lineNumber: 66,
+                                lineNumber: 113,
                                 columnNumber: 15
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$product$2d$details$2f$ProductReviewSection$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 product: product
                             }, void 0, false, {
                                 fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                                lineNumber: 68,
+                                lineNumber: 115,
                                 columnNumber: 15
                             }, this)
-                        }, void 0, false, {
+                        }, activeTab, false, {
                             fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                            lineNumber: 64,
+                            lineNumber: 108,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                    lineNumber: 38,
+                    lineNumber: 67,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$product$2d$details$2f$ProductRecommendations$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                     relatedProducts: product.relatedProducts
                 }, void 0, false, {
                     fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-                    lineNumber: 74,
+                    lineNumber: 121,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-            lineNumber: 17,
+            lineNumber: 46,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/product-details/ProductDetailsView.jsx",
-        lineNumber: 16,
+        lineNumber: 45,
         columnNumber: 5
     }, this);
 }
-_s(ProductDetailsView, "pBYd6fGD+42/9RrVJFRf0GR/Esg=", false, function() {
+_s(ProductDetailsView, "zdbx+/KBCViHlvW3JECOvsgnlUE=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"]
     ];

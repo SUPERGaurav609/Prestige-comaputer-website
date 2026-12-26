@@ -16,13 +16,13 @@ export default function ProductsHeroBanner() {
             backgroundPosition: isRtl ? 'center left' : 'center right',
           }}
         >
-          {/* Subtle dark gradient overlay on left for readable contrast */}
+          {/* Deep gradient overlay so foreground heading never collides with banner art */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background: isRtl
-                ? 'linear-gradient(270deg, rgba(8,8,11,0.92) 0%, rgba(15,8,12,0.85) 35%, rgba(130,10,18,0.4) 65%, rgba(0,0,0,0.15) 100%)'
-                : 'linear-gradient(90deg, rgba(8,8,11,0.92) 0%, rgba(15,8,12,0.85) 35%, rgba(130,10,18,0.4) 65%, rgba(0,0,0,0.15) 100%)',
+                ? 'linear-gradient(270deg, rgba(8,8,11,0.98) 0%, rgba(12,10,14,0.94) 48%, rgba(130,10,18,0.45) 75%, rgba(0,0,0,0.2) 100%)'
+                : 'linear-gradient(90deg, rgba(8,8,11,0.98) 0%, rgba(12,10,14,0.94) 48%, rgba(130,10,18,0.45) 75%, rgba(0,0,0,0.2) 100%)',
             }}
           />
 
