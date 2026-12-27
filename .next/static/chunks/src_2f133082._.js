@@ -328,12 +328,7 @@ function HeroBanner() {
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "site-container",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    style: {
-                        width: '100%',
-                        minHeight: '320px',
-                        height: 'clamp(320px, 38vw, 520px)'
-                    },
-                    className: "bg-slate-200/80 animate-pulse"
+                    className: "w-full h-[260px] sm:h-[clamp(360px,38vw,520px)] bg-slate-200/80 animate-pulse"
                 }, void 0, false, {
                     fileName: "[project]/src/components/home/components/HeroBanner.jsx",
                     lineNumber: 217,
@@ -357,475 +352,549 @@ function HeroBanner() {
         className: "bg-[#F7F8FA] py-3 sm:py-5",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "site-container",
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                onMouseEnter: ()=>setIsPaused(true),
-                onMouseLeave: ()=>setIsPaused(false),
-                onTouchStart: (event)=>{
-                    var _event_changedTouches_;
-                    var _event_changedTouches__clientX;
-                    touchStartX.current = (_event_changedTouches__clientX = (_event_changedTouches_ = event.changedTouches[0]) === null || _event_changedTouches_ === void 0 ? void 0 : _event_changedTouches_.clientX) !== null && _event_changedTouches__clientX !== void 0 ? _event_changedTouches__clientX : null;
-                },
-                onTouchEnd: (event)=>{
-                    var _event_changedTouches_;
-                    if (touchStartX.current === null) return;
-                    const distance = ((_event_changedTouches_ = event.changedTouches[0]) === null || _event_changedTouches_ === void 0 ? void 0 : _event_changedTouches_.clientX) - touchStartX.current;
-                    if (Math.abs(distance) > 48) {
-                        if (distance < 0) nextSlide();
-                        else prevSlide();
-                    }
-                    touchStartX.current = null;
-                },
-                "aria-roledescription": "carousel",
-                "aria-label": isArabic ? 'الحملة الحالية' : 'Current campaign',
-                style: {
-                    position: 'relative',
-                    width: '100%',
-                    minHeight: '320px',
-                    height: 'clamp(320px, 38vw, 520px)',
-                    borderRadius: '0',
-                    overflow: 'hidden',
-                    backgroundColor: slide.isPureBanner ? '#FFFFFF' : 'var(--charcoal)',
-                    boxShadow: '0 18px 48px rgb(16 19 24 / 14%)'
-                },
-                className: "select-none group",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        style: {
-                            display: 'flex',
-                            width: '100%',
-                            height: '100%',
-                            transform: "translateX(".concat(isRtl ? currentSlide * 100 : -currentSlide * 100, "%)"),
-                            transition: 'transform 300ms cubic-bezier(0.25, 1, 0.5, 1)',
-                            willChange: 'transform'
-                        },
-                        children: slides.map((s, idx)=>{
-                            const isActive = idx === currentSlide;
-                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                style: {
-                                    flex: '0 0 100%',
-                                    width: '100%',
-                                    height: '100%',
-                                    position: 'relative',
-                                    overflow: 'hidden'
-                                },
-                                children: s.video ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
-                                    src: s.video,
-                                    poster: s.image,
-                                    autoPlay: true,
-                                    muted: true,
-                                    loop: true,
-                                    playsInline: true,
-                                    style: {
-                                        width: '100%',
-                                        height: '100%',
-                                        objectFit: 'cover',
-                                        objectPosition: 'center'
-                                    }
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                    lineNumber: 292,
-                                    columnNumber: 21
-                                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                    src: s.image,
-                                    alt: "".concat(s.titleLine1, " ").concat(s.titleLine2),
-                                    style: {
-                                        width: '100%',
-                                        height: '100%',
-                                        objectFit: s.isPureBanner ? 'fill' : 'cover',
-                                        objectPosition: 'center',
-                                        transform: s.isPureBanner ? 'none' : isActive ? 'scale(1.03)' : 'scale(1)',
-                                        transition: 'transform 4s ease-out'
-                                    },
-                                    loading: idx === 0 ? 'eager' : 'lazy'
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                    lineNumber: 307,
-                                    columnNumber: 21
-                                }, this)
-                            }, s.id, false, {
-                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 281,
-                                columnNumber: 17
-                            }, this);
-                        })
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 268,
-                        columnNumber: 11
-                    }, this),
-                    !slide.isPureBanner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        style: {
-                            position: 'absolute',
-                            inset: 0,
-                            background: isRtl ? 'linear-gradient(to left, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)' : 'linear-gradient(to right, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)',
-                            pointerEvents: 'none',
-                            zIndex: 5
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    onMouseEnter: ()=>setIsPaused(true),
+                    onMouseLeave: ()=>setIsPaused(false),
+                    onTouchStart: (event)=>{
+                        var _event_changedTouches_;
+                        var _event_changedTouches__clientX;
+                        touchStartX.current = (_event_changedTouches__clientX = (_event_changedTouches_ = event.changedTouches[0]) === null || _event_changedTouches_ === void 0 ? void 0 : _event_changedTouches_.clientX) !== null && _event_changedTouches__clientX !== void 0 ? _event_changedTouches__clientX : null;
+                    },
+                    onTouchEnd: (event)=>{
+                        var _event_changedTouches_;
+                        if (touchStartX.current === null) return;
+                        const distance = ((_event_changedTouches_ = event.changedTouches[0]) === null || _event_changedTouches_ === void 0 ? void 0 : _event_changedTouches_.clientX) - touchStartX.current;
+                        if (Math.abs(distance) > 48) {
+                            if (distance < 0) nextSlide();
+                            else prevSlide();
                         }
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 328,
-                        columnNumber: 13
-                    }, this),
-                    !slide.isPureBanner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        style: {
-                            position: 'absolute',
-                            top: '24px',
-                            left: isRtl ? 'auto' : 'clamp(24px, 4vw, 44px)',
-                            right: isRtl ? 'clamp(24px, 4vw, 44px)' : 'auto',
-                            zIndex: 25
-                        },
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                            href: "/",
-                            className: "min-h-11 min-w-11 inline-flex items-center justify-center transition-opacity hover:opacity-90",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                src: "/logo-white.png",
-                                alt: "Prestige Computers — A Tiny City Full of Amazing Computers",
-                                style: {
-                                    height: 'clamp(32px, 3.5vw, 44px)',
-                                    width: 'auto',
-                                    objectFit: 'contain',
-                                    filter: 'none'
-                                },
-                                width: 150,
-                                height: 44
+                        touchStartX.current = null;
+                    },
+                    "aria-roledescription": "carousel",
+                    "aria-label": isArabic ? 'الحملة الحالية' : 'Current campaign',
+                    style: {
+                        position: 'relative',
+                        width: '100%',
+                        borderRadius: '0',
+                        overflow: 'hidden',
+                        backgroundColor: slide.isPureBanner ? '#FFFFFF' : 'var(--charcoal)',
+                        boxShadow: '0 18px 48px rgb(16 19 24 / 14%)'
+                    },
+                    className: "select-none group h-[260px] sm:h-[clamp(360px,38vw,520px)]",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            style: {
+                                display: 'flex',
+                                width: '100%',
+                                height: '100%',
+                                transform: "translateX(".concat(isRtl ? currentSlide * 100 : -currentSlide * 100, "%)"),
+                                transition: 'transform 300ms cubic-bezier(0.25, 1, 0.5, 1)',
+                                willChange: 'transform'
+                            },
+                            children: slides.map((s, idx)=>{
+                                const isActive = idx === currentSlide;
+                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    style: {
+                                        flex: '0 0 100%',
+                                        width: '100%',
+                                        height: '100%',
+                                        position: 'relative',
+                                        overflow: 'hidden'
+                                    },
+                                    children: s.video ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
+                                        src: s.video,
+                                        poster: s.image,
+                                        autoPlay: true,
+                                        muted: true,
+                                        loop: true,
+                                        playsInline: true,
+                                        style: {
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: 'cover',
+                                            objectPosition: 'center'
+                                        }
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                        lineNumber: 283,
+                                        columnNumber: 21
+                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                        src: s.image,
+                                        alt: "".concat(s.titleLine1, " ").concat(s.titleLine2),
+                                        style: {
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: s.isPureBanner ? 'fill' : 'cover',
+                                            objectPosition: 'center',
+                                            transform: s.isPureBanner ? 'none' : isActive ? 'scale(1.03)' : 'scale(1)',
+                                            transition: 'transform 4s ease-out'
+                                        },
+                                        loading: idx === 0 ? 'eager' : 'lazy'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                        lineNumber: 298,
+                                        columnNumber: 21
+                                    }, this)
+                                }, s.id, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 272,
+                                    columnNumber: 17
+                                }, this);
+                            })
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 259,
+                            columnNumber: 11
+                        }, this),
+                        !slide.isPureBanner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            style: {
+                                position: 'absolute',
+                                inset: 0,
+                                background: isRtl ? 'linear-gradient(to left, rgb(16 19 24 / 90%) 0%, rgb(16 19 24 / 58%) 52%, rgb(16 19 24 / 16%) 100%)' : 'linear-gradient(to right, rgb(16 19 24 / 90%) 0%, rgb(16 19 24 / 58%) 52%, rgb(16 19 24 / 16%) 100%)',
+                                pointerEvents: 'none',
+                                zIndex: 5
+                            }
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 319,
+                            columnNumber: 13
+                        }, this),
+                        !slide.isPureBanner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "absolute top-3 sm:top-6 z-25 ".concat(isRtl ? 'right-4 sm:right-[clamp(24px,4vw,44px)]' : 'left-4 sm:left-[clamp(24px,4vw,44px)]'),
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                href: "/",
+                                className: "min-h-9 sm:min-h-11 min-w-9 sm:min-w-11 inline-flex items-center justify-center transition-opacity hover:opacity-90",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                    src: "/logo-white.png",
+                                    alt: "Prestige Computers — A Tiny City Full of Amazing Computers",
+                                    className: "h-6 sm:h-[clamp(32px,3.5vw,44px)] w-auto object-contain",
+                                    width: 150,
+                                    height: 44
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 340,
+                                    columnNumber: 17
+                                }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 353,
-                                columnNumber: 17
+                                lineNumber: 339,
+                                columnNumber: 15
                             }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 334,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                            href: slide.ctaLink,
+                            "aria-label": slide.titleLine1 ? "".concat(isArabic ? slide.titleLine1Ar : slide.titleLine1, " ").concat(isArabic ? slide.titleLine2Ar : slide.titleLine2) : isArabic ? 'تسوق الآن' : 'Shop Now',
+                            style: {
+                                zIndex: 15
+                            },
+                            className: "absolute inset-0 block"
                         }, void 0, false, {
                             fileName: "[project]/src/components/home/components/HeroBanner.jsx",
                             lineNumber: 352,
-                            columnNumber: 15
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 343,
-                        columnNumber: 13
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                        href: slide.ctaLink,
-                        "aria-label": slide.titleLine1 ? "".concat(isArabic ? slide.titleLine1Ar : slide.titleLine1, " ").concat(isArabic ? slide.titleLine2Ar : slide.titleLine2) : isArabic ? 'تسوق الآن' : 'Shop Now',
-                        style: {
-                            zIndex: 15
-                        },
-                        className: "absolute inset-0 block"
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 370,
-                        columnNumber: 11
-                    }, this),
-                    (!slide.isPureBanner || slide.titleLine1) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        style: {
-                            position: 'absolute',
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            left: isRtl ? 'auto' : 'clamp(72px, 8vw, 110px)',
-                            right: isRtl ? 'clamp(72px, 8vw, 110px)' : 'auto',
-                            maxWidth: 'min(580px, calc(100% - 144px))',
-                            zIndex: 40,
-                            display: 'flex',
-                            flexDirection: 'column',
-                            pointerEvents: 'auto'
-                        },
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                style: {
-                                    display: 'block',
-                                    fontSize: 'clamp(30px, 3.8vw, 56px)',
-                                    fontWeight: 900,
-                                    lineHeight: 0.96,
-                                    letterSpacing: '-0.025em',
-                                    color: '#ffffff',
-                                    textTransform: 'capitalize',
-                                    textShadow: 'none',
-                                    fontFamily: 'var(--font-sans)'
-                                },
-                                children: isArabic ? slide.titleLine1Ar : slide.titleLine1
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 398,
-                                columnNumber: 13
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                style: {
-                                    display: 'block',
-                                    fontSize: 'clamp(30px, 3.8vw, 56px)',
-                                    fontWeight: 900,
-                                    lineHeight: 0.96,
-                                    letterSpacing: '-0.025em',
-                                    color: 'var(--action-red)',
-                                    textTransform: 'capitalize',
-                                    marginTop: '4px',
-                                    textShadow: 'none',
-                                    fontFamily: 'var(--font-sans)'
-                                },
-                                children: isArabic ? slide.titleLine2Ar : slide.titleLine2
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 415,
-                                columnNumber: 13
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                style: {
-                                    fontSize: 'clamp(15px, 1.1vw, 16px)',
-                                    fontWeight: 500,
-                                    lineHeight: 1.4,
-                                    color: 'rgba(243, 244, 246, 0.92)',
-                                    marginTop: '16px',
-                                    maxWidth: '460px',
-                                    textShadow: 'none',
-                                    fontFamily: isArabic ? 'var(--font-arabic-family)' : 'var(--font-sans)'
-                                },
-                                children: isArabic ? slide.subtitleAr : slide.subtitle
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 433,
-                                columnNumber: 13
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-5 flex flex-wrap items-center gap-3",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(MagneticPromoLink, {
-                                        href: slide.ctaLink,
-                                        style: {
-                                            backgroundColor: '#C51630',
-                                            color: '#FFFFFF',
-                                            borderRadius: '9999px',
-                                            boxShadow: '0 6px 18px rgba(16, 19, 24, 0.28)'
-                                        },
-                                        className: "inline-flex min-h-11 items-center gap-2 px-6 py-2.5 text-sm font-extrabold hover:bg-[#a81228] hover:scale-[1.02]",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                children: isArabic ? slide.ctaTextAr : slide.ctaText
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                                lineNumber: 460,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                "aria-hidden": "true",
-                                                className: isRtl ? 'rotate-180' : '',
-                                                children: "→"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                                lineNumber: 461,
-                                                columnNumber: 17
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                        lineNumber: 450,
-                                        columnNumber: 15
-                                    }, this),
-                                    slide.viewLink && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(MagneticPromoLink, {
-                                        href: slide.viewLink,
-                                        style: {
-                                            backgroundColor: '#FFFFFF',
-                                            color: '#101318',
-                                            borderRadius: '9999px',
-                                            boxShadow: '0 6px 18px rgba(0, 0, 0, 0.25)'
-                                        },
-                                        className: "inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-bold hover:bg-soft-grey",
-                                        children: isArabic ? 'عرض النشرة' : 'View Flyer'
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                        lineNumber: 464,
-                                        columnNumber: 17
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 449,
-                                columnNumber: 13
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 383,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                        type: "button",
-                        onClick: prevSlide,
-                        "aria-label": "Previous slide",
-                        style: {
-                            position: 'absolute',
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            left: isRtl ? 'auto' : '16px',
-                            right: isRtl ? '16px' : 'auto',
-                            width: '44px',
-                            height: '44px',
-                            borderRadius: '50%',
-                            backgroundColor: '#ffffff',
-                            color: 'var(--charcoal)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            border: 'none',
-                            boxShadow: '0 4px 14px rgba(0, 0, 0, 0.16)',
-                            cursor: 'pointer',
-                            zIndex: 35
-                        },
-                        className: "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                            viewBox: "0 0 24 24",
-                            fill: "none",
-                            stroke: "currentColor",
-                            strokeWidth: "2.8",
-                            strokeLinecap: "round",
-                            strokeLinejoin: "round",
-                            style: {
-                                width: '18px',
-                                height: '18px',
-                                color: 'var(--charcoal)',
-                                transform: isRtl ? 'rotate(180deg)' : 'none'
-                            },
-                            "aria-hidden": "true",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polyline", {
-                                points: "15 18 9 12 15 6"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 522,
-                                columnNumber: 15
-                            }, this)
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                            lineNumber: 507,
-                            columnNumber: 13
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 482,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                        type: "button",
-                        onClick: nextSlide,
-                        "aria-label": "Next slide",
-                        style: {
-                            position: 'absolute',
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            right: isRtl ? 'auto' : '16px',
-                            left: isRtl ? '16px' : 'auto',
-                            width: '44px',
-                            height: '44px',
-                            borderRadius: '50%',
-                            backgroundColor: '#ffffff',
-                            color: 'var(--charcoal)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            border: 'none',
-                            boxShadow: '0 4px 14px rgba(0, 0, 0, 0.16)',
-                            cursor: 'pointer',
-                            zIndex: 35
-                        },
-                        className: "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                            viewBox: "0 0 24 24",
-                            fill: "none",
-                            stroke: "currentColor",
-                            strokeWidth: "2.8",
-                            strokeLinecap: "round",
-                            strokeLinejoin: "round",
-                            style: {
-                                width: '18px',
-                                height: '18px',
-                                color: 'var(--charcoal)',
-                                transform: isRtl ? 'rotate(180deg)' : 'none'
-                            },
-                            "aria-hidden": "true",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polyline", {
-                                points: "9 18 15 12 9 6"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 567,
-                                columnNumber: 15
-                            }, this)
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                            lineNumber: 552,
-                            columnNumber: 13
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 527,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        style: {
-                            position: 'absolute',
-                            bottom: '20px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0px',
-                            zIndex: 35
-                        },
-                        className: "hero-slide-dots ".concat(isRtl ? 'is-rtl' : 'is-ltr'),
-                        children: slides.map((s, idx)=>{
-                            const isActive = currentSlide === idx;
-                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                type: "button",
-                                onClick: ()=>setCurrentSlide(idx),
-                                "aria-label": "Slide ".concat(idx + 1),
-                                "aria-current": isActive ? 'true' : 'false',
-                                style: {
-                                    height: '44px',
-                                    width: '44px',
-                                    borderRadius: '50%',
-                                    backgroundColor: 'transparent',
-                                    color: '#ffffff',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    border: 'none',
-                                    cursor: 'pointer',
-                                    transition: 'none',
-                                    padding: 0
-                                },
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    "aria-hidden": "true",
+                            columnNumber: 11
+                        }, this),
+                        (!slide.isPureBanner || slide.titleLine1) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "absolute z-40 flex flex-col justify-center pointer-events-auto top-11 bottom-3 inset-x-4 sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 ".concat(isRtl ? 'sm:right-[clamp(72px,8vw,110px)] sm:left-auto' : 'sm:left-[clamp(72px,8vw,110px)] sm:right-auto', " sm:max-w-[min(580px,calc(100%-144px))]"),
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     style: {
-                                        display: 'block',
-                                        height: '8px',
-                                        width: isActive ? '24px' : '8px',
-                                        borderRadius: '9999px',
-                                        backgroundColor: isActive ? 'var(--action-red)' : 'rgba(255, 255, 255, 0.7)',
-                                        transition: 'width 150ms ease'
-                                    }
+                                        fontFamily: 'var(--font-sans)'
+                                    },
+                                    className: "block text-[22px] sm:text-[clamp(30px,3.8vw,56px)] font-black leading-[1.04] sm:leading-[0.96] tracking-[-0.025em] text-white capitalize",
+                                    children: isArabic ? slide.titleLine1Ar : slide.titleLine1
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                    lineNumber: 607,
-                                    columnNumber: 19
+                                    lineNumber: 373,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    style: {
+                                        fontFamily: 'var(--font-sans)'
+                                    },
+                                    className: "block text-[22px] sm:text-[clamp(30px,3.8vw,56px)] font-black leading-[1.04] sm:leading-[0.96] tracking-[-0.025em] text-action-red capitalize mt-0.5 sm:mt-1",
+                                    children: isArabic ? slide.titleLine2Ar : slide.titleLine2
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 381,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    style: {
+                                        fontFamily: isArabic ? 'var(--font-arabic-family)' : 'var(--font-sans)'
+                                    },
+                                    className: "text-[12.5px] sm:text-[clamp(15px,1.1vw,16px)] font-medium leading-[1.35] sm:leading-[1.4] text-[#f3f4f6]/92 mt-2 sm:mt-4 max-w-[460px] line-clamp-2 sm:line-clamp-none",
+                                    children: isArabic ? slide.subtitleAr : slide.subtitle
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 389,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "mt-3 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-3",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(MagneticPromoLink, {
+                                            href: slide.ctaLink,
+                                            style: {
+                                                backgroundColor: '#C51630',
+                                                color: '#FFFFFF',
+                                                borderRadius: '9999px',
+                                                boxShadow: '0 6px 18px rgba(16, 19, 24, 0.28)'
+                                            },
+                                            className: "inline-flex min-h-10 sm:min-h-11 items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-extrabold hover:bg-[#a81228] hover:scale-[1.02]",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: isArabic ? slide.ctaTextAr : slide.ctaText
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                                    lineNumber: 410,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    "aria-hidden": "true",
+                                                    className: isRtl ? 'rotate-180' : '',
+                                                    children: "→"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                                    lineNumber: 411,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                            lineNumber: 400,
+                                            columnNumber: 15
+                                        }, this),
+                                        slide.viewLink && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(MagneticPromoLink, {
+                                            href: slide.viewLink,
+                                            style: {
+                                                backgroundColor: '#FFFFFF',
+                                                color: '#101318',
+                                                borderRadius: '9999px',
+                                                boxShadow: '0 6px 18px rgba(0, 0, 0, 0.25)'
+                                            },
+                                            className: "inline-flex min-h-10 sm:min-h-11 items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold hover:bg-soft-grey",
+                                            children: isArabic ? 'عرض النشرة' : 'View Flyer'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                            lineNumber: 414,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 399,
+                                    columnNumber: 13
                                 }, this)
-                            }, s.id, false, {
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 365,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            onClick: prevSlide,
+                            "aria-label": "Previous slide",
+                            style: {
+                                position: 'absolute',
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                                left: isRtl ? 'auto' : '16px',
+                                right: isRtl ? '16px' : 'auto',
+                                width: '44px',
+                                height: '44px',
+                                borderRadius: '50%',
+                                backgroundColor: '#ffffff',
+                                color: 'var(--charcoal)',
+                                border: 'none',
+                                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.16)',
+                                cursor: 'pointer',
+                                zIndex: 35
+                            },
+                            className: "hidden sm:flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                viewBox: "0 0 24 24",
+                                fill: "none",
+                                stroke: "currentColor",
+                                strokeWidth: "2.8",
+                                strokeLinecap: "round",
+                                strokeLinejoin: "round",
+                                style: {
+                                    width: '18px',
+                                    height: '18px',
+                                    color: 'var(--charcoal)',
+                                    transform: isRtl ? 'rotate(180deg)' : 'none'
+                                },
+                                "aria-hidden": "true",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polyline", {
+                                    points: "15 18 9 12 15 6"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 469,
+                                    columnNumber: 15
+                                }, this)
+                            }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                                lineNumber: 586,
-                                columnNumber: 17
-                            }, this);
-                        })
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                        lineNumber: 572,
-                        columnNumber: 11
-                    }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-                lineNumber: 238,
-                columnNumber: 9
-            }, this)
-        }, void 0, false, {
+                                lineNumber: 454,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 432,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            onClick: nextSlide,
+                            "aria-label": "Next slide",
+                            style: {
+                                position: 'absolute',
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                                right: isRtl ? 'auto' : '16px',
+                                left: isRtl ? '16px' : 'auto',
+                                width: '44px',
+                                height: '44px',
+                                borderRadius: '50%',
+                                backgroundColor: '#ffffff',
+                                color: 'var(--charcoal)',
+                                border: 'none',
+                                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.16)',
+                                cursor: 'pointer',
+                                zIndex: 35
+                            },
+                            className: "hidden sm:flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                viewBox: "0 0 24 24",
+                                fill: "none",
+                                stroke: "currentColor",
+                                strokeWidth: "2.8",
+                                strokeLinecap: "round",
+                                strokeLinejoin: "round",
+                                style: {
+                                    width: '18px',
+                                    height: '18px',
+                                    color: 'var(--charcoal)',
+                                    transform: isRtl ? 'rotate(180deg)' : 'none'
+                                },
+                                "aria-hidden": "true",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polyline", {
+                                    points: "9 18 15 12 9 6"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 510,
+                                    columnNumber: 15
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                lineNumber: 495,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 473,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            style: {
+                                position: 'absolute',
+                                gap: '0px',
+                                zIndex: 35
+                            },
+                            className: "hidden sm:flex items-center bottom-5 hero-slide-dots ".concat(isRtl ? 'is-rtl' : 'is-ltr'),
+                            children: slides.map((s, idx)=>{
+                                const isActive = currentSlide === idx;
+                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: ()=>setCurrentSlide(idx),
+                                    "aria-label": "Slide ".concat(idx + 1),
+                                    "aria-current": isActive ? 'true' : 'false',
+                                    style: {
+                                        height: '44px',
+                                        width: '44px',
+                                        borderRadius: '50%',
+                                        backgroundColor: 'transparent',
+                                        color: '#ffffff',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        transition: 'none',
+                                        padding: 0
+                                    },
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        "aria-hidden": "true",
+                                        style: {
+                                            display: 'block',
+                                            height: '8px',
+                                            width: isActive ? '24px' : '8px',
+                                            borderRadius: '9999px',
+                                            backgroundColor: isActive ? 'var(--action-red)' : 'rgba(255, 255, 255, 0.7)',
+                                            transition: 'width 150ms ease'
+                                        }
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                        lineNumber: 547,
+                                        columnNumber: 19
+                                    }, this)
+                                }, s.id, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 526,
+                                    columnNumber: 17
+                                }, this);
+                            })
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 515,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                    lineNumber: 231,
+                    columnNumber: 9
+                }, this),
+                slides.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "sm:hidden flex items-center justify-between bg-white px-2 py-1 border-t border-slate-100 shadow-xs",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center",
+                            children: slides.map((s, idx)=>{
+                                const isActive = currentSlide === idx;
+                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: ()=>setCurrentSlide(idx),
+                                    "aria-label": "Slide ".concat(idx + 1),
+                                    "aria-current": isActive ? 'true' : 'false',
+                                    style: {
+                                        height: '44px',
+                                        width: '32px',
+                                        backgroundColor: 'transparent',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        padding: 0
+                                    },
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        "aria-hidden": "true",
+                                        style: {
+                                            display: 'block',
+                                            height: '7px',
+                                            width: isActive ? '20px' : '7px',
+                                            borderRadius: '9999px',
+                                            backgroundColor: isActive ? 'var(--action-red)' : '#CBD5E1',
+                                            transition: 'width 150ms ease'
+                                        }
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                        lineNumber: 589,
+                                        columnNumber: 21
+                                    }, this)
+                                }, s.id, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 571,
+                                    columnNumber: 19
+                                }, this);
+                            })
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 567,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center gap-1",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: prevSlide,
+                                    "aria-label": "Previous slide",
+                                    className: "w-11 h-11 rounded-full bg-[#F4F5F7] hover:bg-slate-200 text-charcoal flex items-center justify-center cursor-pointer active:scale-95",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                        viewBox: "0 0 24 24",
+                                        fill: "none",
+                                        stroke: "currentColor",
+                                        strokeWidth: "2.4",
+                                        strokeLinecap: "round",
+                                        strokeLinejoin: "round",
+                                        className: "w-4 h-4 ".concat(isRtl ? 'rotate-180' : ''),
+                                        "aria-hidden": "true",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polyline", {
+                                            points: "15 18 9 12 15 6"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                            lineNumber: 622,
+                                            columnNumber: 19
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                        lineNumber: 612,
+                                        columnNumber: 17
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 606,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: nextSlide,
+                                    "aria-label": "Next slide",
+                                    className: "w-11 h-11 rounded-full bg-[#F4F5F7] hover:bg-slate-200 text-charcoal flex items-center justify-center cursor-pointer active:scale-95",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                        viewBox: "0 0 24 24",
+                                        fill: "none",
+                                        stroke: "currentColor",
+                                        strokeWidth: "2.4",
+                                        strokeLinecap: "round",
+                                        strokeLinejoin: "round",
+                                        className: "w-4 h-4 ".concat(isRtl ? 'rotate-180' : ''),
+                                        "aria-hidden": "true",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polyline", {
+                                            points: "9 18 15 12 9 6"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                            lineNumber: 641,
+                                            columnNumber: 19
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                        lineNumber: 631,
+                                        columnNumber: 17
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                                    lineNumber: 625,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                            lineNumber: 605,
+                            columnNumber: 13
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/home/components/HeroBanner.jsx",
+                    lineNumber: 566,
+                    columnNumber: 11
+                }, this)
+            ]
+        }, void 0, true, {
             fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-            lineNumber: 236,
+            lineNumber: 229,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/home/components/HeroBanner.jsx",
-        lineNumber: 235,
+        lineNumber: 228,
         columnNumber: 5
     }, this);
 }
@@ -869,675 +938,81 @@ const FALLBACK_FLYER_IMAGES = [
     '/uploads/hp-elitebook-840.jpg',
     '/uploads/lenovo-thinkpad-t14.jpg'
 ];
-function BrandLogoMark(param) {
-    let { brand } = param;
-    const key = String(brand || '').trim().toLowerCase();
-    if (key === 'dell') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-            viewBox: "0 0 64 64",
-            className: "w-8 h-8 shrink-0",
-            "aria-label": "Dell",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                    cx: "32",
-                    cy: "32",
-                    r: "28",
-                    fill: "none",
-                    stroke: "#007DB8",
-                    strokeWidth: "3.8"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 23,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-                    fill: "#007DB8",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M11 24.5h6.1c4.5 0 7.4 2.8 7.4 7.5s-2.9 7.5-7.4 7.5H11V24.5Zm4 3.4v8.2h1.9c2.2 0 3.5-1.4 3.5-4.1s-1.3-4.1-3.5-4.1H15Z"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 25,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-                            transform: "rotate(-28 31 32)",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                d: "M25.6 25.5h9.4v3h-5.8v2h5.2v2.8h-5.2v2.1h5.8v3h-9.4V25.5Z"
-                            }, void 0, false, {
-                                fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                lineNumber: 27,
-                                columnNumber: 13
-                            }, this)
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 26,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M38.5 24.5h3.9v11.6h4.8v3.4h-8.7V24.5Z"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 29,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M47.7 24.5h3.9v11.6h4.8v3.4h-8.7V24.5Z"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 30,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 24,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 22,
-            columnNumber: 7
-        }, this);
+const BRAND_LOGOS = [
+    {
+        name: 'Dell',
+        src: '/Logos/Dell_Logo.svg (1).webp',
+        href: '/products?brand=Dell'
+    },
+    {
+        name: 'HP',
+        src: '/Logos/HP_logo_2012.svg (1).webp',
+        href: '/products?brand=HP'
+    },
+    {
+        name: 'Lenovo',
+        src: '/Logos/LenovoLogo_POS-Red-H.webp',
+        href: '/products?brand=Lenovo'
+    },
+    {
+        name: 'Apple',
+        src: '/Logos/747.png',
+        href: '/products?brand=Apple'
+    },
+    {
+        name: 'ASUS',
+        src: '/Logos/asus_logo_icon_168565.webp',
+        href: '/products?brand=ASUS'
+    },
+    {
+        name: 'Acer',
+        src: '/Logos/Acer_2011.svg.webp',
+        href: '/products?brand=Acer'
+    },
+    {
+        name: 'MSI',
+        src: '/Logos/MSI-Logo (1).jpg',
+        href: '/products?brand=MSI'
+    },
+    {
+        name: 'ROG',
+        src: '/Logos/ROG logo_red.png',
+        href: '/products?search=ROG'
+    },
+    {
+        name: 'Alienware',
+        src: '/Logos/alienware-logo.png',
+        href: '/products?search=Alienware'
+    },
+    {
+        name: 'Samsung',
+        src: '/Logos/360_197_1.avif',
+        href: '/products?brand=Samsung'
+    },
+    {
+        name: 'Microsoft',
+        src: '/Logos/Microsoft_logo_(2012).svg.webp',
+        href: '/products?brand=Microsoft'
+    },
+    {
+        name: 'Intel',
+        src: '/Logos/Intel_logo_2023.svg.webp',
+        href: '/products?search=Intel'
+    },
+    {
+        name: 'AMD',
+        src: '/Logos/amd_logo_icon_168657.webp',
+        href: '/products?search=AMD'
+    },
+    {
+        name: 'NVIDIA',
+        src: '/Logos/Nvidia_logo.svg.webp',
+        href: '/products?search=NVIDIA'
     }
-    if (key === 'hp') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-2 shrink-0",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                    viewBox: "0 0 64 64",
-                    className: "w-7 h-7 shrink-0",
-                    "aria-hidden": "true",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                            cx: "32",
-                            cy: "32",
-                            r: "29",
-                            fill: "#0096D6"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 40,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-                            fill: "#ffffff",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                    d: "M26.6 4.6 17.5 46h5.5l3.7-16.8h4.2L27.2 46h5.5l4-18.3c.6-2.9-1.2-5.2-4.2-5.2h-4.6l4-17.9h-5.3Z"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                    lineNumber: 42,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                    d: "M40.3 22.5 31.8 59.5h5.5l3.1-13.5h5.1c3.8 0 6.8-2.4 7.7-6.3l2.2-10c.9-4.1-1.3-7.2-5.4-7.2h-9.7Zm4.2 4.6h3.4c1.3 0 2 1 1.7 2.4l-2 9.2c-.3 1.5-1.3 2.4-2.8 2.4h-3.4l3.1-14Z"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                    lineNumber: 43,
-                                    columnNumber: 13
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 41,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 39,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "text-[13.5px] font-extrabold text-[#101318] tracking-tight",
-                    children: "HP"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 46,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 38,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'lenovo') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            style: {
-                backgroundColor: '#E2231A',
-                color: '#FFFFFF'
-            },
-            className: "px-3 py-1 rounded font-extrabold text-[13.5px] leading-none tracking-tight shrink-0",
-            children: "Lenovo"
-        }, void 0, false, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 53,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'asus') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-            width: "72",
-            height: "17",
-            viewBox: "0 0 100 24",
-            className: "w-[72px] h-[17px] shrink-0",
-            "aria-label": "ASUS",
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-                fill: "#101318",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M13 3.5 3.5 20h5l2.3-4.2h9.7L22.8 20h5L17.5 3.5h-4.5Zm-.8 8.8 3.2-6 3.2 6h-6.4Z"
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                        lineNumber: 66,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M31 3.8c-3.6 0-6 1.9-6 4.7 0 3 2.1 4.3 6.4 4.9l5.3.7c1.6.2 2.1.7 2.1 1.4 0 .9-.9 1.4-2.6 1.4H25.3v3.8h12c4.3 0 6.7-2.1 6.7-5.2 0-2.9-2-4.3-6.3-5l-5.3-.7c-1.5-.2-2.1-.6-2.1-1.3 0-.8.7-1.3 2.3-1.3H42.5V3.8H31Z"
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                        lineNumber: 67,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M49 3.8h4.8v10.5c0 1.6.8 2.4 2.6 2.4s2.6-.8 2.6-2.4V3.8h4.8v10.8c0 3.8-2.5 5.8-7.4 5.8s-7.4-2-7.4-5.8V3.8Z"
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                        lineNumber: 68,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M77 3.8c-3.6 0-6 1.9-6 4.7 0 3 2.1 4.3 6.4 4.9l5.3.7c1.6.2 2.1.7 2.1 1.4 0 .9-.9 1.4-2.6 1.4H71.3v3.8h12c4.3 0 6.7-2.1 6.7-5.2 0-2.9-2-4.3-6.3-5l-5.3-.7c-1.5-.2-2.1-.6-2.1-1.3 0-.8.7-1.3 2.3-1.3H88.5V3.8H77Z"
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                        lineNumber: 69,
-                        columnNumber: 11
-                    }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                lineNumber: 65,
-                columnNumber: 9
-            }, this)
-        }, void 0, false, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 64,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'apple') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-2 shrink-0",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                    viewBox: "0 0 170 170",
-                    className: "w-5 h-5 fill-[#000000] shrink-0",
-                    "aria-hidden": "true",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.6-7.77-11.73-14.19-6.9-10.63-12.08-22.75-15.54-36.35-3.46-13.6-5.19-26.23-5.19-37.9 0-14.78 3.58-27.18 10.74-37.2 7.16-10.02 16.2-15.15 27.12-15.39 5.37 0 11.2 1.34 17.5 4.02 6.3 2.68 10.36 4.08 12.18 4.2 2.02-.24 6.27-1.68 12.74-4.33 6.47-2.65 12.18-3.85 17.13-3.6 12.74.84 22.84 5.86 30.3 15.06-11.05 6.69-16.48 15.77-16.3 27.23.24 9.17 3.75 16.89 10.53 23.16 6.78 6.27 14.86 9.8 24.23 10.59-2.02 6.04-4.48 12.13-7.39 18.27zm-32.96-107.4c0-7.38 2.68-14.34 8.04-20.89 5.36-6.55 11.95-10.63 19.78-12.24.48 2.05.73 4.1.73 6.16 0 7.38-2.68 14.47-8.04 21.26-5.36 6.8-12.01 10.9-19.96 12.3-.12-2.18-.55-4.37-.55-6.59z"
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                        lineNumber: 79,
-                        columnNumber: 11
-                    }, this)
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 78,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "text-[13.5px] font-bold text-[#101318] whitespace-nowrap",
-                    children: "Apple"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 81,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 77,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'acer') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            className: "text-[#83B81A] font-black italic text-[19px] tracking-tight leading-none -skew-x-12 shrink-0",
-            children: "acer"
-        }, void 0, false, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 88,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'msi') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-2 shrink-0",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                    viewBox: "0 0 46 44",
-                    className: "w-7 h-7 shrink-0",
-                    "aria-hidden": "true",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M23 2 C30 4.5, 40 7.5, 43 14 C44.5 17, 44 21, 42 24.5 C39 29.5, 34 33, 31 35.5 C28 38, 25 41.5, 23 43 C21 41.5, 18 38, 15 35.5 C12 33, 7 29.5, 4 24.5 C2 21, 1.5 17, 3 14 C6 7.5, 16 4.5, 23 2 Z",
-                            fill: "none",
-                            stroke: "#E21B22",
-                            strokeWidth: "2.8"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 98,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M17 14 C18 10, 23 9, 27 10.5 C30 11.8, 32 14, 31 17 C30 20, 26 21, 28 23.5 C30 25.5, 32 24, 31 27 C30 30.5, 24 31, 22 27.5 C20 24, 22 22, 19.5 19.5 C17 17.5, 15 17, 17 14 Z",
-                            fill: "#E21B22"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 104,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                            cx: "25",
-                            cy: "13",
-                            r: "1.3",
-                            fill: "#ffffff"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 108,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M23 28 L19 35 L27 35 Z",
-                            fill: "#E21B22"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 109,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 97,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "text-[13.5px] font-black text-[#101318] tracking-wide",
-                    children: "MSI"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 111,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 96,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'lg') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-2 shrink-0",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                    viewBox: "0 0 30 30",
-                    className: "w-[26px] h-[26px] shrink-0",
-                    "aria-hidden": "true",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                            cx: "15",
-                            cy: "15",
-                            r: "14",
-                            fill: "#A50034"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 120,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M15 7v9h7",
-                            fill: "none",
-                            stroke: "#ffffff",
-                            strokeWidth: "2.5",
-                            strokeLinecap: "round",
-                            strokeLinejoin: "round"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 121,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                            cx: "10.5",
-                            cy: "11.5",
-                            r: "1.6",
-                            fill: "#ffffff"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 129,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 119,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    style: {
-                        color: '#A50034'
-                    },
-                    className: "font-black text-[17px] tracking-wide leading-none",
-                    children: "LG"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 131,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 118,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'samsung') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            style: {
-                color: '#034EA2'
-            },
-            className: "font-black text-[14.5px] tracking-[0.14em] leading-none shrink-0",
-            children: "SAMSUNG"
-        }, void 0, false, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 140,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'intel') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            style: {
-                color: '#0068B5'
-            },
-            className: "font-black text-[19px] tracking-tight leading-none shrink-0",
-            children: [
-                "intel",
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "text-[22px] leading-none",
-                    children: "."
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 149,
-                    columnNumber: 14
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 148,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'amd') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-1.5 shrink-0",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "text-[#101318] font-black text-[16px] tracking-tight",
-                    children: "AMD"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 157,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                    viewBox: "0 0 20 20",
-                    className: "w-4 h-4 fill-[#101318] shrink-0",
-                    "aria-hidden": "true",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polygon", {
-                            points: "0,0 9,0 18,9 9,18 0,18 9,9"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 159,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polygon", {
-                            points: "11,9 20,18 16,18 7,9"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 160,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 158,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 156,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'nvidia') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-1.5 shrink-0",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                    width: "32",
-                    height: "22",
-                    viewBox: "0 0 54 38",
-                    className: "w-[32px] h-[22px] shrink-0",
-                    "aria-hidden": "true",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M26 6 C12 6, 2 16, 2 26 C2 33, 9 37, 18 37 C21 37, 23.5 36.6, 26 36 L26 30.5 C23.5 31, 21 31.4, 18.5 31.4 C13 31.4, 8 28.5, 8 23 C8 16.5, 14 12, 26 12 L26 6 Z",
-                            fill: "#76B900"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 170,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M26 14 C18.5 14, 13 18.5, 13 23.5 C13 27, 16.5 29.5, 21 29.5 C22.8 29.5, 24.5 29.2, 26 28.7 L26 24 C24.5 24.5, 23 24.8, 21.5 24.8 C19 24.8, 17.5 23.8, 17.5 22.2 C17.5 19.8, 20.5 18.5, 26 18.5 L26 14 Z",
-                            fill: "#76B900"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 174,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M26 20.2 C23.2 20.2, 21 21.4, 21 22.8 C21 24.2, 23.2 25.2, 26 25.2 L26 20.2 Z",
-                            fill: "#76B900"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 178,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 169,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    style: {
-                        color: '#101318'
-                    },
-                    className: "font-black text-[13.5px] tracking-tight",
-                    children: "NVIDIA"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 180,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 168,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'microsoft') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-2 shrink-0",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "grid grid-cols-2 gap-0.5 w-4 h-4 shrink-0",
-                    "aria-hidden": "true",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "bg-[#F25022]"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 189,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "bg-[#7FBA00]"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 190,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "bg-[#00A4EF]"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 191,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "bg-[#FFB900]"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 192,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 188,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "text-[#5E5E5E] font-bold text-[13.5px] whitespace-nowrap",
-                    children: "Microsoft"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 194,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 187,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'canon') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            style: {
-                color: '#CC0000'
-            },
-            className: "font-black text-[18px] tracking-tight font-serif leading-none shrink-0",
-            children: "Canon"
-        }, void 0, false, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 201,
-            columnNumber: 7
-        }, this);
-    }
-    if (key === 'logitech') {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-            className: "font-extrabold text-[15px] tracking-tight text-[#101318] shrink-0",
-            children: [
-                "logi",
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    style: {
-                        color: '#00B8FC'
-                    },
-                    children: "tech"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 210,
-                    columnNumber: 13
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 209,
-            columnNumber: 7
-        }, this);
-    }
-    if (key.includes('pcs') || key.includes('prestige')) {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex items-center gap-2 shrink-0",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                    src: "/logo.png",
-                    alt: "Prestige Computers",
-                    className: "h-6 w-auto object-contain shrink-0"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 218,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "text-[13px] font-bold text-[#101318] whitespace-nowrap",
-                    children: brand
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 223,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-            lineNumber: 217,
-            columnNumber: 7
-        }, this);
-    }
-    const initials = String(brand || 'PC').split(/\s+/).slice(0, 2).map((w)=>{
-        var _w_;
-        return ((_w_ = w[0]) === null || _w_ === void 0 ? void 0 : _w_.toUpperCase()) || '';
-    }).join('');
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "flex items-center gap-2 shrink-0",
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                className: "w-7 h-7 rounded-lg bg-action-red/10 text-action-red font-extrabold text-[11px] flex items-center justify-center shrink-0",
-                children: initials
-            }, void 0, false, {
-                fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                lineNumber: 236,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                className: "text-[13.5px] font-bold text-charcoal whitespace-nowrap",
-                children: brand
-            }, void 0, false, {
-                fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                lineNumber: 239,
-                columnNumber: 7
-            }, this)
-        ]
-    }, void 0, true, {
-        fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-        lineNumber: 235,
-        columnNumber: 5
-    }, this);
-}
-_c = BrandLogoMark;
+];
 function BrandMarquee() {
     _s();
     const { isArabic, isRtl } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"])();
-    const [brands, setBrands] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
     const [flyerShowcaseImages, setFlyerShowcaseImages] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(FALLBACK_FLYER_IMAGES);
     const [activeImageIdx, setActiveImageIdx] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
@@ -1549,19 +1024,11 @@ function BrandMarquee() {
                 "BrandMarquee.useEffect": (res)=>{
                     if (!active) return;
                     const items = Array.isArray(res === null || res === void 0 ? void 0 : res.products) ? res.products : [];
-                    const seen = new Map();
                     const laptopImages = [];
                     const accessoryImages = [];
                     items.forEach({
                         "BrandMarquee.useEffect": (p)=>{
                             var _p_images, _p_images_, _p_images1;
-                            const raw = String((p === null || p === void 0 ? void 0 : p.brand) || '').trim();
-                            if (raw) {
-                                const key = raw.toLowerCase();
-                                if (!seen.has(key)) {
-                                    seen.set(key, raw);
-                                }
-                            }
                             const rawImg = (p === null || p === void 0 ? void 0 : p.image) || (typeof (p === null || p === void 0 ? void 0 : (_p_images = p.images) === null || _p_images === void 0 ? void 0 : _p_images[0]) === 'string' ? p.images[0] : p === null || p === void 0 ? void 0 : (_p_images1 = p.images) === null || _p_images1 === void 0 ? void 0 : (_p_images_ = _p_images1[0]) === null || _p_images_ === void 0 ? void 0 : _p_images_.url) || '';
                             const resolvedImg = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$productApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getProductImageUrl"])(rawImg);
                             if (!resolvedImg) return;
@@ -1573,7 +1040,6 @@ function BrandMarquee() {
                             }
                         }
                     }["BrandMarquee.useEffect"]);
-                    setBrands(Array.from(seen.values()));
                     const combined = [];
                     const maxLen = Math.max(laptopImages.length, accessoryImages.length);
                     for(let i = 0; i < maxLen && combined.length < 8; i++){
@@ -1610,22 +1076,11 @@ function BrandMarquee() {
         flyerShowcaseImages.length
     ]);
     const trackItems = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
-        "BrandMarquee.useMemo[trackItems]": ()=>{
-            if (brands.length === 0) return [];
-            const repeated = [
-                ...brands
-            ];
-            while(repeated.length < 10){
-                repeated.push(...brands);
-            }
-            return [
-                ...repeated,
-                ...repeated
-            ];
-        }
-    }["BrandMarquee.useMemo[trackItems]"], [
-        brands
-    ]);
+        "BrandMarquee.useMemo[trackItems]": ()=>[
+                ...BRAND_LOGOS,
+                ...BRAND_LOGOS
+            ]
+    }["BrandMarquee.useMemo[trackItems]"], []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         "aria-label": isArabic ? 'النشرات والعلامات التجارية' : 'Flyer and Available Brands',
         className: "w-full bg-white border-b border-slate-100 py-4 sm:py-5 overflow-hidden",
@@ -1634,7 +1089,7 @@ function BrandMarquee() {
                 children: "\n        @keyframes pcsBrandMarquee {\n          0% { transform: translateX(0); }\n          100% { transform: translateX(-50%); }\n        }\n        .pcs-brand-marquee-track {\n          display: flex;\n          width: max-content;\n          animation: pcsBrandMarquee 32s linear infinite;\n        }\n        .pcs-brand-marquee:hover .pcs-brand-marquee-track {\n          animation-play-state: paused;\n        }\n      "
             }, void 0, false, {
                 fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                lineNumber: 322,
+                lineNumber: 93,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1680,13 +1135,13 @@ function BrandMarquee() {
                                             }
                                         }, "".concat(imgSrc, "-").concat(idx), false, {
                                             fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                            lineNumber: 360,
+                                            lineNumber: 131,
                                             columnNumber: 19
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                    lineNumber: 344,
+                                    lineNumber: 115,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1694,73 +1149,75 @@ function BrandMarquee() {
                                     children: isRtl ? 'النشرات' : 'Flyer'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                    lineNumber: 379,
+                                    lineNumber: 150,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 339,
+                            lineNumber: 110,
                             columnNumber: 11
                         }, this),
-                        trackItems.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "pcs-brand-marquee flex-1 min-w-0 relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]",
                             dir: "ltr",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "pcs-brand-marquee-track items-center gap-4",
-                                children: trackItems.map((brand, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                        href: "/products?brand=".concat(encodeURIComponent(brand)),
-                                        "aria-label": brand,
-                                        className: "shrink-0 inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl bg-[#F8FAFC] hover:bg-rose-50/70 transition-colors shadow-2xs",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(BrandLogoMark, {
-                                            brand: brand
+                                children: trackItems.map((logo, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                        href: logo.href,
+                                        "aria-label": logo.name,
+                                        className: "shrink-0 inline-flex items-center justify-center min-h-11 h-[54px] px-5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-rose-50/70 transition-colors shadow-2xs",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                            src: encodeURI(logo.src),
+                                            alt: logo.name,
+                                            className: "max-h-8 sm:max-h-9 w-auto max-w-[152px] object-contain mix-blend-multiply",
+                                            loading: "lazy"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                            lineNumber: 395,
-                                            columnNumber: 21
+                                            lineNumber: 165,
+                                            columnNumber: 19
                                         }, this)
-                                    }, "".concat(brand, "-").concat(idx), false, {
+                                    }, "".concat(logo.name, "-").concat(idx), false, {
                                         fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                        lineNumber: 389,
-                                        columnNumber: 19
+                                        lineNumber: 159,
+                                        columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                                lineNumber: 387,
-                                columnNumber: 15
+                                lineNumber: 157,
+                                columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                            lineNumber: 386,
-                            columnNumber: 13
+                            lineNumber: 156,
+                            columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                    lineNumber: 337,
+                    lineNumber: 108,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-                lineNumber: 336,
+                lineNumber: 107,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/home/components/BrandMarquee.jsx",
-        lineNumber: 318,
+        lineNumber: 89,
         columnNumber: 5
     }, this);
 }
-_s(BrandMarquee, "Hg9EeQ03m+UGps3krw+zwyy7Lgo=", false, function() {
+_s(BrandMarquee, "YS1/LOSub8GYvYYFCPUDGKKhN6g=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"]
     ];
 });
-_c1 = BrandMarquee;
-var _c, _c1;
-__turbopack_context__.k.register(_c, "BrandLogoMark");
-__turbopack_context__.k.register(_c1, "BrandMarquee");
+_c = BrandMarquee;
+var _c;
+__turbopack_context__.k.register(_c, "BrandMarquee");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
@@ -3351,69 +2808,6 @@ function EducationIllustration() {
     }, this);
 }
 _c8 = EducationIllustration;
-function GridFourIcon() {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-        viewBox: "0 0 32 32",
-        className: "w-8 h-8 text-action-red",
-        fill: "none",
-        stroke: "currentColor",
-        strokeWidth: "2.4",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        "aria-hidden": "true",
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                x: "4",
-                y: "4",
-                width: "10",
-                height: "10",
-                rx: "2.5"
-            }, void 0, false, {
-                fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                lineNumber: 274,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                x: "18",
-                y: "4",
-                width: "10",
-                height: "10",
-                rx: "2.5"
-            }, void 0, false, {
-                fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                lineNumber: 275,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                x: "4",
-                y: "18",
-                width: "10",
-                height: "10",
-                rx: "2.5"
-            }, void 0, false, {
-                fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                lineNumber: 276,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                x: "18",
-                y: "18",
-                width: "10",
-                height: "10",
-                rx: "2.5"
-            }, void 0, false, {
-                fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                lineNumber: 277,
-                columnNumber: 7
-            }, this)
-        ]
-    }, void 0, true, {
-        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-        lineNumber: 273,
-        columnNumber: 5
-    }, this);
-}
-_c9 = GridFourIcon;
 const ILLUSTRATION_MAP = {
     laptop: LaptopIllustration,
     laptops: LaptopIllustration,
@@ -3460,64 +2854,120 @@ function CategoryStrip() {
             })["CategoryStrip.useEffect"];
         }
     }["CategoryStrip.useEffect"], []);
-    const marqueeCategories = categories.length ? Array.from({
+    const useMarquee = categories.length >= 6;
+    const marqueeCategories = useMarquee ? Array.from({
         length: Math.max(2, Math.ceil(12 / categories.length))
-    }).flatMap(()=>categories) : [];
+    }).flatMap(()=>categories) : categories;
+    const renderCategoryCircle = (cat, idx)=>{
+        const id = cat.slug || cat._id;
+        const label = isRtl ? CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label : cat.name || cat.label;
+        const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase();
+        const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration;
+        const imageUrl = cat.image ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$categoryApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCategoryImageUrl"])(cat.image) : '';
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+            href: "/products?category=".concat(id),
+            className: "group shrink-0 flex flex-col items-center text-center w-[94px] sm:w-[132px] cursor-pointer",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "w-[86px] h-[86px] sm:w-[116px] sm:h-[116px] rounded-full border border-[#E4F2FC] shadow-[0_6px_18px_rgba(14,116,144,0.06)] group-hover:shadow-[0_10px_24px_rgba(14,116,144,0.12)] group-hover:border-[#BAE6FD] transition-all duration-200 flex items-center justify-center p-2 sm:p-3 overflow-hidden",
+                    style: {
+                        background: 'radial-gradient(circle at 50% 72%, #C9EEFF 0%, #EAF7FF 52%, #FFFFFF 100%)'
+                    },
+                    children: imageUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                        src: imageUrl,
+                        alt: label,
+                        className: "w-[88%] h-[88%] object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                        lineNumber: 344,
+                        columnNumber: 13
+                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "scale-110 transition-transform duration-200 group-hover:scale-115",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Illustration, {}, void 0, false, {
+                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                            lineNumber: 351,
+                            columnNumber: 15
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                        lineNumber: 350,
+                        columnNumber: 13
+                    }, this)
+                }, void 0, false, {
+                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                    lineNumber: 336,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                    className: "mt-2.5 sm:mt-3 text-[12.5px] sm:text-[14.5px] font-semibold text-charcoal group-hover:text-action-red leading-snug transition-colors line-clamp-2",
+                    children: label
+                }, void 0, false, {
+                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                    lineNumber: 355,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, "".concat(id, "-").concat(idx), true, {
+            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+            lineNumber: 331,
+            columnNumber: 7
+        }, this);
+    };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "w-full bg-white py-5 sm:py-7",
+        className: "w-full bg-white py-6 sm:py-8",
         "aria-label": "Shop by Category",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("style", {
                 children: "\n        @keyframes catMarquee {\n          0% { transform: translateX(0); }\n          100% { transform: translateX(-50%); }\n        }\n        @keyframes catMarqueeRtl {\n          0% { transform: translateX(0); }\n          100% { transform: translateX(50%); }\n        }\n        .cat-marquee-track {\n          display: flex;\n          width: max-content;\n          animation: catMarquee 32s linear infinite;\n        }\n        .cat-marquee-track-rtl {\n          display: flex;\n          width: max-content;\n          animation: catMarqueeRtl 32s linear infinite;\n        }\n        .cat-marquee-wrap:hover .cat-marquee-track,\n        .cat-marquee-wrap:hover .cat-marquee-track-rtl {\n          animation-play-state: paused;\n        }\n      "
             }, void 0, false, {
                 fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                lineNumber: 332,
+                lineNumber: 364,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "max-w-[1380px] mx-auto px-4 lg:px-6 py-4 sm:py-5",
                 children: isLoading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "flex items-center gap-5 overflow-hidden py-1",
+                    className: "flex items-center justify-center gap-4 sm:gap-10 overflow-hidden py-2",
                     children: Array.from({
-                        length: 10
+                        length: 3
                     }).map((_, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "shrink-0 flex flex-col items-center gap-2 w-[88px] sm:w-[98px]",
+                            className: "shrink-0 flex flex-col items-center gap-3 w-[94px] sm:w-[132px]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] animate-pulse"
+                                    className: "w-[86px] h-[86px] sm:w-[116px] sm:h-[116px] rounded-full bg-[#EAF6FF] animate-pulse"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                    lineNumber: 364,
+                                    lineNumber: 396,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "w-14 h-3 bg-[#F5F5F7] rounded-full animate-pulse"
+                                    className: "w-16 h-3.5 bg-[#F5F5F7] rounded-full animate-pulse"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                    lineNumber: 365,
+                                    lineNumber: 397,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, idx, true, {
                             fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                            lineNumber: 360,
+                            lineNumber: 392,
                             columnNumber: 15
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                    lineNumber: 358,
+                    lineNumber: 390,
                     columnNumber: 11
                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-between mb-4",
+                            className: "flex items-center justify-between mb-5",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                     className: "text-[18px] sm:text-[20px] font-extrabold text-charcoal tracking-tight",
                                     children: isRtl ? 'تسوق حسب التصنيف' : 'Shop by Category'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                    lineNumber: 372,
+                                    lineNumber: 404,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -3526,138 +2976,55 @@ function CategoryStrip() {
                                     children: isRtl ? 'عرض الكل ←' : 'View All →'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                    lineNumber: 375,
+                                    lineNumber: 407,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                            lineNumber: 371,
+                            lineNumber: 403,
                             columnNumber: 13
                         }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "cat-marquee-wrap relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]",
+                        useMarquee ? /* Continuous Categories Marquee when 6+ categories exist */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "cat-marquee-wrap relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "gap-5 sm:gap-7 ".concat(isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'),
+                                className: "gap-6 sm:gap-10 ".concat(isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'),
                                 children: [
-                                    [
-                                        ...marqueeCategories,
-                                        ...marqueeCategories
-                                    ].map((cat, idx)=>{
-                                        const id = cat.slug || cat._id;
-                                        const label = isRtl ? CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label : cat.name || cat.label;
-                                        const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase();
-                                        const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration;
-                                        const imageUrl = cat.image ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$categoryApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCategoryImageUrl"])(cat.image) : '';
-                                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                            href: "/products?category=".concat(id),
-                                            className: "group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] group-hover:bg-[#EAECEF] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center p-2.5 overflow-hidden",
-                                                    children: imageUrl ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                                        src: imageUrl,
-                                                        alt: label,
-                                                        className: "max-h-[54px] max-w-[58px] object-contain transition-transform duration-200 group-hover:scale-105"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                        lineNumber: 401,
-                                                        columnNumber: 27
-                                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "scale-90 transition-transform duration-200 group-hover:scale-100",
-                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Illustration, {}, void 0, false, {
-                                                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                            lineNumber: 408,
-                                                            columnNumber: 29
-                                                        }, this)
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                        lineNumber: 407,
-                                                        columnNumber: 27
-                                                    }, this)
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                    lineNumber: 399,
-                                                    columnNumber: 23
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "mt-2 text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-2",
-                                                    children: label
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                    lineNumber: 412,
-                                                    columnNumber: 23
-                                                }, this)
-                                            ]
-                                        }, "".concat(id, "-").concat(idx), true, {
-                                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                            lineNumber: 394,
-                                            columnNumber: 21
-                                        }, this);
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                        href: "/categories",
-                                        className: "group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#FEF2F2] group-hover:bg-[#FEE2E2] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center",
-                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "transition-transform duration-200 group-hover:scale-105",
-                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(GridFourIcon, {}, void 0, false, {
-                                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                        lineNumber: 426,
-                                                        columnNumber: 23
-                                                    }, this)
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                    lineNumber: 425,
-                                                    columnNumber: 21
-                                                }, this)
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                lineNumber: 424,
-                                                columnNumber: 19
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "mt-2 text-[12px] font-bold text-action-red leading-tight",
-                                                children: isRtl ? 'كل التصنيفات' : 'All Categories'
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                                lineNumber: 429,
-                                                columnNumber: 19
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                        lineNumber: 420,
-                                        columnNumber: 17
-                                    }, this)
-                                ]
-                            }, void 0, true, {
+                                    ...marqueeCategories,
+                                    ...marqueeCategories
+                                ].map(renderCategoryCircle)
+                            }, void 0, false, {
                                 fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                                lineNumber: 385,
-                                columnNumber: 15
+                                lineNumber: 418,
+                                columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                            lineNumber: 384,
-                            columnNumber: 13
+                            lineNumber: 417,
+                            columnNumber: 15
+                        }, this) : /* Clean Studio Circular Row matching database categories */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex flex-wrap sm:flex-nowrap items-start justify-center gap-4 sm:gap-10 lg:gap-14 py-2",
+                            children: marqueeCategories.map(renderCategoryCircle)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
+                            lineNumber: 424,
+                            columnNumber: 15
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                    lineNumber: 370,
+                    lineNumber: 402,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-                lineNumber: 356,
+                lineNumber: 388,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/home/components/CategoryStrip.jsx",
-        lineNumber: 331,
+        lineNumber: 363,
         columnNumber: 5
     }, this);
 }
@@ -3666,8 +3033,8 @@ _s(CategoryStrip, "BdQXBbSTzbRvjP0lER6CCp5Yo5s=", false, function() {
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"]
     ];
 });
-_c10 = CategoryStrip;
-var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10;
+_c9 = CategoryStrip;
+var _c, _c1, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9;
 __turbopack_context__.k.register(_c, "LaptopIllustration");
 __turbopack_context__.k.register(_c1, "DesktopIllustration");
 __turbopack_context__.k.register(_c2, "GamingPcIllustration");
@@ -3677,8 +3044,7 @@ __turbopack_context__.k.register(_c5, "ComponentsIllustration");
 __turbopack_context__.k.register(_c6, "SoftwareIllustration");
 __turbopack_context__.k.register(_c7, "BusinessIllustration");
 __turbopack_context__.k.register(_c8, "EducationIllustration");
-__turbopack_context__.k.register(_c9, "GridFourIcon");
-__turbopack_context__.k.register(_c10, "CategoryStrip");
+__turbopack_context__.k.register(_c9, "CategoryStrip");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
@@ -5022,7 +4388,7 @@ function ProductCard(param) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
         onMouseEnter: ()=>setIsHovered(true),
         onMouseLeave: ()=>setIsHovered(false),
-        className: "h-full group bg-white rounded-2xl border border-border/70 p-3.5 sm:p-4 flex flex-col justify-between shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden",
+        className: "h-full group bg-white rounded-2xl border border-border/70 p-3 sm:p-3.5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "relative z-10",
@@ -5272,15 +4638,15 @@ function ProductCard(param) {
                                 columnNumber: 11
                             }, this),
                             quickSpecs.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dl", {
-                                className: "mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[12px] text-muted-text border-t border-slate-100 pt-2",
+                                className: "mt-2 grid grid-cols-1 gap-y-1 text-[11.5px] leading-snug text-muted-text border-t border-slate-100 pt-2",
                                 children: quickSpecs.map((spec)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "min-w-0 truncate",
+                                        className: "flex items-baseline gap-1 min-w-0",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dt", {
-                                                className: "inline font-semibold text-charcoal/75",
+                                                className: "font-semibold text-charcoal/80 shrink-0",
                                                 children: [
                                                     spec.label,
-                                                    ": "
+                                                    ":"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/product/ProductCard.jsx",
@@ -5288,7 +4654,7 @@ function ProductCard(param) {
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("dd", {
-                                                className: "inline",
+                                                className: "min-w-0 truncate",
                                                 dir: "auto",
                                                 children: spec.value
                                             }, void 0, false, {
@@ -5386,20 +4752,20 @@ function ProductCard(param) {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "grid grid-cols-2 gap-2",
+                        className: "grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2",
                         children: canPurchase ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
                                     disabled: !canPurchase,
                                     onClick: handleBuy,
-                                    className: "min-h-10 whitespace-nowrap rounded-xl px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ".concat(isOutOfStock ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : isAdded ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-50 hover:bg-charcoal text-charcoal hover:text-white border border-slate-200 hover:border-charcoal'),
+                                    className: "min-h-10 min-w-0 w-full rounded-xl px-2 py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap overflow-hidden transition-all cursor-pointer ".concat(isOutOfStock ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : isAdded ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-50 hover:bg-charcoal text-charcoal hover:text-white border border-slate-200 hover:border-charcoal'),
                                     children: isAdded ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "inline-flex items-center gap-1.5",
+                                        className: "inline-flex items-center gap-1 truncate",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$MorphIcons$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CartAddMorphIcon"], {
                                                 added: true,
-                                                className: "w-3.5 h-3.5"
+                                                className: "w-3.5 h-3.5 shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/product/ProductCard.jsx",
                                                 lineNumber: 294,
@@ -5417,25 +4783,14 @@ function ProductCard(param) {
                                         fileName: "[project]/src/components/product/ProductCard.jsx",
                                         lineNumber: 293,
                                         columnNumber: 17
-                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$MorphIcons$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CartAddMorphIcon"], {
-                                                added: false,
-                                                className: "w-3.5 h-3.5"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/product/ProductCard.jsx",
-                                                lineNumber: 299,
-                                                columnNumber: 19
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                children: isOutOfStock ? isArabic ? 'غير متوفر' : 'Out of Stock' : isArabic ? 'أضف للسلة' : 'Add to Cart'
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/product/ProductCard.jsx",
-                                                lineNumber: 300,
-                                                columnNumber: 19
-                                            }, this)
-                                        ]
-                                    }, void 0, true)
+                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "truncate",
+                                        children: isOutOfStock ? isArabic ? 'غير متوفر' : 'Out of Stock' : isArabic ? 'أضف للسلة' : 'Add to Cart'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product/ProductCard.jsx",
+                                        lineNumber: 298,
+                                        columnNumber: 17
+                                    }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
                                     lineNumber: 281,
@@ -5445,11 +4800,18 @@ function ProductCard(param) {
                                     type: "button",
                                     disabled: !canPurchase,
                                     onClick: handleBuyNow,
-                                    className: "min-h-10 whitespace-nowrap rounded-xl bg-action-red hover:bg-[#a81228] px-2.5 py-2 text-[12px] font-semibold text-white shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
-                                    children: isArabic ? 'اشترِ الآن' : 'Buy Now'
+                                    className: "min-h-10 min-w-0 w-full rounded-xl bg-action-red hover:bg-[#a81228] px-2 py-2 text-[12px] font-semibold text-white whitespace-nowrap overflow-hidden shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "truncate",
+                                        children: isArabic ? 'اشترِ الآن' : 'Buy Now'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product/ProductCard.jsx",
+                                        lineNumber: 307,
+                                        columnNumber: 15
+                                    }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                    lineNumber: 304,
+                                    lineNumber: 301,
                                     columnNumber: 13
                                 }, this)
                             ]
@@ -5457,21 +4819,35 @@ function ProductCard(param) {
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                     href: "/products/".concat(prodId),
-                                    className: "min-h-10 whitespace-nowrap rounded-xl bg-charcoal hover:bg-action-red px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center text-white transition-colors",
-                                    children: isArabic ? 'عرض التفاصيل' : 'View Details'
+                                    className: "min-h-10 min-w-0 w-full rounded-xl bg-charcoal hover:bg-action-red px-2 py-2 text-[11.5px] font-semibold inline-flex items-center justify-center text-white whitespace-nowrap overflow-hidden transition-colors",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "truncate",
+                                        children: isArabic ? 'عرض التفاصيل' : 'View Details'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product/ProductCard.jsx",
+                                        lineNumber: 315,
+                                        columnNumber: 17
+                                    }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                    lineNumber: 314,
+                                    lineNumber: 311,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
                                     disabled: true,
-                                    className: "min-h-10 whitespace-nowrap rounded-xl bg-slate-100 px-2.5 py-2 text-[12px] font-medium text-slate-500 cursor-not-allowed",
-                                    children: isOutOfStock ? isArabic ? 'غير متوفر' : 'Out of Stock' : isArabic ? 'التفاصيل مطلوبة' : 'Details Required'
+                                    className: "min-h-10 min-w-0 w-full rounded-xl bg-slate-100 px-2 py-2 text-[11.5px] font-medium text-slate-500 whitespace-nowrap overflow-hidden cursor-not-allowed",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "truncate",
+                                        children: isOutOfStock ? isArabic ? 'غير متوفر' : 'Out of Stock' : isArabic ? 'التفاصيل مطلوبة' : 'Details Needed'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/product/ProductCard.jsx",
+                                        lineNumber: 322,
+                                        columnNumber: 17
+                                    }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/product/ProductCard.jsx",
-                                    lineNumber: 320,
+                                    lineNumber: 317,
                                     columnNumber: 15
                                 }, this)
                             ]
@@ -5520,7 +4896,7 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 ;
 function ProductCardSkeleton(param) {
-    let { count = 4, gridClass = 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5' } = param;
+    let { count = 4, gridClass = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5' } = param;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: gridClass,
         "aria-hidden": "true",
@@ -5925,7 +5301,7 @@ function FeaturedProducts(param) {
                     lineNumber: 98,
                     columnNumber: 11
                 }, this) : products.length > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5",
+                    className: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5",
                     children: products.map((product, idx)=>{
                         const prodId = product.slug || product.id || product._id;
                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$ScrollReveal$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {

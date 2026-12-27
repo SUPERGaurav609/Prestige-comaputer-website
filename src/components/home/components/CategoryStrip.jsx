@@ -268,16 +268,6 @@ function EducationIllustration() {
   )
 }
 
-function GridFourIcon() {
-  return (
-    <svg viewBox="0 0 32 32" className="w-8 h-8 text-action-red" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="4" y="4" width="10" height="10" rx="2.5" />
-      <rect x="18" y="4" width="10" height="10" rx="2.5" />
-      <rect x="4" y="18" width="10" height="10" rx="2.5" />
-      <rect x="18" y="18" width="10" height="10" rx="2.5" />
-    </svg>
-  )
-}
 
 const ILLUSTRATION_MAP = {
   laptop: LaptopIllustration,
@@ -323,12 +313,54 @@ export default function CategoryStrip() {
     }
   }, [])
 
-  const marqueeCategories = categories.length
+  const useMarquee = categories.length >= 6
+  const marqueeCategories = useMarquee
     ? Array.from({ length: Math.max(2, Math.ceil(12 / categories.length)) }).flatMap(() => categories)
-    : []
+    : categories
+
+  const renderCategoryCircle = (cat, idx) => {
+    const id = cat.slug || cat._id
+    const label = isRtl
+      ? CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label
+      : cat.name || cat.label
+    const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase()
+    const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration
+    const imageUrl = cat.image ? getCategoryImageUrl(cat.image) : ''
+
+    return (
+      <Link
+        key={`${id}-${idx}`}
+        href={`/products?category=${id}`}
+        className="group shrink-0 flex flex-col items-center text-center w-[94px] sm:w-[132px] cursor-pointer"
+      >
+        <div
+          className="w-[86px] h-[86px] sm:w-[116px] sm:h-[116px] rounded-full border border-[#E4F2FC] shadow-[0_6px_18px_rgba(14,116,144,0.06)] group-hover:shadow-[0_10px_24px_rgba(14,116,144,0.12)] group-hover:border-[#BAE6FD] transition-all duration-200 flex items-center justify-center p-2 sm:p-3 overflow-hidden"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 72%, #C9EEFF 0%, #EAF7FF 52%, #FFFFFF 100%)',
+          }}
+        >
+          {imageUrl ? (
+            <img
+              src={imageUrl}
+              alt={label}
+              className="w-[88%] h-[88%] object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+            />
+          ) : (
+            <div className="scale-110 transition-transform duration-200 group-hover:scale-115">
+              <Illustration />
+            </div>
+          )}
+        </div>
+        <span className="mt-2.5 sm:mt-3 text-[12.5px] sm:text-[14.5px] font-semibold text-charcoal group-hover:text-action-red leading-snug transition-colors line-clamp-2">
+          {label}
+        </span>
+      </Link>
+    )
+  }
 
   return (
-    <section className="w-full bg-white py-5 sm:py-7" aria-label="Shop by Category">
+    <section className="w-full bg-white py-6 sm:py-8" aria-label="Shop by Category">
       <style>{`
         @keyframes catMarquee {
           0% { transform: translateX(0); }
@@ -355,20 +387,20 @@ export default function CategoryStrip() {
       `}</style>
       <div className="max-w-[1380px] mx-auto px-4 lg:px-6 py-4 sm:py-5">
         {isLoading ? (
-          <div className="flex items-center gap-5 overflow-hidden py-1">
-            {Array.from({ length: 10 }).map((_, idx) => (
+          <div className="flex items-center justify-center gap-4 sm:gap-10 overflow-hidden py-2">
+            {Array.from({ length: 3 }).map((_, idx) => (
               <div
                 key={idx}
-                className="shrink-0 flex flex-col items-center gap-2 w-[88px] sm:w-[98px]"
+                className="shrink-0 flex flex-col items-center gap-3 w-[94px] sm:w-[132px]"
               >
-                <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] animate-pulse" />
-                <div className="w-14 h-3 bg-[#F5F5F7] rounded-full animate-pulse" />
+                <div className="w-[86px] h-[86px] sm:w-[116px] sm:h-[116px] rounded-full bg-[#EAF6FF] animate-pulse" />
+                <div className="w-16 h-3.5 bg-[#F5F5F7] rounded-full animate-pulse" />
               </div>
             ))}
           </div>
         ) : (
           <div>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-5">
               <h2 className="text-[18px] sm:text-[20px] font-extrabold text-charcoal tracking-tight">
                 {isRtl ? 'تسوق حسب التصنيف' : 'Shop by Category'}
               </h2>
@@ -380,58 +412,19 @@ export default function CategoryStrip() {
               </Link>
             </div>
 
-            {/* Continuous Categories Marquee */}
-            <div className="cat-marquee-wrap relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
-              <div className={`gap-5 sm:gap-7 ${isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'}`}>
-                {[...marqueeCategories, ...marqueeCategories].map((cat, idx) => {
-                  const id = cat.slug || cat._id
-                  const label = isRtl ? (CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label) : (cat.name || cat.label)
-                  const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase()
-                  const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration
-                  const imageUrl = cat.image ? getCategoryImageUrl(cat.image) : ''
-
-                  return (
-                    <Link
-                      key={`${id}-${idx}`}
-                      href={`/products?category=${id}`}
-                      className="group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer"
-                    >
-                      <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#F5F5F7] group-hover:bg-[#EAECEF] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center p-2.5 overflow-hidden">
-                        {imageUrl ? (
-                          <img
-                            src={imageUrl}
-                            alt={label}
-                            className="max-h-[54px] max-w-[58px] object-contain transition-transform duration-200 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="scale-90 transition-transform duration-200 group-hover:scale-100">
-                            <Illustration />
-                          </div>
-                        )}
-                      </div>
-                      <span className="mt-2 text-[12px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-2">
-                        {label}
-                      </span>
-                    </Link>
-                  )
-                })}
-
-                {/* View All Categories Circle */}
-                <Link
-                  href="/categories"
-                  className="group shrink-0 flex flex-col items-center text-center w-[88px] sm:w-[98px] cursor-pointer"
-                >
-                  <div className="w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full bg-[#FEF2F2] group-hover:bg-[#FEE2E2] group-hover:shadow-sm transition-all duration-200 flex items-center justify-center">
-                    <div className="transition-transform duration-200 group-hover:scale-105">
-                      <GridFourIcon />
-                    </div>
-                  </div>
-                  <span className="mt-2 text-[12px] font-bold text-action-red leading-tight">
-                    {isRtl ? 'كل التصنيفات' : 'All Categories'}
-                  </span>
-                </Link>
+            {useMarquee ? (
+              /* Continuous Categories Marquee when 6+ categories exist */
+              <div className="cat-marquee-wrap relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
+                <div className={`gap-6 sm:gap-10 ${isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'}`}>
+                  {[...marqueeCategories, ...marqueeCategories].map(renderCategoryCircle)}
+                </div>
               </div>
-            </div>
+            ) : (
+              /* Clean Studio Circular Row matching database categories */
+              <div className="flex flex-wrap sm:flex-nowrap items-start justify-center gap-4 sm:gap-10 lg:gap-14 py-2">
+                {marqueeCategories.map(renderCategoryCircle)}
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -160,8 +160,8 @@ export default function OrderSummary() {
   }
 
   return (
-    <aside className="w-full lg:w-[380px] shrink-0" aria-label="Order Summary">
-      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs sticky top-24">
+    <aside className="w-full shrink-0" aria-label="Order Summary">
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs sticky top-24">
         {/* Title */}
         <h2 className="text-xl font-bold text-gray-900 pb-4 border-b border-gray-100 tracking-tight">
           {isRtl ? 'ملخص الطلب' : 'Order Summary'}
@@ -292,8 +292,8 @@ export default function OrderSummary() {
                   setCoupon(e.target.value)
                   setCouponError('')
                 }}
-                placeholder={isRtl ? 'أدخل كود الخصم (مثال: PRESTIGE10)' : 'Enter coupon code (e.g. PRESTIGE10)'}
-                className="flex-1 min-w-0 px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-gray-250 bg-gray-50/50 focus:outline-none focus:ring-1.5 focus:ring-action-red transition-all uppercase"
+                placeholder={isRtl ? 'أدخل كود الخصم' : 'e.g. PRESTIGE10'}
+                className="flex-1 min-w-0 px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/50 focus:outline-none focus:ring-1.5 focus:ring-action-red transition-all uppercase placeholder:normal-case"
               />
               <button
                 type="submit"

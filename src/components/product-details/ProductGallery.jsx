@@ -12,7 +12,8 @@ export default function ProductGallery({ product }) {
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 })
   const [productLink, setProductLink] = useState('')
 
-  const handleImageMouseMove = (e) => {
+  const handleImagePointerMove = (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return
     const rect = e.currentTarget.getBoundingClientRect()
     if (!rect.width || !rect.height) return
     const x = Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100))
@@ -35,59 +36,48 @@ export default function ProductGallery({ product }) {
     .filter(Boolean)
     .map(getProductImageUrl)
 
-  const viewsList = uploadedUrls.length > 1
-    ? uploadedUrls.map((url, idx) => ({
-        url,
-        transform: 'scale(1)',
-        origin: 'center center',
-        label: `View ${idx + 1}`,
-      }))
-    : uploadedUrls.length === 1
-      ? [
-          { url: uploadedUrls[0], transform: 'scale(1)', origin: 'center center', label: 'Front view' },
-          { url: uploadedUrls[0], transform: 'scale(1.22)', origin: 'left center', label: 'Left angle' },
-          { url: uploadedUrls[0], transform: 'scale(1.22)', origin: 'right center', label: 'Right angle' },
-          { url: uploadedUrls[0], transform: 'scale(1.38)', origin: 'center top', label: 'Detail view' },
-        ]
-      : []
+  const viewsList = uploadedUrls.map((url, idx) => ({
+    url,
+    label: idx === 0 ? 'Front view' : `View ${idx + 1}`,
+  }))
   const totalViewsCount = viewsList.length
+  const safeActiveIndex = activeImageIndex < totalViewsCount ? activeImageIndex : 0
 
   const handlePrev = () => {
-    setActiveImageIndex((prev) => (prev === 0 ? totalViewsCount - 1 : prev - 1))
+    setActiveImageIndex((prev) => (prev <= 0 ? totalViewsCount - 1 : prev - 1))
   }
 
   const handleNext = () => {
-    setActiveImageIndex((prev) => (prev === totalViewsCount - 1 ? 0 : prev + 1))
+    setActiveImageIndex((prev) => (prev >= totalViewsCount - 1 ? 0 : prev + 1))
   }
 
   const productName = product?.name || product?.title || 'Product'
   const stockCode = product?.stockCode || product?.sku || product?.reference || ''
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Vertical Thumbnails on Left + Main Square #F3F3F3 Stage on Right */}
+    <div className="flex flex-col gap-3.5 sm:gap-4">
+      {/* Thumbnails on Left (desktop) / Below (mobile when multiple photos) + Clean Main Stage */}
       <div className="flex flex-col-reverse sm:flex-row gap-3 items-stretch">
-        {totalViewsCount >= 1 && (
-          <div className="flex sm:flex-col gap-2.5 justify-center sm:justify-start overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 shrink-0">
+        {totalViewsCount > 1 && (
+          <div className="flex sm:flex-col gap-2.5 justify-center sm:justify-start overflow-x-auto sm:overflow-visible py-0.5 px-0.5 shrink-0">
             {viewsList.map((view, idx) => {
-              const isActive = activeImageIndex === idx
+              const isActive = safeActiveIndex === idx
               return (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
                   aria-label={`${productName} ${view.label}`}
-                  className={`w-[72px] h-[72px] shrink-0 rounded-lg p-1 bg-[#F3F3F3] overflow-hidden transition-all cursor-pointer ${
+                  className={`w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 rounded-xl p-1.5 bg-[#F6F7F9] border overflow-hidden flex items-center justify-center transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-white shadow-sm ring-2 ring-charcoal/80'
-                      : 'opacity-75 hover:opacity-100'
+                      ? 'bg-white border-charcoal ring-2 ring-charcoal/80 shadow-xs'
+                      : 'border-[#EAECF0] opacity-75 hover:opacity-100'
                   }`}
                 >
                   <img
                     src={view.url}
                     alt={`${productName} ${view.label}`}
-                    style={{ transform: view.transform, transformOrigin: view.origin }}
-                    className="w-full h-full object-contain transition-transform duration-200"
+                    className="w-full h-full object-contain mix-blend-multiply"
                     onError={(e) => { e.currentTarget.style.display = 'none' }}
                   />
                 </button>
@@ -96,24 +86,25 @@ export default function ProductGallery({ product }) {
           </div>
         )}
 
-        {/* Main Showcase Stage (#F3F3F3 with Flipkart-style hover zoom) */}
+        {/* Main Showcase Stage */}
         <div
-          onMouseEnter={() => setIsHoverZoom(true)}
-          onMouseMove={handleImageMouseMove}
-          onMouseLeave={() => {
+          onPointerEnter={(e) => {
+            if (e.pointerType === 'mouse') setIsHoverZoom(true)
+          }}
+          onPointerMove={handleImagePointerMove}
+          onPointerLeave={() => {
             setIsHoverZoom(false)
             setZoomOrigin({ x: 50, y: 50 })
           }}
-          className="flex-1 bg-[#F3F3F3] rounded-xl p-2 sm:p-3 relative flex flex-col items-center justify-center min-h-[380px] sm:min-h-[480px] select-none group overflow-hidden cursor-zoom-in"
+          className="flex-1 bg-[#F6F7F9] border border-[#EAECF0] rounded-2xl p-4 sm:p-6 relative flex items-center justify-center aspect-square sm:aspect-auto sm:min-h-[460px] select-none group overflow-hidden sm:cursor-zoom-in"
         >
-
           {/* Left Nav Arrow */}
           {totalViewsCount > 1 && (
             <button
               type="button"
               onClick={handlePrev}
               aria-label={isArabic ? 'الصورة السابقة' : 'Previous view'}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 rounded-full bg-white/90 shadow-xs hover:bg-white text-charcoal flex items-center justify-center transition-all cursor-pointer z-10 opacity-0 group-hover:opacity-100"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 rounded-full bg-white/95 shadow-xs hover:bg-white text-charcoal flex items-center justify-center transition-all cursor-pointer z-10 sm:opacity-0 sm:group-hover:opacity-100"
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
                 <path fillRule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clipRule="evenodd" />
@@ -122,21 +113,19 @@ export default function ProductGallery({ product }) {
           )}
 
           {/* Main Product Graphic */}
-          <div className="w-full mx-auto flex items-center justify-center relative min-h-[340px] sm:min-h-[440px] overflow-hidden">
-            {viewsList[activeImageIndex] ? (
+          <div className="w-full h-full flex items-center justify-center relative overflow-hidden">
+            {viewsList[safeActiveIndex] ? (
               <>
                 <img
-                  src={viewsList[activeImageIndex].url}
-                  alt={`${productName} ${viewsList[activeImageIndex].label}`}
+                  src={viewsList[safeActiveIndex].url}
+                  alt={`${productName} ${viewsList[safeActiveIndex].label}`}
                   style={{
-                    transform: isHoverZoom
-                      ? 'scale(2)'
-                      : viewsList[activeImageIndex].transform,
+                    transform: isHoverZoom ? 'scale(2)' : 'scale(1)',
                     transformOrigin: isHoverZoom
                       ? `${zoomOrigin.x}% ${zoomOrigin.y}%`
-                      : viewsList[activeImageIndex].origin,
+                      : 'center center',
                   }}
-                  className="w-full max-h-[430px] object-contain transition-transform duration-150 ease-out"
+                  className="w-full h-full max-h-[340px] sm:max-h-[420px] object-contain mix-blend-multiply transition-transform duration-150 ease-out"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                     const fallback = e.currentTarget.parentElement?.querySelector('.gallery-photo-fallback')
@@ -160,7 +149,7 @@ export default function ProductGallery({ product }) {
               type="button"
               onClick={handleNext}
               aria-label={isArabic ? 'الصورة التالية' : 'Next view'}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 rounded-full bg-white/90 shadow-xs hover:bg-white text-charcoal flex items-center justify-center transition-all cursor-pointer z-10 opacity-0 group-hover:opacity-100"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 rounded-full bg-white/95 shadow-xs hover:bg-white text-charcoal flex items-center justify-center transition-all cursor-pointer z-10 sm:opacity-0 sm:group-hover:opacity-100"
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
                 <path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />

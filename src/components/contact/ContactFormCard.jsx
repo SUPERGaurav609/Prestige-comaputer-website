@@ -69,32 +69,32 @@ export default function ContactFormCard() {
   }
 
   return (
-    <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+    <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2E5E9] p-5 sm:p-8 shadow-xs flex flex-col justify-between">
       <div>
         {/* Card Header */}
-        <div className="flex items-start gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-action-red text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+        <div className="flex items-start gap-3.5 mb-6 pb-5 border-b border-[#F1F3F5]">
+          <div className="w-11 h-11 rounded-xl bg-action-red/10 text-action-red flex items-center justify-center shrink-0">
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"
-              className="w-5 h-5 -rotate-45 translate-x-0.5"
+              className="w-5 h-5 -rotate-45 translate-x-0.5 rtl:rotate-135"
               aria-hidden="true"
             >
               <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
             </svg>
           </div>
           <div>
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-charcoal leading-tight">
+            <h2 className="text-[20px] sm:text-[23px] font-extrabold text-charcoal tracking-tight leading-tight">
               {isRtl ? (
                 <>أرسل لنا <span className="text-action-red">رسالة</span></>
               ) : (
                 <>Send Us a <span className="text-action-red">Message</span></>
               )}
             </h2>
-            <p className="mt-1 text-[12.5px] sm:text-[13px] text-muted-text">
+            <p className="mt-1 text-[13px] text-muted-text">
               {isRtl
-                ? 'املأ النموذج وسيقوم فريقنا بالرد والتواصل معك خلال وقت قصير.'
-                : 'Fill out the form below and our team will get back to you shortly.'}
+                ? 'املأ النموذج وسيتواصل معك فريقنا في الدوحة خلال وقت قصير.'
+                : 'Fill out the form and our Doha team will respond shortly.'}
             </p>
           </div>
         </div>

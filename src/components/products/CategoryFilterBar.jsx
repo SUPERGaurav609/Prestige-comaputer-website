@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { getActiveCategories } from '../../services/categoryApi'
+import { getActiveCategories, getCategoryImageUrl } from '../../services/categoryApi'
 import { useLanguage } from '../../context/LanguageContext'
 
 const CATEGORY_TRANSLATIONS = {
@@ -96,10 +96,18 @@ export default function CategoryFilterBar({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCategory, categories, isRtl])
 
-  const handleScroll = (direction) => {
-    if (!scrollRef.current) return
-    const offset = direction === 'left' ? -280 : 280
-    scrollRef.current.scrollBy({ left: offset, behavior: 'smooth' })
+  const handleStepCategory = (delta) => {
+    if (!categories.length) return
+    const currentIndex = categories.findIndex((cat) => cat.id === selectedCategory)
+    const baseIndex = currentIndex === -1 ? 0 : currentIndex
+    const nextIndex = (baseIndex + delta + categories.length) % categories.length
+    const nextCat = categories[nextIndex]
+    if (!nextCat) return
+    onSelectCategory?.(nextCat.id)
+    const nextEl = tabRefs.current[nextCat.id]
+    if (nextEl && typeof nextEl.scrollIntoView === 'function') {
+      nextEl.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' })
+    }
   }
 
   return (
@@ -108,11 +116,11 @@ export default function CategoryFilterBar({
         {/* Left Arrow Button */}
         <button
           type="button"
-          onClick={() => handleScroll('left')}
+          onClick={() => handleStepCategory(-1)}
           aria-label="Previous categories"
-          className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-border hover:border-action-red hover:text-action-red text-muted-text shadow-sm flex items-center justify-center transition-all cursor-pointer z-10 "
+          className="shrink-0 w-9 h-9 rounded-full bg-white border border-border hover:border-action-red hover:text-action-red text-muted-text shadow-sm flex items-center justify-center transition-all cursor-pointer z-10 "
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4 rtl:rotate-180" aria-hidden="true">
             <path d="m15 18-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
@@ -163,11 +171,11 @@ export default function CategoryFilterBar({
         {/* Right Arrow Button (Solid Red Circle as in screenshot) */}
         <button
           type="button"
-          onClick={() => handleScroll('right')}
+          onClick={() => handleStepCategory(1)}
           aria-label="Next categories"
-          className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-action-red hover:bg-charcoal text-white shadow-sm flex items-center justify-center transition-all cursor-pointer z-10 "
+          className="shrink-0 w-9 h-9 rounded-full bg-action-red hover:bg-charcoal text-white shadow-sm flex items-center justify-center transition-all cursor-pointer z-10 "
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4 rtl:rotate-180" aria-hidden="true">
             <path d="m9 18 6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>

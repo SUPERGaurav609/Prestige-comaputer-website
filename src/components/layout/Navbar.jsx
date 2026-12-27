@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import {
   DELIVERY_COUNTRIES,
   MAIN_NAV_LINKS,
@@ -178,6 +178,42 @@ function SocialIcons() {
   )
 }
 
+function NavSearchParamsSync({ onQueryChange }) {
+  const searchParams = useSearchParams()
+  const serialized = searchParams?.toString() || ''
+
+  useEffect(() => {
+    onQueryChange(serialized)
+  }, [serialized, onQueryChange])
+
+  return null
+}
+
+function isNavLinkActive(linkHref, pathname, queryString) {
+  if (!linkHref || !pathname) return false
+  if (linkHref === '/') return pathname === '/'
+
+  const [basePath, rawQuery] = linkHref.split('?')
+  if (rawQuery) {
+    const targetParams = new URLSearchParams(rawQuery)
+    const targetCategory = (targetParams.get('category') || '').toLowerCase()
+    const currentParams = new URLSearchParams(queryString || '')
+    const currentCategory = (currentParams.get('category') || currentParams.get('cat') || '').toLowerCase()
+    return pathname === basePath && Boolean(targetCategory) && currentCategory === targetCategory
+  }
+
+  if (basePath === '/products') {
+    const currentParams = new URLSearchParams(queryString || '')
+    const currentCategory = currentParams.get('category') || currentParams.get('cat') || ''
+    if (pathname === '/products' && currentCategory) {
+      return false
+    }
+    return pathname.startsWith('/products')
+  }
+
+  return pathname.startsWith(basePath)
+}
+
 export default function Navbar({
   wishlistCount,
   cartCount,
@@ -187,6 +223,7 @@ export default function Navbar({
   const { language, setLanguage, isRtl, isArabic, t } = useLanguage()
   const pathname = usePathname()
   const router = useRouter()
+  const [queryString, setQueryString] = useState('')
 
   const displayWishlist = wishlistCount ?? store.wishlistIds.length
   const displayCart = cartCount ?? store.cartCount
@@ -317,6 +354,9 @@ export default function Navbar({
 
   return (
     <>
+    <Suspense fallback={null}>
+      <NavSearchParamsSync onQueryChange={setQueryString} />
+    </Suspense>
     <header
       ref={headerRef}
       style={
@@ -576,10 +616,7 @@ export default function Navbar({
           <ul className="flex-1 flex items-center gap-1.5 lg:gap-2.5 overflow-x-auto lg:overflow-visible no-scrollbar">
             {MAIN_NAV_LINKS.map((link) => {
               const isOpen = openDropdownId === link.id
-              const isCurrent =
-                link.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(link.href)
+              const isCurrent = isNavLinkActive(link.href, pathname, queryString)
               const displayLabel = isRtl && link.labelAr ? link.labelAr : link.label
               const displayBadge = isRtl && link.badgeAr ? link.badgeAr : link.badge
 
@@ -723,12 +760,13 @@ export default function Navbar({
               {MAIN_NAV_LINKS.map((link) => {
                 const displayLabel = isRtl && link.labelAr ? link.labelAr : link.label
                 const displayBadge = isRtl && link.badgeAr ? link.badgeAr : link.badge
+                const isCurrentMobile = isNavLinkActive(link.href, pathname, queryString)
                 return (
                   <Link
                     key={link.id}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${pathname === link.href
+                    className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${isCurrentMobile
                       ? 'bg-action-red/20 text-action-red'
                       : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
                       }`}

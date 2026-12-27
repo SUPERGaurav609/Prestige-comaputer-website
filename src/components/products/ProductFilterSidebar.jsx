@@ -1,17 +1,7 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { getActiveCategories } from '../../services/categoryApi'
+import { useMemo, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
-
-const CATEGORY_TRANSLATIONS = {
-  all: 'جميع المعروضات',
-  gaming: 'قسم الألعاب (جيمنج)',
-  'gaming-pcs': 'قسم الألعاب (جيمنج)',
-  business: 'أجهزة الأعمال والشركات',
-  'pre-owned': 'مستعمل مضمون (فحص كامل)',
-  'genuine-pre-owned': 'مستعمل مضمون (فحص كامل)',
-}
 
 function ChevronIcon({ isOpen }) {
   return (
@@ -32,8 +22,6 @@ function ChevronIcon({ isOpen }) {
 
 export default function ProductFilterSidebar({
   products = [],
-  selectedCategory,
-  onSelectCategory,
   selectedCondition = 'all',
   onSelectCondition,
   selectedBrands = [],
@@ -50,48 +38,19 @@ export default function ProductFilterSidebar({
   onClearAll,
 }) {
   const { isRtl } = useLanguage()
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [openSections, setOpenSections] = useState({
     condition: true,
-    category: true,
     price: true,
     brand: true,
-    processor: false,
-    ram: false,
     storage: false,
     screen: false,
     os: false,
   })
 
-  const [showMoreCategories, setShowMoreCategories] = useState(false)
-  const [liveCategories, setLiveCategories] = useState(null)
-
-  useEffect(() => {
-    let isMounted = true
-    getActiveCategories().then((data) => {
-      if (isMounted && Array.isArray(data) && data.length > 0) {
-        setLiveCategories(data)
-      }
-    })
-    return () => {
-      isMounted = false
-    }
-  }, [])
-
   const toggleSection = (key) => {
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }))
   }
-
-  const CATEGORY_FILTERS = liveCategories && liveCategories.length > 0
-    ? liveCategories.map((c) => ({
-        id: c.slug,
-        label: c.name,
-        count: c.productCount || 0,
-      }))
-    : [
-        { id: 'gaming', label: 'Gaming', count: 4 },
-        { id: 'business', label: 'Business', count: 4 },
-        { id: 'pre-owned', label: 'Genuine Pre-Owned', count: 4 },
-      ]
 
   const brandCounts = useMemo(() => {
     const counts = {}
@@ -131,61 +90,80 @@ export default function ProductFilterSidebar({
   const leftPct = maxCatalogPrice > 0 ? (safeMin / maxCatalogPrice) * 100 : 0
   const rightPct = maxCatalogPrice > 0 ? 100 - (safeMax / maxCatalogPrice) * 100 : 0
 
-  const visibleCategories = CATEGORY_FILTERS
+  const activeFilterCount =
+    selectedBrands.length +
+    selectedStorage.length +
+    selectedScreen.length +
+    selectedOs.length +
+    (selectedCondition !== 'all' ? 1 : 0) +
+    (safeMin > 0 || safeMax < maxCatalogPrice ? 1 : 0)
 
   return (
     <aside
-      className="w-full bg-white rounded-2xl border border-border p-4 sm:p-5 shadow-sm"
+      className="w-full bg-white rounded-2xl border border-border p-3.5 sm:p-5 shadow-sm"
       aria-label="Filter products"
     >
-      {/* Header: Funnel + Title + Clear All */}
-      <div className="flex items-center justify-between pb-3.5 border-b border-border">
-        <div className="flex items-center gap-2">
+      {/* Header: Funnel + Title + Mobile Toggle + Clear All */}
+      <div className={`flex items-center justify-between gap-2 ${mobileOpen ? 'pb-3.5 border-b border-border' : 'lg:pb-3.5 lg:border-b lg:border-border'}`}>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          className="lg:pointer-events-none flex items-center gap-2 text-left rtl:text-right cursor-pointer lg:cursor-default"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.2"
-            className="w-4 h-4 text-action-red"
+            className="w-4 h-4 text-action-red shrink-0"
             aria-hidden="true"
           >
             <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
           </svg>
-          <h2 className="text-[16px] font-bold text-charcoal">{isRtl ? 'تصفية النتائج' : 'Filters'}</h2>
-        </div>
+          <h2 className="text-[15.5px] sm:text-[16px] font-bold text-charcoal">
+            {isRtl ? 'تصفية النتائج' : 'Filters'}
+          </h2>
+          {activeFilterCount > 0 && (
+            <span className="px-2 py-0.5 rounded-full bg-action-red/10 text-action-red text-[11px] font-bold">
+              {activeFilterCount}
+            </span>
+          )}
+          <span className="lg:hidden inline-flex items-center gap-1 text-[12px] font-semibold text-muted-text ms-1">
+            <span>{mobileOpen ? (isRtl ? 'إخفاء' : 'Hide') : (isRtl ? 'عرض' : 'Show')}</span>
+            <ChevronIcon isOpen={mobileOpen} />
+          </span>
+        </button>
 
         <button
           type="button"
           onClick={onClearAll}
-          className="text-[12.5px] font-semibold text-action-red hover:text-action-red hover:underline cursor-pointer transition-colors"
+          className="text-[12.5px] font-semibold text-action-red hover:underline cursor-pointer transition-colors shrink-0"
         >
           {isRtl ? 'مسح الكل' : 'Clear All'}
         </button>
       </div>
 
-      <div className="divide-y divide-[#f3f4f6]">
-                {/* SECTION 0: Core Business Pillars / Condition (Gaming, Business, Pre-Owned) */}
+      <div className={`${mobileOpen ? 'block' : 'hidden'} lg:block divide-y divide-[#f3f4f6]`}>
+        {/* SECTION 1: Condition only (no duplicate Gaming/Business category list) */}
         <div className="py-3.5">
           <button
             type="button"
             onClick={() => toggleSection('condition')}
             className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
           >
-            <span className="text-[13.5px] font-bold text-charcoal group-hover:text-action-red transition-colors flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-action-red "></span>
-              {isRtl ? 'أقسام ومنتجات المتجر' : 'Store Division / Condition'}
+            <span className="text-[13.5px] font-bold text-charcoal group-hover:text-action-red transition-colors">
+              {isRtl ? 'حالة الجهاز' : 'Condition'}
             </span>
             <ChevronIcon isOpen={openSections.condition} />
           </button>
 
           {openSections.condition && (
-            <div className="mt-3 space-y-1.5">
+            <div className="mt-2.5 flex flex-wrap gap-2">
               {[
-                { id: 'all', label: 'All Catalog', labelAr: 'جميع المعروضات', badge: null },
-                { id: 'gaming', label: 'Gaming Division', labelAr: 'قسم الألعاب (جيمنج)', badge: null, color: 'bg-soft-grey text-muted-text' },
-                { id: 'business', label: 'Business & Enterprise', labelAr: 'أجهزة الأعمال والشركات', badge: 'PRO', color: 'bg-blue-100 text-blue-700' },
-                { id: 'pre-owned', label: 'Genuine Pre-Owned', labelAr: 'مستعمل مضمون (فحص كامل)', badge: 'SAVE', color: 'bg-emerald-100 text-emerald-700' },
-                { id: 'brand-new', label: 'Brand New In-Box', labelAr: 'أجهزة جديدة بالكرتون', badge: 'NEW', color: 'bg-red-100 text-red-700' },
+                { id: 'all', label: 'All', labelAr: 'الكل' },
+                { id: 'brand-new', label: 'Brand-New', labelAr: 'جديد' },
+                { id: 'pre-owned', label: 'Pre-Owned', labelAr: 'مستعمل مضمون' },
               ].map((pill) => {
                 const isSelected = selectedCondition === pill.id
                 return (
@@ -193,75 +171,16 @@ export default function ProductFilterSidebar({
                     key={pill.id}
                     type="button"
                     onClick={() => onSelectCondition && onSelectCondition(pill.id)}
-                    className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[12.5px] font-medium transition-all text-left rtl:text-right cursor-pointer ${
+                    className={`min-h-9 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer border ${
                       isSelected
-                        ? 'bg-action-red text-white shadow-xs font-semibold'
-                        : 'bg-gray-50/80 text-charcoal hover:bg-gray-100 hover:text-black'
+                        ? 'bg-action-red border-action-red text-white shadow-2xs'
+                        : 'bg-soft-grey border-border/70 text-charcoal hover:border-charcoal/30'
                     }`}
                   >
-                    <span>{isRtl ? pill.labelAr : pill.label}</span>
-                    {pill.badge && (
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${isSelected ? 'bg-white/20 text-white' : pill.color}`}>
-                        {pill.badge}
-                      </span>
-                    )}
+                    {isRtl ? pill.labelAr : pill.label}
                   </button>
                 )
               })}
-            </div>
-          )}
-        </div>
-
-{/* SECTION 1: Category */}
-        <div className="py-3.5">
-          <button
-            type="button"
-            onClick={() => toggleSection('category')}
-            className="w-full flex items-center justify-between text-left rtl:text-right cursor-pointer group"
-          >
-            <span className="text-[13.5px] font-bold text-charcoal group-hover:text-action-red transition-colors">
-              {isRtl ? 'التصنيف' : 'Category'}
-            </span>
-            <ChevronIcon isOpen={openSections.category} />
-          </button>
-
-          {openSections.category && (
-            <div className="mt-3 space-y-2">
-              {visibleCategories.map((cat) => {
-                const isChecked = selectedCategory === cat.id
-                const catLabel = isRtl ? (CATEGORY_TRANSLATIONS[cat.id] || cat.label) : cat.label
-                return (
-                  <label
-                    key={cat.id}
-                    className="min-h-11 flex items-center justify-between text-[12.5px] text-charcoal hover:text-charcoal cursor-pointer group select-none"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <input
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() =>
-                          onSelectCategory(isChecked ? 'all' : cat.id)
-                        }
-                        className="w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
-                      />
-                      <span>{catLabel}</span>
-                    </div>
-                    <span className="text-muted-text text-[11.5px]">
-                      ({cat.count})
-                    </span>
-                  </label>
-                )
-              })}
-
-              {CATEGORY_FILTERS.length > 5 && (
-                <button
-                  type="button"
-                  onClick={() => setShowMoreCategories((prev) => !prev)}
-                  className="mt-1.5 text-[12px] font-semibold text-action-red hover:underline cursor-pointer block"
-                >
-                  {showMoreCategories ? (isRtl ? '- عرض أقل' : '- Show Less') : (isRtl ? '+ عرض المزيد' : '+ Show More')}
-                </button>
-              )}
             </div>
           )}
         </div>

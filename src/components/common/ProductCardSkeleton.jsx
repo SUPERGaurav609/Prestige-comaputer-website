@@ -1,4 +1,4 @@
-export default function ProductCardSkeleton({ count = 4, gridClass = 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5' }) {
+export default function ProductCardSkeleton({ count = 4, gridClass = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5' }) {
   return (
     <div className={gridClass} aria-hidden="true">
       {Array.from({ length: count }).map((_, idx) => (

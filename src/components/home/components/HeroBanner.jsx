@@ -214,14 +214,7 @@ export default function HeroBanner() {
     return (
       <section className="bg-[#F7F8FA] py-3 sm:py-5">
         <div className="site-container">
-          <div
-            style={{
-              width: '100%',
-              minHeight: '320px',
-              height: 'clamp(320px, 38vw, 520px)',
-            }}
-            className="bg-slate-200/80 animate-pulse"
-          />
+          <div className="w-full h-[260px] sm:h-[clamp(360px,38vw,520px)] bg-slate-200/80 animate-pulse" />
         </div>
       </section>
     )
@@ -234,7 +227,7 @@ export default function HeroBanner() {
   return (
     <section className="bg-[#F7F8FA] py-3 sm:py-5">
       <div className="site-container">
-        {/* Full-bleed Hero Card matching reference screenshot */}
+        {/* Full-bleed Hero Card (uniform fixed height across all slides) */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -255,14 +248,12 @@ export default function HeroBanner() {
           style={{
             position: 'relative',
             width: '100%',
-            minHeight: '320px',
-            height: 'clamp(320px, 38vw, 520px)',
             borderRadius: '0',
             overflow: 'hidden',
             backgroundColor: slide.isPureBanner ? '#FFFFFF' : 'var(--charcoal)',
             boxShadow: '0 18px 48px rgb(16 19 24 / 14%)',
           }}
-          className="select-none group"
+          className="select-none group h-[260px] sm:h-[clamp(360px,38vw,520px)]"
         >
           {/* Horizontal Flipkart-style Sliding Track */}
           <div
@@ -330,8 +321,8 @@ export default function HeroBanner() {
                 position: 'absolute',
                 inset: 0,
                 background: isRtl
-                  ? 'linear-gradient(to left, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)'
-                  : 'linear-gradient(to right, rgb(16 19 24 / 88%) 0%, rgb(16 19 24 / 12%) 100%)',
+                  ? 'linear-gradient(to left, rgb(16 19 24 / 90%) 0%, rgb(16 19 24 / 58%) 52%, rgb(16 19 24 / 16%) 100%)'
+                  : 'linear-gradient(to right, rgb(16 19 24 / 90%) 0%, rgb(16 19 24 / 58%) 52%, rgb(16 19 24 / 16%) 100%)',
                 pointerEvents: 'none',
                 zIndex: 5,
               }}
@@ -341,24 +332,15 @@ export default function HeroBanner() {
           {/* Top-Left: Small Brand Logo (hidden on pure uploaded banners) */}
           {!slide.isPureBanner && (
             <div
-              style={{
-                position: 'absolute',
-                top: '24px',
-                left: isRtl ? 'auto' : 'clamp(24px, 4vw, 44px)',
-                right: isRtl ? 'clamp(24px, 4vw, 44px)' : 'auto',
-                zIndex: 25,
-              }}
+              className={`absolute top-3 sm:top-6 z-25 ${
+                isRtl ? 'right-4 sm:right-[clamp(24px,4vw,44px)]' : 'left-4 sm:left-[clamp(24px,4vw,44px)]'
+              }`}
             >
-              <Link href="/" className="min-h-11 min-w-11 inline-flex items-center justify-center transition-opacity hover:opacity-90">
+              <Link href="/" className="min-h-9 sm:min-h-11 min-w-9 sm:min-w-11 inline-flex items-center justify-center transition-opacity hover:opacity-90">
                 <img
                   src="/logo-white.png"
                   alt="Prestige Computers — A Tiny City Full of Amazing Computers"
-                  style={{
-                    height: 'clamp(32px, 3.5vw, 44px)',
-                    width: 'auto',
-                    objectFit: 'contain',
-                    filter: 'none',
-                  }}
+                  className="h-6 sm:h-[clamp(32px,3.5vw,44px)] w-auto object-contain"
                   width={150}
                   height={44}
                 />
@@ -381,50 +363,24 @@ export default function HeroBanner() {
           {/* Left Column: Big Bold Typography & Subtitle (hidden on pure uploaded banners unless custom title added) */}
           {(!slide.isPureBanner || slide.titleLine1) && (
           <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              left: isRtl ? 'auto' : 'clamp(72px, 8vw, 110px)',
-              right: isRtl ? 'clamp(72px, 8vw, 110px)' : 'auto',
-              maxWidth: 'min(580px, calc(100% - 144px))',
-              zIndex: 40,
-              display: 'flex',
-              flexDirection: 'column',
-              pointerEvents: 'auto',
-            }}
+            className={`absolute z-40 flex flex-col justify-center pointer-events-auto top-11 bottom-3 inset-x-4 sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 ${
+              isRtl
+                ? 'sm:right-[clamp(72px,8vw,110px)] sm:left-auto'
+                : 'sm:left-[clamp(72px,8vw,110px)] sm:right-auto'
+            } sm:max-w-[min(580px,calc(100%-144px))]`}
           >
             {/* Line 1: White */}
             <span
-              style={{
-                display: 'block',
-                fontSize: 'clamp(30px, 3.8vw, 56px)',
-                fontWeight: 900,
-                lineHeight: 0.96,
-                letterSpacing: '-0.025em',
-                color: '#ffffff',
-                textTransform: 'capitalize',
-                textShadow: 'none',
-                fontFamily: 'var(--font-sans)',
-              }}
+              style={{ fontFamily: 'var(--font-sans)' }}
+              className="block text-[22px] sm:text-[clamp(30px,3.8vw,56px)] font-black leading-[1.04] sm:leading-[0.96] tracking-[-0.025em] text-white capitalize"
             >
               {isArabic ? slide.titleLine1Ar : slide.titleLine1}
             </span>
 
             {/* Line 2: Vibrant Prestige Red */}
             <span
-              style={{
-                display: 'block',
-                fontSize: 'clamp(30px, 3.8vw, 56px)',
-                fontWeight: 900,
-                lineHeight: 0.96,
-                letterSpacing: '-0.025em',
-                color: 'var(--action-red)',
-                textTransform: 'capitalize',
-                marginTop: '4px',
-                textShadow: 'none',
-                fontFamily: 'var(--font-sans)',
-              }}
+              style={{ fontFamily: 'var(--font-sans)' }}
+              className="block text-[22px] sm:text-[clamp(30px,3.8vw,56px)] font-black leading-[1.04] sm:leading-[0.96] tracking-[-0.025em] text-action-red capitalize mt-0.5 sm:mt-1"
             >
               {isArabic ? slide.titleLine2Ar : slide.titleLine2}
             </span>
@@ -432,21 +388,15 @@ export default function HeroBanner() {
             {/* Subtitle */}
             <p
               style={{
-                fontSize: 'clamp(15px, 1.1vw, 16px)',
-                fontWeight: 500,
-                lineHeight: 1.4,
-                color: 'rgba(243, 244, 246, 0.92)',
-                marginTop: '16px',
-                maxWidth: '460px',
-                textShadow: 'none',
                 fontFamily: isArabic ? 'var(--font-arabic-family)' : 'var(--font-sans)',
               }}
+              className="text-[12.5px] sm:text-[clamp(15px,1.1vw,16px)] font-medium leading-[1.35] sm:leading-[1.4] text-[#f3f4f6]/92 mt-2 sm:mt-4 max-w-[460px] line-clamp-2 sm:line-clamp-none"
             >
               {isArabic ? slide.subtitleAr : slide.subtitle}
             </p>
 
             {/* Campaign actions right below subtitle (promotional buttons with fixed click target) */}
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
               <MagneticPromoLink
                 href={slide.ctaLink}
                 style={{
@@ -455,7 +405,7 @@ export default function HeroBanner() {
                   borderRadius: '9999px',
                   boxShadow: '0 6px 18px rgba(16, 19, 24, 0.28)',
                 }}
-                className="inline-flex min-h-11 items-center gap-2 px-6 py-2.5 text-sm font-extrabold hover:bg-[#a81228] hover:scale-[1.02]"
+                className="inline-flex min-h-10 sm:min-h-11 items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-1.5 sm:py-2.5 text-xs sm:text-sm font-extrabold hover:bg-[#a81228] hover:scale-[1.02]"
               >
                 <span>{isArabic ? slide.ctaTextAr : slide.ctaText}</span>
                 <span aria-hidden="true" className={isRtl ? 'rotate-180' : ''}>→</span>
@@ -469,7 +419,7 @@ export default function HeroBanner() {
                     borderRadius: '9999px',
                     boxShadow: '0 6px 18px rgba(0, 0, 0, 0.25)',
                   }}
-                  className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-bold hover:bg-soft-grey"
+                  className="inline-flex min-h-10 sm:min-h-11 items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-1.5 sm:py-2.5 text-xs sm:text-sm font-bold hover:bg-soft-grey"
                 >
                   {isArabic ? 'عرض النشرة' : 'View Flyer'}
                 </MagneticPromoLink>
@@ -478,7 +428,7 @@ export default function HeroBanner() {
           </div>
           )}
 
-          {/* Left Arrow Navigation Circle */}
+          {/* Desktop Side Arrow Circles (hidden on mobile so they never overlap text) */}
           <button
             type="button"
             onClick={prevSlide}
@@ -494,15 +444,12 @@ export default function HeroBanner() {
               borderRadius: '50%',
               backgroundColor: '#ffffff',
               color: 'var(--charcoal)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
               border: 'none',
               boxShadow: '0 4px 14px rgba(0, 0, 0, 0.16)',
               cursor: 'pointer',
               zIndex: 35,
             }}
-            className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey"
+            className="hidden sm:flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey"
           >
             <svg
               viewBox="0 0 24 24"
@@ -523,7 +470,6 @@ export default function HeroBanner() {
             </svg>
           </button>
 
-          {/* Right Arrow Navigation Circle */}
           <button
             type="button"
             onClick={nextSlide}
@@ -539,15 +485,12 @@ export default function HeroBanner() {
               borderRadius: '50%',
               backgroundColor: '#ffffff',
               color: 'var(--charcoal)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
               border: 'none',
               boxShadow: '0 4px 14px rgba(0, 0, 0, 0.16)',
               cursor: 'pointer',
               zIndex: 35,
             }}
-            className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey"
+            className="hidden sm:flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-soft-grey"
           >
             <svg
               viewBox="0 0 24 24"
@@ -568,17 +511,14 @@ export default function HeroBanner() {
             </svg>
           </button>
 
-          {/* Bottom Center Slide Dots Indicator */}
+          {/* Desktop Bottom Center Slide Dots Indicator */}
           <div
             style={{
               position: 'absolute',
-              bottom: '20px',
-              display: 'flex',
-              alignItems: 'center',
               gap: '0px',
               zIndex: 35,
             }}
-            className={`hero-slide-dots ${isRtl ? 'is-rtl' : 'is-ltr'}`}
+            className={`hidden sm:flex items-center bottom-5 hero-slide-dots ${isRtl ? 'is-rtl' : 'is-ltr'}`}
           >
             {slides.map((s, idx) => {
               const isActive = currentSlide === idx
@@ -620,6 +560,90 @@ export default function HeroBanner() {
             })}
           </div>
         </div>
+
+        {/* Mobile Controls Bar Below Slider (prevents dots/arrows from covering banner image) */}
+        {slides.length > 1 && (
+          <div className="sm:hidden flex items-center justify-between bg-white px-2 py-1 border-t border-slate-100 shadow-xs">
+            <div className="flex items-center">
+              {slides.map((s, idx) => {
+                const isActive = currentSlide === idx
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setCurrentSlide(idx)}
+                    aria-label={`Slide ${idx + 1}`}
+                    aria-current={isActive ? 'true' : 'false'}
+                    style={{
+                      height: '44px',
+                      width: '32px',
+                      backgroundColor: 'transparent',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        display: 'block',
+                        height: '7px',
+                        width: isActive ? '20px' : '7px',
+                        borderRadius: '9999px',
+                        backgroundColor: isActive ? 'var(--action-red)' : '#CBD5E1',
+                        transition: 'width 150ms ease',
+                      }}
+                    />
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="Previous slide"
+                className="w-11 h-11 rounded-full bg-[#F4F5F7] hover:bg-slate-200 text-charcoal flex items-center justify-center cursor-pointer active:scale-95"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                >
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next slide"
+                className="w-11 h-11 rounded-full bg-[#F4F5F7] hover:bg-slate-200 text-charcoal flex items-center justify-center cursor-pointer active:scale-95"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                >
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

@@ -89,7 +89,7 @@ export default function ProductCard({
     <article
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="h-full group bg-white rounded-2xl border border-border/70 p-3.5 sm:p-4 flex flex-col justify-between shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
+      className="h-full group bg-white rounded-2xl border border-border/70 p-3 sm:p-3.5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
     >
       <div className="relative z-10">
         {/* Product Image Well (#F5F5F7 like iConnectQatar) with Top Badges & Wishlist */}
@@ -236,11 +236,11 @@ export default function ProductCard({
           </Link>
 
           {quickSpecs.length > 0 && (
-            <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[12px] text-muted-text border-t border-slate-100 pt-2">
+            <dl className="mt-2 grid grid-cols-1 gap-y-1 text-[11.5px] leading-snug text-muted-text border-t border-slate-100 pt-2">
               {quickSpecs.map((spec) => (
-                <div key={spec.key} className="min-w-0 truncate">
-                  <dt className="inline font-semibold text-charcoal/75">{spec.label}: </dt>
-                  <dd className="inline" dir="auto">{spec.value}</dd>
+                <div key={spec.key} className="flex items-baseline gap-1 min-w-0">
+                  <dt className="font-semibold text-charcoal/80 shrink-0">{spec.label}:</dt>
+                  <dd className="min-w-0 truncate" dir="auto">{spec.value}</dd>
                 </div>
               ))}
             </dl>
@@ -276,13 +276,13 @@ export default function ProductCard({
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
           {canPurchase ? (<>
             <button
               type="button"
               disabled={!canPurchase}
               onClick={handleBuy}
-              className={`min-h-10 whitespace-nowrap rounded-xl px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${isOutOfStock
+              className={`min-h-10 min-w-0 w-full rounded-xl px-2 py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap overflow-hidden transition-all cursor-pointer ${isOutOfStock
                 ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                 : isAdded
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
@@ -290,41 +290,40 @@ export default function ProductCard({
                 }`}
             >
               {isAdded ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <CartAddMorphIcon added className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 truncate">
+                  <CartAddMorphIcon added className="w-3.5 h-3.5 shrink-0" />
                   <span>{isArabic ? 'تمت الإضافة' : 'Added'}</span>
                 </span>
               ) : (
-                <>
-                  <CartAddMorphIcon added={false} className="w-3.5 h-3.5" />
-                  <span>{isOutOfStock ? (isArabic ? 'غير متوفر' : 'Out of Stock') : (isArabic ? 'أضف للسلة' : 'Add to Cart')}</span>
-                </>
+                <span className="truncate">{isOutOfStock ? (isArabic ? 'غير متوفر' : 'Out of Stock') : (isArabic ? 'أضف للسلة' : 'Add to Cart')}</span>
               )}
             </button>
             <button
               type="button"
               disabled={!canPurchase}
               onClick={handleBuyNow}
-              className="min-h-10 whitespace-nowrap rounded-xl bg-action-red hover:bg-[#a81228] px-2.5 py-2 text-[12px] font-semibold text-white shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="min-h-10 min-w-0 w-full rounded-xl bg-action-red hover:bg-[#a81228] px-2 py-2 text-[12px] font-semibold text-white whitespace-nowrap overflow-hidden shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
-              {isArabic ? 'اشترِ الآن' : 'Buy Now'}
+              <span className="truncate">{isArabic ? 'اشترِ الآن' : 'Buy Now'}</span>
             </button>
           </>) : (
             <>
               <Link
                 href={`/products/${prodId}`}
-                className="min-h-10 whitespace-nowrap rounded-xl bg-charcoal hover:bg-action-red px-2.5 py-2 text-[12px] font-semibold inline-flex items-center justify-center text-white transition-colors"
+                className="min-h-10 min-w-0 w-full rounded-xl bg-charcoal hover:bg-action-red px-2 py-2 text-[11.5px] font-semibold inline-flex items-center justify-center text-white whitespace-nowrap overflow-hidden transition-colors"
               >
-                {isArabic ? 'عرض التفاصيل' : 'View Details'}
+                <span className="truncate">{isArabic ? 'عرض التفاصيل' : 'View Details'}</span>
               </Link>
               <button
                 type="button"
                 disabled
-                className="min-h-10 whitespace-nowrap rounded-xl bg-slate-100 px-2.5 py-2 text-[12px] font-medium text-slate-500 cursor-not-allowed"
+                className="min-h-10 min-w-0 w-full rounded-xl bg-slate-100 px-2 py-2 text-[11.5px] font-medium text-slate-500 whitespace-nowrap overflow-hidden cursor-not-allowed"
               >
-                {isOutOfStock
-                  ? (isArabic ? 'غير متوفر' : 'Out of Stock')
-                  : (isArabic ? 'التفاصيل مطلوبة' : 'Details Required')}
+                <span className="truncate">
+                  {isOutOfStock
+                    ? (isArabic ? 'غير متوفر' : 'Out of Stock')
+                    : (isArabic ? 'التفاصيل مطلوبة' : 'Details Needed')}
+                </span>
               </button>
             </>
           )}

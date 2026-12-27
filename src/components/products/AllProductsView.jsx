@@ -10,6 +10,7 @@ import ProductCardSkeleton from '../common/ProductCardSkeleton'
 import AnimatedCounter from '../common/AnimatedCounter'
 import { getProducts } from '../../services/productApi'
 import { useLanguage } from '../../context/LanguageContext'
+import { isPreOwnedProduct } from '../../utils/productCardHelpers'
 
 const CATALOG_STATE_KEY = 'pcs_catalog_view_state'
 
@@ -43,6 +44,7 @@ export default function AllProductsView() {
   const [compareSelected, setCompareSelected] = useState(false)
 
   const itemRefs = useRef(new Map())
+  const catalogTopRef = useRef(null)
   const prevPositionsRef = useRef(new Map())
   const activeFlipAnimsRef = useRef(new Map())
   const hasRestoredRef = useRef(false)
@@ -186,19 +188,15 @@ export default function AllProductsView() {
   }, [urlSearch])
 
   useEffect(() => {
-    if (urlBrand) {
-      setSelectedBrands(urlBrand.split(',').map((b) => b.trim()).filter(Boolean))
-    }
+    setSelectedBrands(
+      urlBrand ? urlBrand.split(',').map((b) => b.trim()).filter(Boolean) : [],
+    )
   }, [urlBrand])
 
   useEffect(() => {
     const nextCat = urlCategory || 'all'
     setSelectedCategory(nextCat)
-    if (['all', 'gaming', 'business', 'pre-owned'].includes(nextCat)) {
-      setSelectedCondition(nextCat)
-    } else {
-      setSelectedCondition('all')
-    }
+    setSelectedCondition('all')
   }, [urlCategory])
 
   // Fetch live products from backend (with search query or full catalog)
@@ -240,11 +238,7 @@ export default function AllProductsView() {
   const handleSelectCategory = (catId) => {
     const nextCat = catId || 'all'
     setSelectedCategory(nextCat)
-    if (['all', 'gaming', 'business', 'pre-owned'].includes(nextCat)) {
-      setSelectedCondition(nextCat)
-    } else {
-      setSelectedCondition('all')
-    }
+    setSelectedCondition('all')
     setCurrentPage(1)
     const params = new URLSearchParams(searchParams?.toString() || '')
     if (nextCat && nextCat !== 'all') {
@@ -330,37 +324,11 @@ export default function AllProductsView() {
         }
 
         
-        // Pillar / Condition filter (Gaming, Business, Genuine Pre-Owned, Brand New)
+        // Hardware Condition filter (Brand-New vs Pre-Owned)
         if (selectedCondition === 'pre-owned') {
-          const isPO =
-            p.condition === 'Pre-Owned' ||
-            p.condition === 'pre-owned' ||
-            (Array.isArray(p.tags) && p.tags.some((t) => typeof t === 'string' && t.toLowerCase().includes('pre-owned'))) ||
-            (p.name && p.name.toLowerCase().includes('pre-owned')) ||
-            (p.brand && p.brand.toLowerCase().includes('pre-owned'))
-          if (!isPO) return false
+          if (!isPreOwnedProduct(p)) return false
         } else if (selectedCondition === 'brand-new') {
-          const isPO =
-            p.condition === 'Pre-Owned' ||
-            p.condition === 'pre-owned' ||
-            (Array.isArray(p.tags) && p.tags.some((t) => typeof t === 'string' && t.toLowerCase().includes('pre-owned'))) ||
-            (p.name && p.name.toLowerCase().includes('pre-owned')) ||
-            (p.brand && p.brand.toLowerCase().includes('pre-owned'))
-          if (isPO) return false
-        } else if (selectedCondition === 'gaming') {
-          const isG =
-            (p.categoryName && p.categoryName.toLowerCase().includes('gaming')) ||
-            (p.categorySlug && p.categorySlug.toLowerCase().includes('gaming')) ||
-            (Array.isArray(p.tags) && p.tags.some((t) => typeof t === 'string' && t.toLowerCase().includes('gaming'))) ||
-            (p.name && p.name.toLowerCase().includes('gaming')) ||
-            (p.specs?.gpu && p.specs.gpu.toLowerCase().includes('rtx'))
-          if (!isG) return false
-        } else if (selectedCondition === 'business') {
-          const isB =
-            (p.categoryName && (p.categoryName.toLowerCase().includes('workstation') || p.categoryName.toLowerCase().includes('desktop') || p.categoryName.toLowerCase().includes('business'))) ||
-            (Array.isArray(p.tags) && p.tags.some((t) => typeof t === 'string' && (t.toLowerCase().includes('business') || t.toLowerCase().includes('workstation')))) ||
-            (p.name && (p.name.toLowerCase().includes('thinkpad') || p.name.toLowerCase().includes('latitude') || p.name.toLowerCase().includes('probook') || p.name.toLowerCase().includes('precision') || p.name.toLowerCase().includes('workstation')))
-          if (!isB) return false
+          if (isPreOwnedProduct(p)) return false
         }
 
         // Brand filter (case-insensitive)
@@ -437,7 +405,7 @@ export default function AllProductsView() {
     sortBy,
   ])
 
-  const PRODUCTS_PER_PAGE = 8
+  const PRODUCTS_PER_PAGE = 9
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE))
   const safePage = Math.min(Math.max(1, currentPage), totalPages)
 
@@ -469,6 +437,19 @@ export default function AllProductsView() {
     priceRange,
     sortBy,
   ])
+
+  const handlePageChange = (nextPage) => {
+    const clamped = Math.min(Math.max(1, nextPage), totalPages)
+    setCurrentPage(clamped)
+    if (typeof window !== 'undefined') {
+      if (catalogTopRef.current) {
+        const top = catalogTopRef.current.getBoundingClientRect().top + window.scrollY - 96
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
+  }
 
   // Slice products for active page
   const paginatedProducts = useMemo(() => {
@@ -572,14 +553,9 @@ export default function AllProductsView() {
           <div className="min-w-0 lg:col-span-3">
             <ProductFilterSidebar
               products={products}
-              selectedCategory={selectedCategory}
-              onSelectCategory={handleSelectCategory}
               selectedCondition={selectedCondition}
               onSelectCondition={(cond) => {
                 setSelectedCondition(cond)
-                if (['all', 'gaming', 'business', 'pre-owned'].includes(cond)) {
-                  handleSelectCategory(cond)
-                }
                 setCurrentPage(1)
               }}
               selectedBrands={selectedBrands}
@@ -601,7 +577,7 @@ export default function AllProductsView() {
           </div>
 
           {/* Right Column: Catalog Grid (col-span-9) */}
-          <div className="min-w-0 lg:col-span-9 flex flex-col gap-4">
+          <div ref={catalogTopRef} className="min-w-0 lg:col-span-9 flex flex-col gap-4">
             {/* Header Control Row: Title + Sort + View Mode */}
             <div className="w-full max-w-full bg-white rounded-xl border border-border px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
               {/* Left Title + Count + Search Chip */}
@@ -701,10 +677,10 @@ export default function AllProductsView() {
             {/* Product Cards Grid */}
             {loading ? (
               <ProductCardSkeleton
-                count={8}
+                count={9}
                 gridClass={
                   viewMode === 'grid'
-                    ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5'
                     : 'flex flex-col gap-3.5'
                 }
               />
@@ -750,7 +726,7 @@ export default function AllProductsView() {
               <div
                 className={
                   viewMode === 'grid'
-                    ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5'
                     : 'flex flex-col gap-3.5'
                 }
               >
@@ -810,7 +786,7 @@ export default function AllProductsView() {
                   <button
                     type="button"
                     disabled={safePage <= 1}
-                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    onClick={() => handlePageChange(safePage - 1)}
                     className="px-2.5 py-1 text-muted-text hover:text-charcoal disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-colors"
                   >
                     <span>{isArabic ? 'السابق >' : '< Previous'}</span>
@@ -823,7 +799,7 @@ export default function AllProductsView() {
                       <button
                         key={page}
                         type="button"
-                        onClick={() => setCurrentPage(page)}
+                        onClick={() => handlePageChange(page)}
                         className={`w-7 h-7 rounded-full text-[12px] font-bold flex items-center justify-center transition-all cursor-pointer ${
                           isActive
                             ? 'bg-action-red text-white shadow-xs'
@@ -839,7 +815,7 @@ export default function AllProductsView() {
                   <button
                     type="button"
                     disabled={safePage >= totalPages}
-                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    onClick={() => handlePageChange(safePage + 1)}
                     className="px-2.5 py-1 font-medium text-charcoal hover:text-action-red cursor-pointer flex items-center gap-1 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <span>{isArabic ? '< التالي' : 'Next >'}</span>
