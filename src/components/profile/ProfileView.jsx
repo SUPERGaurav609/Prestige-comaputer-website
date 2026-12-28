@@ -30,7 +30,7 @@ export default function ProfileView() {
       <ProfileHeroBanner activeTab={activeTab} onSelectTab={setActiveTab} />
 
       {/* 2. Main Two-Column Layout */}
-      <main className="max-w-[1380px] mx-auto px-4 lg:px-6 py-6 sm:py-8">
+      <main className="max-w-[1450px] mx-auto px-4 lg:px-6 py-6 sm:py-8">
         <div className="flex flex-col lg:flex-row gap-6 sm:gap-7 items-start">
           {/* Left Column: Sidebar Navigation */}
           <ProfileSidebar activeTab={activeTab} onSelectTab={setActiveTab} />

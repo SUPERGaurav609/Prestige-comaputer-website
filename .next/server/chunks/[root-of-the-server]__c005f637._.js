@@ -96,7 +96,7 @@ const companyInfo = {
         postalCode: 'Doha, Qatar',
         googlePlaceId: 'ChIJE2au-QvRRT4R5xkwxaUf4bo',
         googleMapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJE2au-QvRRT4R5xkwxaUf4bo',
-        googleMapsEmbed: 'https://www.google.com/maps?q=place_id:ChIJE2au-QvRRT4R5xkwxaUf4bo&output=embed',
+        googleMapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1803.9609035605022!2d51.50085914975318!3d25.27321568349621!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45dab88cebe681%3A0x6388b17ebe5c0c3b!2sAl%20Mirqab%20Mall!5e0!3m2!1sen!2sin!4v1798446265483!5m2!1sen!2sin',
         latitude: 25.281,
         longitude: 51.503
     },

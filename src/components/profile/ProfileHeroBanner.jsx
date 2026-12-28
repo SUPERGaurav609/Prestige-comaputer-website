@@ -45,25 +45,7 @@ export default function ProfileHeroBanner({ onSelectTab }) {
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-action-red/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-72 h-72 bg-action-red/10 rounded-full blur-2xl pointer-events-none" />
 
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 relative z-10">
-        {/* Breadcrumb Bar */}
-        <nav aria-label="Breadcrumb" className="text-[12.5px] text-muted-text mb-4">
-          <ol className="flex items-center gap-1.5 sm:gap-2">
-            <li>
-              <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
-                <svg viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5">
-                  <path fillRule="evenodd" d="M9.293 2.293a1 1 0 0 1 1.414 0l7 7A1 1 0 0 1 17 11h-1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6H3a1 1 0 0 1-.707-1.707l7-7Z" clipRule="evenodd" />
-                </svg>
-                <span>Home</span>
-              </Link>
-            </li>
-            <li className="text-muted-text">&gt;</li>
-            <li className="text-muted-text">My Account</li>
-            <li className="text-muted-text">&gt;</li>
-            <li className="text-white font-semibold" aria-current="page">Profile</li>
-          </ol>
-        </nav>
-
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 relative z-10">
         {/* Profile User Card + Quick Stats */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* Left: Avatar + Details */}

@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function CartHeroBanner() {
@@ -17,22 +16,9 @@ export default function CartHeroBanner() {
             : "linear-gradient(90deg, rgba(10,10,12,0.92) 0%, rgba(10,10,12,0.68) 45%, rgba(10,10,12,0.2) 100%), url('/banner/cart.png')",
         }}
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-          {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-gray-300 font-medium">
-            <Link href="/" className="hover:text-white transition-colors">
-              {isRtl ? 'الرئيسية' : 'Home'}
-            </Link>
-            <span className="text-gray-400 font-bold text-xs rtl:rotate-180" aria-hidden="true">
-              &gt;
-            </span>
-            <span className="text-white font-semibold" aria-current="page">
-              {isRtl ? 'سلة التسوق' : 'My Cart'}
-            </span>
-          </nav>
-
+        <div className="w-full max-w-[1450px] mx-auto px-4 lg:px-6 py-8 sm:py-10">
           {/* Heading */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tight text-white mt-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tight text-white">
             {isRtl ? (
               <>سلة <span className="text-action-red">المشتريات</span></>
             ) : (

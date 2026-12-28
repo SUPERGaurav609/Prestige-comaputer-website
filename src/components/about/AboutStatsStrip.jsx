@@ -79,32 +79,36 @@ function BadgeIcon({ className = 'w-9 h-9' }) {
 
 const STATS = [
   {
-    id: 'years',
-    value: '10+',
-    label: 'Years of Excellence',
-    labelAr: 'سنوات من التميز والريادة',
+    id: 'established',
+    value: 'Est. 2020',
+    valueAr: 'منذ 2020',
+    label: 'Qatar Incorporated',
+    labelAr: 'شركة معتمدة في قطر',
     Icon: CalendarIcon,
   },
   {
-    id: 'customers',
-    value: '50,000+',
-    label: 'Happy Customers',
-    labelAr: 'عميل راضٍ وموثوق',
-    Icon: UsersIcon,
-  },
-  {
-    id: 'products',
-    value: '5,000+',
-    label: 'Products & Variants',
-    labelAr: 'منتج وخيار متنوع',
+    id: 'inventory',
+    value: '1,200+',
+    valueAr: '+1,200',
+    label: 'Ready Computers in Stock',
+    labelAr: 'جهاز جاهز بالمخزون',
     Icon: BoxIcon,
   },
   {
-    id: 'brands',
-    value: '50+',
-    label: 'Trusted Brands',
-    labelAr: 'علامة تجارية رائدة',
+    id: 'iso',
+    value: 'ISO QC',
+    valueAr: 'فحص ISO',
+    label: 'Al-Mirqab Service Centre',
+    labelAr: 'مركز جودة معتمد بالدوحة',
     Icon: BadgeIcon,
+  },
+  {
+    id: 'brands',
+    value: '7+ Brands',
+    valueAr: '+7 علامات',
+    label: 'Dell, HP, Lenovo, Apple & More',
+    labelAr: 'ديل، إتش بي، لينوفو، أبل وغيرها',
+    Icon: UsersIcon,
   },
 ]
 
@@ -112,23 +116,23 @@ export default function AboutStatsStrip() {
   const { isRtl } = useLanguage()
 
   return (
-    <section aria-label="Key Statistics" className="mb-14 sm:mb-18">
+    <section aria-label="Key Statistics" className="mb-14 sm:mb-16">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        {STATS.map(({ id, value, label, labelAr, Icon }) => (
+        {STATS.map(({ id, value, valueAr, label, labelAr, Icon }) => (
           <div
             key={id}
-            className="bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-sm hover:shadow-sm hover:border-action-red/25 transition-all duration-200 flex items-center gap-4 group"
+            className="bg-white rounded-[15px] border border-slate-200/90 p-5 sm:p-6 shadow-[0_6px_20px_-4px_rgba(16,19,24,0.06)] hover:shadow-md hover:border-action-red/30 transition-all duration-200 flex items-center gap-4 group"
           >
-            <div className="w-14 h-14 rounded-xl bg-soft-grey flex items-center justify-center shrink-0  transition-transform">
-              <Icon className="w-8 h-8 text-action-red" />
+            <div className="w-14 h-14 rounded-xl bg-red-50/80 border border-red-100 flex items-center justify-center shrink-0">
+              <Icon className="w-7 h-7" />
             </div>
             <div className="min-w-0">
-              <p className="text-[24px] sm:text-[27px] font-bold text-charcoal leading-none tracking-[-0.02em]">
-                {value}
-              </p>
-              <p className="mt-1 text-[13px] text-muted-text font-medium leading-tight">
-                {isRtl && labelAr ? labelAr : label}
-              </p>
+              <div className="text-[22px] sm:text-[24px] font-black text-charcoal tracking-tight leading-tight">
+                {isRtl ? valueAr : value}
+              </div>
+              <div className="mt-1 text-[12.5px] font-medium text-muted-text leading-snug">
+                {isRtl ? labelAr : label}
+              </div>
             </div>
           </div>
         ))}

@@ -374,7 +374,7 @@ export default function TopBrands() {
         }
       `}</style>
 
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
         {/* Header Row */}
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2.5">

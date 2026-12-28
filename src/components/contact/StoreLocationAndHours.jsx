@@ -25,8 +25,10 @@ export default function StoreLocationAndHours() {
         <iframe
           title={isRtl ? 'خريطة موقع متجر برستيج كمبيوترز' : 'Prestige Computers store map'}
           src={companyInfo.location.googleMapsEmbed}
+          style={{ border: 0 }}
+          allowFullScreen
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="strict-origin-when-cross-origin"
           className="h-[180px] w-full rounded-xl border border-border"
         />
         <a

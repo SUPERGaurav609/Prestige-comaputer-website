@@ -112,7 +112,7 @@ export default function CategoryFilterBar({
 
   return (
     <div className="w-full max-w-full overflow-hidden [contain:layout_paint] py-4 relative" aria-label="Category Navigation">
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 relative flex min-w-0 items-center gap-2 sm:gap-3">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 relative flex min-w-0 items-center gap-2 sm:gap-3">
         {/* Left Arrow Button */}
         <button
           type="button"

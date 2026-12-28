@@ -2,7 +2,6 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
-import ProductBreadcrumbs from './ProductBreadcrumbs'
 import ProductGallery from './ProductGallery'
 import ProductConfigurator, { ProductSpecificationTable } from './ProductConfigurator'
 import ProductReviewSection from './ProductReviewSection'
@@ -44,16 +43,8 @@ export default function ProductDetailsView({ product }) {
   return (
     <div className="py-5 sm:py-8 min-h-screen bg-white text-charcoal">
       <div className="site-container">
-        {/* 1. Breadcrumb Bar */}
-        <ProductBreadcrumbs
-          category={product.category}
-          categorySlug={product.categorySlug}
-          brand={product.brand}
-          productName={product.name}
-        />
-
-        {/* 2. Above-the-Fold 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mt-3">
+        {/* Above-the-Fold 2-Column Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <div className="lg:col-span-6 lg:sticky lg:top-28">
             <ProductGallery product={product} />
           </div>
@@ -64,9 +55,12 @@ export default function ProductDetailsView({ product }) {
         </div>
 
         {/* 3. Below-the-Fold Tabbed Specifications & Reviews with sliding indicator */}
-        <div className="mt-12 sm:mt-14">
+        <div className="mt-12 sm:mt-14 pt-8 border-t border-slate-100">
           <div className="flex justify-center">
-            <div ref={tabsWrapRef} className="relative inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] p-1">
+            <div
+              ref={tabsWrapRef}
+              className="relative inline-flex items-center gap-1.5 rounded-full bg-[#F8FAFC] border border-slate-200/90 p-1.5 shadow-xs"
+            >
               <span
                 aria-hidden="true"
                 style={{
@@ -76,7 +70,7 @@ export default function ProductDetailsView({ product }) {
                   transition:
                     'transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
-                className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-charcoal shadow-xs z-0"
+                className="pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full bg-charcoal shadow-sm z-0"
               />
               <button
                 ref={descTabRef}

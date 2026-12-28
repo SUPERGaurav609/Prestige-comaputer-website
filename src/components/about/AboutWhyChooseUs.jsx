@@ -76,7 +76,7 @@ function CogSettingsIcon({ className = 'w-6 h-6' }) {
   )
 }
 
-function CurrencyPriceIcon({ className = 'w-6 h-6' }) {
+function PriceTagIcon({ className = 'w-6 h-6' }) {
   return (
     <svg
       className={className}
@@ -88,8 +88,26 @@ function CurrencyPriceIcon({ className = 'w-6 h-6' }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="10" />
-      <path d="M6 8h12M6 12h8M14 8a4 4 0 0 1-4 4H6l8 7" />
+      <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+      <circle cx="7.5" cy="7.5" r=".5" fill="var(--action-red)" />
+    </svg>
+  )
+}
+
+function AwardWarrantyIcon({ className = 'w-6 h-6' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--action-red)"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8" r="6" />
+      <path d="M15.48 13.99 18 22l-6-3.5L6 22l2.52-8.01" />
     </svg>
   )
 }
@@ -103,8 +121,8 @@ const REASONS = [
   },
   {
     id: 'delivery',
-    title: 'Area-based Delivery Options',
-    titleAr: 'خيارات توصيل حسب المنطقة',
+    title: 'Zone-Based Delivery in Qatar',
+    titleAr: 'توصيل سريع داخل قطر',
     Icon: DeliveryTruckIcon,
   },
   {
@@ -115,15 +133,21 @@ const REASONS = [
   },
   {
     id: 'solutions',
-    title: 'Customized IT Solutions',
-    titleAr: 'حلول تكنولوجية مخصصة',
+    title: 'B2B & Bulk IT Solutions',
+    titleAr: 'حلول تكنولوجية للشركات',
     Icon: CogSettingsIcon,
   },
   {
     id: 'price',
-    title: 'Best Price & Offers',
+    title: 'Competitive QAR Value',
     titleAr: 'أفضل الأسعار والعروض التنافسية',
-    Icon: CurrencyPriceIcon,
+    Icon: PriceTagIcon,
+  },
+  {
+    id: 'warranty',
+    title: 'Al-Mirqab QC & Warranty',
+    titleAr: 'مركز جودة وضمان معتمد',
+    Icon: AwardWarrantyIcon,
   },
 ]
 

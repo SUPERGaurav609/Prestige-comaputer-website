@@ -54,7 +54,7 @@ export default function LatestBlogs() {
 
   return (
     <section className="w-full bg-white py-6 sm:py-8" aria-label="Latest Blogs and Buying Guides">
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
         <div className="flex items-center justify-between gap-4 mb-5">
           <h2 className="section-title font-bold text-charcoal tracking-[-0.02em]">
             {t('latestBlogsTitle')}

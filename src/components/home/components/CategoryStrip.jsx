@@ -3,15 +3,24 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { getActiveCategories, getCategoryImageUrl } from '../../../services/categoryApi'
+import { getFlyerImageUrl, getWeeklyFlyers, isFlyerExpired } from '../../../services/flyerApi'
 import { useLanguage } from '../../../context/LanguageContext'
 
 const CATEGORY_TRANSLATIONS = {
   all: 'جميع المعروضات',
-  gaming: 'قسم الألعاب (جيمنج)',
-  'gaming-pcs': 'قسم الألعاب (جيمنج)',
-  business: 'أجهزة الأعمال والشركات',
-  'pre-owned': 'مستعمل مضمون (فحص كامل)',
-  'genuine-pre-owned': 'مستعمل مضمون (فحص كامل)',
+  gaming: 'قسم الألعاب',
+  'gaming-pcs': 'تجميعات الألعاب',
+  business: 'أجهزة الأعمال',
+  'pre-owned': 'مستعمل مضمون',
+  'genuine-pre-owned': 'مستعمل مضمون',
+  monitors: 'الشاشات',
+  desktops: 'كمبيوتر مكتبي',
+  laptops: 'لابتوب',
+  graphics: 'كروت الشاشة',
+  workstations: 'محطات العمل',
+  accessories: 'الملحقات',
+  components: 'المكونات',
+  ultrabooks: 'ألترابوك',
 }
 
 function LaptopIllustration() {
@@ -286,26 +295,44 @@ const ILLUSTRATION_MAP = {
   education: EducationIllustration,
 }
 
+const DEFAULT_FLYER_PAGES = [
+  { src: '/banner/flyer-spread.jpg', pos: 'object-left' },
+  { src: '/banner/flyer-spread.jpg', pos: 'object-right' },
+  { src: '/banner/flyer-spread.jpg', pos: 'object-[22%_center]' },
+  { src: '/banner/flyer-spread.jpg', pos: 'object-[78%_center]' },
+]
+
 export default function CategoryStrip() {
   const { isRtl } = useLanguage()
   const [categories, setCategories] = useState([])
+  const [flyerPages, setFlyerPages] = useState(DEFAULT_FLYER_PAGES)
+  const [flyerPageIdx, setFlyerPageIdx] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
 
-  // Fetch dynamic categories from backend API
+  // Fetch dynamic categories + live flyer covers from backend API
   useEffect(() => {
     let isMounted = true
 
-    getActiveCategories()
-      .then((data) => {
-        if (isMounted && data && Array.isArray(data)) {
-          // Take top 9 active categories for the strip
-          setCategories(data.slice(0, 9))
+    Promise.allSettled([getActiveCategories(), getWeeklyFlyers()])
+      .then(([catRes, flyerRes]) => {
+        if (!isMounted) return
+        if (catRes.status === 'fulfilled' && Array.isArray(catRes.value)) {
+          setCategories(catRes.value)
+        }
+        if (flyerRes.status === 'fulfilled' && Array.isArray(flyerRes.value)) {
+          const activeList = flyerRes.value.filter((f) => !isFlyerExpired(f))
+          const sourceList = activeList.length ? activeList : flyerRes.value
+          const livePages = sourceList
+            .map((f) => f?.coverImage || f?.image)
+            .filter(Boolean)
+            .map((path) => ({ src: getFlyerImageUrl(path), pos: 'object-center' }))
+          if (livePages.length) {
+            setFlyerPages([...DEFAULT_FLYER_PAGES.slice(0, 2), ...livePages])
+          }
         }
       })
       .finally(() => {
-        if (isMounted) {
-          setIsLoading(false)
-        }
+        if (isMounted) setIsLoading(false)
       })
 
     return () => {
@@ -313,46 +340,69 @@ export default function CategoryStrip() {
     }
   }, [])
 
-  const useMarquee = categories.length >= 6
-  const marqueeCategories = useMarquee
+  // Advance mini flyer page spread automatically after each flip cycle
+  useEffect(() => {
+    if (flyerPages.length < 2) return undefined
+    const timer = window.setInterval(() => {
+      setFlyerPageIdx((prev) => (prev + 1) % flyerPages.length)
+    }, 2400)
+    return () => window.clearInterval(timer)
+  }, [flyerPages.length])
+
+  const leftFlyerPage = flyerPages[flyerPageIdx % flyerPages.length]
+  const rightFlyerPage = flyerPages[(flyerPageIdx + 1) % flyerPages.length]
+  const nextFlyerPage = flyerPages[(flyerPageIdx + 2) % flyerPages.length]
+
+  const marqueeCategories = categories.length
     ? Array.from({ length: Math.max(2, Math.ceil(12 / categories.length)) }).flatMap(() => categories)
-    : categories
+    : []
 
   const renderCategoryCircle = (cat, idx) => {
     const id = cat.slug || cat._id
+    const rawName = cat.name === 'Genuine Pre-Owned' ? 'Pre-Owned' : (cat.name || cat.label)
     const label = isRtl
-      ? CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || cat.name || cat.label
-      : cat.name || cat.label
+      ? CATEGORY_TRANSLATIONS[cat.slug] || cat.nameAr || rawName
+      : rawName
     const iconKey = (cat.iconType || cat.slug || 'laptop').toLowerCase()
     const Illustration = ILLUSTRATION_MAP[iconKey] || LaptopIllustration
-    const imageUrl = cat.image ? getCategoryImageUrl(cat.image) : ''
+    const primaryImageUrl = cat.image ? getCategoryImageUrl(cat.image) : ''
 
     return (
       <Link
         key={`${id}-${idx}`}
-        href={`/products?category=${id}`}
-        className="group shrink-0 flex flex-col items-center text-center w-[94px] sm:w-[132px] cursor-pointer"
+        href={`/products?category=${encodeURIComponent(id)}`}
+        className="group shrink-0 flex flex-col items-center text-center w-[96px] sm:w-[114px] cursor-pointer"
       >
         <div
-          className="w-[86px] h-[86px] sm:w-[116px] sm:h-[116px] rounded-full border border-[#E4F2FC] shadow-[0_6px_18px_rgba(14,116,144,0.06)] group-hover:shadow-[0_10px_24px_rgba(14,116,144,0.12)] group-hover:border-[#BAE6FD] transition-all duration-200 flex items-center justify-center p-2 sm:p-3 overflow-hidden"
+          className={`w-[86px] h-[86px] sm:w-[104px] sm:h-[104px] rounded-full border border-[#FFDCE2] shadow-[0_4px_14px_rgba(197,22,48,0.06)] group-hover:shadow-[0_8px_20px_rgba(197,22,48,0.14)] group-hover:border-[#FDA4AF] transition-all duration-200 flex items-center justify-center overflow-hidden ${
+            primaryImageUrl ? 'p-0' : 'p-2'
+          }`}
           style={{
             background:
-              'radial-gradient(circle at 50% 72%, #C9EEFF 0%, #EAF7FF 52%, #FFFFFF 100%)',
+              'radial-gradient(circle at 50% 66%, #FFD4DB 0%, #FFECEF 58%, #FFFFFF 100%)',
           }}
         >
-          {imageUrl ? (
+          {primaryImageUrl ? (
             <img
-              src={imageUrl}
+              src={primaryImageUrl}
               alt={label}
-              className="w-[88%] h-[88%] object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105"
+              className="w-full h-full object-contain scale-[1.06] group-hover:scale-[1.12] brightness-[1.04] contrast-[1.06] mix-blend-multiply transition-transform duration-200"
+              onError={(e) => {
+                if (cat.image && cat.image.startsWith('/') && !e.currentTarget.dataset.localTried) {
+                  e.currentTarget.dataset.localTried = '1'
+                  e.currentTarget.src = cat.image
+                } else {
+                  e.currentTarget.style.display = 'none'
+                }
+              }}
             />
           ) : (
-            <div className="scale-110 transition-transform duration-200 group-hover:scale-115">
+            <div className="scale-95 transition-transform duration-200 group-hover:scale-105">
               <Illustration />
             </div>
           )}
         </div>
-        <span className="mt-2.5 sm:mt-3 text-[12.5px] sm:text-[14.5px] font-semibold text-charcoal group-hover:text-action-red leading-snug transition-colors line-clamp-2">
+        <span className="mt-2 text-[12px] sm:text-[13px] font-semibold text-charcoal group-hover:text-action-red leading-tight transition-colors line-clamp-1">
           {label}
         </span>
       </Link>
@@ -360,69 +410,156 @@ export default function CategoryStrip() {
   }
 
   return (
-    <section className="w-full bg-white py-6 sm:py-8" aria-label="Shop by Category">
+    <section className="w-full bg-white pt-1.5 pb-1 sm:pt-2 sm:pb-1.5" aria-label="Categories Carousel">
       <style>{`
-        @keyframes catMarquee {
+        @keyframes catAutoScroll {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
-        @keyframes catMarqueeRtl {
+        @keyframes catAutoScrollRtl {
           0% { transform: translateX(0); }
           100% { transform: translateX(50%); }
         }
-        .cat-marquee-track {
+        .cat-autoscroll-track {
           display: flex;
           width: max-content;
-          animation: catMarquee 32s linear infinite;
+          animation: catAutoScroll 28s linear infinite;
         }
-        .cat-marquee-track-rtl {
+        .cat-autoscroll-track-rtl {
           display: flex;
           width: max-content;
-          animation: catMarqueeRtl 32s linear infinite;
+          animation: catAutoScrollRtl 28s linear infinite;
         }
-        .cat-marquee-wrap:hover .cat-marquee-track,
-        .cat-marquee-wrap:hover .cat-marquee-track-rtl {
+        .cat-autoscroll-wrap:hover .cat-autoscroll-track,
+        .cat-autoscroll-wrap:hover .cat-autoscroll-track-rtl {
           animation-play-state: paused;
         }
+        @keyframes miniFlyerPageFlip {
+          0%, 18% {
+            transform: rotateY(0deg);
+          }
+          72%, 100% {
+            transform: rotateY(-180deg);
+          }
+        }
+        .mini-flyer-book {
+          perspective: 260px;
+          transform-style: preserve-3d;
+        }
+        .mini-flyer-turning-leaf {
+          transform-origin: left center;
+          transform-style: preserve-3d;
+          animation: miniFlyerPageFlip 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        .mini-flyer-face {
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
+        }
+        .mini-flyer-face-back {
+          transform: rotateY(180deg);
+        }
       `}</style>
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 py-4 sm:py-5">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 relative">
         {isLoading ? (
-          <div className="flex items-center justify-center gap-4 sm:gap-10 overflow-hidden py-2">
-            {Array.from({ length: 3 }).map((_, idx) => (
+          <div className="flex items-center gap-4 sm:gap-6 overflow-hidden py-1">
+            {Array.from({ length: 10 }).map((_, idx) => (
               <div
                 key={idx}
-                className="shrink-0 flex flex-col items-center gap-3 w-[94px] sm:w-[132px]"
+                className="shrink-0 flex flex-col items-center gap-2 w-[96px] sm:w-[114px]"
               >
-                <div className="w-[86px] h-[86px] sm:w-[116px] sm:h-[116px] rounded-full bg-[#EAF6FF] animate-pulse" />
-                <div className="w-16 h-3.5 bg-[#F5F5F7] rounded-full animate-pulse" />
+                <div className="w-[86px] h-[86px] sm:w-[104px] sm:h-[104px] rounded-full bg-[#FFECEF] animate-pulse" />
+                <div className="w-14 h-3 bg-[#F5F5F7] rounded-full animate-pulse" />
               </div>
             ))}
           </div>
         ) : (
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-[18px] sm:text-[20px] font-extrabold text-charcoal tracking-tight">
-                {isRtl ? 'تسوق حسب التصنيف' : 'Shop by Category'}
-              </h2>
-              <Link
-                href="/categories"
-                className="text-[13px] font-bold text-action-red hover:underline"
+          <div className="flex items-start gap-3 sm:gap-5">
+            {/* PINNED FIXED FLYERS CIRCLE ON LEFT WITH 3D PAGE-FLIPPING ANIMATION */}
+            <Link
+              href="/offers"
+              className="group shrink-0 flex flex-col items-center text-center w-[96px] sm:w-[114px] cursor-pointer py-1 pr-2 sm:pr-3 border-r border-slate-200/70"
+            >
+              <div
+                className="w-[86px] h-[86px] sm:w-[104px] sm:h-[104px] rounded-full shadow-[0_6px_16px_rgba(185,28,28,0.22)] group-hover:shadow-[0_8px_22px_rgba(185,28,28,0.34)] transition-all duration-200 flex items-center justify-center p-2 overflow-hidden"
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 45%, #DC2626 0%, #991B1B 75%, #7F1D1D 100%)',
+                }}
               >
-                {isRtl ? 'عرض الكل ←' : 'View All →'}
-              </Link>
-            </div>
+                {/* Open Tilted 2-Page Mini Booklet with Animated Turning Leaf */}
+                <div
+                  dir="ltr"
+                  className="mini-flyer-book relative w-[66px] h-[48px] sm:w-[78px] sm:h-[56px] -rotate-8 group-hover:scale-105 group-hover:rotate-[-4deg] transition-transform duration-200 rounded-[3px] shadow-[0_5px_12px_rgba(0,0,0,0.35)] bg-white flex overflow-visible"
+                >
+                  {/* Left Static Base Page */}
+                  <div className="w-1/2 h-full bg-white rounded-l-[3px] overflow-hidden border-r border-slate-300 relative">
+                    <img
+                      src={leftFlyerPage.src}
+                      alt=""
+                      className={`w-full h-full object-cover ${leftFlyerPage.pos}`}
+                      onError={(e) => {
+                        e.currentTarget.src = '/banner/flyer-spread.jpg'
+                      }}
+                    />
+                    <div className="pointer-events-none absolute inset-y-0 right-0 w-2 bg-gradient-to-l from-black/15 to-transparent" />
+                  </div>
 
-            {useMarquee ? (
-              /* Continuous Categories Marquee when 6+ categories exist */
-              <div className="cat-marquee-wrap relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
-                <div className={`gap-6 sm:gap-10 ${isRtl ? 'cat-marquee-track-rtl' : 'cat-marquee-track'}`}>
-                  {[...marqueeCategories, ...marqueeCategories].map(renderCategoryCircle)}
+                  {/* Right Static Underlying Next Page */}
+                  <div className="w-1/2 h-full bg-white rounded-r-[3px] overflow-hidden relative">
+                    <img
+                      src={nextFlyerPage.src}
+                      alt=""
+                      className={`w-full h-full object-cover ${nextFlyerPage.pos}`}
+                      onError={(e) => {
+                        e.currentTarget.src = '/banner/flyer-spread.jpg'
+                      }}
+                    />
+                    <div className="pointer-events-none absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/15 to-transparent" />
+                  </div>
+
+                  {/* Animated 3D Turning Page Leaf (Right -> Flipping Over Spine -> Left) */}
+                  <div
+                    key={flyerPageIdx}
+                    className="mini-flyer-turning-leaf absolute top-0 right-0 w-1/2 h-full"
+                  >
+                    {/* Front of turning leaf */}
+                    <div className="mini-flyer-face absolute inset-0 bg-white rounded-r-[3px] overflow-hidden border-l border-slate-200 shadow-sm">
+                      <img
+                        src={rightFlyerPage.src}
+                        alt={isRtl ? 'العروض والنشرات' : 'Flyers'}
+                        className={`w-full h-full object-cover ${rightFlyerPage.pos}`}
+                        onError={(e) => {
+                          e.currentTarget.src = '/banner/flyer-spread.jpg'
+                        }}
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-white/20" />
+                    </div>
+                    {/* Back of turning leaf */}
+                    <div className="mini-flyer-face mini-flyer-face-back absolute inset-0 bg-white rounded-l-[3px] overflow-hidden border-r border-slate-200">
+                      <img
+                        src={leftFlyerPage.src}
+                        alt=""
+                        className={`w-full h-full object-cover ${leftFlyerPage.pos}`}
+                        onError={(e) => {
+                          e.currentTarget.src = '/banner/flyer-spread.jpg'
+                        }}
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/15 to-transparent" />
+                    </div>
+                  </div>
                 </div>
               </div>
-            ) : (
-              /* Clean Studio Circular Row matching database categories */
-              <div className="flex flex-wrap sm:flex-nowrap items-start justify-center gap-4 sm:gap-10 lg:gap-14 py-2">
-                {marqueeCategories.map(renderCategoryCircle)}
+              <span className="mt-2 text-[12px] sm:text-[13px] font-bold text-charcoal group-hover:text-action-red leading-tight transition-colors">
+                {isRtl ? 'العروض' : 'Flyers'}
+              </span>
+            </Link>
+
+            {/* AUTO-SCROLLING DYNAMIC API CATEGORIES MARQUEE */}
+            {marqueeCategories.length > 0 && (
+              <div className="cat-autoscroll-wrap flex-1 min-w-0 relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
+                <div className={`gap-4 sm:gap-6 ${isRtl ? 'cat-autoscroll-track-rtl' : 'cat-autoscroll-track'}`}>
+                  {[...marqueeCategories, ...marqueeCategories].map(renderCategoryCircle)}
+                </div>
               </div>
             )}
           </div>

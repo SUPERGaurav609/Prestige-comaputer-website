@@ -68,16 +68,16 @@ export default function ProductGallery({ product }) {
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
                   aria-label={`${productName} ${view.label}`}
-                  className={`w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 rounded-xl p-1.5 bg-[#F6F7F9] border overflow-hidden flex items-center justify-center transition-all cursor-pointer ${
+                  className={`w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 rounded-[12px] p-1.5 bg-white border overflow-hidden flex items-center justify-center transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-white border-charcoal ring-2 ring-charcoal/80 shadow-xs'
-                      : 'border-[#EAECF0] opacity-75 hover:opacity-100'
+                      ? 'border-charcoal ring-2 ring-charcoal/20 shadow-sm'
+                      : 'border-slate-200/90 opacity-75 hover:opacity-100 hover:border-slate-300'
                   }`}
                 >
                   <img
                     src={view.url}
                     alt={`${productName} ${view.label}`}
-                    className="w-full h-full object-contain mix-blend-multiply"
+                    className="w-full h-full object-contain"
                     onError={(e) => { e.currentTarget.style.display = 'none' }}
                   />
                 </button>
@@ -96,7 +96,7 @@ export default function ProductGallery({ product }) {
             setIsHoverZoom(false)
             setZoomOrigin({ x: 50, y: 50 })
           }}
-          className="flex-1 bg-[#F6F7F9] border border-[#EAECF0] rounded-2xl p-4 sm:p-6 relative flex items-center justify-center aspect-square sm:aspect-auto sm:min-h-[460px] select-none group overflow-hidden sm:cursor-zoom-in"
+          className="flex-1 bg-white border border-slate-200/90 rounded-[15px] p-4 sm:p-6 relative flex items-center justify-center aspect-square sm:aspect-auto sm:min-h-[460px] shadow-[0_6px_20px_-4px_rgba(16,19,24,0.06)] hover:shadow-[0_14px_32px_-8px_rgba(16,19,24,0.10)] select-none group overflow-hidden sm:cursor-zoom-in transition-shadow duration-300"
         >
           {/* Left Nav Arrow */}
           {totalViewsCount > 1 && (
@@ -104,7 +104,7 @@ export default function ProductGallery({ product }) {
               type="button"
               onClick={handlePrev}
               aria-label={isArabic ? 'الصورة السابقة' : 'Previous view'}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 rounded-full bg-white/95 shadow-xs hover:bg-white text-charcoal flex items-center justify-center transition-all cursor-pointer z-10 sm:opacity-0 sm:group-hover:opacity-100"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 rounded-full bg-white/95 border border-slate-200/80 shadow-sm hover:bg-white hover:scale-105 text-charcoal flex items-center justify-center transition-all cursor-pointer z-10 sm:opacity-0 sm:group-hover:opacity-100"
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
                 <path fillRule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clipRule="evenodd" />
@@ -125,7 +125,7 @@ export default function ProductGallery({ product }) {
                       ? `${zoomOrigin.x}% ${zoomOrigin.y}%`
                       : 'center center',
                   }}
-                  className="w-full h-full max-h-[340px] sm:max-h-[420px] object-contain mix-blend-multiply transition-transform duration-150 ease-out"
+                  className="w-full h-full max-h-[340px] sm:max-h-[420px] object-contain transition-transform duration-150 ease-out"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                     const fallback = e.currentTarget.parentElement?.querySelector('.gallery-photo-fallback')
@@ -149,7 +149,7 @@ export default function ProductGallery({ product }) {
               type="button"
               onClick={handleNext}
               aria-label={isArabic ? 'الصورة التالية' : 'Next view'}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 rounded-full bg-white/95 shadow-xs hover:bg-white text-charcoal flex items-center justify-center transition-all cursor-pointer z-10 sm:opacity-0 sm:group-hover:opacity-100"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-10 min-w-10 rounded-full bg-white/95 border border-slate-200/80 shadow-sm hover:bg-white hover:scale-105 text-charcoal flex items-center justify-center transition-all cursor-pointer z-10 sm:opacity-0 sm:group-hover:opacity-100"
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
                 <path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
@@ -164,19 +164,18 @@ export default function ProductGallery({ product }) {
         href={getWhatsAppInquiryUrl({ ...product, stockCode, productLink })}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ backgroundColor: '#101318', color: '#FFFFFF' }}
-        className="w-full min-h-11 rounded-full hover:bg-action-red text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
+        className="group w-full min-h-11 rounded-full bg-charcoal hover:bg-action-red text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_6px_16px_-4px_rgba(16,19,24,0.3)] hover:shadow-[0_10px_22px_-4px_rgba(197,22,48,0.4)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200"
       >
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-action-red" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-[#25D366] group-hover:text-white transition-colors shrink-0" aria-hidden="true">
           <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
         </svg>
         <span>{isArabic ? 'استفسر عبر واتساب عن هذا المنتج' : 'Ask on WhatsApp about this stock code'}</span>
       </a>
 
       {/* Store Highlights Card (Brand Palette: Soft Grey + Charcoal + Action Red) */}
-      <div className="rounded-2xl bg-[#F4F5F7] border border-[#E2E5E9] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <div className="rounded-[15px] bg-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_14px_-4px_rgba(16,19,24,0.05)] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
         <div className="flex items-start gap-2.5">
-          <span className="w-8 h-8 rounded-full bg-white border border-[#E2E5E9] text-action-red flex items-center justify-center shrink-0">
+          <span className="w-8 h-8 rounded-full bg-white border border-slate-200/80 shadow-xs text-action-red flex items-center justify-center shrink-0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
               <circle cx="12" cy="10" r="3" />

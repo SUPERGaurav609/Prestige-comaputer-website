@@ -63,20 +63,7 @@ export default async function CategoriesPage() {
       />
 
       <div className="bg-[#f8f9fa] min-h-screen py-8 lg:py-12">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
-          {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="mb-4 text-[12.5px] text-muted-text">
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-action-red transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>/</li>
-              <li className="font-semibold text-charcoal">Categories</li>
-            </ol>
-          </nav>
-
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
           {/* Hero Banner Header */}
           <div className="relative overflow-hidden rounded-2xl bg-white text-charcoal p-7 sm:p-10 mb-8 border border-border">
             <div className="relative z-10 max-w-2xl">

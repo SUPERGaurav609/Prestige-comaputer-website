@@ -66,7 +66,7 @@ export default function FeaturedProducts({
       className="w-full bg-[#F5F6F8] py-9 sm:py-12"
       aria-label="Featured Products"
     >
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 space-y-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 space-y-6">
         {/* Section Header Row */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div className="flex flex-wrap items-center gap-4 lg:gap-6">

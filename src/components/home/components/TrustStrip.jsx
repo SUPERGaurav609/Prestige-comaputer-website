@@ -158,7 +158,7 @@ export default function TrustStrip() {
       className="w-full bg-white py-5 sm:py-6"
       aria-label="Store Benefits and Guarantees"
     >
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
         <div className="rounded-2xl bg-soft-grey border border-border/75 px-4 sm:px-6 py-5">
           <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-5 lg:gap-y-0 lg:divide-x ${isRtl ? 'lg:divide-x-reverse' : ''} lg:divide-[#e5ccd0]`}>
             {TRUST_ITEMS.map(({ id, title, titleAr, subtitle, subtitleAr, Icon }) => {

@@ -1,0 +1,21 @@
+{
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 5139,
+    "files": [
+      "static/chunks/5139.c5e46d26064a85db.js"
+    ]
+  },
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 1646,
+    "files": [
+      "static/chunks/1646.9123ee47220ed70b.js"
+    ]
+  },
+  "components\\offers\\OffersFlipbookView.jsx -> pdfjs-dist/legacy/build/pdf.mjs": {
+    "id": 9139,
+    "files": [
+      "static/chunks/51fb665c.8fd941d538eb4e77.js",
+      "static/chunks/5376.9379c07669d2c28f.js"
+    ]
+  }
+}

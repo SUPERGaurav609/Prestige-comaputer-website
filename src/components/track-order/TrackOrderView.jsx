@@ -143,20 +143,7 @@ export default function TrackOrderView() {
 
   return (
     <div className="w-full bg-soft-grey min-h-screen pb-24 text-charcoal">
-      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 pt-5 sm:pt-8">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-6 text-[13px] text-muted-text">
-          <ol className="flex items-center gap-2">
-            <li>
-              <Link href="/" className="hover:text-action-red transition-colors">
-                {isRtl ? 'الرئيسية' : 'Home'}
-              </Link>
-            </li>
-            <li className="text-muted-text">/</li>
-            <li className="font-semibold text-charcoal">{isRtl ? 'تتبع الطلب' : 'Track Order'}</li>
-          </ol>
-        </nav>
-
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 pt-6 sm:pt-8">
         {/* Hero Header */}
         <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-soft-grey text-action-red mb-3 border border-border">

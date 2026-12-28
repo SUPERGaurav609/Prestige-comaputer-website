@@ -9,14 +9,28 @@ import { useQuickView } from '../../context/QuickViewContext'
 import { isProductReadyForSale } from '../../services/productApi'
 import { formatCurrency } from '../../utils/formatCurrency'
 import {
-  extractCardQuickSpecs,
   extractProductCardImages,
   getPreOwnedBadgeText,
   isPreOwnedProduct,
 } from '../../utils/productCardHelpers'
 import { CartAddMorphIcon, MorphHeartIcon } from '../common/MorphIcons'
 
-export default function ProductGridItem({ product }) {
+function ProductPhotoFallback({ isArabic }) {
+  return (
+    <div className="w-full h-[180px] sm:h-[196px] rounded-lg bg-white/80 border border-slate-200/70 flex flex-col items-center justify-center text-muted-text">
+      <svg viewBox="0 0 24 24" className="w-8 h-8 text-[#cbd5e1]" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+      </svg>
+      <span className="text-[11px] mt-1 font-medium text-muted-text">
+        {isArabic ? 'صورة المنتج' : 'Product Photo'}
+      </span>
+    </div>
+  )
+}
+
+export default function ProductGridItem({ product, viewMode = 'grid' }) {
   const router = useRouter()
   const { wishlistIds, toggleWishlist, addToCart, buyNow } = useStore()
   const { isArabic } = useLanguage()
@@ -27,7 +41,6 @@ export default function ProductGridItem({ product }) {
   const images = extractProductCardImages(product)
   const resolvedImageUrl = images[0] || ''
   const secondaryImageUrl = images[1] || ''
-  const quickSpecs = extractCardQuickSpecs(product, isArabic)
   const isPreOwned = isPreOwnedProduct(product)
   const preOwnedNote = getPreOwnedBadgeText(product, isArabic)
   const productName = product.name || product.title || 'Computer System'
@@ -44,9 +57,14 @@ export default function ProductGridItem({ product }) {
       ? (isArabic ? 'جديد' : 'Brand-New')
       : product.condition
 
+  const displayPrice = Number(product.price ?? 0)
+  const originalPrice = Number(product.originalPrice ?? product.comparePrice ?? 0)
+  const hasDiscount = Number.isFinite(originalPrice) && originalPrice > displayPrice
+
   const [isAdded, setIsAdded] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const [activePhotoIdx, setActivePhotoIdx] = useState(0)
+  const [failedSrc, setFailedSrc] = useState('')
 
   const handleAddToCart = () => {
     if (!canPurchase) return
@@ -64,23 +82,153 @@ export default function ProductGridItem({ product }) {
     }
   }
 
+  const activeSrc = images[activePhotoIdx] || resolvedImageUrl
+  const showImage = Boolean(activeSrc) && failedSrc !== activeSrc
+
+  if (viewMode === 'list') {
+    return (
+      <article
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="group bg-white rounded-2xl border border-slate-200/80 p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-5 shadow-[0_2px_10px_rgba(16,19,24,0.04)] hover:shadow-[0_12px_28px_rgba(16,19,24,0.08)] hover:border-slate-300/80 transition-all duration-300"
+      >
+        {/* Image Box */}
+        <Link
+          href={`/products/${productId}`}
+          className="relative shrink-0 w-full sm:w-[210px] h-[170px] rounded-xl bg-[#F7F8FA] border border-slate-100 p-3 flex items-center justify-center overflow-hidden"
+        >
+          {showImage ? (
+            <img
+              src={activeSrc}
+              alt={productName}
+              onError={() => setFailedSrc(activeSrc)}
+              className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+          ) : (
+            <ProductPhotoFallback isArabic={isArabic} />
+          )}
+        </Link>
+
+        {/* Details & Price/Actions */}
+        <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                {product.brand && (
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-text">
+                    {product.brand}
+                  </span>
+                )}
+                {isOutOfStock ? (
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
+                    {isArabic ? 'غير متوفر' : 'Out of Stock'}
+                  </span>
+                ) : conditionLabel ? (
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F7F8FA] border border-slate-200/70 text-charcoal text-[10.5px] font-semibold">
+                    {conditionLabel}
+                  </span>
+                ) : null}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => toggleWishlist(productId)}
+                aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  isWishlisted ? 'text-action-red bg-red-50' : 'text-muted-text hover:text-action-red hover:bg-slate-100'
+                }`}
+              >
+                <MorphHeartIcon filled={isWishlisted} />
+              </button>
+            </div>
+
+            <Link href={`/products/${productId}`} className="block mt-1">
+              <h3 className="text-[16px] sm:text-[17px] font-bold text-charcoal group-hover:text-action-red transition-colors line-clamp-2">
+                {productName}
+              </h3>
+            </Link>
+
+            {product.subtitle && (
+              <p className="mt-1 text-[12.5px] text-muted-text line-clamp-2">
+                {product.subtitle}
+              </p>
+            )}
+          </div>
+
+          <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
+              <span className="text-[20px] font-black text-action-red tracking-tight">
+                {formatCurrency(displayPrice, isArabic)}
+              </span>
+              {hasDiscount && (
+                <span className="text-[12px] font-medium text-muted-text line-through">
+                  {formatCurrency(originalPrice, isArabic)}
+                </span>
+              )}
+              {!isOutOfStock && canPurchase && (
+                <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-emerald-700">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                  {isArabic ? 'متوفر' : 'In Stock'}
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              {canPurchase ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    className={`min-h-10 px-4 py-2 rounded-xl text-[12px] font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                      isAdded
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-slate-50 hover:bg-charcoal text-charcoal hover:text-white border border-slate-200 hover:border-charcoal'
+                    }`}
+                  >
+                    {isAdded && <CartAddMorphIcon added className="w-3.5 h-3.5 shrink-0" />}
+                    <span>{isAdded ? (isArabic ? 'تمت الإضافة' : 'Added') : (isArabic ? 'أضف للسلة' : 'Add to Cart')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleBuyNow}
+                    className="min-h-10 px-4 py-2 rounded-xl bg-action-red hover:bg-[#a81228] text-[12px] font-semibold text-white shadow-xs transition-all cursor-pointer"
+                  >
+                    {isArabic ? 'اشترِ الآن' : 'Buy Now'}
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href={`/products/${productId}`}
+                  className="min-h-10 px-4 py-2 rounded-xl bg-charcoal hover:bg-action-red text-[12px] font-semibold text-white inline-flex items-center justify-center transition-colors"
+                >
+                  {isArabic ? 'عرض التفاصيل' : 'View Details'}
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    )
+  }
+
   return (
     <article
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="h-full group bg-white rounded-2xl border border-border/70 p-3 sm:p-3.5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
+      className="h-full group bg-white rounded-2xl border border-slate-200/80 p-3 sm:p-3.5 flex flex-col justify-between shadow-[0_2px_10px_rgba(16,19,24,0.04)] hover:shadow-[0_14px_32px_rgba(16,19,24,0.09)] hover:border-slate-300/80 hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
     >
       <div className="relative z-10">
-        {/* Product Image Well (#F5F5F7 like iConnectQatar) with Top Badges & Wishlist */}
-        <div className="relative rounded-xl bg-[#F5F5F7] p-2 sm:p-2.5 mb-3 overflow-hidden">
-          <div className="flex items-center justify-between gap-1.5 z-10 min-h-[28px]">
+        {/* Clean Product Image Container */}
+        <div className="relative rounded-xl bg-[#F7F8FA] p-2.5 mb-3 overflow-hidden border border-slate-100">
+          <div className="flex items-center justify-between gap-1.5 z-10 min-h-[28px] relative">
             <div className="flex items-center gap-1.5 flex-wrap">
               {isOutOfStock ? (
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
                   {isArabic ? 'غير متوفر' : 'Out of Stock'}
                 </span>
               ) : conditionLabel ? (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/95 text-charcoal text-[10.5px] font-semibold shadow-2xs">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white text-charcoal text-[10.5px] font-semibold shadow-2xs border border-slate-200/60">
                   {conditionLabel}
                 </span>
               ) : null}
@@ -90,7 +238,7 @@ export default function ProductGridItem({ product }) {
               type="button"
               onClick={() => toggleWishlist(productId)}
               aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-              className={`w-11 h-11 -mr-1.5 -mt-1.5 rounded-full flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-action-red ${isWishlisted
+              className={`min-h-9 min-w-9 -mr-1 -mt-1 rounded-full bg-white/85 hover:bg-white shadow-2xs flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-action-red ${isWishlisted
                 ? 'text-action-red'
                 : 'text-muted-text hover:text-action-red'
                 }`}
@@ -101,14 +249,15 @@ export default function ProductGridItem({ product }) {
 
           <Link
             href={`/products/${productId}`}
-            className="relative py-1.5 flex items-center justify-center h-[185px] sm:h-[200px] transition-transform duration-300 group-hover:scale-[1.03] cursor-pointer overflow-hidden"
+            className="relative py-2 flex items-center justify-center h-[195px] sm:h-[210px] transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer overflow-hidden"
           >
-            {resolvedImageUrl ? (
+            {showImage ? (
               <>
                 <img
-                  src={images[activePhotoIdx] || resolvedImageUrl}
+                  src={activeSrc}
                   alt={productName}
-                  className={`w-full h-[175px] sm:h-[190px] object-contain transition-opacity duration-300 ${
+                  onError={() => setFailedSrc(activeSrc)}
+                  className={`w-full h-[180px] sm:h-[196px] object-contain mix-blend-multiply transition-opacity duration-300 ${
                     isHovered && secondaryImageUrl && activePhotoIdx === 0 ? 'opacity-0' : 'opacity-100'
                   }`}
                   loading="lazy"
@@ -118,7 +267,7 @@ export default function ProductGridItem({ product }) {
                     src={secondaryImageUrl}
                     alt=""
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 m-auto w-full h-[175px] sm:h-[190px] object-contain p-1.5 transition-opacity duration-300 ${
+                    className={`pointer-events-none absolute inset-0 m-auto w-full h-[180px] sm:h-[196px] object-contain mix-blend-multiply p-1.5 transition-opacity duration-300 ${
                       isHovered ? 'opacity-100' : 'opacity-0'
                     }`}
                     loading="lazy"
@@ -126,16 +275,7 @@ export default function ProductGridItem({ product }) {
                 )}
               </>
             ) : (
-              <div className="w-full h-[175px] sm:h-[190px] rounded-lg bg-white/70 border border-border/60 flex flex-col items-center justify-center text-muted-text">
-                <svg viewBox="0 0 24 24" className="w-8 h-8 text-[#cbd5e1]" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-                <span className="text-[11px] mt-1 font-medium text-muted-text">
-                  {isArabic ? 'صورة المنتج' : 'Product Photo'}
-                </span>
-              </div>
+              <ProductPhotoFallback isArabic={isArabic} />
             )}
           </Link>
 
@@ -204,60 +344,55 @@ export default function ProductGridItem({ product }) {
           </div>
         </div>
 
-        {/* Brand, Title & Aligned Specs */}
-        <div>
+        {/* Clean Brand & Title (Full specs shown on Product Detail page) */}
+        <div className="px-0.5">
           {product.brand && (
             <p className="text-[11px] font-bold text-muted-text uppercase tracking-wider">
               {product.brand}
             </p>
           )}
 
-          <Link href={`/products/${productId}`} className="block">
-            <h3 className="mt-0.5 text-[13.5px] font-bold text-charcoal line-clamp-2 leading-[1.3] group-hover:text-action-red transition-colors min-h-11">
+          <Link href={`/products/${productId}`} className="block mt-1">
+            <h3 className="min-h-[44px] text-[15px] sm:text-[15.5px] font-bold text-charcoal line-clamp-2 leading-snug group-hover:text-action-red transition-colors">
               {productName}
             </h3>
           </Link>
-
-          {quickSpecs.length > 0 && (
-            <dl className="mt-2 grid grid-cols-1 gap-y-1 text-[11.5px] leading-snug text-muted-text border-t border-slate-100 pt-2">
-              {quickSpecs.map((spec) => (
-                <div key={spec.key} className="flex items-baseline gap-1 min-w-0">
-                  <dt className="font-semibold text-charcoal/80 shrink-0">{spec.label}:</dt>
-                  <dd className="min-w-0 truncate" dir="auto">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
         </div>
       </div>
 
-      {/* Aligned Bottom Block: Stock, Price, Pre-Owned Terms & Action Buttons */}
-      <div className="mt-3 pt-2 border-t border-slate-100/80">
-        <div className="flex items-center justify-between text-[11.5px] text-muted-text">
-          {isOutOfStock ? null : canPurchase ? (
-            <span className="text-[10.5px] font-medium text-emerald-600 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              {isArabic ? 'متوفر بالمعرض' : 'In Stock'}
+      {/* Clean Bottom Block: Price, Stock & Action Buttons */}
+      <div className="mt-3 pt-2.5 border-t border-slate-100">
+        <div className="flex items-center justify-between gap-2 flex-wrap mb-2.5">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-[19px] sm:text-[20px] font-black text-action-red tracking-tight">
+              {formatCurrency(displayPrice, isArabic)}
             </span>
-          ) : (
-            <span className="text-[10.5px] text-muted-text">
-              {isArabic ? 'تفاصيل البيع قيد التحقق' : 'Sale details being verified'}
+            {hasDiscount && (
+              <span className="text-[12px] font-medium text-muted-text line-through">
+                {formatCurrency(originalPrice, isArabic)}
+              </span>
+            )}
+          </div>
+
+          {!isOutOfStock && canPurchase ? (
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              {isArabic ? 'متوفر' : 'In Stock'}
             </span>
-          )}
+          ) : !isOutOfStock ? (
+            <span className="text-[11px] text-muted-text">
+              {isArabic ? 'قيد التحقق' : 'Verifying'}
+            </span>
+          ) : null}
         </div>
 
-        <div className="mt-1.5 mb-3 flex items-baseline justify-between gap-1.5 flex-wrap">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-[17px] font-extrabold text-action-red">
-              {formatCurrency(product.price, isArabic)}
-            </span>
-          </div>
-          {preOwnedNote && (
-            <span className="text-[10px] font-semibold text-charcoal/80 bg-[#F4F5F7] px-2 py-0.5 rounded-full">
+        {preOwnedNote && (
+          <div className="mb-2.5">
+            <span className="inline-block text-[10.5px] font-semibold text-charcoal/80 bg-[#F4F5F7] px-2.5 py-0.5 rounded-full">
               {preOwnedNote}
             </span>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
         {canPurchase ? (

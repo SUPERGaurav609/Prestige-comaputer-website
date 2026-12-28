@@ -32,24 +32,7 @@ export default function LegalPageLayout({
 
   return (
     <div className={`w-full bg-soft-grey min-h-screen pb-16 text-charcoal [&_a]:min-h-11 [&_a]:inline-flex [&_a]:items-center [&_button]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center ${isRtl ? 'font-arabic' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 pt-4 sm:pt-6">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-muted-text">
-          <ol className="flex items-center gap-2">
-            <li>
-              <Link href="/" className="min-h-11 inline-flex items-center px-1 hover:text-action-red transition-colors">
-                {isRtl ? 'الرئيسية' : 'Home'}
-              </Link>
-            </li>
-            <li>/</li>
-            <li>
-              <span className="text-muted-text">{isRtl ? 'السياسات والوثائق القانونية' : 'Legal & Policies'}</span>
-            </li>
-            <li>/</li>
-            <li className="font-semibold text-charcoal">{currentTitle}</li>
-          </ol>
-        </nav>
-
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 pt-6 sm:pt-8">
         {/* Hero Header */}
         <div className="bg-white rounded-2xl border border-border p-6 sm:p-10 shadow-sm mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>

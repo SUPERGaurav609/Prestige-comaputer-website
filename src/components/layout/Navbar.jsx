@@ -178,6 +178,97 @@ function SocialIcons() {
   )
 }
 
+function NavTabIcon({ id, className = 'w-[16px] h-[16px] shrink-0' }) {
+  switch (id) {
+    case 'home':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <path d="M15 21v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6" />
+        </svg>
+      )
+    case 'gaming':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="6" x2="10" y1="11" y2="11" />
+          <line x1="8" x2="8" y1="9" y2="13" />
+          <line x1="15" x2="15.01" y1="12" y2="12" />
+          <line x1="18" x2="18.01" y1="10" y2="10" />
+          <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
+        </svg>
+      )
+    case 'business':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          <rect width="20" height="14" x="2" y="6" rx="2" />
+        </svg>
+      )
+    case 'pre-owned':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="m9.5 12 2 2 4-4" />
+        </svg>
+      )
+    case 'laptops':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" />
+        </svg>
+      )
+    case 'desktops':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect width="20" height="14" x="2" y="3" rx="2" />
+          <line x1="8" x2="16" y1="21" y2="21" />
+          <line x1="12" x2="12" y1="17" y2="21" />
+        </svg>
+      )
+    case 'accessories':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+        </svg>
+      )
+    case 'components':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect width="16" height="16" x="4" y="4" rx="2" />
+          <rect width="6" height="6" x="9" y="9" rx="1" />
+          <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+        </svg>
+      )
+    case 'products':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      )
+    case 'contact':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+      )
+    case 'about':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </svg>
+      )
+    default:
+      return null
+  }
+}
+
 function NavSearchParamsSync({ onQueryChange }) {
   const searchParams = useSearchParams()
   const serialized = searchParams?.toString() || ''
@@ -235,11 +326,10 @@ export default function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
   const [liveCategories, setLiveCategories] = useState(null)
-  const [showUtilityBar, setShowUtilityBar] = useState(true)
-  const [utilityHeight, setUtilityHeight] = useState(32)
+  const [showHeader, setShowHeader] = useState(true)
 
+  const topHeaderRef = useRef(null)
   const headerRef = useRef(null)
-  const utilityBarRef = useRef(null)
   const lastScrollYRef = useRef(0)
 
   useEffect(() => {
@@ -271,17 +361,6 @@ export default function Navbar({
   }, [])
 
   useEffect(() => {
-    const updateHeight = () => {
-      if (utilityBarRef.current) {
-        setUtilityHeight(utilityBarRef.current.offsetHeight || 32)
-      }
-    }
-    updateHeight()
-    window.addEventListener('resize', updateHeight)
-    return () => window.removeEventListener('resize', updateHeight)
-  }, [])
-
-  useEffect(() => {
     let rafId = null
 
     const updateVisibility = () => {
@@ -290,17 +369,25 @@ export default function Navbar({
       const lastY = lastScrollYRef.current
       const diff = currentY - lastY
 
-      if (currentY <= 16) {
-        setShowUtilityBar(true)
+      const isInputFocused =
+        typeof document !== 'undefined' &&
+        headerRef.current?.contains(document.activeElement) &&
+        document.activeElement?.tagName === 'INPUT'
+
+      if (currentY <= 24 || mobileMenuOpen || langOpen || openDropdownId || isInputFocused) {
+        setShowHeader(true)
         lastScrollYRef.current = currentY
         return
       }
 
-      if (diff > 10 && currentY > utilityHeight + 40) {
-        setShowUtilityBar(false)
+      if (diff > 6 && currentY > 80) {
+        setShowHeader(false)
+        setCountryOpen(false)
+        setLangOpen(false)
+        setOpenDropdownId(null)
         lastScrollYRef.current = currentY
-      } else if (diff < -12) {
-        setShowUtilityBar(true)
+      } else if (diff < -3) {
+        setShowHeader(true)
         lastScrollYRef.current = currentY
       }
     }
@@ -315,11 +402,13 @@ export default function Navbar({
       window.removeEventListener('scroll', handleScroll)
       if (rafId !== null) window.cancelAnimationFrame(rafId)
     }
-  }, [utilityHeight])
+  }, [mobileMenuOpen, langOpen, openDropdownId])
 
   useEffect(() => {
     const handleOutside = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) {
+      const insideTop = topHeaderRef.current?.contains(e.target)
+      const insideSticky = headerRef.current?.contains(e.target)
+      if (!insideTop && !insideSticky) {
         setCountryOpen(false)
         setLangOpen(false)
         setOpenDropdownId(null)
@@ -352,268 +441,327 @@ export default function Navbar({
     onSearch?.(query)
   }
 
+  const renderLanguageDropdown = (mobileCompact = false) => (
+    <div
+      className="relative"
+      onMouseEnter={() => {
+        setLangOpen(true)
+        setOpenDropdownId(null)
+      }}
+      onMouseLeave={() => setLangOpen(false)}
+    >
+      <button
+        type="button"
+        onClick={() => {
+          setLangOpen((prev) => !prev)
+          setOpenDropdownId(null)
+        }}
+        aria-expanded={langOpen}
+        aria-haspopup="listbox"
+        aria-label={isArabic ? 'تغيير اللغة' : 'Switch language'}
+        className={`min-h-10 inline-flex items-center rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] font-semibold text-charcoal transition-colors cursor-pointer ${
+          mobileCompact ? 'gap-1.5 px-2.5 py-1.5 text-[12px]' : 'gap-2 px-4 py-2 text-[12.5px]'
+        }`}
+      >
+        <GlobeIcon className="w-4 h-4 text-action-red shrink-0" />
+        <span>{language === 'ar' ? 'العربية' : 'English'}</span>
+        <ChevronDownIcon className={`w-3.5 h-3.5 text-muted-text transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {langOpen && (
+        <div className="pcs-menu-enter absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-[60]">
+          <div
+            role="listbox"
+            aria-label={isArabic ? 'اختر اللغة' : 'Select language'}
+            className="w-48 rounded-2xl bg-white shadow-xl border border-slate-100 py-1.5 overflow-hidden"
+          >
+            <div className="px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-muted-text">
+              {isArabic ? 'اللغة' : 'Language'}
+            </div>
+            <button
+              type="button"
+              role="option"
+              aria-selected={language === 'en'}
+              onClick={() => {
+                setLanguage('en')
+                setLangOpen(false)
+              }}
+              className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${language === 'en'
+                ? 'bg-[#FEF2F2] text-action-red'
+                : 'text-charcoal hover:bg-[#F5F5F7]'
+                }`}
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F5F5F7] text-charcoal">EN</span>
+                <span>English</span>
+              </span>
+              {language === 'en' && (
+                <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-action-red" aria-hidden="true">
+                  <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
+                </svg>
+              )}
+            </button>
+            <button
+              type="button"
+              role="option"
+              aria-selected={language === 'ar'}
+              onClick={() => {
+                setLanguage('ar')
+                setLangOpen(false)
+              }}
+              className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${language === 'ar'
+                ? 'bg-[#FEF2F2] text-action-red'
+                : 'text-charcoal hover:bg-[#F5F5F7]'
+                }`}
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F5F5F7] text-charcoal">AR</span>
+                <span>العربية</span>
+              </span>
+              {language === 'ar' && (
+                <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-action-red" aria-hidden="true">
+                  <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
+                </svg>
+              )}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+
   return (
     <>
     <Suspense fallback={null}>
       <NavSearchParamsSync onQueryChange={setQueryString} />
     </Suspense>
-    <header
-      ref={headerRef}
-      style={
-        showUtilityBar
-          ? undefined
-          : { transform: `translateY(-${utilityHeight}px)` }
-      }
-      className="sticky top-0 z-50 w-full bg-white text-charcoal shadow-xs transition-transform duration-200 ease-out will-change-transform [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:inline-flex [&_a]:items-center [&_button]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:justify-center"
-    >
-      {/* TIER 1: TOP UTILITY BAR (Light slate background with compact icon buttons, hides on scroll down) */}
-      <div
-        ref={utilityBarRef}
-        aria-hidden={!showUtilityBar}
-        style={{ backgroundColor: '#F1F5F9', color: '#101318' }}
-        className={`w-full border-b border-slate-200/70 transition-opacity duration-200 [&_a]:!min-h-7 [&_a]:!min-w-7 ${
-          showUtilityBar ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-8 flex items-center justify-between gap-3">
-          {/* Left Contact Icons (Call, WhatsApp & Email) */}
-          <div className="flex items-center gap-1">
-            <a
-              href="tel:+97441453868"
-              title="+974 4145 3868"
-              aria-label="Call +974 4145 3868"
-              style={{ color: '#C51630' }}
-              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-            </a>
-            <a
-              href="https://wa.me/97466919155"
-              target="_blank"
-              rel="noopener noreferrer"
-              title={`${t('whatsapp')} +974 6691 9155`}
-              aria-label={`${t('whatsapp')} +974 6691 9155`}
-              style={{ color: '#25D366' }}
-              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
-                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
-              </svg>
-            </a>
-            <a
-              href="mailto:info@pcsdoha.net"
-              title="info@pcsdoha.net"
-              aria-label="Email info@pcsdoha.net"
-              style={{ color: '#1D4ED8' }}
-              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-                <rect width="20" height="16" x="2" y="4" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-            </a>
-          </div>
 
-          {/* Right Quick Action Icons (Track Order, Need Help?, Store Locator) */}
-          <div className="flex items-center gap-1">
-            <Link
-              href="/track-order"
-              title={t('trackOrder')}
-              aria-label={t('trackOrder')}
-              style={{ color: '#101318' }}
-              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
-            >
-              <TruckIcon className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              href="/faq"
-              title={t('needHelp')}
-              aria-label={t('needHelp')}
-              style={{ color: '#101318' }}
-              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
-            >
-              <HeadsetIcon className="w-3.5 h-3.5" />
-            </Link>
+    {/* NON-STICKY TOP STRIP + MOBILE TOP BRAND BAR (Only visible when scrolled to top) */}
+    <div ref={topHeaderRef} className="w-full bg-white text-charcoal relative z-[55]">
+      {/* TIER 1: TOP UTILITY BAR */}
+      <div
+        style={{ backgroundColor: '#F8FAFC', color: '#334155' }}
+        className="w-full border-b border-slate-200/80 [&_a]:!min-h-7 [&_a]:!min-w-7"
+      >
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6 h-9 flex items-center justify-between gap-3 text-[12px]">
+          {/* Left Showroom Location (hidden on phone) */}
+          <div className="hidden sm:block min-w-0">
             <Link
               href="/store-locator"
-              title={t('storeLocator')}
-              aria-label={t('storeLocator')}
-              style={{ color: '#C51630' }}
-              className="w-7 h-7 rounded-full bg-transparent hover:bg-slate-200/80 inline-flex items-center justify-center transition-colors"
+              className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-action-red transition-colors truncate"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#C51630" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
+              <span className="truncate">{isArabic ? 'المرقاب مول، الدوحة' : 'Al Mirqab Mall, Doha'}</span>
             </Link>
+          </div>
+
+          {/* Right Links + Soft-Tinted Call & WhatsApp Buttons */}
+          <div className="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 sm:gap-4 shrink-0">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <Link
+                href="/track-order"
+                className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-action-red transition-colors whitespace-nowrap"
+              >
+                <TruckIcon className="w-3.5 h-3.5 text-slate-500" />
+                <span>{isArabic ? 'تتبع الطلب' : 'Track order'}</span>
+              </Link>
+              <Link
+                href="/contact"
+                className="hidden md:inline-flex items-center font-medium text-slate-600 hover:text-action-red transition-colors whitespace-nowrap"
+              >
+                {isArabic ? 'مبيعات الشركات' : 'Business Sales'}
+              </Link>
+              <Link
+                href="/faq"
+                className="inline-flex items-center font-medium text-slate-600 hover:text-action-red transition-colors whitespace-nowrap"
+              >
+                {isArabic ? 'المساعدة والدعم' : 'Help & Support'}
+              </Link>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <a
+                href="tel:+97441453868"
+                title="+974 4145 3868"
+                aria-label="Call +974 4145 3868"
+                className="w-7 h-7 rounded-[6px] bg-rose-50 border border-rose-200 text-action-red hover:bg-action-red hover:text-white inline-flex items-center justify-center transition-colors"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/97466919155"
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`${t('whatsapp')} +974 6691 9155`}
+                aria-label={`${t('whatsapp')} +974 6691 9155`}
+                className="w-7 h-7 rounded-[6px] bg-emerald-50 border border-emerald-200 text-[#15803D] hover:bg-[#15803D] hover:text-white inline-flex items-center justify-center transition-colors"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* TIER 2: MAIN HEADER BAR (LOGO + SEARCH + ACCOUNT / CART / LANGUAGE DROPDOWN) */}
+      {/* MOBILE TOP LOGO + BLACK ICONS + LANGUAGE (Scrolls off naturally, NOT sticky) */}
+      <div className="lg:hidden bg-white">
+        <div className="max-w-[1450px] mx-auto px-4 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
+          <Link href="/" className="inline-flex items-center shrink-0">
+            <img
+              src="/logo.png"
+              alt="Prestige Computers"
+              className="h-[46px] sm:h-[58px] w-auto object-contain"
+              width={200}
+              height={58}
+            />
+          </Link>
+
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <Link
+              href="/wishlist"
+              aria-label={isArabic ? 'المفضلة' : 'Wishlist'}
+              className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
+            >
+              <HeartIcon className="w-[21px] h-[21px]" />
+              {displayWishlist > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center leading-none border border-white">
+                  <AnimatedCounter value={displayWishlist} />
+                </span>
+              )}
+            </Link>
+
+            <Link
+              href="/cart"
+              aria-label={t('cart')}
+              className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
+            >
+              <CartIcon className="w-[21px] h-[21px]" />
+              <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-action-red text-white text-[10px] font-bold flex items-center justify-center leading-none border border-white">
+                <AnimatedCounter value={displayCart} />
+              </span>
+            </Link>
+
+            {renderLanguageDropdown(true)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* STICKY HEADER (Always pinned at top on Desktop; auto-hides on scroll down & reveals on scroll up on Mobile) */}
+    <header
+      ref={headerRef}
+      className={`sticky top-0 z-50 w-full bg-white text-charcoal shadow-xs transition-transform duration-200 ease-out will-change-transform ${
+        showHeader ? 'translate-y-0' : '-translate-y-full lg:translate-y-0'
+      }`}
+    >
+      {/* TIER 2: DESKTOP MAIN BAR (Logo + Search + Track/Wishlist/Cart/Language) & MOBILE SEARCH BAR (Toggle + Search ONLY) */}
       <div className="bg-white">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-3 gap-x-4 lg:gap-x-6">
-          {/* Left: Bigger Brand Logo (no left menu toggle) */}
-          <div className="flex items-center gap-3 shrink-0">
-            <Link href="/" className="flex items-center shrink-0">
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6 py-2.5 lg:py-3 flex items-center justify-between gap-3 lg:gap-6">
+          {/* Desktop Brand Logo */}
+          <div className="hidden lg:flex items-center shrink-0">
+            <Link href="/" className="inline-flex items-center shrink-0">
               <img
                 src="/logo.png"
                 alt="Prestige Computers — A Tiny City Full of Amazing Computers"
-                className="h-[64px] sm:h-[76px] w-auto object-contain"
+                className="h-[68px] w-auto object-contain"
                 width={240}
-                height={76}
+                height={68}
               />
             </Link>
           </div>
 
-          {/* Center: Pill Search Bar */}
-          <div className="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-[590px]">
-            <HeaderSearchBar onSearchSubmit={onSearch} />
+          {/* Search Bar (+ Mobile Menu Toggle on mobile/tablet) */}
+          <div className="w-full lg:flex-1 lg:max-w-[590px] flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={isArabic ? 'فتح القائمة' : 'Open menu'}
+              className="lg:hidden !min-h-[46px] h-[46px] w-11 rounded-[10px] border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100 text-charcoal inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            >
+              <MenuMorphIcon open={mobileMenuOpen} className="w-5 h-5" />
+            </button>
+            <div className="flex-1 min-w-0">
+              <HeaderSearchBar onSearchSubmit={onSearch} />
+            </div>
           </div>
 
-          {/* Right: Track Order, Wishlist, Cart and language */}
-          <div className="order-2 lg:order-3 flex items-center gap-3.5 sm:gap-5 shrink-0">
-            <div className="relative hidden sm:block">
-              <Link
-                href="/track-order"
-                onClick={() => {
-                  setCountryOpen(false)
-                }}
-                className="min-h-11 flex items-center gap-2.5 text-left rtl:text-right group cursor-pointer"
-              >
-                <TruckIcon className="w-[26px] h-[26px] text-muted-text group-hover:text-action-red transition-colors shrink-0" />
-                <div className="leading-tight">
-                  <div className="text-[12px] font-bold text-gray-900 group-hover:text-action-red transition-colors">
-                    {isArabic ? 'تتبع طلبك' : 'Track Order'}
-                  </div>
-                  <div className="text-[12px] text-gray-500 inline-flex items-center gap-1 mt-0.5">
-                    <span>{isArabic ? 'رقم الطلب والبريد' : 'Order number & email'}</span>
-                    <ChevronDownIcon className="w-3 h-3 text-muted-text" />
-                  </div>
-                </div>
-              </Link>
-            </div>
+          {/* Desktop Right Actions */}
+          <div className="hidden lg:flex items-center gap-5 shrink-0">
+            <Link
+              href="/track-order"
+              onClick={() => {
+                setCountryOpen(false)
+              }}
+              className="min-h-11 inline-flex items-center gap-2 text-left rtl:text-right group cursor-pointer"
+            >
+              <span className="w-8 h-8 text-charcoal group-hover:text-action-red inline-flex items-center justify-center transition-colors shrink-0">
+                <TruckIcon className="w-[21px] h-[21px]" />
+              </span>
+              <span className="leading-tight hidden xl:block">
+                <span className="block text-[12.5px] font-bold text-charcoal group-hover:text-action-red transition-colors">
+                  {isArabic ? 'تتبع طلبك' : 'Track Order'}
+                </span>
+                <span className="block text-[11px] text-muted-text mt-0.5">
+                  {isArabic ? 'رقم الطلب والبريد' : 'Order number'}
+                </span>
+              </span>
+            </Link>
 
-            <span
-              className="hidden lg:block h-7 w-px bg-gray-200"
-              aria-hidden="true"
-            />
+            <Link
+              href="/wishlist"
+              aria-label={isArabic ? 'المفضلة' : 'Wishlist'}
+              className="relative min-h-11 inline-flex items-center gap-2 text-charcoal hover:text-action-red transition-colors cursor-pointer group"
+            >
+              <span className="relative w-8 h-8 text-charcoal group-hover:text-action-red inline-flex items-center justify-center transition-colors shrink-0">
+                <HeartIcon className="w-[21px] h-[21px]" />
+                {displayWishlist > 0 && (
+                  <span className="absolute -top-1 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-charcoal text-white text-[10px] font-bold flex items-center justify-center leading-none shadow-xs border border-white">
+                    <AnimatedCounter value={displayWishlist} />
+                  </span>
+                )}
+              </span>
+              <span className="text-[13px] font-bold">
+                {isArabic ? 'المفضلة' : 'Wishlist'}
+              </span>
+            </Link>
 
-
-            {/* Cart */}
             <Link
               href="/cart"
               aria-label={t('cart')}
-              className="relative min-w-11 justify-center flex items-center gap-2 text-gray-700 hover:text-action-red transition-colors cursor-pointer pt-1 pr-1"
+              className="relative min-h-11 inline-flex items-center gap-2 text-charcoal hover:text-action-red transition-colors cursor-pointer group"
             >
-              <span className="relative inline-flex items-center">
-                <CartIcon className="w-[23px] h-[23px]" />
-                <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-action-red text-white text-[10.5px] font-semibold flex items-center justify-center leading-none shadow-xs">
+              <span className="relative w-8 h-8 text-charcoal group-hover:text-action-red inline-flex items-center justify-center transition-colors shrink-0">
+                <CartIcon className="w-[21px] h-[21px]" />
+                <span className="absolute -top-1 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-action-red text-white text-[10px] font-bold flex items-center justify-center leading-none shadow-xs border border-white">
                   <AnimatedCounter value={displayCart} />
                 </span>
               </span>
-              <span className="hidden lg:inline text-[12.5px] font-medium">
+              <span className="text-[13px] font-bold">
                 {t('cart')}
               </span>
             </Link>
-            {/* Language Dropdown (opens on hover & click) */}
-            <div
-              className="relative"
-              onMouseEnter={() => {
-                setLangOpen(true)
-                setOpenDropdownId(null)
-              }}
-              onMouseLeave={() => setLangOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setLangOpen((prev) => !prev)
-                  setOpenDropdownId(null)
-                }}
-                aria-expanded={langOpen}
-                aria-haspopup="listbox"
-                aria-label={isArabic ? 'تغيير اللغة' : 'Switch language'}
-                className="min-h-11 inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] hover:bg-[#EAECEF] px-4 py-2 text-[12.5px] font-semibold text-charcoal transition-colors cursor-pointer"
-              >
-                <GlobeIcon className="w-4 h-4 text-action-red shrink-0" />
-                <span>{language === 'ar' ? 'العربية' : 'English'}</span>
-                <ChevronDownIcon className={`w-3.5 h-3.5 text-muted-text transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
-              </button>
 
-              {langOpen && (
-                <div className="pcs-menu-enter absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-50">
-                  <div
-                    role="listbox"
-                    aria-label={isArabic ? 'اختر اللغة' : 'Select language'}
-                    className="w-48 rounded-2xl bg-white shadow-xl py-1.5 overflow-hidden"
-                  >
-                    <div className="px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-muted-text">
-                      {isArabic ? 'اللغة' : 'Language'}
-                    </div>
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={language === 'en'}
-                      onClick={() => {
-                        setLanguage('en')
-                        setLangOpen(false)
-                      }}
-                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${language === 'en'
-                        ? 'bg-[#FEF2F2] text-action-red'
-                        : 'text-charcoal hover:bg-[#F5F5F7]'
-                        }`}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F5F5F7] text-charcoal">EN</span>
-                        <span>English</span>
-                      </span>
-                      {language === 'en' && (
-                        <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-action-red" aria-hidden="true">
-                          <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-                        </svg>
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={language === 'ar'}
-                      onClick={() => {
-                        setLanguage('ar')
-                        setLangOpen(false)
-                      }}
-                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-[13px] font-semibold transition-colors cursor-pointer ${language === 'ar'
-                        ? 'bg-[#FEF2F2] text-action-red'
-                        : 'text-charcoal hover:bg-[#F5F5F7]'
-                        }`}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#F5F5F7] text-charcoal">AR</span>
-                        <span>العربية</span>
-                      </span>
-                      {language === 'ar' && (
-                        <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-action-red" aria-hidden="true">
-                          <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-                        </svg>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+            {renderLanguageDropdown(false)}
           </div>
         </div>
       </div>
 
       {/* TIER 3: MAIN NAVIGATION MENU BAR */}
       <nav
-        className="bg-white border-t border-b border-slate-200/80 relative z-40"
+        style={{ backgroundColor: '#101318', color: '#FFFFFF' }}
+        className="bg-charcoal border-t border-b border-white/10 text-[#FFFFFF] relative z-40"
       >
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6 h-[58px] flex items-center gap-3 lg:gap-5">
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6 h-[54px] flex items-center gap-2 lg:gap-4">
           {/* MAIN MENU LINKS */}
-          <ul className="flex-1 flex items-center gap-1.5 lg:gap-2.5 overflow-x-auto lg:overflow-visible no-scrollbar">
+          <ul className="flex-1 flex items-center justify-start xl:justify-between gap-1 lg:gap-1.5 overflow-x-auto lg:overflow-visible no-scrollbar">
             {MAIN_NAV_LINKS.map((link) => {
               const isOpen = openDropdownId === link.id
               const isCurrent = isNavLinkActive(link.href, pathname, queryString)
@@ -631,20 +779,24 @@ export default function Navbar({
                     <div className="flex items-center">
                       <Link
                         href={link.href}
-                        className={`group relative inline-flex items-center gap-1.5 px-4 pt-2 pb-3 rounded-xl border border-transparent text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 hover:bg-[#FDF2F4]/80 hover:border-[#C51630]/20 hover:shadow-2xs ${isCurrent
-                          ? 'text-action-red font-bold'
-                          : 'text-charcoal'
+                        style={{ color: '#FFFFFF' }}
+                        className={`group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border text-[12.5px] xl:text-[13px] whitespace-nowrap transition-all duration-200 ${isCurrent
+                          ? 'bg-action-red border-action-red text-[#FFFFFF] font-bold shadow-xs'
+                          : 'border-transparent text-[#FFFFFF] font-semibold hover:bg-white/10 hover:border-white/20 hover:text-[#FFFFFF]'
                           }`}
                       >
+                        <NavTabIcon id={link.id} />
                         <span>{displayLabel}</span>
-                        <ChevronDownIcon className="w-3 h-3 text-muted-text transition-transform duration-200 group-hover:translate-y-0.5" />
-                        <span
-                          aria-hidden="true"
-                          style={{
-                            background: 'linear-gradient(90deg, #101318 0%, #C51630 100%)',
-                          }}
-                          className="pointer-events-none absolute left-3.5 right-3.5 bottom-[6px] h-[2px] rounded-full scale-x-0 group-hover:scale-x-100 origin-left rtl:origin-right transition-transform duration-250 ease-out"
-                        />
+                        <ChevronDownIcon className="w-3 h-3 text-[#FFFFFF] transition-transform duration-200 group-hover:translate-y-0.5" />
+                        {!isCurrent && (
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              background: 'linear-gradient(90deg, #FFFFFF 0%, #FF3B5C 100%)',
+                            }}
+                            className="pointer-events-none absolute left-3 right-3 bottom-[3px] h-[2px] rounded-full origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-250 ease-out"
+                          />
+                        )}
                       </Link>
                     </div>
 
@@ -676,24 +828,28 @@ export default function Navbar({
                 <li key={link.id} className="shrink-0">
                   <Link
                     href={link.href}
-                    className={`group relative inline-flex items-center gap-1.5 px-4 pt-2 pb-3 rounded-xl border border-transparent text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 hover:bg-[#FDF2F4]/80 hover:border-[#C51630]/20 hover:shadow-2xs ${isCurrent
-                      ? 'text-action-red font-bold'
-                      : 'text-charcoal'
+                    style={{ color: '#FFFFFF' }}
+                    className={`group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border text-[12.5px] xl:text-[13px] whitespace-nowrap transition-all duration-200 ${isCurrent
+                      ? 'bg-action-red border-action-red text-[#FFFFFF] font-bold shadow-xs'
+                      : 'border-transparent text-[#FFFFFF] font-semibold hover:bg-white/10 hover:border-white/20 hover:text-[#FFFFFF]'
                       }`}
                   >
+                    <NavTabIcon id={link.id} />
                     <span>{displayLabel}</span>
                     {link.badge && (
                       <span className="ml-1 rtl:ml-0 rtl:mr-1 px-2 py-0.5 rounded-full bg-action-red text-white text-[10px] font-semibold leading-none shadow-xs">
                         {displayBadge}
                       </span>
                     )}
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        background: 'linear-gradient(90deg, #101318 0%, #C51630 100%)',
-                      }}
-                      className="pointer-events-none absolute left-3.5 right-3.5 bottom-[6px] h-[2px] rounded-full scale-x-0 group-hover:scale-x-100 origin-left rtl:origin-right transition-transform duration-250 ease-out"
-                    />
+                    {!isCurrent && (
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          background: 'linear-gradient(90deg, #FFFFFF 0%, #FF3B5C 100%)',
+                        }}
+                        className="pointer-events-none absolute left-3 right-3 bottom-[3px] h-[2px] rounded-full origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-250 ease-out"
+                      />
+                    )}
                   </Link>
                 </li>
               )
@@ -733,17 +889,17 @@ export default function Navbar({
               </button>
             </div>
 
-            {/* Mobile Account CTA */}
+            {/* Mobile Track Order CTA */}
             <Link
               href="/track-order"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-3 border-b border-gray-100 flex items-center gap-3 bg-white/[0.03] hover:bg-white/[0.06] transition-colors"
+              className="px-4 py-3 border-b border-gray-100 flex items-center gap-3 bg-slate-50 hover:bg-slate-100 transition-colors"
             >
-              <div className="w-9 h-9 rounded-full bg-action-red/20 border border-action-red/40 text-action-red flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-rose-50 border border-rose-200 text-action-red flex items-center justify-center shrink-0">
                 <TruckIcon className="w-5 h-5" />
               </div>
               <div className="leading-tight">
-                <p className="text-[13px] font-medium text-white">
+                <p className="text-[13px] font-bold text-charcoal">
                   {isArabic ? 'تتبع طلبك' : 'Track Order'}
                 </p>
                 <p className="text-[11.5px] text-muted-text">
@@ -771,7 +927,8 @@ export default function Navbar({
                       : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
                       }`}
                   >
-                    <span className="inline-flex items-center gap-2">
+                    <span className="inline-flex items-center gap-2.5">
+                      <NavTabIcon id={link.id} className="w-4 h-4 shrink-0" />
                       <span>{displayLabel}</span>
                       {displayBadge && (
                         <span className="px-2 py-0.5 rounded-full bg-action-red text-white text-[10px] font-semibold leading-none">
@@ -811,7 +968,7 @@ export default function Navbar({
                       key={c.slug || c._id}
                       href={`/products?category=${c.slug}`}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="w-full px-3 py-2 rounded-lg flex items-center justify-between text-[12.5px] text-[#cbd5e1] hover:text-white hover:bg-white/[0.05] transition-colors"
+                      className="w-full px-3 py-2 rounded-lg flex items-center justify-between text-[12.5px] font-medium text-charcoal hover:text-action-red hover:bg-slate-100 transition-colors"
                     >
                       <span>{c.name}</span>
                       {c.productCount ? (
@@ -825,7 +982,7 @@ export default function Navbar({
                 <Link
                   href="/categories"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full px-3 py-2 rounded-lg flex items-center justify-between text-[12.5px] font-semibold text-action-red hover:bg-white/[0.05] transition-colors"
+                  className="w-full px-3 py-2 rounded-lg flex items-center justify-between text-[12.5px] font-semibold text-action-red hover:bg-rose-50 transition-colors"
                 >
                   <span>View All Categories</span>
                   <span>→</span>

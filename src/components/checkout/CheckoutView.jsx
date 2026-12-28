@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import CheckoutBreadcrumbs from './CheckoutBreadcrumbs'
 import CheckoutStepper from './CheckoutStepper'
 import DeliveryAddressSection from './DeliveryAddressSection'
 import DeliveryMethodSection from './DeliveryMethodSection'
@@ -183,12 +182,9 @@ export default function CheckoutView() {
   }
 
   return (
-    <div className="bg-soft-grey min-h-screen pb-16 text-charcoal">
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
-        {/* 1. Breadcrumbs: Home > Cart > Checkout */}
-        <CheckoutBreadcrumbs />
-
-        {/* 2. Top Header: Title & 4-Step Stepper */}
+    <div className="bg-soft-grey min-h-screen pb-16 text-charcoal pt-4 sm:pt-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
+        {/* Top Header: Title & 4-Step Stepper */}
         <CheckoutStepper currentStep={2} cartCount={selectedCount} />
 
         {/* Error notification if placement failed */}

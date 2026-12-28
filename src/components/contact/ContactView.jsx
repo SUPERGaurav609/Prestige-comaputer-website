@@ -118,22 +118,7 @@ export default function ContactView() {
     <div className="w-full bg-white min-h-screen overflow-x-clip">
       {/* BAND 1: CLEAN MODERN HERO SPLIT */}
       <section className="w-full bg-white pt-4 pb-10 sm:pt-6 sm:pb-14">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6 text-[12.5px] text-muted-text">
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-action-red transition-colors">
-                  {isRtl ? 'الرئيسية' : 'Home'}
-                </Link>
-              </li>
-              <li>/</li>
-              <li className="font-semibold text-charcoal">
-                {isRtl ? 'اتصل بنا' : 'Contact Us'}
-              </li>
-            </ol>
-          </nav>
-
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
           <ScrollReveal>
             <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-charcoal text-white border border-charcoal/10 shadow-sm">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -242,7 +227,7 @@ export default function ContactView() {
 
       {/* BAND 2: MESSAGE FORM + DIRECT CHANNELS & WORKING HOURS */}
       <section aria-label="Message Form and Direct Contact Channels" className="w-full bg-[#F6F7F9] py-10 sm:py-14 border-y border-[#E6E9EE]">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
           <ScrollReveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Left: Clean Enquiry Form */}
@@ -330,7 +315,7 @@ export default function ContactView() {
 
       {/* BAND 3: SOLUTIONS BUILT FOR YOUR BUSINESS */}
       <section className="w-full bg-white py-10 sm:py-14">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
           <ScrollReveal>
             <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2E5E9] overflow-hidden shadow-xs">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -382,7 +367,7 @@ export default function ContactView() {
 
       {/* BAND 4: SHOWROOM LOCATION & EMBEDDED MAP */}
       <section className="w-full bg-[#F6F7F9] py-10 sm:py-14 border-t border-[#E6E9EE]">
-        <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
           <ScrollReveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               <div className="lg:col-span-5 space-y-5">
@@ -433,8 +418,10 @@ export default function ContactView() {
                     title={isRtl ? 'خريطة برستيج كمبيوترز في مول المرقاب الدوحة' : 'Prestige Computers Al Mirqab Mall Doha Map'}
                     src={companyInfo.location.googleMapsEmbed}
                     className="w-full h-full border-0"
+                    style={{ border: 0 }}
+                    allowFullScreen
                     loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
+                    referrerPolicy="strict-origin-when-cross-origin"
                   />
                 </div>
               </div>

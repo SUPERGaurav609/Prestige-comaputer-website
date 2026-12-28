@@ -31,9 +31,23 @@ export const MAIN_NAV_LINKS = [
   },
   {
     id: 'pre-owned',
-    label: 'Genuine Pre-Owned',
-    labelAr: 'أجهزة مستعملة مضمونة',
+    label: 'Pre-Owned',
+    labelAr: 'مستعمل مضمون',
     href: '/products?category=pre-owned',
+    hasDropdown: false,
+  },
+  {
+    id: 'laptops',
+    label: 'Laptops',
+    labelAr: 'لابتوب',
+    href: '/products?category=laptops',
+    hasDropdown: false,
+  },
+  {
+    id: 'desktops',
+    label: 'Desktops',
+    labelAr: 'كمبيوتر مكتبي',
+    href: '/products?category=desktops',
     hasDropdown: false,
   },
   {
@@ -44,10 +58,10 @@ export const MAIN_NAV_LINKS = [
     hasDropdown: false,
   },
   {
-    id: 'products',
-    label: 'All Products',
-    labelAr: 'جميع المنتجات',
-    href: '/products',
+    id: 'components',
+    label: 'Components',
+    labelAr: 'مكونات',
+    href: '/products?category=components',
     hasDropdown: false,
   },
   {
@@ -55,6 +69,13 @@ export const MAIN_NAV_LINKS = [
     label: 'Contact Us',
     labelAr: 'اتصل بنا',
     href: '/contact',
+    hasDropdown: false,
+  },
+  {
+    id: 'about',
+    label: 'About Us',
+    labelAr: 'من نحن',
+    href: '/about',
     hasDropdown: false,
   },
 ]

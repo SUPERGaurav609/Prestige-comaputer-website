@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useLanguage } from '../../context/LanguageContext'
 
 function ArrowRightIcon({ className = 'w-4 h-4' }) {
   return (
@@ -57,22 +58,26 @@ function ChevronRightIcon({ className = 'w-4 h-4' }) {
 const GALLERY_PHOTOS = [
   {
     id: 1,
-    title: 'Flagship Showroom Counter',
-    src: '/banner/about.png',
+    title: 'Al-Mirqab Mall Showroom',
+    titleAr: 'صالة عرض المرقاب مول',
+    src: '/banner/storefront.png',
   },
   {
     id: 2,
-    title: 'Custom High-FPS Gaming Rigs',
+    title: 'Custom Gaming Rigs',
+    titleAr: 'تجميعات الألعاب الاحترافية',
     src: '/banner/1.png',
   },
   {
     id: 3,
-    title: 'Laptops & Workstations Display',
-    src: '/banner/product.png',
+    title: 'Laptops & Workstations',
+    titleAr: 'اللابتوبات ومحطات العمل',
+    src: '/banner/about.png',
   },
 ]
 
 export default function AboutJourneyGallery() {
+  const { isRtl } = useLanguage()
   const [currentIndex, setCurrentIndex] = useState(0)
 
   const handlePrev = () => {
@@ -84,32 +89,34 @@ export default function AboutJourneyGallery() {
   }
 
   return (
-    <section aria-label="A Glimpse of Prestige Computers" className="mb-14 sm:mb-18">
+    <section aria-label="A Glimpse of Prestige Computers" className="mb-14 sm:mb-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Column: Heading, Description, Button */}
         <div className="lg:col-span-4 flex flex-col justify-center">
           <div className="flex items-center gap-2 mb-2 sm:mb-3">
             <span className="w-5 h-[2px] bg-action-red" />
             <span className="text-[11.5px] sm:text-[12px] font-bold text-action-red uppercase tracking-[0.14em]">
-              Our Journey
+              {isRtl ? 'رحلتنا منذ 2020' : 'Our Journey Since 2020'}
             </span>
           </div>
 
           <h2 className="text-[26px] sm:text-[32px] font-bold text-charcoal tracking-[-0.02em] leading-tight">
-            A Glimpse of Prestige Computers
+            {isRtl ? 'لمحة عن بريستيج للكمبيوتر' : 'A Glimpse of Prestige Computers'}
           </h2>
 
           <p className="mt-4 text-[13.5px] sm:text-[14.5px] text-muted-text leading-relaxed">
-            From a local store to a trusted IT destination, our journey has been driven by one goal — empowering people with the right technology.
+            {isRtl
+              ? 'من متجر محلي في الدوحة إلى وجهة موثوقة لتقنية المعلومات، تركز رحلتنا دائماً على جودة الفحص وخدمة العملاء وتوفير أفضل الأجهزة فوراً.'
+              : 'From our showroom counter in Doha to serving enterprise B2B and gaming setups across Qatar, every system is backed by our in-house QC centre.'}
           </p>
 
           <div className="mt-6 sm:mt-7">
             <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-action-red text-action-red hover:bg-action-red hover:text-white font-semibold text-[13px] transition-all cursor-pointer group"
+              href="/store-locator"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-action-red/80 text-action-red hover:bg-action-red hover:text-white font-semibold text-[13.5px] shadow-xs hover:shadow-sm transition-all whitespace-nowrap cursor-pointer group"
             >
-              <span>Our Store Location</span>
-              <ArrowRightIcon className="group-hover:translate-x-0.5 transition-transform" />
+              <span>{isRtl ? 'موقع المعرض بالدوحة' : 'Visit Al-Mirqab Mall'}</span>
+              <ArrowRightIcon className={`w-4 h-4 shrink-0 transition-transform ${isRtl ? 'rotate-180 group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5'}`} />
             </Link>
           </div>
         </div>
@@ -144,17 +151,22 @@ export default function AboutJourneyGallery() {
                   key={photo.id}
                   onClick={() => setCurrentIndex(idx)}
                   className={[
-                    'relative overflow-hidden rounded-2xl border transition-all duration-300 cursor-pointer bg-charcoal shadow-sm',
+                    'relative overflow-hidden rounded-2xl border transition-all duration-300 cursor-pointer bg-charcoal shadow-sm group',
                     isSelected
-                      ? 'border-action-red ring-2 ring-action-red/30 '
+                      ? 'border-action-red ring-2 ring-action-red/30'
                       : 'border-border hover:border-action-red/40 opacity-90 hover:opacity-100',
                   ].join(' ')}
                 >
                   <img
                     src={photo.src}
-                    alt={photo.title}
-                    className="w-full h-[180px] sm:h-[190px] xl:h-[210px] object-cover object-center transition-transform duration-300 "
+                    alt={isRtl ? photo.titleAr : photo.title}
+                    className="w-full h-[180px] sm:h-[190px] xl:h-[210px] object-cover object-center transition-transform duration-300 group-hover:scale-105"
                   />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-transparent px-3.5 py-2.5">
+                    <p className="text-[12px] font-bold text-white truncate">
+                      {isRtl ? photo.titleAr : photo.title}
+                    </p>
+                  </div>
                 </div>
               )
             })}

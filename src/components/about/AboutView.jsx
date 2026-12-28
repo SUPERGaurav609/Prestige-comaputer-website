@@ -9,7 +9,7 @@ import AboutBottomCta from './AboutBottomCta'
 export default function AboutView() {
   return (
     <div className="w-full bg-soft-grey min-h-screen py-5 sm:py-8">
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
         {/* 1. Hero Banner */}
         <AboutHeroBanner />
 

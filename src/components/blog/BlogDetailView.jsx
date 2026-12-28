@@ -142,17 +142,6 @@ export default function BlogDetailView({ slug }) {
     <div className="w-full bg-soft-grey min-h-screen pb-16 text-charcoal">
       <div className="max-w-[900px] mx-auto px-4 lg:px-6 pt-4 sm:pt-6">
 
-        {/* Breadcrumb */}
-        <nav className="mb-5 text-[13px] text-muted-text">
-          <ol className="flex items-center gap-2 flex-wrap">
-            <li><Link href="/" className="hover:text-action-red transition-colors">Home</Link></li>
-            <li className="text-[#d1d5db]">/</li>
-            <li><Link href="/blog" className="hover:text-action-red transition-colors">Tech Guides</Link></li>
-            <li className="text-[#d1d5db]">/</li>
-            <li className="font-semibold text-charcoal truncate max-w-xs sm:max-w-md">{blog.title}</li>
-          </ol>
-        </nav>
-
         {/* Article Header */}
         <div className="bg-white rounded-2xl border border-border p-6 sm:p-10 shadow-sm mb-6">
           <div className="flex items-center gap-2.5 text-[12px] text-muted-text mb-4 font-medium flex-wrap">

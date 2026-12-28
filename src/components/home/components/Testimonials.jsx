@@ -33,7 +33,7 @@ export default function Testimonials() {
 
   return (
     <section className="bg-white py-10 sm:py-14 border-t border-gray-100" aria-labelledby="google-reviews-heading">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
           <div>
             <p className="text-sm font-bold text-[#1967d2]">Google Maps</p>

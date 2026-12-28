@@ -58,7 +58,7 @@ export default function NewsletterBanner() {
           />
         </div>
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-4 lg:px-6">
+        <div className="relative z-10 max-w-[1450px] mx-auto px-4 lg:px-6">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-8">
             {/* Left Side: Paper Plane Icon + Heading & Subtitle */}
             <div className="flex items-start sm:items-center gap-4 sm:gap-5">

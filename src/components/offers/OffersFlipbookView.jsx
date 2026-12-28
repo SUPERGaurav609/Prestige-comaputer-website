@@ -525,7 +525,7 @@ export default function OffersFlipbookView() {
 
   return (
     <div className="min-h-screen bg-[#EEF3F8] py-8 sm:py-10">
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
         {/* Page Header + Category Jump Pills */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
           <div>

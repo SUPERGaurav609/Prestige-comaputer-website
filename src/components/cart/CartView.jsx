@@ -14,7 +14,7 @@ export default function CartView() {
       <CartHeroBanner />
 
       {/* Main Content Area */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <main className="max-w-[1450px] mx-auto px-4 lg:px-6 py-8 sm:py-10">
         {/* 2-Column Cart Area */}
         <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 items-start">
           {/* Left: Cart Items List */}

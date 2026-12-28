@@ -262,17 +262,15 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
 
   return (
     <div ref={containerRef} className="relative w-full">
-      {/* Pill Search Input Form */}
+      {/* Clean Rounded Search Bar matching Header Design */}
       <form onSubmit={handleSubmit} className="relative w-full">
         <div
-          className={`flex items-center bg-white rounded-full p-1 pl-3.5 sm:pl-4 rtl:pl-1 rtl:pr-3.5 sm:rtl:pr-4 border-2 transition-all ${
+          className={`flex items-center rounded-[10px] p-1 pl-4 rtl:pl-1 rtl:pr-4 border transition-all ${
             isOpen
-              ? 'border-action-red ring-4 ring-action-red/15 shadow-sm'
-              : 'border-gray-300 hover:border-gray-400 focus-within:border-action-red focus-within:ring-4 focus-within:ring-action-red/15 shadow-xs hover:shadow-sm'
+              ? 'bg-white border-action-red ring-2 ring-action-red/15 shadow-xs'
+              : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300 focus-within:bg-white focus-within:border-action-red focus-within:ring-2 focus-within:ring-action-red/15'
           }`}
         >
-          {/* Leading Search Icon for clean affordance */}
-          <SearchIcon className="w-4 h-4 text-gray-400 shrink-0 mr-2 rtl:mr-0 rtl:ml-2" />
           <input
             ref={inputRef}
             type="text"
@@ -289,7 +287,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                 ? 'ابحث عن أجهزة لابتوب، تجميعات PC، شاشات، ملحقات...'
                 : 'Search laptops, gaming PCs, components and stock codes...'
             }
-            className="w-full bg-transparent text-[13px] sm:text-[13.5px] font-medium text-charcoal placeholder:text-gray-400 focus:outline-none"
+            className="w-full bg-transparent text-[13px] sm:text-[13.5px] font-medium text-charcoal placeholder:text-slate-400 focus:outline-none"
             aria-autocomplete="list"
             aria-expanded={isOpen}
           />
@@ -305,7 +303,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
                 inputRef.current?.focus()
               }}
               aria-label="Clear search"
-              className="p-1 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors mr-1 rtl:mr-0 rtl:ml-1 cursor-pointer shrink-0"
+              className="!min-h-7 !min-w-7 p-1 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-200/70 transition-colors mr-1 rtl:mr-0 rtl:ml-1 cursor-pointer shrink-0"
             >
               <CloseXIcon className="w-4 h-4" />
             </button>
@@ -315,7 +313,7 @@ export default function HeaderSearchBar({ onSearchSubmit }) {
           <button
             type="submit"
             aria-label={t ? t('searchButton') : 'Search'}
-            className="h-11 w-[50px] sm:w-[56px] rounded-full bg-action-red  text-white flex items-center justify-center shrink-0 transition-all cursor-pointer shadow-xs"
+            className="!min-h-[38px] h-[38px] w-[42px] sm:w-[44px] rounded-[7px] bg-action-red hover:bg-[#a81228] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             {isLoading ? (
               <SpinnerIcon className="w-[18px] h-[18px]" />

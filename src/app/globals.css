@@ -29,7 +29,7 @@
   --space-11: 88px;
   --space-12: 96px;
   --space-section: clamp(32px, 5vw, 72px);
-  --container-max: 1400px;
+  --container-max: 1450px;
   --radius-control: 12px;
   --radius-card: 16px;
   --shadow-subtle: 0 1px 3px rgb(16 19 24 / 8%);
@@ -145,8 +145,9 @@ main nav[aria-label="Breadcrumb"] a[href] {
 }
 
 .site-container {
-  width: min(calc(100% - 32px), var(--container-max));
+  width: min(100%, var(--container-max));
   margin-inline: auto;
+  padding-inline: 16px;
 }
 
 .site-section {
@@ -234,7 +235,7 @@ main nav[aria-label="Breadcrumb"] a[href] {
   line-height: 1.5;
 }
 
-.home-page>section:not(:first-child) {
+.home-page>section:not(:first-child):not(.hero-banner-section):not(.brand-marquee-section) {
   padding-block: var(--space-section);
 }
 
@@ -243,7 +244,7 @@ main nav[aria-label="Breadcrumb"] a[href] {
   transform: translateX(-50%);
 }
 
-.home-page button:not([aria-label^="Slide"]) {
+.home-page button:not([aria-label^="Slide"]):not(.hero-arrow-btn) {
   min-height: 44px;
 }
 
@@ -266,7 +267,8 @@ main nav[aria-label="Breadcrumb"] a[href] {
 
 @media (max-width: 640px) {
   .site-container {
-    width: min(calc(100% - 32px), var(--container-max));
+    width: min(100%, var(--container-max));
+    padding-inline: 16px;
   }
 
   .body-copy {
@@ -295,7 +297,8 @@ main nav[aria-label="Breadcrumb"] a[href] {
   }
 
   .site-container {
-    width: min(calc(100% - 64px), var(--container-max));
+    width: min(100%, var(--container-max));
+    padding-inline: 24px;
   }
 }
 

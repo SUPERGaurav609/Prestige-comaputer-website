@@ -7,7 +7,7 @@ export default function ProductsHeroBanner() {
 
   return (
     <section className="w-full pt-4 pb-2" aria-label="Products Catalog Banner">
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
         <div
           className="relative w-full rounded-2xl sm:rounded-2xl overflow-hidden min-h-[220px] sm:min-h-[240px] lg:min-h-[260px] flex items-center shadow-sm"
           style={{

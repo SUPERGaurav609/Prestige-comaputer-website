@@ -159,16 +159,7 @@ export default function BlogListView() {
 
   return (
     <div className="w-full bg-soft-grey min-h-screen pb-16 text-charcoal">
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 pt-4 sm:pt-6">
-
-        {/* Breadcrumb */}
-        <nav className="mb-5 text-[13px] text-muted-text">
-          <ol className="flex items-center gap-2">
-            <li><Link href="/" className="hover:text-action-red transition-colors">Home</Link></li>
-            <li className="text-[#d1d5db]">/</li>
-            <li className="font-semibold text-charcoal">Tech Guides & Blog</li>
-          </ol>
-        </nav>
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 pt-4 sm:pt-6">
 
         {/* Hero Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">

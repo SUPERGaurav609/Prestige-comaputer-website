@@ -57,8 +57,9 @@ export default function ProductCard({
     product.status === 'Out of Stock'
   const canPurchase = !isOutOfStock && isProductReadyForSale(product)
 
-  // Is Pre-Owned?
   const displayPrice = Number(product.price ?? 0)
+  const originalPrice = Number(product.originalPrice ?? product.comparePrice ?? 0)
+  const hasDiscount = Number.isFinite(originalPrice) && originalPrice > displayPrice
 
   const [isAdded, setIsAdded] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
@@ -89,11 +90,11 @@ export default function ProductCard({
     <article
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="h-full group bg-white rounded-2xl border border-border/70 p-3 sm:p-3.5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
+      className="h-full group bg-white rounded-[15px] border border-slate-200/90 p-3.5 sm:p-4 flex flex-col justify-between shadow-[0_6px_20px_-4px_rgba(16,19,24,0.08),0_2px_6px_-2px_rgba(16,19,24,0.04)] hover:shadow-[0_18px_38px_-8px_rgba(16,19,24,0.14),0_6px_14px_-4px_rgba(16,19,24,0.06)] hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
     >
       <div className="relative z-10">
-        {/* Product Image Well (#F5F5F7 like iConnectQatar) with Top Badges & Wishlist */}
-        <div className="relative rounded-xl bg-[#F5F5F7] p-2 sm:p-2.5 mb-3 overflow-hidden">
+        {/* Clean Product Image Stage */}
+        <div className="relative rounded-[12px] bg-white px-1 pt-1 pb-2 mb-2.5 overflow-hidden">
           <div className="flex items-center justify-between gap-1.5 min-h-[28px] relative z-10">
             <div className="flex items-center gap-1.5 flex-wrap">
               {isOutOfStock ? (
@@ -101,7 +102,7 @@ export default function ProductCard({
                   {isArabic ? 'غير متوفر' : 'Out of Stock'}
                 </span>
               ) : isPreOwned || product.condition === 'Brand-New' ? (
-                <span className="inline-flex items-center rounded-full bg-white/95 px-2.5 py-0.5 text-[10.5px] font-semibold text-charcoal shadow-2xs">
+                <span className="inline-flex items-center rounded-full bg-[#F8FAFC] px-2.5 py-0.5 text-[10.5px] font-semibold text-charcoal border border-slate-200/80">
                   {isPreOwned
                     ? (isArabic ? 'مستعمل' : 'Pre-Owned')
                     : (isArabic ? 'جديد' : 'Brand-New')}
@@ -113,10 +114,11 @@ export default function ProductCard({
               type="button"
               onClick={handleWishlist}
               aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-              className={`min-h-11 min-w-11 -mr-1.5 -mt-1.5 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer ${isWishlisted
-                ? 'text-action-red'
-                : 'text-muted-text hover:text-action-red'
-                }`}
+              className={`min-h-9 min-w-9 inline-flex items-center justify-center rounded-full bg-[#F8FAFC] hover:bg-white border border-slate-200/80 shadow-xs transition-colors cursor-pointer ${
+                isWishlisted
+                  ? 'text-action-red'
+                  : 'text-slate-500 hover:text-action-red'
+              }`}
             >
               <MorphHeartIcon filled={isWishlisted} />
             </button>
@@ -124,7 +126,7 @@ export default function ProductCard({
 
           <Link
             href={`/products/${prodId}`}
-            className="relative py-1.5 transition-transform duration-300 group-hover:scale-[1.03] cursor-pointer h-[185px] sm:h-[200px] flex items-center justify-center overflow-hidden"
+            className="relative py-2 transition-transform duration-300 group-hover:scale-[1.03] cursor-pointer h-[195px] sm:h-[210px] flex items-center justify-center overflow-hidden"
           >
             {resolvedImageUrl ? (
               <>
@@ -134,7 +136,7 @@ export default function ProductCard({
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                   }}
-                  className={`w-full h-[175px] sm:h-[190px] object-contain transition-opacity duration-300 ${
+                  className={`w-full h-full object-contain px-2 transition-opacity duration-300 ${
                     isHovered && secondaryImageUrl && activePhotoIdx === 0 ? 'opacity-0' : 'opacity-100'
                   }`}
                   loading="lazy"
@@ -144,7 +146,7 @@ export default function ProductCard({
                     src={secondaryImageUrl}
                     alt=""
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 m-auto w-full h-[175px] sm:h-[190px] object-contain p-1.5 transition-opacity duration-300 ${
+                    className={`pointer-events-none absolute inset-0 m-auto w-full h-full object-contain px-2 transition-opacity duration-300 ${
                       isHovered ? 'opacity-100' : 'opacity-0'
                     }`}
                     loading="lazy"
@@ -158,7 +160,7 @@ export default function ProductCard({
 
           {/* Touch-friendly photo dots when multiple images exist */}
           {images.length > 1 && (
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-1 rounded-full bg-white/85 px-2 py-0.5 backdrop-blur-xs lg:group-hover:opacity-0 transition-opacity duration-200">
+            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-1 rounded-full bg-white/95 border border-slate-200/80 px-2 py-0.5 shadow-xs lg:group-hover:opacity-0 transition-opacity duration-200">
               {images.slice(0, 4).map((url, idx) => (
                 <button
                   key={url}
@@ -180,7 +182,7 @@ export default function ProductCard({
           )}
 
           {/* Quick Actions: corner eye button on mobile/touch, hover bar on desktop */}
-          <div className="absolute bottom-2 right-2 rtl:right-auto rtl:left-2 lg:inset-x-0 lg:bottom-3 z-20 flex items-center justify-center gap-2.5 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:opacity-100 lg:group-focus-within:translate-y-0 transition-all duration-250">
+          <div className="absolute bottom-2 right-2 rtl:right-auto rtl:left-2 lg:inset-x-0 lg:bottom-3 z-20 flex items-center justify-center gap-2.5 lg:pointer-events-none lg:opacity-0 lg:translate-y-2 lg:group-hover:pointer-events-auto lg:group-hover:opacity-100 lg:group-hover:translate-y-0 lg:group-focus-within:pointer-events-auto lg:group-focus-within:opacity-100 lg:group-focus-within:translate-y-0 transition-all duration-250">
             <button
               type="button"
               disabled={!canPurchase}
@@ -192,11 +194,11 @@ export default function ProductCard({
                 boxShadow: '0 8px 20px rgba(0, 0, 0, 0.22)',
                 opacity: !canPurchase ? 0.65 : 1,
               }}
-              className={`w-11 h-11 rounded-full hidden lg:flex items-center justify-center transition-transform duration-200 ${
+              className={`w-10 h-10 rounded-full hidden lg:flex items-center justify-center transition-transform duration-200 ${
                 !canPurchase ? 'cursor-not-allowed' : 'cursor-pointer hover:scale-105'
               }`}
             >
-              <CartAddMorphIcon added={isAdded} className="w-[18px] h-[18px]" />
+              <CartAddMorphIcon added={isAdded} className="w-[17px] h-[17px]" />
             </button>
 
             <button
@@ -206,11 +208,11 @@ export default function ProductCard({
               style={{
                 backgroundColor: '#FFFFFF',
                 color: '#101318',
-                boxShadow: '0 8px 20px rgba(0, 0, 0, 0.18)',
+                boxShadow: '0 8px 20px rgba(0, 0, 0, 0.16)',
               }}
-              className="group/expand h-10 lg:h-11 px-2.5 lg:px-3 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
+              className="group/expand h-9 lg:h-10 px-2.5 lg:px-3 rounded-full border border-slate-200 flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px] shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-[17px] h-[17px] shrink-0" aria-hidden="true">
                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
@@ -221,25 +223,25 @@ export default function ProductCard({
           </div>
         </div>
 
-        {/* Brand, Title & Aligned Specs */}
+        {/* Clean Brand, Title & Key Specs */}
         <div className="px-0.5">
           {product.brand && (
-            <p className="text-[11px] font-bold uppercase tracking-wider text-muted-text">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               {product.brand}
             </p>
           )}
 
-          <Link href={`/products/${prodId}`} className="block mt-0.5">
-            <h3 className="min-h-11 text-base font-semibold leading-snug text-charcoal line-clamp-2 group-hover:text-action-red">
+          <Link href={`/products/${prodId}`} className="block mt-1">
+            <h3 className="min-h-[42px] text-[15px] sm:text-[15.5px] font-extrabold leading-[1.35] text-charcoal line-clamp-2 group-hover:text-action-red transition-colors">
               {prodName}
             </h3>
           </Link>
 
           {quickSpecs.length > 0 && (
-            <dl className="mt-2 grid grid-cols-1 gap-y-1 text-[11.5px] leading-snug text-muted-text border-t border-slate-100 pt-2">
+            <dl className="mt-2.5 grid grid-cols-1 gap-y-1 text-[11.5px] leading-snug text-slate-600 border-t border-slate-100 pt-2">
               {quickSpecs.map((spec) => (
-                <div key={spec.key} className="flex items-baseline gap-1 min-w-0">
-                  <dt className="font-semibold text-charcoal/80 shrink-0">{spec.label}:</dt>
+                <div key={spec.key} className="flex items-baseline gap-1.5 min-w-0">
+                  <dt className="font-semibold text-charcoal/85 shrink-0">{spec.label}:</dt>
                   <dd className="min-w-0 truncate" dir="auto">{spec.value}</dd>
                 </div>
               ))}
@@ -248,35 +250,41 @@ export default function ProductCard({
         </div>
       </div>
 
-      {/* Aligned Bottom Block: Stock, Price, Pre-Owned Terms & Action Buttons */}
-      <div className="mt-3 pt-2 border-t border-slate-100/80">
-        <div className="flex items-center text-sm text-muted-text">
-          {isOutOfStock ? null : canPurchase ? (
-            <span className="flex items-center gap-2 font-medium text-emerald-700">
-              <span className="h-2 w-2 rounded-full bg-emerald-600" />
-              {isArabic ? 'متوفر' : 'In Stock'}
-            </span>
-          ) : (
-            <span className="text-xs text-muted-text">
-              {isArabic ? 'تفاصيل البيع قيد التحقق' : 'Sale details being verified'}
-            </span>
-          )}
-        </div>
-
-        <div className="mt-1.5 mb-3 flex items-baseline justify-between gap-1.5 flex-wrap">
+      {/* Clean Bottom Block: Price, Stock & Action Buttons */}
+      <div className="mt-3 pt-2.5 border-t border-slate-100">
+        <div className="flex items-center justify-between gap-2 flex-wrap mb-2.5">
           <div className="flex items-baseline gap-1.5">
-            <span className="text-[19px] font-extrabold text-action-red tracking-tight">
+            <span className="text-[19px] sm:text-[20px] font-black text-action-red tracking-tight">
               {formatCurrency(displayPrice, isArabic)}
             </span>
+            {hasDiscount && (
+              <span className="text-[12px] font-medium text-muted-text line-through">
+                {formatCurrency(originalPrice, isArabic)}
+              </span>
+            )}
           </div>
-          {preOwnedNote && (
-            <span className="text-[10.5px] font-semibold text-charcoal/80 bg-[#F4F5F7] px-2 py-0.5 rounded-full">
-              {preOwnedNote}
+
+          {!isOutOfStock && canPurchase ? (
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              {isArabic ? 'متوفر' : 'In Stock'}
             </span>
-          )}
+          ) : !isOutOfStock ? (
+            <span className="text-[11px] text-muted-text">
+              {isArabic ? 'قيد التحقق' : 'Verifying'}
+            </span>
+          ) : null}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+        {preOwnedNote && (
+          <div className="mb-2.5">
+            <span className="inline-block text-[10.5px] font-semibold text-charcoal/80 bg-[#F4F5F7] px-2.5 py-0.5 rounded-full">
+              {preOwnedNote}
+            </span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-2 gap-2">
           {canPurchase ? (<>
             <button
               type="button"

@@ -14,6 +14,60 @@ import { isPreOwnedProduct } from '../../utils/productCardHelpers'
 
 const CATALOG_STATE_KEY = 'pcs_catalog_view_state'
 
+function matchesSelectedCategory(product, selectedCategory) {
+  if (!selectedCategory || selectedCategory === 'all') return true
+  const target = selectedCategory.toLowerCase().trim()
+  const pCatSlug = (product.categorySlug || '').toLowerCase()
+  const pCatName = (product.categoryName || '').toLowerCase()
+  const pObjSlug = (product.category?.slug || '').toLowerCase()
+  const pObjName = (product.category?.name || '').toLowerCase()
+  const pTypeText = [product.name, product.title, product.productType, product.subCategory, product.description]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+
+  const isGamingTarget = target === 'gaming' || target === 'gaming-pcs' || target === 'gaming-laptops'
+  if (isGamingTarget) {
+    if (target === 'gaming-pcs') {
+      return (
+        pCatSlug === 'gaming-pcs' ||
+        pObjSlug === 'gaming-pcs' ||
+        ((pCatSlug === 'gaming' || pCatName.includes('gaming')) &&
+          /\b(pc|desktop|tower|liquid|rtx|custom)\b/i.test(pTypeText))
+      )
+    }
+    return pCatSlug === 'gaming' || pCatSlug.includes('gaming') || pCatName.includes('gaming') || pObjSlug.includes('gaming')
+  }
+  if (target === 'business') {
+    return pCatSlug === 'business' || pCatSlug.includes('business') || pCatName.includes('business') || pObjSlug.includes('business')
+  }
+  if (target === 'pre-owned' || target === 'genuine-pre-owned') {
+    return pCatSlug === 'pre-owned' || pCatSlug.includes('pre-owned') || pCatName.includes('pre-owned') || product.condition === 'Pre-Owned' || pObjSlug.includes('pre-owned')
+  }
+  if (target === 'laptops' || target === 'laptop') {
+    return pCatSlug === 'laptops' || pObjSlug === 'laptops' || /\b(laptop|ultrabook|macbook|thinkpad|elitebook|latitude|inspiron|legion|rog\s+strix|notebook)\b/i.test(pTypeText)
+  }
+  if (target === 'ultrabooks' || target === 'ultrabook') {
+    return pCatSlug === 'ultrabooks' || pObjSlug === 'ultrabooks' || /\b(ultrabook|macbook|latitude|elitebook|thinkpad|inspiron)\b/i.test(pTypeText)
+  }
+  if (target === 'desktops' || target === 'desktop') {
+    return pCatSlug === 'desktops' || pObjSlug === 'desktops' || /\b(desktop|pc|tower|all-in-one|aio|optiplex|elitedesk|workstation|mini\s*pc)\b/i.test(pTypeText)
+  }
+  if (target === 'workstations' || target === 'workstation') {
+    return pCatSlug === 'workstations' || pObjSlug === 'workstations' || /\b(workstation|optiplex|elitedesk|precision|thinkstation)\b/i.test(pTypeText) || pCatSlug === 'business'
+  }
+  if (target === 'monitors' || target === 'monitor') {
+    return pCatSlug === 'monitors' || pObjSlug === 'monitors' || /\b(monitor|ultragear|ips|oled|thinkvision|p2425h|24mh|series\s*5)\b/i.test(pTypeText)
+  }
+  if (target === 'graphics' || target === 'gpu') {
+    return pCatSlug === 'graphics' || pObjSlug === 'graphics' || /\b(rtx|gtx|geforce|radeon|graphics|gt\s*730)\b/i.test(pTypeText)
+  }
+  if (target === 'components' || target === 'component') {
+    return pCatSlug === 'components' || pObjSlug === 'components' || /\b(monitor|ultragear|graphics\s*card|rtx|gtx|ssd|nvme|ram|ddr5|ddr4|motherboard|power\s*supply|gpu|cpu)\b/i.test(pTypeText)
+  }
+  return pCatSlug === target || pCatName === target || pObjSlug === target || pObjName === target
+}
+
 export default function AllProductsView() {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -297,30 +351,9 @@ export default function AllProductsView() {
           }
         }
 
-                // Category filter (Strict & Dynamic matching Gaming, Business, Pre-Owned)
-        if (selectedCategory && selectedCategory !== 'all') {
-          const target = selectedCategory.toLowerCase().trim()
-          const pCatSlug = (p.categorySlug || '').toLowerCase()
-          const pCatName = (p.categoryName || '').toLowerCase()
-          const pObjSlug = (p.category?.slug || '').toLowerCase()
-          const pObjName = (p.category?.name || '').toLowerCase()
-
-          const isGamingTarget = target === 'gaming' || target === 'gaming-pcs' || target === 'gaming-laptops'
-          const isBusinessTarget = target === 'business' || target === 'workstations' || target === 'desktops' || target === 'laptops'
-          const isPreOwnedTarget = target === 'pre-owned' || target === 'genuine-pre-owned'
-
-          let match = false
-          if (isGamingTarget) {
-            match = pCatSlug === 'gaming' || pCatSlug.includes('gaming') || pCatName.includes('gaming') || pObjSlug.includes('gaming')
-          } else if (isBusinessTarget) {
-            match = pCatSlug === 'business' || pCatSlug.includes('business') || pCatName.includes('business') || pObjSlug.includes('business')
-          } else if (isPreOwnedTarget) {
-            match = pCatSlug === 'pre-owned' || pCatSlug.includes('pre-owned') || pCatName.includes('pre-owned') || p.condition === 'Pre-Owned' || pObjSlug.includes('pre-owned')
-          } else {
-            match = pCatSlug === target || pCatName === target || pObjSlug === target || pObjName === target
-          }
-
-          if (!match) return false
+        // Category filter (Dynamic matching for divisions, pre-owned, laptops, desktops, accessories, components)
+        if (!matchesSelectedCategory(p, selectedCategory)) {
+          return false
         }
 
         
@@ -353,9 +386,11 @@ export default function AllProductsView() {
           .join(' ')
           .toLowerCase()
 
+        const normalizedSpecText = specText.replace(/\s+/g, '')
+
         if (
           selectedStorage.length > 0 &&
-          !selectedStorage.some((s) => specText.includes(s.toLowerCase()))
+          !selectedStorage.some((s) => normalizedSpecText.includes(s.toLowerCase().replace(/\s+/g, '')))
         ) {
           return false
         }
@@ -535,8 +570,14 @@ export default function AllProductsView() {
     prevPositionsRef.current = nextPositions
   }, [paginatedProducts, loading, viewMode])
 
+  // Category-scoped products so sidebar Brand filters & counts match the active category
+  const categoryScopedProducts = useMemo(
+    () => products.filter((p) => matchesSelectedCategory(p, selectedCategory)),
+    [products, selectedCategory]
+  )
+
   return (
-    <div className={`w-full max-w-full overflow-x-hidden bg-soft-grey/60 min-h-screen pb-14 ${isRtl ? 'rtl' : 'ltr'}`}>
+    <div className={`w-full max-w-full overflow-x-clip bg-[#F5F6F8] min-h-screen pb-14 ${isRtl ? 'rtl' : 'ltr'}`}>
       {/* 1. Hero Banner with product.png */}
       <ProductsHeroBanner />
 
@@ -547,12 +588,12 @@ export default function AllProductsView() {
       />
 
       {/* 3. Main Catalog Section (Filters Sidebar + Products Grid) */}
-      <div className="max-w-[1380px] mx-auto px-4 lg:px-6 mt-3 sm:mt-5">
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 mt-3 sm:mt-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
           {/* Left Column: Filter Sidebar (col-span-3) */}
           <div className="min-w-0 lg:col-span-3">
             <ProductFilterSidebar
-              products={products}
+              products={categoryScopedProducts}
               selectedCondition={selectedCondition}
               onSelectCondition={(cond) => {
                 setSelectedCondition(cond)
@@ -741,7 +782,7 @@ export default function AllProductsView() {
                         else itemRefs.current.delete(pid)
                       }}
                     >
-                      <ProductGridItem product={product} />
+                      <ProductGridItem product={product} viewMode={viewMode} />
                     </div>
                   )
                 })}
