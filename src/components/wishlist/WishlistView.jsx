@@ -3,7 +3,6 @@
 import { useStore } from '../../context/StoreContext'
 import WishlistHeroBanner from './WishlistHeroBanner'
 import WishlistItemsList from './WishlistItemsList'
-import WishlistRecommendations from './WishlistRecommendations'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function WishlistView() {
@@ -18,7 +17,6 @@ export default function WishlistView() {
           {wishlistIds.length ? `${wishlistIds.length} saved products` : 'Save products here while browsing. No account needed.'}
         </p>
         <WishlistItemsList />
-        <WishlistRecommendations />
       </main>
     </div>
   )

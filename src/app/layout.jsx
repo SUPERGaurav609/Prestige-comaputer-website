@@ -5,6 +5,7 @@ import CartToastNotification from '../components/common/CartToastNotification'
 import UndoToastNotification from '../components/common/UndoToastNotification'
 import ProductQuickViewModal from '../components/common/ProductQuickViewModal'
 import RouteTransitionLoader from '../components/common/RouteTransitionLoader'
+import PushNotificationManager from '../components/common/PushNotificationManager'
 import { StoreProvider } from '../context/StoreContext'
 import { LanguageProvider } from '../context/LanguageContext'
 import { QuickViewProvider } from '../context/QuickViewContext'
@@ -152,6 +153,7 @@ export default function RootLayout({ children }) {
               <Footer />
               <CartToastNotification />
               <UndoToastNotification />
+              <PushNotificationManager />
               <ProductQuickViewModal />
             </QuickViewProvider>
           </LanguageProvider>

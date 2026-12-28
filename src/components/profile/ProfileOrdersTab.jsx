@@ -99,8 +99,17 @@ export default function ProfileOrdersTab() {
 
       {/* Orders List */}
       {loading ? (
-        <div className="bg-white rounded-2xl border border-border p-12 text-center text-muted-text">
-          <p className="text-[14px] font-medium ">Loading your orders from database...</p>
+        <div className="space-y-4 animate-pulse">
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="bg-white rounded-2xl border border-border p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="h-4 w-36 rounded bg-slate-200/80" />
+                <div className="h-6 w-24 rounded-full bg-slate-100" />
+              </div>
+              <div className="h-3.5 w-2/3 rounded bg-slate-100" />
+              <div className="h-9 w-32 rounded-xl bg-slate-200/60" />
+            </div>
+          ))}
         </div>
       ) : filteredOrders.length === 0 ? (
         <div className="bg-white rounded-2xl border border-border p-12 text-center text-muted-text flex flex-col items-center">

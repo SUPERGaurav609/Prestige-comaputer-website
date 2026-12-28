@@ -28,7 +28,7 @@ export default function AccountSidebar() {
 
   const navItems = [
     {
-      href: '/wishlist',
+      href: '/profile?tab=wishlist',
       label: isArabic ? `قائمة الرغبات (${wishlistIds.length})` : `Wishlist (${wishlistIds.length})`,
       icon: WishlistIcon,
       active: true,

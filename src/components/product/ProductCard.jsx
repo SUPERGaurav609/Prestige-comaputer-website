@@ -90,43 +90,33 @@ export default function ProductCard({
     <article
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="h-full group bg-white rounded-[15px] border border-slate-200/90 p-3.5 sm:p-4 flex flex-col justify-between shadow-[0_6px_20px_-4px_rgba(16,19,24,0.08),0_2px_6px_-2px_rgba(16,19,24,0.04)] hover:shadow-[0_18px_38px_-8px_rgba(16,19,24,0.14),0_6px_14px_-4px_rgba(16,19,24,0.06)] hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
+      className="h-full w-full group bg-white rounded-[15px] border border-slate-200/90 p-3.5 sm:p-4 flex flex-col justify-between shadow-[0_6px_20px_-4px_rgba(16,19,24,0.08),0_2px_6px_-2px_rgba(16,19,24,0.04)] hover:shadow-[0_18px_38px_-8px_rgba(16,19,24,0.14),0_6px_14px_-4px_rgba(16,19,24,0.06)] hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
     >
       <div className="relative z-10">
-        {/* Clean Product Image Stage */}
-        <div className="relative rounded-[12px] bg-white px-1 pt-1 pb-2 mb-2.5 overflow-hidden">
-          <div className="flex items-center justify-between gap-1.5 min-h-[28px] relative z-10">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {isOutOfStock ? (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
-                  {isArabic ? 'غير متوفر' : 'Out of Stock'}
-                </span>
-              ) : isPreOwned || product.condition === 'Brand-New' ? (
-                <span className="inline-flex items-center rounded-full bg-[#F8FAFC] px-2.5 py-0.5 text-[10.5px] font-semibold text-charcoal border border-slate-200/80">
-                  {isPreOwned
-                    ? (isArabic ? 'مستعمل' : 'Pre-Owned')
-                    : (isArabic ? 'جديد' : 'Brand-New')}
-                </span>
-              ) : null}
-            </div>
+        {/* Clean Product Image Stage (Wishlist button overlaid in top-right corner) */}
+        <div className="relative rounded-[12px] bg-white mb-2.5 overflow-hidden">
+          {isOutOfStock && (
+            <span className="absolute top-2 left-2 rtl:left-auto rtl:right-2 z-20 inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
+              {isArabic ? 'غير متوفر' : 'Out of Stock'}
+            </span>
+          )}
 
-            <button
-              type="button"
-              onClick={handleWishlist}
-              aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-              className={`min-h-9 min-w-9 inline-flex items-center justify-center rounded-full bg-[#F8FAFC] hover:bg-white border border-slate-200/80 shadow-xs transition-colors cursor-pointer ${
-                isWishlisted
-                  ? 'text-action-red'
-                  : 'text-slate-500 hover:text-action-red'
-              }`}
-            >
-              <MorphHeartIcon filled={isWishlisted} />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleWishlist}
+            aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+            className={`absolute top-1.5 right-1.5 rtl:right-auto rtl:left-1.5 z-20 min-h-9 min-w-9 inline-flex items-center justify-center rounded-full bg-[#F8FAFC]/90 hover:bg-white border border-slate-200/80 shadow-xs backdrop-blur-xs transition-colors cursor-pointer ${
+              isWishlisted
+                ? 'text-action-red'
+                : 'text-slate-500 hover:text-action-red'
+            }`}
+          >
+            <MorphHeartIcon filled={isWishlisted} />
+          </button>
 
           <Link
             href={`/products/${prodId}`}
-            className="relative py-2 transition-transform duration-300 group-hover:scale-[1.03] cursor-pointer h-[195px] sm:h-[210px] flex items-center justify-center overflow-hidden"
+            className="relative py-1 transition-transform duration-300 group-hover:scale-[1.03] cursor-pointer h-[195px] sm:h-[210px] flex items-center justify-center overflow-hidden"
           >
             {resolvedImageUrl ? (
               <>
@@ -275,14 +265,6 @@ export default function ProductCard({
             </span>
           ) : null}
         </div>
-
-        {preOwnedNote && (
-          <div className="mb-2.5">
-            <span className="inline-block text-[10.5px] font-semibold text-charcoal/80 bg-[#F4F5F7] px-2.5 py-0.5 rounded-full">
-              {preOwnedNote}
-            </span>
-          </div>
-        )}
 
         <div className="grid grid-cols-2 gap-2">
           {canPurchase ? (<>

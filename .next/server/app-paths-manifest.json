@@ -1,8 +1,11 @@
 {
   "/api/google-reviews/route": "app/api/google-reviews/route.js",
-  "/checkout/page": "app/checkout/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/firebase-messaging-sw.js/route": "app/firebase-messaging-sw.js/route.js",
+  "/forgot-password/page": "app/forgot-password/page.js",
+  "/login/page": "app/login/page.js",
+  "/offers/page": "app/offers/page.js",
   "/page": "app/page.js",
-  "/products/[id]/page": "app/products/[id]/page.js",
-  "/products/page": "app/products/page.js"
+  "/profile/page": "app/profile/page.js",
+  "/register/page": "app/register/page.js"
 }

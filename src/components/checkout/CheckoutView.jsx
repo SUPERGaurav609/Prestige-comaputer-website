@@ -1,24 +1,53 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import CheckoutStepper from './CheckoutStepper'
 import DeliveryAddressSection from './DeliveryAddressSection'
 import DeliveryMethodSection from './DeliveryMethodSection'
-import PaymentMethodSection from './PaymentMethodSection'
 import CheckoutOrderSummary from './CheckoutOrderSummary'
 import CheckoutSuccessModal from './CheckoutSuccessModal'
 import { FullscreenLoader } from '../common/BrandLoader'
+import { CheckoutSkeleton } from '../common/SkeletonLoaders'
 import { useStore } from '../../context/StoreContext'
+import { getToken } from '../../services/authApi'
 import { createOrder } from '../../services/orderApi'
 import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
 
 export default function CheckoutView() {
-  const { cartItems, removeFromCart, clearCart } = useStore()
+  const router = useRouter()
+  const { cartItems, removeFromCart, clearCart, currentUser, isLoggingOut, refreshUnreadNotifications } = useStore()
   const { isArabic, language } = useLanguage()
+  const [authReady, setAuthReady] = useState(false)
   const [selectedAddress, setSelectedAddress] = useState({
     name: '', email: '', phone: '+974 ', area: '', zone: '', street: '', building: '', unit: '', instructions: '',
   })
+
+  // Require registered/logged-in account before booking/checkout
+  useEffect(() => {
+    if (isLoggingOut) return
+    const token = getToken()
+    if (!currentUser && !token) {
+      router.replace('/register?next=/checkout')
+      return
+    }
+    setAuthReady(true)
+  }, [currentUser, isLoggingOut, router])
+
+  // Prefill name, email, and phone automatically if signed in
+  useEffect(() => {
+    if (!currentUser) return
+    setSelectedAddress((prev) => ({
+      ...prev,
+      name: prev.name || currentUser.name || '',
+      email: prev.email || currentUser.email || '',
+      phone:
+        prev.phone && prev.phone.trim() !== '+974'
+          ? prev.phone
+          : currentUser.phone || '+974 ',
+    }))
+  }, [currentUser])
   const [deliveryMethod, setDeliveryMethod] = useState('standard') // 'standard' | 'express' | 'pickup'
   const [selectedPayment, setSelectedPayment] = useState('cod')
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
@@ -28,12 +57,22 @@ export default function CheckoutView() {
 
   const selectedItems = Array.isArray(cartItems) ? cartItems.filter((c) => c.selected !== false) : []
   const selectedCount = selectedItems.reduce((acc, it) => acc + (it.quantity || 1), 0)
+
+  if (!authReady) {
+    return <CheckoutSkeleton />
+  }
+
   const handleDeliveryMethodChange = (method) => {
     setDeliveryMethod(method)
     setSelectedPayment(method === 'pickup' ? 'pickup' : 'cod')
   }
 
   const handlePlaceOrder = async (summaryData) => {
+    if (!currentUser && !getToken()) {
+      router.replace('/register?next=/checkout')
+      return
+    }
+
     // 1. Cart must contain items
     const itemsToOrder = summaryData?.items || []
     if (!itemsToOrder || itemsToOrder.length === 0) {
@@ -52,11 +91,11 @@ export default function CheckoutView() {
       return
     }
 
-    // 2. For delivery (standard/express), must have a selected delivery address
+    // 2. For delivery (standard), must have a valid delivery address
     if (deliveryMethod !== 'pickup') {
       if (!selectedAddress?.name || !selectedAddress?.email || !selectedAddress?.phone ||
           !selectedAddress?.area || !selectedAddress?.zone || !selectedAddress?.street ||
-          !selectedAddress?.building || !selectedAddress?.deliveryQuote) {
+          !selectedAddress?.building) {
         setOrderError(
           isArabic
             ? 'يرجى تحديد أو إضافة عنوان التوصيل في قطر.'
@@ -157,6 +196,7 @@ export default function CheckoutView() {
       sessionStorage.setItem('pcs_checkout_idempotency', idempotencyKey)
       const created = await createOrder(payload, idempotencyKey)
       setPlacedOrderDetails(created)
+      refreshUnreadNotifications?.()
 
       // Clean up session coupon
       try {
@@ -210,7 +250,7 @@ export default function CheckoutView() {
 
         {/* 3. Main 2-Column Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mt-5">
-          {/* Left Column: Delivery Address, Delivery Method, Payment Method (lg:col-span-7) */}
+          {/* Left Column: Delivery Address & Delivery Method (lg:col-span-7) */}
           <div className="lg:col-span-7 flex flex-col gap-5">
             {/* 1. Delivery Address */}
             <DeliveryAddressSection
@@ -223,13 +263,6 @@ export default function CheckoutView() {
             <DeliveryMethodSection
               deliveryMethod={deliveryMethod}
               onSelectDeliveryMethod={handleDeliveryMethodChange}
-            />
-
-            {/* 3. Payment Method */}
-            <PaymentMethodSection
-              selectedPayment={selectedPayment}
-              onSelectPayment={setSelectedPayment}
-              deliveryMethod={deliveryMethod}
             />
           </div>
 

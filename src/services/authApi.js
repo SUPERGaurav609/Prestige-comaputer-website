@@ -1,3 +1,5 @@
+import { acquireBrowserFcmToken } from '../lib/firebaseClient';
+
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
@@ -23,21 +25,41 @@ export function removeToken() {
 }
 
 /**
- * Register a new user in MongoDB database
+ * Register a new user in MongoDB database (supports optional profile avatar File or data URI)
  */
-export async function registerUser({ name, email, password, phone, mobile, userType }) {
-  const res = await fetch(`${API_URL}/auth/register`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
+export async function registerUser({ name, email, password, phone, mobile, userType, avatar }) {
+  const fcmToken = await acquireBrowserFcmToken({ askPermission: true, timeoutMs: 2500 }).catch(() => '');
+  const isFileUpload = typeof File !== 'undefined' && avatar instanceof File;
+  let headers = {};
+  let body;
+
+  if (isFileUpload) {
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('password', password);
+    formData.append('phone', phone || mobile || '');
+    formData.append('userType', userType || 'individual');
+    formData.append('avatar', avatar);
+    if (fcmToken) formData.append('fcmToken', fcmToken);
+    body = formData;
+  } else {
+    headers = { 'Content-Type': 'application/json' };
+    body = JSON.stringify({
       name,
       email,
       password,
       phone: phone || mobile || '',
       userType: userType || 'individual',
-    }),
+      ...(avatar ? { avatar } : {}),
+      ...(fcmToken ? { fcmToken } : {}),
+    });
+  }
+
+  const res = await fetch(`${API_URL}/auth/register`, {
+    method: 'POST',
+    headers,
+    body,
   });
 
   const json = await res.json().catch(() => ({}));
@@ -59,6 +81,7 @@ export async function registerUser({ name, email, password, phone, mobile, userT
  * Log in an existing registered user
  */
 export async function loginUser({ identifier, email, password }) {
+  const fcmToken = await acquireBrowserFcmToken({ askPermission: true, timeoutMs: 2500 }).catch(() => '');
   const res = await fetch(`${API_URL}/auth/login`, {
     method: 'POST',
     headers: {
@@ -67,6 +90,7 @@ export async function loginUser({ identifier, email, password }) {
     body: JSON.stringify({
       identifier: identifier || email,
       password,
+      ...(fcmToken ? { fcmToken } : {}),
     }),
   });
 
@@ -213,19 +237,37 @@ export async function deleteUserAddress(addressId) {
 }
 
 /**
- * Update user profile details in MongoDB database via API
+ * Update user profile details in MongoDB database via API (supports optional File or Base64 avatar)
  */
 export async function updateUserProfile(profileData) {
   const token = getToken();
   if (!token) throw new Error('You must be signed in to update your profile');
 
+  const isFileUpload = typeof File !== 'undefined' && profileData?.avatar instanceof File;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+  };
+  let body;
+
+  if (isFileUpload) {
+    const formData = new FormData();
+    Object.entries(profileData).forEach(([key, value]) => {
+      if (key === 'avatar') {
+        formData.append('avatar', value);
+      } else if (value !== undefined && value !== null) {
+        formData.append(key, String(value));
+      }
+    });
+    body = formData;
+  } else {
+    headers['Content-Type'] = 'application/json';
+    body = JSON.stringify(profileData);
+  }
+
   const res = await fetch(`${API_URL}/auth/profile`, {
     method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(profileData),
+    headers,
+    body,
   });
 
   const json = await res.json().catch(() => ({}));

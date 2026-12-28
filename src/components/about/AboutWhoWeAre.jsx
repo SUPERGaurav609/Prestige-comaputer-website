@@ -36,14 +36,14 @@ export default function AboutWhoWeAre() {
             </span>
           </div>
 
-          <h2 className="text-[26px] sm:text-[32px] lg:text-[36px] font-bold text-charcoal tracking-[-0.02em] leading-tight">
+          <h2 className="text-[20px] sm:text-[23px] lg:text-[25px] font-bold text-charcoal tracking-[-0.015em] leading-snug">
             {isRtl ? (
               <>
-                بريستيج للكمبيوتر <span className="text-action-red">(خدمات بريستيج للكمبيوتر ش.ذ.م.م)</span>
+                بريستيج للكمبيوتر <span className="text-action-red font-semibold text-[16px] sm:text-[18px]">(خدمات بريستيج للكمبيوتر ش.ذ.م.م)</span>
               </>
             ) : (
               <>
-                Prestige Computers <span className="text-action-red">({companyInfo.publicName})</span>
+                Prestige Computers <span className="text-action-red font-semibold text-[16px] sm:text-[18px] lg:text-[19px]">({companyInfo.publicName})</span>
               </>
             )}
           </h2>

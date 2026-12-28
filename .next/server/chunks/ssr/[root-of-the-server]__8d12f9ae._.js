@@ -66,6 +66,8 @@ __turbopack_context__.s([
     ()=>__TURBOPACK__default__export__,
     "getFeaturedProducts",
     ()=>getFeaturedProducts,
+    "getLatestProducts",
+    ()=>getLatestProducts,
     "getProductByIdOrSlug",
     ()=>getProductByIdOrSlug,
     "getProductImageUrl",
@@ -139,6 +141,25 @@ async function getFeaturedProducts() {
         return [];
     }
 }
+async function getLatestProducts(limit = 8) {
+    try {
+        const res = await fetch(`${API_URL}/products/latest?limit=${limit}`, {
+            cache: 'no-store'
+        });
+        if (res.ok) {
+            const result = await res.json();
+            const items = Array.isArray(result?.data) ? result.data : [];
+            if (items.length > 0) return items.slice(0, limit);
+        }
+    } catch  {
+    // Fallback below if /latest route is unavailable
+    }
+    const fallback = await getProducts({
+        limit,
+        sort: 'newest'
+    });
+    return Array.isArray(fallback?.products) ? fallback.products.slice(0, limit) : [];
+}
 async function getProductByIdOrSlug(idOrSlug) {
     const res = await fetch(`${API_URL}/products/${encodeURIComponent(idOrSlug)}`, {
         cache: 'no-store'
@@ -157,6 +178,7 @@ async function getProductByIdOrSlug(idOrSlug) {
 const productApi = {
     getProducts,
     getFeaturedProducts,
+    getLatestProducts,
     getProductByIdOrSlug,
     getProductImageUrl,
     isProductReadyForSale,
@@ -177,7 +199,9 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react.js [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$products$2f$AllProductsView$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/products/AllProductsView.jsx [app-rsc] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$SkeletonLoaders$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/common/SkeletonLoaders.jsx [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$productApi$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/services/productApi.js [app-rsc] (ecmascript)");
+;
 ;
 ;
 ;
@@ -235,32 +259,23 @@ async function ProductsPage() {
                 }
             }, void 0, false, {
                 fileName: "[project]/src/app/products/page.jsx",
-                lineNumber: 50,
+                lineNumber: 51,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Suspense"], {
-                fallback: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "w-full bg-soft-grey/60 min-h-screen py-16 flex items-center justify-center",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "w-8 h-8 border-4 border-action-red border-t-transparent rounded-full animate-spin"
-                    }, void 0, false, {
-                        fileName: "[project]/src/app/products/page.jsx",
-                        lineNumber: 57,
-                        columnNumber: 13
-                    }, void 0)
-                }, void 0, false, {
+                fallback: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$SkeletonLoaders$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["ProductsCatalogSkeleton"], {}, void 0, false, {
                     fileName: "[project]/src/app/products/page.jsx",
-                    lineNumber: 56,
-                    columnNumber: 11
+                    lineNumber: 55,
+                    columnNumber: 27
                 }, void 0),
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$products$2f$AllProductsView$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                     fileName: "[project]/src/app/products/page.jsx",
-                    lineNumber: 61,
+                    lineNumber: 56,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/products/page.jsx",
-                lineNumber: 54,
+                lineNumber: 55,
                 columnNumber: 7
             }, this)
         ]

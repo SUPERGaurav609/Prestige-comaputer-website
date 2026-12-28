@@ -1,9 +1,11 @@
 {
   "app": {
-    "[project]/src/app/checkout/page": [],
+    "[project]/src/app/forgot-password/page": [],
+    "[project]/src/app/login/page": [],
+    "[project]/src/app/offers/page": [],
     "[project]/src/app/page": [],
-    "[project]/src/app/products/[id]/page": [],
-    "[project]/src/app/products/page": []
+    "[project]/src/app/profile/page": [],
+    "[project]/src/app/register/page": []
   },
   "appUsingSizeAdjust": true,
   "pages": {},

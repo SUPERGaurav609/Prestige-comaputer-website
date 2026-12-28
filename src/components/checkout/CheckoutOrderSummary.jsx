@@ -167,7 +167,7 @@ export default function CheckoutOrderSummary({
           </span>
         </h2>
         <Link
-          href="/cart"
+          href="/profile?tab=cart"
           className="min-h-11 min-w-11 inline-flex items-center justify-center gap-1 px-2 text-[12.5px] font-bold text-action-red hover:text-action-red transition-colors"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-3.5 h-3.5">
@@ -361,7 +361,7 @@ export default function CheckoutOrderSummary({
           <span>{isArabic ? 'رسوم التوصيل' : 'Delivery Charges'}</span>
           <span className={`font-bold ${effectiveDeliveryCharge === 0 ? 'text-[#16a34a]' : 'text-charcoal'}`}>
             {deliveryMethod !== 'pickup' && !deliveryQuote
-              ? (isArabic ? 'يتطلب عرض سعر' : 'Quote required')
+              ? (isArabic ? 'توصيل من المتجر' : 'Store Delivery')
               : formatCurrency(effectiveDeliveryCharge, isArabic)}
           </span>
         </div>
@@ -386,12 +386,12 @@ export default function CheckoutOrderSummary({
         {/* Place Order Button */}
         <button
           type="button"
-          disabled={items.length === 0 || (deliveryMethod !== 'pickup' && !deliveryQuote)}
+          disabled={items.length === 0}
           onClick={handleTriggerPlaceOrder}
           className={`w-full py-3.5 px-4 rounded-xl font-bold text-[14.5px] flex items-center justify-center gap-2 shadow-xs transition-all ${
-            items.length === 0 || (deliveryMethod !== 'pickup' && !deliveryQuote)
+            items.length === 0
               ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              : 'bg-action-red hover:bg-charcoal  text-white cursor-pointer'
+              : 'bg-action-red hover:bg-charcoal text-white cursor-pointer'
           }`}
         >
           <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">

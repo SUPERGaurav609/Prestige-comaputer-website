@@ -10,8 +10,6 @@ import { isProductReadyForSale } from '../../services/productApi'
 import { formatCurrency } from '../../utils/formatCurrency'
 import {
   extractProductCardImages,
-  getPreOwnedBadgeText,
-  isPreOwnedProduct,
 } from '../../utils/productCardHelpers'
 import { CartAddMorphIcon, MorphHeartIcon } from '../common/MorphIcons'
 
@@ -41,8 +39,6 @@ export default function ProductGridItem({ product, viewMode = 'grid' }) {
   const images = extractProductCardImages(product)
   const resolvedImageUrl = images[0] || ''
   const secondaryImageUrl = images[1] || ''
-  const isPreOwned = isPreOwnedProduct(product)
-  const preOwnedNote = getPreOwnedBadgeText(product, isArabic)
   const productName = product.name || product.title || 'Computer System'
 
   const stock = typeof product.stock === 'number' ? product.stock : 0
@@ -51,11 +47,6 @@ export default function ProductGridItem({ product, viewMode = 'grid' }) {
     product.inStock === false ||
     product.status === 'Out of Stock'
   const canPurchase = !isOutOfStock && isProductReadyForSale(product)
-  const conditionLabel = isPreOwned
-    ? (isArabic ? 'مستعمل' : 'Pre-Owned')
-    : product.condition === 'Brand-New'
-      ? (isArabic ? 'جديد' : 'Brand-New')
-      : product.condition
 
   const displayPrice = Number(product.price ?? 0)
   const originalPrice = Number(product.originalPrice ?? product.comparePrice ?? 0)
@@ -120,15 +111,11 @@ export default function ProductGridItem({ product, viewMode = 'grid' }) {
                     {product.brand}
                   </span>
                 )}
-                {isOutOfStock ? (
+                {isOutOfStock && (
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
                     {isArabic ? 'غير متوفر' : 'Out of Stock'}
                   </span>
-                ) : conditionLabel ? (
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F7F8FA] border border-slate-200/70 text-charcoal text-[10.5px] font-semibold">
-                    {conditionLabel}
-                  </span>
-                ) : null}
+                )}
               </div>
 
               <button
@@ -219,37 +206,29 @@ export default function ProductGridItem({ product, viewMode = 'grid' }) {
       className="h-full group bg-white rounded-2xl border border-slate-200/80 p-3 sm:p-3.5 flex flex-col justify-between shadow-[0_2px_10px_rgba(16,19,24,0.04)] hover:shadow-[0_14px_32px_rgba(16,19,24,0.09)] hover:border-slate-300/80 hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
     >
       <div className="relative z-10">
-        {/* Clean Product Image Container */}
-        <div className="relative rounded-xl bg-[#F7F8FA] p-2.5 mb-3 overflow-hidden border border-slate-100">
-          <div className="flex items-center justify-between gap-1.5 z-10 min-h-[28px] relative">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {isOutOfStock ? (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
-                  {isArabic ? 'غير متوفر' : 'Out of Stock'}
-                </span>
-              ) : conditionLabel ? (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white text-charcoal text-[10.5px] font-semibold shadow-2xs border border-slate-200/60">
-                  {conditionLabel}
-                </span>
-              ) : null}
-            </div>
+        {/* Clean Product Image Container (Wishlist overlaid in top-right corner) */}
+        <div className="relative rounded-xl bg-[#F7F8FA] p-2 mb-3 overflow-hidden border border-slate-100">
+          {isOutOfStock && (
+            <span className="absolute top-2 left-2 rtl:left-auto rtl:right-2 z-20 inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
+              {isArabic ? 'غير متوفر' : 'Out of Stock'}
+            </span>
+          )}
 
-            <button
-              type="button"
-              onClick={() => toggleWishlist(productId)}
-              aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-              className={`min-h-9 min-w-9 -mr-1 -mt-1 rounded-full bg-white/85 hover:bg-white shadow-2xs flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-action-red ${isWishlisted
-                ? 'text-action-red'
-                : 'text-muted-text hover:text-action-red'
-                }`}
-            >
-              <MorphHeartIcon filled={isWishlisted} />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => toggleWishlist(productId)}
+            aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+            className={`absolute top-2 right-2 rtl:right-auto rtl:left-2 z-20 min-h-9 min-w-9 rounded-full bg-white/90 hover:bg-white border border-slate-200/70 shadow-2xs flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-action-red ${isWishlisted
+              ? 'text-action-red'
+              : 'text-muted-text hover:text-action-red'
+              }`}
+          >
+            <MorphHeartIcon filled={isWishlisted} />
+          </button>
 
           <Link
             href={`/products/${productId}`}
-            className="relative py-2 flex items-center justify-center h-[195px] sm:h-[210px] transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer overflow-hidden"
+            className="relative py-1 flex items-center justify-center h-[195px] sm:h-[210px] transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer overflow-hidden"
           >
             {showImage ? (
               <>
@@ -385,14 +364,6 @@ export default function ProductGridItem({ product, viewMode = 'grid' }) {
             </span>
           ) : null}
         </div>
-
-        {preOwnedNote && (
-          <div className="mb-2.5">
-            <span className="inline-block text-[10.5px] font-semibold text-charcoal/80 bg-[#F4F5F7] px-2.5 py-0.5 rounded-full">
-              {preOwnedNote}
-            </span>
-          </div>
-        )}
 
         <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
         {canPurchase ? (

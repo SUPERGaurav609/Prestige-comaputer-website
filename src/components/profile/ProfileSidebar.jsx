@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useStore } from '../../context/StoreContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) {
-  const router = useRouter()
-  const { logout, wishlistIds } = useStore()
+  const { logout, wishlistIds, cartCount, unreadNotificationCount } = useStore()
+  const { isArabic } = useLanguage()
 
   const navItems = [
     {
@@ -28,10 +28,21 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
       ),
     },
     {
+      id: 'cart',
+      label: 'My Cart',
+      badge: cartCount > 0 ? cartCount : null,
+      badgeColor: 'bg-action-red text-white',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4.5 h-4.5">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M2.5 4h2.5l2.2 10.2a1.5 1.5 0 0 0 1.46 1.2h8.84a1.5 1.5 0 0 0 1.45-1.13L20.5 7.5H6.2" />
+          <circle cx="9.2" cy="19.5" r="1.4" fill="currentColor" stroke="none" />
+          <circle cx="17.2" cy="19.5" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+      ),
+    },
+    {
       id: 'wishlist',
       label: 'My Wishlist',
-      isLink: true,
-      href: '/wishlist',
       badge: wishlistIds.length > 0 ? wishlistIds.length : null,
       badgeColor: 'bg-soft-grey text-action-red',
       icon: (
@@ -51,16 +62,6 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
       ),
     },
     {
-      id: 'payments',
-      label: 'Payment Methods',
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4.5 h-4.5">
-          <rect x="2" y="5" width="20" height="14" rx="2" />
-          <line x1="2" y1="10" x2="22" y2="10" />
-        </svg>
-      ),
-    },
-    {
       id: 'security',
       label: 'Security & Password',
       icon: (
@@ -73,6 +74,8 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
     {
       id: 'notifications',
       label: 'Notifications',
+      badge: unreadNotificationCount > 0 ? unreadNotificationCount : null,
+      badgeColor: 'bg-action-red text-white',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4.5 h-4.5">
           <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
@@ -81,11 +84,8 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
     },
   ]
 
-  const handleLogout = () => {
-    if (confirm('Are you sure you want to log out of your account?')) {
-      logout()
-      router.push('/')
-    }
+  const handleLogoutClick = () => {
+    logout('/')
   }
 
   return (
@@ -144,13 +144,13 @@ export default function ProfileSidebar({ activeTab = 'personal', onSelectTab }) 
         {/* Logout Button */}
         <button
           type="button"
-          onClick={handleLogout}
+          onClick={handleLogoutClick}
           className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-action-red hover:bg-soft-grey transition-colors cursor-pointer w-full text-left"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4.5 h-4.5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
           </svg>
-          <span>Sign Out</span>
+          <span>{isArabic ? 'تسجيل الخروج' : 'Sign Out'}</span>
         </button>
       </div>
     </aside>

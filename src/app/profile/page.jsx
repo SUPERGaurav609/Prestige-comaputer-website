@@ -1,14 +1,20 @@
-import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
+import ProfileView from '../../components/profile/ProfileView'
+import { ProfilePageSkeleton } from '../../components/common/SkeletonLoaders'
 
 export const metadata = {
-  title: 'Track Order | Prestige Computers',
+  title: 'My Account & Orders | Prestige Computers',
   description:
-    'Track guest orders using your order number and checkout email.',
+    'Manage your Prestige Computers customer profile, orders, saved Qatar addresses, and security settings.',
   alternates: {
     canonical: '/profile',
   },
 }
 
 export default function ProfilePage() {
-  redirect('/track-order')
+  return (
+    <Suspense fallback={<ProfilePageSkeleton />}>
+      <ProfileView />
+    </Suspense>
+  )
 }

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { formatCurrency } from '../../utils/formatCurrency'
+import { getProductImageUrl } from '../../services/productApi'
 import AnimatedCounter from '../common/AnimatedCounter'
 import { MorphHeartIcon } from '../common/MorphIcons'
 
@@ -77,12 +78,10 @@ export function normalizeCartItem(item) {
   const title = item.name || item.title || 'Product'
   const price = Number(item.price ?? 0)
 
-  // Image resolution: handles both local /uploads/ and remote URLs
+  // Image resolution: handles data URIs, local /uploads/, and remote URLs
   const firstImage = Array.isArray(item.images) ? item.images[0] : ''
-  let image = item.image || (typeof firstImage === 'string' ? firstImage : firstImage?.url) || ''
-  if (image && !image.startsWith('http') && !image.startsWith('/')) {
-    image = `/${image}`
-  }
+  const rawImg = item.image || (typeof firstImage === 'string' ? firstImage : firstImage?.url) || ''
+  const image = getProductImageUrl(rawImg) || rawImg
 
   // Specs resolution
   let specs = []

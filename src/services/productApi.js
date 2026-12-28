@@ -75,6 +75,27 @@ export async function getFeaturedProducts() {
 }
 
 /**
+ * Fetch latest active products (default 8) with fallback to sorted catalog endpoint
+ */
+export async function getLatestProducts(limit = 8) {
+  try {
+    const res = await fetch(`${API_URL}/products/latest?limit=${limit}`, {
+      cache: 'no-store',
+    });
+    if (res.ok) {
+      const result = await res.json();
+      const items = Array.isArray(result?.data) ? result.data : [];
+      if (items.length > 0) return items.slice(0, limit);
+    }
+  } catch {
+    // Fallback below if /latest route is unavailable
+  }
+
+  const fallback = await getProducts({ limit, sort: 'newest' });
+  return Array.isArray(fallback?.products) ? fallback.products.slice(0, limit) : [];
+}
+
+/**
  * Fetch single product by ID or Slug with 4 related recommendations
  */
 export async function getProductByIdOrSlug(idOrSlug) {
@@ -90,6 +111,7 @@ export async function getProductByIdOrSlug(idOrSlug) {
 const productApi = {
   getProducts,
   getFeaturedProducts,
+  getLatestProducts,
   getProductByIdOrSlug,
   getProductImageUrl,
   isProductReadyForSale,

@@ -44,13 +44,6 @@ export const MAIN_NAV_LINKS = [
     hasDropdown: false,
   },
   {
-    id: 'desktops',
-    label: 'Desktops',
-    labelAr: 'كمبيوتر مكتبي',
-    href: '/products?category=desktops',
-    hasDropdown: false,
-  },
-  {
     id: 'accessories',
     label: 'Accessories',
     labelAr: 'ملحقات',
@@ -62,6 +55,13 @@ export const MAIN_NAV_LINKS = [
     label: 'Components',
     labelAr: 'مكونات',
     href: '/products?category=components',
+    hasDropdown: false,
+  },
+  {
+    id: 'blog',
+    label: 'Blog',
+    labelAr: 'المدونة',
+    href: '/blog',
     hasDropdown: false,
   },
   {

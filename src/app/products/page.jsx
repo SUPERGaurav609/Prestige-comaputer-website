@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import AllProductsView from '../../components/products/AllProductsView'
+import { ProductsCatalogSkeleton } from '../../components/common/SkeletonLoaders'
 import { getProducts } from '../../services/productApi'
 
 export const metadata = {
@@ -51,14 +52,8 @@ export default async function ProductsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
-      <Suspense
-        fallback={
-          <div className="w-full bg-soft-grey/60 min-h-screen py-16 flex items-center justify-center">
-            <div className="w-8 h-8 border-4 border-action-red border-t-transparent rounded-full animate-spin" />
-          </div>
-        }
-      >
-        <AllProductsView />
+      <Suspense fallback={<ProductsCatalogSkeleton />}>
+        <AllProductsView initialProducts={products} />
       </Suspense>
     </>
   )

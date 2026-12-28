@@ -1,0 +1,950 @@
+module.exports = [
+"[project]/src/components/auth/CustomerAuthView.jsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "default",
+    ()=>CustomerAuthView
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/services/authApi.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$StoreContext$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/StoreContext.jsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/LanguageContext.jsx [app-ssr] (ecmascript)");
+'use client';
+;
+;
+;
+;
+;
+;
+;
+function EyeToggleIcon({ visible }) {
+    return visible ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "1.9",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className: "w-4 h-4",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+            }, void 0, false, {
+                fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                lineNumber: 19,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
+                x1: "1",
+                y1: "1",
+                x2: "23",
+                y2: "23"
+            }, void 0, false, {
+                fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                lineNumber: 20,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+        lineNumber: 18,
+        columnNumber: 5
+    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "1.9",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className: "w-4 h-4",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                d: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+            }, void 0, false, {
+                fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                lineNumber: 24,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                cx: "12",
+                cy: "12",
+                r: "3"
+            }, void 0, false, {
+                fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                lineNumber: 25,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+        lineNumber: 23,
+        columnNumber: 5
+    }, this);
+}
+function getSafeNextPath(rawNext) {
+    if (!rawNext || typeof rawNext !== 'string') return '/profile';
+    if (rawNext.startsWith('/') && !rawNext.startsWith('//')) return rawNext;
+    return '/profile';
+}
+function AuthFormInner({ mode = 'login' }) {
+    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRouter"])();
+    const searchParams = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useSearchParams"])();
+    const { currentUser, setCurrentUser } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$StoreContext$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useStore"])();
+    const { isArabic, isRtl } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLanguage"])();
+    const nextPath = getSafeNextPath(searchParams?.get('next'));
+    // Login / Register state
+    const [name, setName] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    const [identifier, setIdentifier] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    const [email, setEmail] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    const [phone, setPhone] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('+974 ');
+    const [password, setPassword] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    const [showPassword, setShowPassword] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    // Forgot-password state
+    const [forgotStep, setForgotStep] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(1) // 1 = email, 2 = code, 3 = new password
+    ;
+    const [resetCode, setResetCode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    const [newPassword, setNewPassword] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    const [submitting, setSubmitting] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [errorMsg, setErrorMsg] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    const [infoMsg, setInfoMsg] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (currentUser && (mode === 'login' || mode === 'register')) {
+            router.replace(nextPath);
+        }
+    }, [
+        currentUser,
+        mode,
+        nextPath,
+        router
+    ]);
+    const handleLoginSubmit = async (e)=>{
+        e.preventDefault();
+        setErrorMsg('');
+        setInfoMsg('');
+        if (!identifier.trim() || !password) {
+            setErrorMsg(isArabic ? 'يرجى إدخال البريد الإلكتروني أو رقم الجوال وكلمة المرور.' : 'Please enter your email or mobile number and password.');
+            return;
+        }
+        try {
+            setSubmitting(true);
+            const { user } = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["loginUser"])({
+                identifier: identifier.trim(),
+                password
+            });
+            if (user) setCurrentUser(user);
+            router.push(nextPath);
+        } catch (err) {
+            setErrorMsg(err?.message || (isArabic ? 'فشل تسجيل الدخول.' : 'Login failed. Please check your credentials.'));
+        } finally{
+            setSubmitting(false);
+        }
+    };
+    const handleRegisterSubmit = async (e)=>{
+        e.preventDefault();
+        setErrorMsg('');
+        setInfoMsg('');
+        if (!name.trim() || !email.trim() || !password) {
+            setErrorMsg(isArabic ? 'يرجى تعبئة الاسم والبريد الإلكتروني وكلمة المرور.' : 'Please fill in your name, email address, and password.');
+            return;
+        }
+        if (password.length < 6) {
+            setErrorMsg(isArabic ? 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.' : 'Password must be at least 6 characters long.');
+            return;
+        }
+        try {
+            setSubmitting(true);
+            const { user } = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["registerUser"])({
+                name: name.trim(),
+                email: email.trim(),
+                phone: phone.trim(),
+                password
+            });
+            if (user) setCurrentUser(user);
+            router.push(nextPath);
+        } catch (err) {
+            setErrorMsg(err?.message || (isArabic ? 'تعذر إنشاء الحساب.' : 'Could not complete registration.'));
+        } finally{
+            setSubmitting(false);
+        }
+    };
+    const handleForgotSubmit = async (e)=>{
+        e.preventDefault();
+        setErrorMsg('');
+        setInfoMsg('');
+        try {
+            setSubmitting(true);
+            if (forgotStep === 1) {
+                if (!email.trim()) {
+                    setErrorMsg(isArabic ? 'يرجى إدخال بريدك الإلكتروني.' : 'Please enter your registered email address.');
+                    return;
+                }
+                const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["forgotPasswordApi"])(email.trim());
+                setInfoMsg(res?.message || (isArabic ? 'تم إرسال رمز التحقق إلى بريدك الإلكتروني.' : 'Verification code sent. Check your inbox.'));
+                setForgotStep(2);
+            } else if (forgotStep === 2) {
+                if (!resetCode.trim()) {
+                    setErrorMsg(isArabic ? 'يرجى إدخال رمز التحقق.' : 'Please enter the verification code.');
+                    return;
+                }
+                await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["verifyResetCodeApi"])({
+                    email: email.trim(),
+                    code: resetCode.trim()
+                });
+                setInfoMsg(isArabic ? 'تم التحقق من الرمز. أدخل كلمة المرور الجديدة.' : 'Code verified. Enter your new password below.');
+                setForgotStep(3);
+            } else {
+                if (newPassword.length < 6) {
+                    setErrorMsg(isArabic ? 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.' : 'New password must be at least 6 characters.');
+                    return;
+                }
+                await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["resetPasswordApi"])({
+                    email: email.trim(),
+                    code: resetCode.trim(),
+                    newPassword
+                });
+                setInfoMsg(isArabic ? 'تم تحديث كلمة المرور بنجاح. جاري التحويل لتسجيل الدخول...' : 'Password updated! Redirecting to Sign In...');
+                window.setTimeout(()=>router.push('/login'), 1200);
+            }
+        } catch (err) {
+            setErrorMsg(err?.message || (isArabic ? 'تعذر إتمام الطلب.' : 'Could not process your request.'));
+        } finally{
+            setSubmitting(false);
+        }
+    };
+    const isLogin = mode === 'login';
+    const isRegister = mode === 'register';
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: `w-full min-h-[calc(100vh-180px)] bg-[#F5F6F8] py-10 sm:py-14 px-4 ${isRtl ? 'rtl' : 'ltr'}`,
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "max-w-[1040px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "hidden lg:flex lg:col-span-5 rounded-2xl bg-charcoal text-white p-8 flex-col justify-between relative overflow-hidden shadow-[0_14px_36px_rgba(16,19,24,0.14)]",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                            src: "/banner/reg.png",
+                            alt: "Prestige Computers Laptop & Tech Setup",
+                            className: "absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 169,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            "aria-hidden": "true",
+                            style: {
+                                background: 'linear-gradient(180deg, rgba(16,19,24,0.86) 0%, rgba(16,19,24,0.25) 52%, rgba(16,19,24,0.92) 100%)'
+                            },
+                            className: "absolute inset-0 pointer-events-none"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 174,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "relative z-10",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "inline-flex items-center px-3 py-1 rounded-full bg-action-red text-white text-[11px] font-bold uppercase tracking-wider",
+                                    children: isArabic ? 'حساب عملاء بريستيج' : 'Prestige Customer Account'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 183,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                    className: "mt-5 text-[28px] font-black leading-tight tracking-tight",
+                                    children: isLogin ? isArabic ? 'مرحباً بعودتك إلى بريستيج كمبيوترز' : 'Welcome back to Prestige Computers' : isRegister ? isArabic ? 'أنشئ حسابك في دقائق' : 'Create your account in Doha' : isArabic ? 'استعادة الوصول إلى حسابك' : 'Recover access to your account'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 186,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "mt-3 text-[13.5px] text-slate-300 leading-relaxed",
+                                    children: isArabic ? 'تابع طلباتك بسهولة، احفظ عناوين التوصيل في قطر، واحتفظ بقائمة أجهزتك المفضلة عبر جميع الأجهزة.' : 'Track your orders, save delivery addresses in Qatar, and keep your wishlist synced across devices.'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 193,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 182,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "relative z-10 space-y-3 pt-8 border-t border-white/10 text-[12.5px] text-slate-200",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "flex items-center gap-2.5",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "w-2 h-2 rounded-full bg-action-red shrink-0"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 202,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            children: isArabic ? 'سجل الطلبات والفواتير في مكان واحد' : 'Live order history & showroom pickup updates'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 203,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 201,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "flex items-center gap-2.5",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "w-2 h-2 rounded-full bg-action-red shrink-0"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 206,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            children: isArabic ? 'إتمام طلب أسرع في المرات القادمة' : 'Faster checkout with saved Qatar addresses'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 207,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 205,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "flex items-center gap-2.5",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "w-2 h-2 rounded-full bg-action-red shrink-0"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 210,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            children: isArabic ? 'المرقاب مول، الدوحة • +974 4145 3868' : 'Al-Mirqab Mall, Doha • +974 4145 3868'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 211,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 209,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 200,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                    lineNumber: 166,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "lg:col-span-7 bg-white rounded-2xl border border-slate-200/85 p-6 sm:p-8 lg:p-10 shadow-[0_8px_28px_rgba(16,19,24,0.06)] flex flex-col justify-center",
+                    children: [
+                        mode !== 'forgot' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#F4F5F7] mb-6",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                    href: nextPath !== '/profile' ? `/login?next=${encodeURIComponent(nextPath)}` : '/login',
+                                    className: `min-h-10 rounded-lg text-[13px] font-bold flex items-center justify-center transition-all ${isLogin ? 'bg-white text-charcoal shadow-xs' : 'text-muted-text hover:text-charcoal'}`,
+                                    children: isArabic ? 'تسجيل الدخول' : 'Sign In'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 221,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                    href: nextPath !== '/profile' ? `/register?next=${encodeURIComponent(nextPath)}` : '/register',
+                                    className: `min-h-10 rounded-lg text-[13px] font-bold flex items-center justify-center transition-all ${isRegister ? 'bg-white text-charcoal shadow-xs' : 'text-muted-text hover:text-charcoal'}`,
+                                    children: isArabic ? 'إنشاء حساب' : 'Create Account'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 229,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 220,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "mb-5",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
+                                    className: "text-[22px] sm:text-[26px] font-black text-charcoal tracking-tight",
+                                    children: isLogin ? isArabic ? 'تسجيل الدخول إلى حسابك' : 'Sign in to your account' : isRegister ? isArabic ? 'تسجيل حساب عميل جديد' : 'Create your customer account' : isArabic ? 'إعادة تعيين كلمة المرور' : 'Reset your password'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 241,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "mt-1 text-[13px] text-muted-text",
+                                    children: isLogin ? isArabic ? 'أدخل البريد الإلكتروني أو رقم الجوال وكلمة المرور.' : 'Enter your registered email or mobile number and password.' : isRegister ? isArabic ? 'انضم إلى بريستيج كمبيوترز لإدارة الطلبات والمفضلة.' : 'Join Prestige Computers to manage orders, addresses, and wishlist.' : isArabic ? 'اتبع الخطوات لاستعادة كلمة المرور.' : 'Follow the steps below to recover your account password.'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 248,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 240,
+                            columnNumber: 11
+                        }, this),
+                        errorMsg && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "mb-4 rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-[12.5px] font-semibold text-red-700",
+                            children: errorMsg
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 258,
+                            columnNumber: 13
+                        }, this),
+                        infoMsg && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "mb-4 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-[12.5px] font-semibold text-emerald-700",
+                            children: infoMsg
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 264,
+                            columnNumber: 13
+                        }, this),
+                        isLogin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
+                            onSubmit: handleLoginSubmit,
+                            className: "space-y-4",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            htmlFor: "auth-identifier",
+                                            className: "block text-[12px] font-bold text-charcoal mb-1.5",
+                                            children: isArabic ? 'البريد الإلكتروني أو رقم الجوال *' : 'Email Address or Mobile Number *'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 272,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            id: "auth-identifier",
+                                            type: "text",
+                                            required: true,
+                                            value: identifier,
+                                            onChange: (e)=>setIdentifier(e.target.value),
+                                            placeholder: "name@example.com or +974 ...",
+                                            className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none transition-colors"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 275,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 271,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center justify-between mb-1.5",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    htmlFor: "auth-password",
+                                                    className: "text-[12px] font-bold text-charcoal",
+                                                    children: isArabic ? 'كلمة المرور *' : 'Password *'
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 288,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                                    href: "/forgot-password",
+                                                    className: "text-[12px] font-semibold text-action-red hover:underline",
+                                                    children: isArabic ? 'نسيت كلمة المرور؟' : 'Forgot password?'
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 291,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 287,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "relative",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    id: "auth-password",
+                                                    type: showPassword ? 'text' : 'password',
+                                                    required: true,
+                                                    value: password,
+                                                    onChange: (e)=>setPassword(e.target.value),
+                                                    placeholder: "••••••••",
+                                                    className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 pr-11 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none transition-colors"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 296,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>setShowPassword((prev)=>!prev),
+                                                    "aria-label": showPassword ? 'Hide password' : 'Show password',
+                                                    style: {
+                                                        minWidth: '36px',
+                                                        minHeight: '36px'
+                                                    },
+                                                    className: "absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg text-muted-text hover:text-charcoal flex items-center justify-center cursor-pointer",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(EyeToggleIcon, {
+                                                        visible: showPassword
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                        lineNumber: 312,
+                                                        columnNumber: 21
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 305,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 295,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 286,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "submit",
+                                    disabled: submitting,
+                                    className: "w-full min-h-11 rounded-xl bg-action-red hover:bg-[#a81228] text-white text-[14px] font-bold shadow-xs transition-all cursor-pointer disabled:opacity-60",
+                                    children: submitting ? isArabic ? 'جاري تسجيل الدخول...' : 'Signing In...' : isArabic ? 'تسجيل الدخول' : 'Sign In'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 317,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 270,
+                            columnNumber: 13
+                        }, this),
+                        isRegister && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
+                            onSubmit: handleRegisterSubmit,
+                            className: "space-y-4",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            htmlFor: "reg-name",
+                                            className: "block text-[12px] font-bold text-charcoal mb-1.5",
+                                            children: isArabic ? 'الاسم الكامل *' : 'Full Name *'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 332,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            id: "reg-name",
+                                            type: "text",
+                                            required: true,
+                                            value: name,
+                                            onChange: (e)=>setName(e.target.value),
+                                            placeholder: "Enter your full name",
+                                            className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none transition-colors"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 335,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 331,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    htmlFor: "reg-email",
+                                                    className: "block text-[12px] font-bold text-charcoal mb-1.5",
+                                                    children: isArabic ? 'البريد الإلكتروني *' : 'Email Address *'
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 348,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    id: "reg-email",
+                                                    type: "email",
+                                                    required: true,
+                                                    value: email,
+                                                    onChange: (e)=>setEmail(e.target.value),
+                                                    placeholder: "you@example.com",
+                                                    className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none transition-colors"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 351,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 347,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    htmlFor: "reg-phone",
+                                                    className: "block text-[12px] font-bold text-charcoal mb-1.5",
+                                                    children: isArabic ? 'رقم الجوال' : 'Mobile Number'
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 363,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    id: "reg-phone",
+                                                    type: "tel",
+                                                    value: phone,
+                                                    onChange: (e)=>setPhone(e.target.value),
+                                                    placeholder: "+974 5555 1234",
+                                                    className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none transition-colors"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 366,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 362,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 346,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            htmlFor: "reg-password",
+                                            className: "block text-[12px] font-bold text-charcoal mb-1.5",
+                                            children: isArabic ? 'كلمة المرور (6 أحرف على الأقل) *' : 'Password (min 6 characters) *'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 378,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "relative",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    id: "reg-password",
+                                                    type: showPassword ? 'text' : 'password',
+                                                    required: true,
+                                                    minLength: 6,
+                                                    value: password,
+                                                    onChange: (e)=>setPassword(e.target.value),
+                                                    placeholder: "Create a strong password",
+                                                    className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 pr-11 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none transition-colors"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 382,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>setShowPassword((prev)=>!prev),
+                                                    "aria-label": showPassword ? 'Hide password' : 'Show password',
+                                                    style: {
+                                                        minWidth: '36px',
+                                                        minHeight: '36px'
+                                                    },
+                                                    className: "absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg text-muted-text hover:text-charcoal flex items-center justify-center cursor-pointer",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(EyeToggleIcon, {
+                                                        visible: showPassword
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                        lineNumber: 399,
+                                                        columnNumber: 21
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                                    lineNumber: 392,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 381,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 377,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "submit",
+                                    disabled: submitting,
+                                    className: "w-full min-h-11 rounded-xl bg-action-red hover:bg-[#a81228] text-white text-[14px] font-bold shadow-xs transition-all cursor-pointer disabled:opacity-60",
+                                    children: submitting ? isArabic ? 'جاري إنشاء الحساب...' : 'Creating Account...' : isArabic ? 'إنشاء الحساب' : 'Create Account'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 404,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 330,
+                            columnNumber: 13
+                        }, this),
+                        mode === 'forgot' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
+                            onSubmit: handleForgotSubmit,
+                            className: "space-y-4",
+                            children: [
+                                forgotStep === 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            htmlFor: "forgot-email",
+                                            className: "block text-[12px] font-bold text-charcoal mb-1.5",
+                                            children: isArabic ? 'البريد الإلكتروني المسجل *' : 'Registered Email Address *'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 420,
+                                            columnNumber: 19
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            id: "forgot-email",
+                                            type: "email",
+                                            required: true,
+                                            value: email,
+                                            onChange: (e)=>setEmail(e.target.value),
+                                            placeholder: "you@example.com",
+                                            className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 423,
+                                            columnNumber: 19
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 419,
+                                    columnNumber: 17
+                                }, this),
+                                forgotStep === 2 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            htmlFor: "forgot-code",
+                                            className: "block text-[12px] font-bold text-charcoal mb-1.5",
+                                            children: isArabic ? 'رمز التحقق *' : 'Verification Code *'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 437,
+                                            columnNumber: 19
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            id: "forgot-code",
+                                            type: "text",
+                                            required: true,
+                                            value: resetCode,
+                                            onChange: (e)=>setResetCode(e.target.value),
+                                            placeholder: "Enter 6-digit code",
+                                            className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 440,
+                                            columnNumber: 19
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 436,
+                                    columnNumber: 17
+                                }, this),
+                                forgotStep === 3 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            htmlFor: "forgot-newpass",
+                                            className: "block text-[12px] font-bold text-charcoal mb-1.5",
+                                            children: isArabic ? 'كلمة المرور الجديدة *' : 'New Password (min 6 characters) *'
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 454,
+                                            columnNumber: 19
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            id: "forgot-newpass",
+                                            type: "password",
+                                            required: true,
+                                            minLength: 6,
+                                            value: newPassword,
+                                            onChange: (e)=>setNewPassword(e.target.value),
+                                            placeholder: "Enter new password",
+                                            className: "w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-[13.5px] text-charcoal focus:bg-white focus:border-action-red focus:outline-none"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                            lineNumber: 457,
+                                            columnNumber: 19
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 453,
+                                    columnNumber: 17
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "submit",
+                                    disabled: submitting,
+                                    className: "w-full min-h-11 rounded-xl bg-action-red hover:bg-[#a81228] text-white text-[14px] font-bold shadow-xs transition-all cursor-pointer disabled:opacity-60",
+                                    children: submitting ? isArabic ? 'جاري المعالجة...' : 'Please wait...' : forgotStep === 1 ? isArabic ? 'إرسال رمز التحقق' : 'Send Reset Code' : forgotStep === 2 ? isArabic ? 'تحقق من الرمز' : 'Verify Code' : isArabic ? 'تحديث كلمة المرور' : 'Update Password'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 470,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "text-center pt-1",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                        href: "/login",
+                                        className: "text-[12.5px] font-semibold text-muted-text hover:text-action-red",
+                                        children: [
+                                            "← ",
+                                            isArabic ? 'العودة لتسجيل الدخول' : 'Back to Sign In'
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                        lineNumber: 485,
+                                        columnNumber: 17
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 484,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 417,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted-text",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    children: isArabic ? 'يتطلب الحجز وإضافة المنتجات تسجيل الدخول أولاً' : 'Sign in or register to add to cart, wishlist, and order'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 494,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                    href: isRegister ? '/login' : '/register',
+                                    className: "font-bold text-charcoal hover:text-action-red transition-colors",
+                                    children: isRegister ? isArabic ? 'لديك حساب بالفعل؟ تسجيل الدخول ←' : 'Already registered? Sign In →' : isArabic ? 'مستخدم جديد؟ أنشئ حسابك ←' : 'New customer? Register →'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                                    lineNumber: 495,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                            lineNumber: 493,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                    lineNumber: 217,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+            lineNumber: 164,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+        lineNumber: 163,
+        columnNumber: 5
+    }, this);
+}
+function CustomerAuthView({ mode = 'login' }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Suspense"], {
+        fallback: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "w-full min-h-[55vh] flex items-center justify-center bg-[#F5F6F8]",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "w-8 h-8 rounded-full border-3 border-slate-200 border-t-action-red animate-spin"
+            }, void 0, false, {
+                fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+                lineNumber: 512,
+                columnNumber: 11
+            }, void 0)
+        }, void 0, false, {
+            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+            lineNumber: 511,
+            columnNumber: 9
+        }, void 0),
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(AuthFormInner, {
+            mode: mode
+        }, void 0, false, {
+            fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+            lineNumber: 516,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/components/auth/CustomerAuthView.jsx",
+        lineNumber: 509,
+        columnNumber: 5
+    }, this);
+}
+}),
+];
+
+//# sourceMappingURL=src_components_auth_CustomerAuthView_jsx_6ccf01d9._.js.map

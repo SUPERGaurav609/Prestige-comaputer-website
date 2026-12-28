@@ -6,25 +6,19 @@ export default function CheckoutStepper({ currentStep = 2, cartCount = 0 }) {
       id: 1,
       name: 'Cart',
       sub: `(${cartCount} Items)`,
-      status: 'completed',
+      status: currentStep > 1 ? 'completed' : currentStep === 1 ? 'current' : 'upcoming',
     },
     {
       id: 2,
       name: 'Address',
       sub: 'Delivery Details',
-      status: 'current',
+      status: currentStep > 2 ? 'completed' : currentStep === 2 ? 'current' : 'upcoming',
     },
     {
       id: 3,
-      name: 'Payment',
-      sub: 'Choose Payment',
-      status: 'upcoming',
-    },
-    {
-      id: 4,
       name: 'Place Order',
       sub: 'Review & Confirm',
-      status: 'upcoming',
+      status: currentStep === 3 ? 'current' : 'upcoming',
     },
   ]
 
@@ -40,7 +34,7 @@ export default function CheckoutStepper({ currentStep = 2, cartCount = 0 }) {
         </p>
       </div>
 
-      {/* Right: 4-Step Stepper */}
+      {/* Right: 3-Step Stepper (Cart -> Address -> Place Order) */}
       <div className="flex items-center overflow-x-auto no-scrollbar py-1">
         {steps.map((step, idx) => {
           const isDone = step.status === 'completed'

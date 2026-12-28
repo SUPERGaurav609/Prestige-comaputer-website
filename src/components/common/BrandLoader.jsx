@@ -2,6 +2,7 @@
 
 export default function BrandLoader({
   title = 'L o a d i n g . . .',
+  subtitle = '',
   className = '',
   size = 340,
 }) {
@@ -10,7 +11,7 @@ export default function BrandLoader({
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className={`flex flex-col items-center justify-center gap-5 ${className}`}
+      className={`flex flex-col items-center justify-center gap-4 ${className}`}
       style={{ width: `${size}px`, maxWidth: '90vw' }}
     >
       <img
@@ -20,13 +21,19 @@ export default function BrandLoader({
         height={87}
         className="h-auto w-[195px] max-w-full object-contain"
       />
-      <span
-        aria-hidden="true"
-        className="h-8 w-8 animate-spin rounded-full border-[3px] border-border border-t-action-red"
-      />
-      <span className="text-sm font-semibold tracking-[0.2em] text-muted-text">
+      <div className="w-full max-w-[260px] space-y-2.5 animate-pulse" aria-hidden="true">
+        <div className="h-2.5 w-full rounded-full bg-slate-200" />
+        <div className="h-2.5 w-4/5 mx-auto rounded-full bg-slate-200/80" />
+        <div className="h-2 w-2/3 mx-auto rounded-full bg-action-red/40" />
+      </div>
+      <span className="text-sm font-semibold tracking-[0.12em] text-muted-text text-center">
         {title}
       </span>
+      {subtitle && (
+        <span className="text-xs text-slate-500 text-center max-w-[280px]">
+          {subtitle}
+        </span>
+      )}
     </div>
   )
 }
@@ -35,6 +42,7 @@ export function FullscreenLoader({
   isOpen = true,
   isFading = false,
   title = 'L o a d i n g . . .',
+  subtitle = '',
 }) {
   if (!isOpen) return null
 
@@ -44,7 +52,7 @@ export function FullscreenLoader({
         isFading ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'
       }`}
     >
-      <BrandLoader title={title} />
+      <BrandLoader title={title} subtitle={subtitle} />
     </div>
   )
 }

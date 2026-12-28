@@ -48,6 +48,9 @@ export default function CategoryFilterBar({
     let isMounted = true
     getActiveCategories().then((liveData) => {
       if (isMounted && Array.isArray(liveData) && liveData.length > 0) {
+        const visibleData = liveData.filter(
+          (c) => !/^desktops?$/i.test(String(c.slug || c.name || '').trim())
+        )
         const totalCount = liveData.reduce((acc, c) => acc + (c.productCount || 0), 0)
         const mapped = [
           {
@@ -56,7 +59,7 @@ export default function CategoryFilterBar({
             image: '',
             count: totalCount || 0,
           },
-          ...liveData.map((c) => ({
+          ...visibleData.map((c) => ({
             id: c.slug,
             label: c.name,
             image: c.image ? getCategoryImageUrl(c.image) : '',

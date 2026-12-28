@@ -116,161 +116,137 @@ export default function ContactView() {
 
   return (
     <div className="w-full bg-white min-h-screen overflow-x-clip">
-      {/* BAND 1: CLEAN MODERN HERO SPLIT */}
-      <section className="w-full bg-white pt-4 pb-10 sm:pt-6 sm:pb-14">
-        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
-          <ScrollReveal>
-            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-charcoal text-white border border-charcoal/10 shadow-sm">
-              <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                {/* Left Copy & Instant Actions */}
-                <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-7">
-                  <div>
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold uppercase tracking-wider text-rose-300">
-                      <span className="w-1.5 h-1.5 rounded-full bg-action-red" />
-                      {isRtl ? 'معرض المرقاب مول • الدوحة' : 'Showroom · Doha, Qatar'}
-                    </span>
-                    <h1 className="mt-4 text-[28px] sm:text-[38px] lg:text-[44px] font-extrabold leading-[1.14] tracking-tight">
-                      {isRtl ? (
-                        <>نحن هنا <span className="text-action-red">لمساعدتك</span></>
-                      ) : (
-                        <>We&apos;re Here To <span className="text-action-red">Help You</span></>
-                      )}
-                    </h1>
-                    <p className="mt-3 text-[14px] sm:text-[15.5px] text-slate-300 max-w-xl leading-relaxed">
-                      {isRtl
-                        ? 'هل لديك استفسار حول الأجهزة المتوفرة، المواصفات، الطلبات، أو عروض الشركات؟ تواصل مع فريقنا في الدوحة مباشرة.'
-                        : 'Questions about in-stock systems, specifications, order tracking, or business quotes? Reach our Doha team directly.'}
-                    </p>
+      {/* BAND 1: ABOUT-US STYLE FULL-WIDTH BLENDED HERO BANNER */}
+      <section
+        aria-label="Contact Prestige Computers Banner"
+        className="relative w-full overflow-hidden bg-charcoal text-white min-h-[260px] sm:min-h-[290px] lg:min-h-[320px] flex items-stretch"
+      >
+        {/* Right Showroom Background Photo with Smooth Gradient Edge Blend */}
+        <div
+          className={`absolute top-0 ${isRtl ? 'left-0' : 'right-0'} w-full sm:w-[62%] lg:w-[58%] h-full`}
+        >
+          <img
+            src="/contact-showroom.jpg"
+            alt="Prestige Computers Showroom at Al Mirqab Mall, Doha"
+            className="w-full h-full object-cover object-center"
+          />
+          <div
+            className={`absolute inset-0 bg-gradient-to-t ${
+              isRtl ? 'sm:bg-gradient-to-l' : 'sm:bg-gradient-to-r'
+            } from-charcoal via-charcoal/70 sm:via-charcoal/20 to-transparent`}
+          />
+        </div>
 
-                    {/* Primary Quick Action Buttons */}
-                    <div className="mt-6 flex flex-wrap items-center gap-3">
-                      <a
-                        href={companyInfo.phones.whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="min-h-11 px-5 py-2.5 rounded-xl bg-action-red hover:bg-[#a81228] text-white text-[13.5px] font-bold transition-colors inline-flex items-center gap-2 shadow-xs"
-                      >
-                        <span>{isRtl ? 'محادثة واتساب' : 'Chat on WhatsApp'}</span>
-                        <span aria-hidden="true">→</span>
-                      </a>
-                      <a
-                        href={companyInfo.phones.callUrl}
-                        className="min-h-11 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[13.5px] font-semibold transition-colors inline-flex items-center gap-2 border border-white/15"
-                      >
-                        <bdi dir="ltr">{companyInfo.phones.primary}</bdi>
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Clean Trust Metrics Bar */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10">
-                    <div className="rounded-xl bg-white/[0.06] px-4 py-3">
-                      <div className="text-[13.5px] font-bold text-white">
-                        {isRtl ? '+1,200 جهاز متوفر' : '1,200+ Ready Systems'}
-                      </div>
-                      <div className="mt-0.5 text-[12px] text-slate-300">
-                        {isRtl ? 'متوفر للاستلام بالدوحة' : 'In stock in Doha'}
-                      </div>
-                    </div>
-                    <div className="rounded-xl bg-white/[0.06] px-4 py-3">
-                      <div className="text-[13.5px] font-bold text-white">
-                        {isRtl ? 'دعم محلي مباشر' : 'Direct Local Support'}
-                      </div>
-                      <div className="mt-0.5 text-[12px] text-slate-300">
-                        {isRtl ? 'استشارات فنية واضحة' : 'Practical product advice'}
-                      </div>
-                    </div>
-                    <div className="rounded-xl bg-white/[0.06] px-4 py-3">
-                      <div className="text-[13.5px] font-bold text-white">
-                        {isRtl ? 'مبيعات الشركات B2B' : 'Business Ready'}
-                      </div>
-                      <div className="mt-0.5 text-[12px] text-slate-300">
-                        {isRtl ? 'طلبات الجملة وعروض الأسعار' : 'Bulk supply & quotes'}
-                      </div>
-                    </div>
-                  </div>
+        {/* Left Dark Angled Backdrop + Content Aligned to Container */}
+        <div className="relative z-10 w-full flex items-stretch">
+          <div
+            className={`w-full ${
+              isRtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r'
+            } from-charcoal via-charcoal/95 sm:via-charcoal/85 to-charcoal/35 sm:to-transparent`}
+          >
+            <div className="max-w-[1450px] mx-auto px-4 lg:px-6 h-full flex flex-col justify-center py-8 sm:py-10 lg:py-12">
+              <div className="max-w-[540px]">
+                {/* Eyebrow with red accent bar (matches About Us) */}
+                <div className="flex items-center gap-2 mb-2.5 sm:mb-3">
+                  <span className="w-5 sm:w-6 h-[2px] bg-action-red" />
+                  <span className="text-[11px] sm:text-[12px] font-bold text-[#e5e7eb] uppercase tracking-[0.14em]">
+                    {isRtl ? 'تواصل مع بريستيج للكمبيوتر' : 'Contact Prestige Computers'}
+                  </span>
                 </div>
 
-                {/* Right Showroom Card */}
-                <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] lg:min-h-full">
-                  <img
-                    src="/contact-showroom.jpg"
-                    alt="Prestige Computers Showroom at Al Mirqab Mall, Doha"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/25 to-transparent flex flex-col justify-end p-4 sm:p-6">
-                    <div className="rounded-2xl bg-white/95 backdrop-blur-md text-charcoal p-4 shadow-lg flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="text-[14.5px] font-extrabold text-charcoal truncate">
-                          {isRtl ? 'برستيج كمبيوترز' : 'Prestige Computers'}
-                        </div>
-                        <div className="text-[12px] text-muted-text truncate mt-0.5">
-                          {isRtl ? 'المرقاب مول، الدوحة' : 'Al Mirqab Mall, Doha'}
-                        </div>
-                      </div>
-                      <a
-                        href={companyInfo.location.googleMapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 min-h-10 px-3.5 py-2 rounded-xl bg-action-red hover:bg-[#a81228] text-white text-[12.5px] font-bold transition-colors inline-flex items-center"
-                      >
-                        {isRtl ? 'الاتجاهات' : 'Directions'} ↗
-                      </a>
-                    </div>
-                  </div>
+                {/* Bold Italic Heading */}
+                <h1 className="text-[34px] sm:text-[44px] lg:text-[52px] font-bold italic tracking-[-0.03em] leading-[1.08] text-white">
+                  {isRtl ? (
+                    <>تواصل <span className="text-action-red">معنا</span></>
+                  ) : (
+                    <>Contact <span className="text-action-red">Us</span></>
+                  )}
+                </h1>
+
+                {/* Clean Subtitle */}
+                <p className="mt-3 sm:mt-4 text-[13px] sm:text-[14.5px] lg:text-[15.5px] text-[#d1d5db] font-normal leading-relaxed max-w-[460px]">
+                  {isRtl
+                    ? 'هل لديك استفسار حول الأجهزة المتوفرة، المواصفات، الطلبات، أو عروض الشركات؟ تواصل مع فريقنا في الدوحة مباشرة.'
+                    : 'Questions about in-stock systems, specifications, order tracking, or business quotes? Reach our Doha team directly.'}
+                </p>
+
+                {/* Direct Action Buttons */}
+                <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={companyInfo.phones.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-10 px-5 py-2.5 rounded-xl bg-action-red hover:bg-[#a81228] text-white text-[13px] font-bold transition-colors inline-flex items-center gap-2 shadow-xs"
+                  >
+                    <span>{isRtl ? 'محادثة واتساب' : 'Chat on WhatsApp'}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    href={companyInfo.phones.callUrl}
+                    className="min-h-10 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[13px] font-semibold transition-colors inline-flex items-center gap-2 border border-white/15"
+                  >
+                    <bdi dir="ltr">{companyInfo.phones.primary}</bdi>
+                  </a>
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
       {/* BAND 2: MESSAGE FORM + DIRECT CHANNELS & WORKING HOURS */}
-      <section aria-label="Message Form and Direct Contact Channels" className="w-full bg-[#F6F7F9] py-10 sm:py-14 border-y border-[#E6E9EE]">
+      <section aria-label="Message Form and Direct Contact Channels" className="w-full bg-[#F8FAFC] py-10 sm:py-14 border-y border-slate-200/80">
         <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
           <ScrollReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
               {/* Left: Clean Enquiry Form */}
               <div className="lg:col-span-7">
                 <ContactFormCard />
               </div>
 
               {/* Right: Consolidated Direct Contact Card + Store Hours */}
-              <div className="lg:col-span-5 space-y-5">
-                <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2E5E9] p-5 sm:p-7 shadow-xs">
-                  <div className="pb-4 border-b border-[#F1F3F5]">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-action-red">
-                      {isRtl ? 'قنوات التواصل المباشرة' : 'Direct Channels'}
+              <div className="lg:col-span-5 flex flex-col justify-between gap-5">
+                <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-[0_12px_32px_rgba(15,23,42,0.05)] flex-1 flex flex-col justify-between">
+                  <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-action-red">
+                        {isRtl ? 'قنوات التواصل المباشرة' : 'Direct Channels'}
+                      </span>
+                      <h2 className="mt-0.5 text-[21px] sm:text-[23px] font-extrabold text-charcoal tracking-tight">
+                        {isRtl ? 'تواصل معنا فوراً' : 'Get In Touch'}
+                      </h2>
+                    </div>
+                    <span className="w-9 h-9 rounded-2xl bg-[#FEF2F2] text-action-red inline-flex items-center justify-center shrink-0">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
                     </span>
-                    <h2 className="mt-1 text-[20px] sm:text-[22px] font-extrabold text-charcoal tracking-tight">
-                      {isRtl ? 'تواصل معنا فوراً' : 'Get In Touch'}
-                    </h2>
                   </div>
 
-                  <div className="divide-y divide-[#F1F3F5]">
+                  <div className="space-y-2.5 flex-1 flex flex-col justify-center">
                     {directChannels.map((ch) => (
                       <a
                         key={ch.id}
                         href={ch.href}
                         target={ch.external ? '_blank' : undefined}
                         rel={ch.external ? 'noopener noreferrer' : undefined}
-                        className="py-3.5 first:pt-4 last:pb-1 flex items-center gap-3.5 group"
+                        className="rounded-2xl bg-[#F8FAFC] hover:bg-white border border-slate-200/75 hover:border-action-red/35 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] px-3.5 py-3 flex items-center gap-3.5 group transition-all"
                       >
                         <div className={`w-10 h-10 rounded-xl ${ch.accentBg} ${ch.accentText} flex items-center justify-center shrink-0`}>
                           {ch.icon}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-[11.5px] font-bold uppercase tracking-wider text-muted-text">
+                          <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
                             {ch.label}
                           </div>
                           <div className="text-[14px] font-extrabold text-charcoal group-hover:text-action-red transition-colors truncate mt-0.5">
                             {ch.ltr ? <bdi dir="ltr">{ch.primary}</bdi> : ch.primary}
                           </div>
-                          <div className="text-[12px] text-muted-text truncate">
+                          <div className="text-[11.5px] text-slate-500 truncate">
                             {ch.secondary}
                           </div>
                         </div>
-                        <span className="text-muted-text group-hover:text-action-red group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-all shrink-0 text-sm font-bold">
+                        <span className="w-7 h-7 rounded-full bg-white border border-slate-200/80 text-slate-400 group-hover:bg-action-red group-hover:border-action-red group-hover:text-white inline-flex items-center justify-center transition-all shrink-0 text-xs font-bold rtl:rotate-180">
                           →
                         </span>
                       </a>
@@ -279,30 +255,36 @@ export default function ContactView() {
                 </div>
 
                 {/* Store Hours Card */}
-                <div className="bg-charcoal text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xs">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 text-rose-300 flex items-center justify-center shrink-0">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
+                <div className="relative overflow-hidden bg-gradient-to-br from-[#101318] via-[#151922] to-[#1D222D] text-white rounded-3xl p-6 shadow-[0_12px_30px_rgba(16,19,24,0.16)] border border-white/10">
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-action-red/20 border border-action-red/30 text-rose-300 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h3 className="text-[16.5px] font-extrabold leading-tight">
+                          {isRtl ? 'ساعات العمل' : 'Showroom Hours'}
+                        </h3>
+                        <p className="text-[11.5px] text-slate-300 mt-0.5">
+                          {isRtl ? 'توقيت الدوحة (GMT+3)' : 'Al-Mirqab Mall · GMT+3'}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-[17px] font-bold leading-tight">
-                        {isRtl ? 'ساعات العمل' : 'Showroom Hours'}
-                      </h3>
-                      <p className="text-[12px] text-slate-300 mt-0.5">
-                        {isRtl ? 'توقيت الدوحة (GMT+3)' : 'Doha Local Time (GMT+3)'}
-                      </p>
-                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300">
+                      {isRtl ? 'مفتوح يومياً' : 'Open Daily'}
+                    </span>
                   </div>
-                  <div className="space-y-2 text-[13.5px]">
-                    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-white/10">
-                      <span className="text-slate-300">{isRtl ? 'السبت – الخميس' : 'Saturday – Thursday'}</span>
+
+                  <div className="space-y-2 text-[13px]">
+                    <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5">
+                      <span className="text-slate-300 font-medium">{isRtl ? 'السبت – الخميس' : 'Saturday – Thursday'}</span>
                       <span className="font-bold text-white">{isRtl ? '10:00 ص – 10:00 م' : '10:00 AM – 10:00 PM'}</span>
                     </div>
-                    <div className="flex items-center justify-between gap-2 pt-1">
-                      <span className="text-slate-300">{isRtl ? 'الجمعة' : 'Friday'}</span>
+                    <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5">
+                      <span className="text-slate-300 font-medium">{isRtl ? 'الجمعة' : 'Friday'}</span>
                       <span className="font-bold text-white">{isRtl ? '2:30 م – 10:30 م' : '2:30 PM – 10:30 PM'}</span>
                     </div>
                   </div>

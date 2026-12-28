@@ -1,4 +1,5 @@
 import HeroBanner from './components/HeroBanner'
+import LatestProductsSlider from './components/LatestProductsSlider'
 import BrandMarquee from './components/BrandMarquee'
 import CategoryStrip from './components/CategoryStrip'
 import DualPromoBanners from './components/DualPromoBanners'
@@ -19,6 +20,11 @@ export default function Home({
       </div>
       <HeroBanner />
       <FeaturedProducts
+        wishlistIds={wishlistIds}
+        onToggleWishlist={onToggleWishlist}
+        onAddToCart={onAddToCart}
+      />
+      <LatestProductsSlider
         wishlistIds={wishlistIds}
         onToggleWishlist={onToggleWishlist}
         onAddToCart={onAddToCart}

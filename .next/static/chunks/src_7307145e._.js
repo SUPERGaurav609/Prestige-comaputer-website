@@ -3087,12 +3087,12 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 'use client';
 ;
 function BrandLoader(param) {
-    let { title = 'L o a d i n g . . .', className = '', size = 340 } = param;
+    let { title = 'L o a d i n g . . .', subtitle = '', className = '', size = 340 } = param;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         role: "status",
         "aria-live": "polite",
         "aria-busy": "true",
-        className: "flex flex-col items-center justify-center gap-5 ".concat(className),
+        className: "flex flex-col items-center justify-center gap-4 ".concat(className),
         style: {
             width: "".concat(size, "px"),
             maxWidth: '90vw'
@@ -3106,48 +3106,80 @@ function BrandLoader(param) {
                 className: "h-auto w-[195px] max-w-full object-contain"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/BrandLoader.jsx",
-                lineNumber: 16,
+                lineNumber: 17,
                 columnNumber: 7
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "w-full max-w-[260px] space-y-2.5 animate-pulse",
                 "aria-hidden": "true",
-                className: "h-8 w-8 animate-spin rounded-full border-[3px] border-border border-t-action-red"
-            }, void 0, false, {
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "h-2.5 w-full rounded-full bg-slate-200"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/common/BrandLoader.jsx",
+                        lineNumber: 25,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "h-2.5 w-4/5 mx-auto rounded-full bg-slate-200/80"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/common/BrandLoader.jsx",
+                        lineNumber: 26,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "h-2 w-2/3 mx-auto rounded-full bg-action-red/40"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/common/BrandLoader.jsx",
+                        lineNumber: 27,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
                 fileName: "[project]/src/components/common/BrandLoader.jsx",
-                lineNumber: 23,
+                lineNumber: 24,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                className: "text-sm font-semibold tracking-[0.2em] text-muted-text",
+                className: "text-sm font-semibold tracking-[0.12em] text-muted-text text-center",
                 children: title
             }, void 0, false, {
                 fileName: "[project]/src/components/common/BrandLoader.jsx",
-                lineNumber: 27,
+                lineNumber: 29,
                 columnNumber: 7
+            }, this),
+            subtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "text-xs text-slate-500 text-center max-w-[280px]",
+                children: subtitle
+            }, void 0, false, {
+                fileName: "[project]/src/components/common/BrandLoader.jsx",
+                lineNumber: 33,
+                columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/common/BrandLoader.jsx",
-        lineNumber: 9,
+        lineNumber: 10,
         columnNumber: 5
     }, this);
 }
 _c = BrandLoader;
 function FullscreenLoader(param) {
-    let { isOpen = true, isFading = false, title = 'L o a d i n g . . .' } = param;
+    let { isOpen = true, isFading = false, title = 'L o a d i n g . . .', subtitle = '' } = param;
     if (!isOpen) return null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "fixed inset-0 z-[9999] flex items-center justify-center bg-white p-4 transition-opacity duration-200 ease-out ".concat(isFading ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'),
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(BrandLoader, {
-            title: title
+            title: title,
+            subtitle: subtitle
         }, void 0, false, {
             fileName: "[project]/src/components/common/BrandLoader.jsx",
-            lineNumber: 47,
+            lineNumber: 55,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/common/BrandLoader.jsx",
-        lineNumber: 42,
+        lineNumber: 50,
         columnNumber: 5
     }, this);
 }
@@ -3236,6 +3268,7 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$checkout$2f$CheckoutStepper$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/checkout/CheckoutStepper.jsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$checkout$2f$DeliveryAddressSection$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/checkout/DeliveryAddressSection.jsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$checkout$2f$DeliveryMethodSection$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/checkout/DeliveryMethodSection.jsx [app-client] (ecmascript)");
@@ -3244,6 +3277,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$checkou
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$checkout$2f$CheckoutSuccessModal$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/checkout/CheckoutSuccessModal.jsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$BrandLoader$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/common/BrandLoader.jsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$StoreContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/StoreContext.jsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/services/authApi.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$orderApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/services/orderApi.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/LanguageContext.jsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$utils$2f$formatCurrency$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/utils/formatCurrency.js [app-client] (ecmascript)");
@@ -3262,11 +3296,15 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
+;
 function CheckoutView() {
     var _placedOrderDetails_customer, _selectedAddress_deliveryQuote;
     _s();
-    const { cartItems, removeFromCart, clearCart } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$StoreContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useStore"])();
+    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
+    const { cartItems, removeFromCart, clearCart, currentUser } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$StoreContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useStore"])();
     const { isArabic, language } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"])();
+    const [authReady, setAuthReady] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [selectedAddress, setSelectedAddress] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
         name: '',
         email: '',
@@ -3278,6 +3316,36 @@ function CheckoutView() {
         unit: '',
         instructions: ''
     });
+    // Require registered/logged-in account before booking/checkout
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "CheckoutView.useEffect": ()=>{
+            const token = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getToken"])();
+            if (!currentUser && !token) {
+                router.replace('/register?next=/checkout');
+                return;
+            }
+            setAuthReady(true);
+        }
+    }["CheckoutView.useEffect"], [
+        currentUser,
+        router
+    ]);
+    // Prefill name, email, and phone automatically if signed in
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "CheckoutView.useEffect": ()=>{
+            if (!currentUser) return;
+            setSelectedAddress({
+                "CheckoutView.useEffect": (prev)=>({
+                        ...prev,
+                        name: prev.name || currentUser.name || '',
+                        email: prev.email || currentUser.email || '',
+                        phone: prev.phone && prev.phone.trim() !== '+974' ? prev.phone : currentUser.phone || '+974 '
+                    })
+            }["CheckoutView.useEffect"]);
+        }
+    }["CheckoutView.useEffect"], [
+        currentUser
+    ]);
     const [deliveryMethod, setDeliveryMethod] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('standard') // 'standard' | 'express' | 'pickup'
     ;
     const [selectedPayment, setSelectedPayment] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('cod');
@@ -3287,12 +3355,32 @@ function CheckoutView() {
     const [placedOrderDetails, setPlacedOrderDetails] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const selectedItems = Array.isArray(cartItems) ? cartItems.filter((c)=>c.selected !== false) : [];
     const selectedCount = selectedItems.reduce((acc, it)=>acc + (it.quantity || 1), 0);
+    if (!authReady) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "w-full min-h-[60vh] flex items-center justify-center bg-[#F6F7F9]",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "w-8 h-8 rounded-full border-3 border-slate-200 border-t-action-red animate-spin"
+            }, void 0, false, {
+                fileName: "[project]/src/components/checkout/CheckoutView.jsx",
+                lineNumber: 63,
+                columnNumber: 9
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/src/components/checkout/CheckoutView.jsx",
+            lineNumber: 62,
+            columnNumber: 7
+        }, this);
+    }
     const handleDeliveryMethodChange = (method)=>{
         setDeliveryMethod(method);
         setSelectedPayment(method === 'pickup' ? 'pickup' : 'cod');
     };
     const handlePlaceOrder = async (summaryData)=>{
         var _selectedAddress_name, _selectedAddress_email, _selectedAddress_phone;
+        if (!currentUser && !(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$services$2f$authApi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getToken"])()) {
+            router.replace('/register?next=/checkout');
+            return;
+        }
         // 1. Cart must contain items
         const itemsToOrder = (summaryData === null || summaryData === void 0 ? void 0 : summaryData.items) || [];
         if (!itemsToOrder || itemsToOrder.length === 0) {
@@ -3411,7 +3499,7 @@ function CheckoutView() {
                         cartCount: selectedCount
                     }, void 0, false, {
                         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                        lineNumber: 188,
+                        lineNumber: 230,
                         columnNumber: 9
                     }, this),
                     orderError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3434,7 +3522,7 @@ function CheckoutView() {
                                                 d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                                lineNumber: 195,
+                                                lineNumber: 237,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -3444,7 +3532,7 @@ function CheckoutView() {
                                                 y2: "13"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                                lineNumber: 196,
+                                                lineNumber: 238,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -3454,26 +3542,26 @@ function CheckoutView() {
                                                 y2: "17"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                                lineNumber: 197,
+                                                lineNumber: 239,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                        lineNumber: 194,
+                                        lineNumber: 236,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: orderError
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                        lineNumber: 199,
+                                        lineNumber: 241,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                lineNumber: 193,
+                                lineNumber: 235,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3483,13 +3571,13 @@ function CheckoutView() {
                                 children: isArabic ? 'إغلاق' : 'Dismiss'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                lineNumber: 201,
+                                lineNumber: 243,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                        lineNumber: 192,
+                        lineNumber: 234,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3504,7 +3592,7 @@ function CheckoutView() {
                                         deliveryMethod: deliveryMethod
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                        lineNumber: 216,
+                                        lineNumber: 258,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$checkout$2f$DeliveryMethodSection$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -3512,7 +3600,7 @@ function CheckoutView() {
                                         onSelectDeliveryMethod: handleDeliveryMethodChange
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                        lineNumber: 223,
+                                        lineNumber: 265,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$checkout$2f$PaymentMethodSection$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -3521,13 +3609,13 @@ function CheckoutView() {
                                         deliveryMethod: deliveryMethod
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                        lineNumber: 229,
+                                        lineNumber: 271,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                lineNumber: 214,
+                                lineNumber: 256,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3538,24 +3626,24 @@ function CheckoutView() {
                                     onPlaceOrder: handlePlaceOrder
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                    lineNumber: 238,
+                                    lineNumber: 280,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                                lineNumber: 237,
+                                lineNumber: 279,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                        lineNumber: 212,
+                        lineNumber: 254,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                lineNumber: 186,
+                lineNumber: 228,
                 columnNumber: 7
             }, this),
             isPlacingOrder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$BrandLoader$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["FullscreenLoader"], {
@@ -3564,7 +3652,7 @@ function CheckoutView() {
                 subtitle: isArabic ? 'تخصيص المخزون وإصدار الفاتورة الرسمية لنظام برستيج...' : 'Reserving hardware stock and generating official PCS invoice...'
             }, void 0, false, {
                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                lineNumber: 249,
+                lineNumber: 291,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$checkout$2f$CheckoutSuccessModal$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -3581,18 +3669,19 @@ function CheckoutView() {
                 shippingAddress: (placedOrderDetails === null || placedOrderDetails === void 0 ? void 0 : placedOrderDetails.shippingAddress) || selectedAddress
             }, void 0, false, {
                 fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-                lineNumber: 261,
+                lineNumber: 303,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/checkout/CheckoutView.jsx",
-        lineNumber: 185,
+        lineNumber: 227,
         columnNumber: 5
     }, this);
 }
-_s(CheckoutView, "rQOnizJetc0o9zW2aGUBNw4+IAs=", false, function() {
+_s(CheckoutView, "jp239k6SIbf/HMNsF9krswuP3iU=", false, function() {
     return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$StoreContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useStore"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"]
     ];

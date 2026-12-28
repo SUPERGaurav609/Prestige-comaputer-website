@@ -7,12 +7,14 @@ import {
   updateUserAddress,
   deleteUserAddress,
 } from '../../services/authApi'
+import ConfirmModal from '../common/ConfirmModal'
 
 export default function ProfileAddressesTab() {
   const [addresses, setAddresses] = useState([])
   const [loading, setLoading] = useState(true)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingAddr, setEditingAddr] = useState(null)
+  const [deleteTargetId, setDeleteTargetId] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [feedback, setFeedback] = useState('')
 
@@ -94,8 +96,14 @@ export default function ProfileAddressesTab() {
     }
   }
 
-  const handleRemove = async (id) => {
-    if (!confirm('Are you sure you want to remove this delivery address?')) return
+  const handleRemove = (id) => {
+    setDeleteTargetId(id)
+  }
+
+  const confirmRemoveAddress = async () => {
+    if (!deleteTargetId) return
+    const id = deleteTargetId
+    setDeleteTargetId(null)
     try {
       const remaining = await deleteUserAddress(id)
       if (Array.isArray(remaining)) {
@@ -170,8 +178,14 @@ export default function ProfileAddressesTab() {
       )}
 
       {loading ? (
-        <div className="py-12 text-center text-muted-text ">
-          Loading saved addresses from database...
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-pulse">
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className="rounded-xl border border-border p-4 space-y-3 bg-white">
+              <div className="h-4 w-32 rounded bg-slate-200/80" />
+              <div className="h-3.5 w-full rounded bg-slate-100" />
+              <div className="h-3.5 w-2/3 rounded bg-slate-100" />
+            </div>
+          ))}
         </div>
       ) : addresses.length === 0 ? (
         <div className="py-10 text-center flex flex-col items-center">
@@ -420,6 +434,16 @@ export default function ProfileAddressesTab() {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={Boolean(deleteTargetId)}
+        onClose={() => setDeleteTargetId(null)}
+        onConfirm={confirmRemoveAddress}
+        title="Remove delivery address?"
+        message="Are you sure you want to delete this saved delivery address from your account?"
+        confirmLabel="Remove Address"
+        cancelLabel="Cancel"
+      />
     </div>
   )
 }

@@ -100,7 +100,7 @@ export default function AboutJourneyGallery() {
             </span>
           </div>
 
-          <h2 className="text-[26px] sm:text-[32px] font-bold text-charcoal tracking-[-0.02em] leading-tight">
+          <h2 className="text-[20px] sm:text-[23px] lg:text-[25px] font-bold text-charcoal tracking-[-0.015em] leading-snug">
             {isRtl ? 'لمحة عن بريستيج للكمبيوتر' : 'A Glimpse of Prestige Computers'}
           </h2>
 

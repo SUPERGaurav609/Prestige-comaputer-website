@@ -167,8 +167,14 @@ export default function ProfilePaymentsTab() {
         </div>
 
         {loading ? (
-          <div className="py-4 text-center text-gray-500 text-[12.5px] ">
-            {isArabic ? 'جاري تحميل البطاقات...' : 'Loading cards...'}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 animate-pulse">
+            {[...Array(2)].map((_, i) => (
+              <div key={i} className="rounded-xl border border-border p-4 space-y-2.5 bg-white">
+                <div className="h-4 w-28 rounded bg-slate-200/80" />
+                <div className="h-3 w-24 rounded bg-slate-100" />
+                <div className="h-4 w-36 rounded bg-slate-100" />
+              </div>
+            ))}
           </div>
         ) : cardList.length === 0 ? (
           <div className="p-4 rounded-xl border border-dashed border-gray-300 text-center text-gray-500 text-[12.5px]">
@@ -239,8 +245,13 @@ export default function ProfilePaymentsTab() {
         </div>
 
         {loading ? (
-          <div className="py-4 text-center text-gray-500 text-[12.5px] ">
-            {isArabic ? 'جاري التحميل...' : 'Loading accounts...'}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 animate-pulse">
+            {[...Array(2)].map((_, i) => (
+              <div key={i} className="rounded-xl border border-border p-4 space-y-2.5 bg-white">
+                <div className="h-4 w-32 rounded bg-slate-200/80" />
+                <div className="h-3 w-40 rounded bg-slate-100" />
+              </div>
+            ))}
           </div>
         ) : bankList.length === 0 ? (
           <div className="p-4 rounded-xl border border-dashed border-gray-300 text-center text-gray-500 text-[12.5px]">

@@ -28,7 +28,7 @@ export default function CheckoutBreadcrumbs() {
 
         <li className="flex items-center gap-1.5">
           <Link
-            href="/cart"
+            href="/profile?tab=cart"
             className="hover:text-action-red transition-colors"
           >
             Cart

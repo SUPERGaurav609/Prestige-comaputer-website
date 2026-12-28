@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { trackOrder } from '../../services/orderApi'
 import { getProductImageUrl } from '../../services/productApi'
 import { useLanguage } from '../../context/LanguageContext'
+import companyInfo from '../../data/companyInfo'
 import ScrollReveal from '../common/ScrollReveal'
 
 const STATUS_CONFIG = {
@@ -142,142 +143,286 @@ export default function TrackOrderView() {
   const activeStepIdx = statusInfo ? statusInfo.stepIndex : 0
 
   return (
-    <div className="w-full bg-soft-grey min-h-screen pb-24 text-charcoal">
-      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 pt-6 sm:pt-8">
-        {/* Hero Header */}
-        <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-soft-grey text-action-red mb-3 border border-border">
-            <span className="w-2 h-2 rounded-full bg-action-red " />
-            {isRtl ? 'حالة الطلب المباشرة' : 'Live Order Status'}
-          </span>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-charcoal">
-            {isRtl ? (
-              <>تتبع <span className="text-action-red">حالة طلبك</span></>
-            ) : (
-              <>Track Your <span className="text-action-red">Order Status</span></>
-            )}
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-muted-text">
-            {isRtl
-              ? 'أدخل رقم الطلب للتحقق من حالة التأكيد والتجهيز والشحن في دولة قطر.'
-              : 'Enter your Order ID to check real-time order confirmation, assembly QC, and delivery schedule.'}
-          </p>
-        </ScrollReveal>
+    <div className="w-full bg-[#F8FAFC] min-h-screen pb-16 sm:pb-24 text-charcoal overflow-x-clip">
+      {/* BAND 1: FULL-WIDTH BLENDED HERO BANNER (Matches About Us & Contact Us) */}
+      <section
+        aria-label="Track Order Banner"
+        className="relative w-full overflow-hidden bg-charcoal text-white min-h-[250px] sm:min-h-[285px] lg:min-h-[310px] flex items-stretch border-b border-white/10"
+      >
+        {/* Right Showcase Image with Soft Edge Fade */}
+        <div
+          className={`absolute top-0 ${isRtl ? 'left-0' : 'right-0'} w-full sm:w-[62%] lg:w-[58%] h-full`}
+        >
+          <img
+            src="/banner/storefront.png"
+            alt="Prestige Computers Order Fulfillment & Showroom in Doha"
+            className="w-full h-full object-cover object-center"
+          />
+          <div
+            className={`absolute inset-0 bg-gradient-to-t ${
+              isRtl ? 'sm:bg-gradient-to-l' : 'sm:bg-gradient-to-r'
+            } from-charcoal via-charcoal/70 sm:via-charcoal/20 to-transparent`}
+          />
+        </div>
 
-        {/* Unified Sleek Search Bar */}
-        <ScrollReveal delay={100} className="max-w-xl mx-auto mb-10">
-          <form
-            onSubmit={handleTrackSubmit}
-            className="bg-white rounded-2xl shadow-sm border border-border p-2 flex flex-col sm:flex-row items-center gap-2 transition-all focus-within:border-action-red focus-within:ring-2 focus-within:ring-action-red/15"
+        {/* Left Dark Angled Backdrop + Aligned Content */}
+        <div className="relative z-10 w-full flex items-stretch">
+          <div
+            className={`w-full ${
+              isRtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r'
+            } from-charcoal via-charcoal/95 sm:via-charcoal/85 to-charcoal/35 sm:to-transparent`}
           >
-            <div className="relative flex-1 w-full flex items-center">
-              <span className="pl-3.5 pr-2 rtl:pr-3.5 rtl:pl-2 text-muted-text">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </span>
-              <input
-                type="text"
-                value={orderIdInput}
-                onChange={(e) => setOrderIdInput(e.target.value)}
-                placeholder={isRtl ? 'أدخل رقم الطلب (مثال: PCS-2026-42492)' : 'Enter Order ID (e.g. PCS-2026-42492)'}
-                className="w-full py-2.5 pr-8 rtl:pl-8 rtl:pr-0 bg-transparent text-sm sm:text-base font-semibold text-charcoal uppercase placeholder:normal-case placeholder:font-normal placeholder:text-muted-text outline-none"
-                required
-              />
-              {orderIdInput && (
-                <button
-                  type="button"
-                  onClick={() => setOrderIdInput('')}
-                  className="pr-2 rtl:pl-2 text-muted-text hover:text-charcoal transition-colors"
-                  title="Clear"
-                >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              )}
-            </div>
-            <input
-              type="email"
-              value={emailInput}
-              onChange={(e) => setEmailInput(e.target.value)}
-              placeholder={isRtl ? 'البريد الإلكتروني المستخدم عند الشراء' : 'Checkout email address'}
-              dir="ltr"
-              required
-              className="w-full sm:w-64 rounded-xl border border-border px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-action-red focus:ring-2 focus:ring-action-red/15"
-            />
+            <div className="max-w-[1450px] mx-auto px-4 lg:px-6 h-full flex flex-col justify-center py-8 sm:py-10 lg:py-12">
+              <div className="max-w-[560px]">
+                {/* Eyebrow */}
+                <div className="flex items-center gap-2 mb-2.5 sm:mb-3">
+                  <span className="w-5 sm:w-6 h-[2px] bg-action-red" />
+                  <span className="text-[11px] sm:text-[12px] font-bold text-[#e5e7eb] uppercase tracking-[0.14em]">
+                    {isRtl ? 'حالة الطلب المباشرة' : 'Live Order Tracking'}
+                  </span>
+                </div>
 
-            <button
-              type="submit"
-              disabled={isSearching}
-              className="w-full sm:w-auto px-6 py-2.5 bg-action-red hover:bg-charcoal  text-white text-sm font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
-            >
-              {isSearching ? (
-                <>
-                  <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" className="opacity-25" />
-                    <path fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" className="opacity-75" />
-                  </svg>
-                  <span>{isRtl ? 'جاري الفحص...' : 'Checking...'}</span>
-                </>
-              ) : (
-                <>
-                  <span>{isRtl ? 'تتبع الطلب' : 'Track Order'}</span>
-                  <svg className="w-4 h-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </>
-              )}
-            </button>
-          </form>
+                {/* Bold Italic Heading */}
+                <h1 className="text-[32px] sm:text-[42px] lg:text-[50px] font-bold italic tracking-[-0.03em] leading-[1.08] text-white">
+                  {isRtl ? (
+                    <>تتبع <span className="text-action-red">طلبك</span></>
+                  ) : (
+                    <>Track Your <span className="text-action-red">Order</span></>
+                  )}
+                </h1>
 
-          {errorMsg && (
-            <div className="mt-3 p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-action-red font-medium flex items-center gap-2">
-              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-              <span>{errorMsg}</span>
-            </div>
-          )}
-        </ScrollReveal>
+                {/* Subtitle */}
+                <p className="mt-3 sm:mt-4 text-[13px] sm:text-[14.5px] lg:text-[15.5px] text-[#d1d5db] font-normal leading-relaxed max-w-[480px]">
+                  {isRtl
+                    ? 'أدخل رقم الطلب والبريد الإلكتروني لمتابعة حالة التأكيد، الفحص الفني، وجدول التوصيل في دولة قطر.'
+                    : 'Enter your Order ID and checkout email to check real-time order confirmation, assembly QC, and delivery schedule in Qatar.'}
+                </p>
 
-        {/* Empty State Banner (when no order tracked yet) */}
-        {!trackedOrder && !isSearching && (
-          <div className="max-w-xl mx-auto bg-white rounded-2xl border border-border p-6 sm:p-8 text-center shadow-xs">
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-soft-grey flex items-center justify-center text-action-red mb-4">
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </div>
-            <h3 className="text-base font-bold text-charcoal">
-              Looking for your Order ID?
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-text mt-1 max-w-sm mx-auto">
-              Your Order ID was provided when your order was confirmed. You can also quickly find it under your profile orders.
-            </p>
-            <div className="mt-5 flex items-center justify-center gap-3">
-              <Link
-                href="/profile?tab=orders"
-                className="min-h-11 px-4 py-2 bg-charcoal hover:bg-charcoal text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5"
-              >
-                <span>Go to My Orders</span>
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
-              <Link
-                href="/contact"
-                className="min-h-11 px-4 py-2 border border-border hover:bg-soft-grey text-xs font-bold text-charcoal rounded-xl transition-colors inline-flex items-center"
-              >
-                Contact Support
-              </Link>
+                {/* Quick Status Highlights */}
+                <div className="mt-5 flex flex-wrap items-center gap-2.5 text-[11.5px] font-semibold text-white/90">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs">
+                    <span className="w-1.5 h-1.5 rounded-full bg-action-red" />
+                    {isRtl ? 'فحص الجودة قبل التسليم' : 'Al-Mirqab QC Inspected'}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    {isRtl ? 'توصيل واستلام بالمعرض' : 'Doha Delivery & Showroom Pickup'}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
-        )}
+        </div>
+      </section>
+
+      {/* BAND 2: ORDER LOOKUP FORM + HELPER PANEL */}
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 pt-8 sm:pt-10">
+        <ScrollReveal delay={60}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
+            {/* Left Form Card */}
+            <div className="lg:col-span-7 bg-white rounded-[20px] border border-slate-200/90 p-6 sm:p-8 shadow-[0_10px_30px_-8px_rgba(16,19,24,0.08)] flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-action-red">
+                      {isRtl ? 'البحث عن الطلب' : 'Order Lookup'}
+                    </span>
+                    <h2 className="mt-0.5 text-[20px] sm:text-[23px] font-extrabold text-charcoal tracking-tight">
+                      {isRtl ? 'أدخل بيانات الطلب' : 'Check Real-Time Order Status'}
+                    </h2>
+                  </div>
+                  <span className="w-10 h-10 rounded-2xl bg-[#FEF2F2] text-action-red inline-flex items-center justify-center shrink-0">
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </span>
+                </div>
+
+                <form onSubmit={handleTrackSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="track-order-id" className="block text-xs font-bold text-charcoal mb-1.5">
+                        {isRtl ? 'رقم الطلب *' : 'Order ID *'}
+                      </label>
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3.5 rtl:left-auto rtl:right-3.5 text-slate-400 pointer-events-none">
+                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+                          </svg>
+                        </span>
+                        <input
+                          id="track-order-id"
+                          type="text"
+                          value={orderIdInput}
+                          onChange={(e) => setOrderIdInput(e.target.value)}
+                          placeholder={isRtl ? 'مثال: PCS-2026-42492' : 'e.g. PCS-2026-42492'}
+                          className="w-full h-11 pl-10 pr-9 rtl:pr-10 rtl:pl-9 rounded-xl border border-slate-200 bg-[#F8FAFC] focus:bg-white focus:border-action-red focus:ring-2 focus:ring-action-red/15 text-sm font-semibold text-charcoal uppercase placeholder:normal-case placeholder:font-normal placeholder:text-slate-400 outline-none transition-all"
+                          required
+                        />
+                        {orderIdInput && (
+                          <button
+                            type="button"
+                            onClick={() => setOrderIdInput('')}
+                            className="absolute right-3 rtl:right-auto rtl:left-3 text-slate-400 hover:text-charcoal transition-colors cursor-pointer"
+                            title="Clear"
+                          >
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="track-order-email" className="block text-xs font-bold text-charcoal mb-1.5">
+                        {isRtl ? 'البريد الإلكتروني عند الطلب *' : 'Checkout Email Address *'}
+                      </label>
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3.5 text-slate-400 pointer-events-none">
+                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                            <rect width="20" height="16" x="2" y="4" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                          </svg>
+                        </span>
+                        <input
+                          id="track-order-email"
+                          type="email"
+                          value={emailInput}
+                          onChange={(e) => setEmailInput(e.target.value)}
+                          placeholder={isRtl ? 'name@example.com' : 'name@example.com'}
+                          dir="ltr"
+                          required
+                          className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-200 bg-[#F8FAFC] focus:bg-white focus:border-action-red focus:ring-2 focus:ring-action-red/15 text-sm font-medium text-charcoal placeholder:text-slate-400 outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <p className="text-[12px] text-slate-500">
+                      {isRtl
+                        ? 'ستجد رقم الطلب في رسالة التأكيد أو داخل صفحة طلباتي.'
+                        : 'Use the exact Order ID and email shown on your order confirmation.'}
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={isSearching}
+                      className="w-full sm:w-auto min-h-11 px-7 py-2.5 bg-action-red hover:bg-[#a81228] text-white text-sm font-bold rounded-full shadow-[0_6px_16px_-4px_rgba(197,22,48,0.45)] hover:shadow-[0_10px_22px_-4px_rgba(197,22,48,0.55)] hover:-translate-y-0.5 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
+                    >
+                      {isSearching ? (
+                        <>
+                          <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" className="opacity-25" />
+                            <path fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" className="opacity-75" />
+                          </svg>
+                          <span>{isRtl ? 'جاري الفحص...' : 'Checking...'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{isRtl ? 'تتبع الطلب' : 'Track Order'}</span>
+                          <svg className="w-4 h-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                          </svg>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+
+                {errorMsg && (
+                  <div className="mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-action-red font-medium flex items-center gap-2">
+                    <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Quick Tracking Stages Overview */}
+              <div className="mt-6 pt-5 border-t border-slate-100 grid grid-cols-3 gap-3 text-center sm:text-start">
+                <div className="rounded-xl bg-[#F8FAFC] border border-slate-200/70 p-3">
+                  <div className="text-[11px] font-extrabold text-action-red uppercase">01 · {isRtl ? 'تأكيد' : 'Confirmed'}</div>
+                  <div className="text-[11.5px] text-slate-600 mt-0.5 leading-snug">{isRtl ? 'استلام الطلب وحجز القطع' : 'Order verified & stock reserved'}</div>
+                </div>
+                <div className="rounded-xl bg-[#F8FAFC] border border-slate-200/70 p-3">
+                  <div className="text-[11px] font-extrabold text-action-red uppercase">02 · {isRtl ? 'فحص QC' : 'QC Tested'}</div>
+                  <div className="text-[11.5px] text-slate-600 mt-0.5 leading-snug">{isRtl ? 'فحص الجودة في المرقاب' : 'Checked at Al-Mirqab QC hub'}</div>
+                </div>
+                <div className="rounded-xl bg-[#F8FAFC] border border-slate-200/70 p-3">
+                  <div className="text-[11px] font-extrabold text-action-red uppercase">03 · {isRtl ? 'تسليم' : 'Dispatched'}</div>
+                  <div className="text-[11.5px] text-slate-600 mt-0.5 leading-snug">{isRtl ? 'توصيل أو استلام بالمعرض' : 'Doha delivery or pickup ready'}</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Companion Info Card */}
+            <div className="lg:col-span-5 bg-white rounded-[20px] border border-slate-200/90 p-6 sm:p-8 shadow-[0_10px_30px_-8px_rgba(16,19,24,0.08)] flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-11 h-11 rounded-2xl bg-[#FEF2F2] border border-red-100 flex items-center justify-center text-action-red shrink-0">
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.9">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-action-red">
+                      {isRtl ? 'مساعدة سريعة' : 'Order Help'}
+                    </span>
+                    <h3 className="text-[18px] font-extrabold text-charcoal leading-tight">
+                      {isRtl ? 'هل تبحث عن رقم طلبك؟' : 'Looking for your Order ID?'}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="text-[13px] text-slate-600 leading-relaxed">
+                  {isRtl
+                    ? 'تم إرسال رقم الطلب عند تأكيد عملية الشراء. يمكنك أيضاً العثور عليه بسهولة داخل قسم طلباتي في حسابك أو التواصل مع فريق الدوحة.'
+                    : 'Your Order ID was provided when your order was confirmed. You can also view all active and past orders under your account or contact our Doha support desk.'}
+                </p>
+
+                <div className="mt-5 space-y-2.5">
+                  <Link
+                    href="/profile?tab=orders"
+                    className="w-full min-h-11 px-5 py-2.5 bg-charcoal hover:bg-black text-white text-[13px] font-bold rounded-full shadow-xs hover:shadow-md transition-all inline-flex items-center justify-between"
+                  >
+                    <span>{isRtl ? 'الانتقال إلى طلباتي' : 'Go to My Orders'}</span>
+                    <span className="rtl:rotate-180" aria-hidden="true">→</span>
+                  </Link>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Link
+                      href="/contact"
+                      className="min-h-10 px-4 py-2 rounded-full bg-[#F8FAFC] hover:bg-white border border-slate-200/90 hover:border-charcoal/40 text-[12.5px] font-bold text-charcoal transition-all inline-flex items-center justify-center whitespace-nowrap"
+                    >
+                      {isRtl ? 'تواصل مع الدعم' : 'Contact Support'}
+                    </Link>
+                    <a
+                      href={companyInfo.phones.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-10 px-4 py-2 rounded-full bg-[#F8FAFC] hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-400 text-[12.5px] font-bold text-charcoal hover:text-emerald-800 transition-all inline-flex items-center justify-center whitespace-nowrap"
+                    >
+                      {isRtl ? 'واتساب المعرض' : 'WhatsApp Help'}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-[12px] text-slate-600">
+                <span className="font-semibold text-charcoal">{isRtl ? 'معرض المرقاب مول، الدوحة' : 'Al-Mirqab Mall, Doha'}</span>
+                <a href={companyInfo.phones.callUrl} className="font-bold text-action-red hover:underline" dir="ltr">
+                  {companyInfo.phones.primary}
+                </a>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
 
         {/* Dynamic Order Details View */}
         {trackedOrder && (
-          <ScrollReveal className="space-y-6 max-w-4xl mx-auto">
+          <ScrollReveal className="mt-8 space-y-6">
             {/* Order Header Card */}
             <div className="bg-white rounded-2xl border border-border p-5 sm:p-6 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">

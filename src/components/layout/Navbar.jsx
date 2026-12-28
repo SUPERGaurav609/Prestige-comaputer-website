@@ -72,6 +72,14 @@ function HeartIcon({ className = 'w-[22px] h-[22px]' }) {
   )
 }
 
+function BellNavIcon({ className = 'w-[21px] h-[21px]' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75v-.7V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+    </svg>
+  )
+}
+
 function CartIcon({ className = 'w-[23px] h-[23px]' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -218,14 +226,6 @@ function NavTabIcon({ id, className = 'w-[16px] h-[16px] shrink-0' }) {
           <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" />
         </svg>
       )
-    case 'desktops':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect width="20" height="14" x="2" y="3" rx="2" />
-          <line x1="8" x2="16" y1="21" y2="21" />
-          <line x1="12" x2="12" y1="17" y2="21" />
-        </svg>
-      )
     case 'accessories':
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -262,6 +262,13 @@ function NavTabIcon({ id, className = 'w-[16px] h-[16px] shrink-0' }) {
           <circle cx="12" cy="12" r="9.5" />
           <path d="M12 16v-4" />
           <path d="M12 8h.01" />
+        </svg>
+      )
+    case 'blog':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
         </svg>
       )
     default:
@@ -318,10 +325,14 @@ export default function Navbar({
 
   const displayWishlist = wishlistCount ?? store.wishlistIds.length
   const displayCart = cartCount ?? store.cartCount
+  const displayNotifications = store.unreadNotificationCount || 0
+  const currentUser = store.currentUser
+  const firstUserName = (currentUser?.name || '').trim().split(/\s+/)[0] || (isArabic ? 'حسابي' : 'Account')
 
   const [country, setCountry] = useState('Qatar')
   const [countryOpen, setCountryOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
+  const [accountOpen, setAccountOpen] = useState(false)
   const [openDropdownId, setOpenDropdownId] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
@@ -347,9 +358,11 @@ export default function Navbar({
             ]
               .filter(Boolean)
               .join(' ')
+            const slugOrName = String(category.slug || category.name || '').trim()
             return (
               category.type !== 'Rent Only' &&
-              !/\b(rental|rentals|renting|rent|leasing|lease)\b|تأجير|استئجار|الإيجار/i.test(text)
+              !/\b(rental|rentals|renting|rent|leasing|lease)\b|تأجير|استئجار|الإيجار/i.test(text) &&
+              !/^desktops?$/i.test(slugOrName)
             )
           }),
         )
@@ -374,7 +387,7 @@ export default function Navbar({
         headerRef.current?.contains(document.activeElement) &&
         document.activeElement?.tagName === 'INPUT'
 
-      if (currentY <= 24 || mobileMenuOpen || langOpen || openDropdownId || isInputFocused) {
+      if (currentY <= 24 || mobileMenuOpen || langOpen || accountOpen || openDropdownId || isInputFocused) {
         setShowHeader(true)
         lastScrollYRef.current = currentY
         return
@@ -384,6 +397,7 @@ export default function Navbar({
         setShowHeader(false)
         setCountryOpen(false)
         setLangOpen(false)
+        setAccountOpen(false)
         setOpenDropdownId(null)
         lastScrollYRef.current = currentY
       } else if (diff < -3) {
@@ -402,7 +416,7 @@ export default function Navbar({
       window.removeEventListener('scroll', handleScroll)
       if (rafId !== null) window.cancelAnimationFrame(rafId)
     }
-  }, [mobileMenuOpen, langOpen, openDropdownId])
+  }, [mobileMenuOpen, langOpen, accountOpen, openDropdownId])
 
   useEffect(() => {
     const handleOutside = (e) => {
@@ -411,6 +425,7 @@ export default function Navbar({
       if (!insideTop && !insideSticky) {
         setCountryOpen(false)
         setLangOpen(false)
+        setAccountOpen(false)
         setOpenDropdownId(null)
       }
     }
@@ -418,6 +433,7 @@ export default function Navbar({
       if (e.key === 'Escape') {
         setCountryOpen(false)
         setLangOpen(false)
+        setAccountOpen(false)
         setOpenDropdownId(null)
         setMobileMenuOpen(false)
       }
@@ -441,7 +457,16 @@ export default function Navbar({
     onSearch?.(query)
   }
 
-  const renderLanguageDropdown = (mobileCompact = false) => (
+  const renderLanguageDropdown = (variant = 'default') => {
+    const mobileCompact = variant === true || variant === 'mobile'
+    const topBarCompact = variant === 'topbar'
+    const buttonClasses = topBarCompact
+      ? '!min-h-7 h-7 gap-1.5 px-2.5 py-0.5 text-[11.5px] bg-white hover:bg-slate-100 border border-slate-200/90 shadow-2xs'
+      : mobileCompact
+        ? 'min-h-10 gap-1.5 px-2.5 py-1.5 text-[12px] bg-[#F1F5F9] hover:bg-[#E2E8F0]'
+        : 'min-h-10 gap-2 px-4 py-2 text-[12.5px] bg-[#F1F5F9] hover:bg-[#E2E8F0]'
+
+    return (
     <div
       className="relative"
       onMouseEnter={() => {
@@ -459,17 +484,21 @@ export default function Navbar({
         aria-expanded={langOpen}
         aria-haspopup="listbox"
         aria-label={isArabic ? 'تغيير اللغة' : 'Switch language'}
-        className={`min-h-10 inline-flex items-center rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] font-semibold text-charcoal transition-colors cursor-pointer ${
-          mobileCompact ? 'gap-1.5 px-2.5 py-1.5 text-[12px]' : 'gap-2 px-4 py-2 text-[12.5px]'
-        }`}
+        className={`inline-flex items-center rounded-full font-semibold text-charcoal transition-colors cursor-pointer ${buttonClasses}`}
       >
-        <GlobeIcon className="w-4 h-4 text-action-red shrink-0" />
+        <GlobeIcon className={`${topBarCompact ? 'w-3.5 h-3.5' : 'w-4 h-4'} text-action-red shrink-0`} />
         <span>{language === 'ar' ? 'العربية' : 'English'}</span>
-        <ChevronDownIcon className={`w-3.5 h-3.5 text-muted-text transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
+        <ChevronDownIcon className={`${topBarCompact ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-muted-text transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {langOpen && (
-        <div className="pcs-menu-enter absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-[60]">
+        <div
+          className={`pcs-menu-enter absolute top-full pt-2 z-[60] ${
+            topBarCompact
+              ? 'left-0 rtl:left-auto rtl:right-0'
+              : 'right-0 rtl:right-auto rtl:left-0'
+          }`}
+        >
           <div
             role="listbox"
             aria-label={isArabic ? 'اختر اللغة' : 'Select language'}
@@ -528,7 +557,8 @@ export default function Navbar({
         </div>
       )}
     </div>
-  )
+    )
+  }
 
   return (
     <>
@@ -561,18 +591,15 @@ export default function Navbar({
           {/* Right Links + Soft-Tinted Call & WhatsApp Buttons */}
           <div className="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 sm:gap-4 shrink-0">
             <div className="flex items-center gap-3 sm:gap-4">
+              <div className="hidden lg:inline-flex items-center">
+                {renderLanguageDropdown('topbar')}
+              </div>
               <Link
                 href="/track-order"
                 className="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-action-red transition-colors whitespace-nowrap"
               >
                 <TruckIcon className="w-3.5 h-3.5 text-slate-500" />
                 <span>{isArabic ? 'تتبع الطلب' : 'Track order'}</span>
-              </Link>
-              <Link
-                href="/contact"
-                className="hidden md:inline-flex items-center font-medium text-slate-600 hover:text-action-red transition-colors whitespace-nowrap"
-              >
-                {isArabic ? 'مبيعات الشركات' : 'Business Sales'}
               </Link>
               <Link
                 href="/faq"
@@ -625,7 +652,33 @@ export default function Navbar({
 
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <Link
-              href="/wishlist"
+              href={currentUser ? '/profile' : '/login'}
+              aria-label={currentUser ? (isArabic ? 'حسابي' : 'My Account') : (isArabic ? 'تسجيل الدخول' : 'Sign In')}
+              className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" className="w-[21px] h-[21px]" aria-hidden="true">
+                <path d="M20 21a8 8 0 1 0-16 0" />
+                <circle cx="12" cy="8" r="4" />
+              </svg>
+            </Link>
+
+            {currentUser && (
+              <Link
+                href="/profile?tab=notifications"
+                aria-label={isArabic ? 'الإشعارات' : 'Notifications'}
+                className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
+              >
+                <BellNavIcon className="w-[21px] h-[21px]" />
+                {displayNotifications > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-action-red text-white text-[10px] font-bold flex items-center justify-center leading-none border border-white">
+                    <AnimatedCounter value={displayNotifications} />
+                  </span>
+                )}
+              </Link>
+            )}
+
+            <Link
+              href={currentUser ? '/profile?tab=wishlist' : '/register?next=%2Fprofile%3Ftab%3Dwishlist'}
               aria-label={isArabic ? 'المفضلة' : 'Wishlist'}
               className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
             >
@@ -638,7 +691,7 @@ export default function Navbar({
             </Link>
 
             <Link
-              href="/cart"
+              href={currentUser ? '/profile?tab=cart' : '/register?next=%2Fprofile%3Ftab%3Dcart'}
               aria-label={t('cart')}
               className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
             >
@@ -716,7 +769,7 @@ export default function Navbar({
             </Link>
 
             <Link
-              href="/wishlist"
+              href={currentUser ? '/profile?tab=wishlist' : '/register?next=%2Fprofile%3Ftab%3Dwishlist'}
               aria-label={isArabic ? 'المفضلة' : 'Wishlist'}
               className="relative min-h-11 inline-flex items-center gap-2 text-charcoal hover:text-action-red transition-colors cursor-pointer group"
             >
@@ -734,7 +787,7 @@ export default function Navbar({
             </Link>
 
             <Link
-              href="/cart"
+              href={currentUser ? '/profile?tab=cart' : '/register?next=%2Fprofile%3Ftab%3Dcart'}
               aria-label={t('cart')}
               className="relative min-h-11 inline-flex items-center gap-2 text-charcoal hover:text-action-red transition-colors cursor-pointer group"
             >
@@ -749,7 +802,123 @@ export default function Navbar({
               </span>
             </Link>
 
-            {renderLanguageDropdown(false)}
+            {currentUser && (
+              <Link
+                href="/profile?tab=notifications"
+                aria-label={isArabic ? 'الإشعارات' : 'Notifications'}
+                title={isArabic ? 'الإشعارات' : 'Notifications'}
+                className="relative w-10 h-10 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
+              >
+                <BellNavIcon className="w-[21px] h-[21px]" />
+                {displayNotifications > 0 && (
+                  <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-action-red text-white text-[10px] font-bold flex items-center justify-center leading-none shadow-xs border border-white">
+                    <AnimatedCounter value={displayNotifications} />
+                  </span>
+                )}
+              </Link>
+            )}
+
+            {/* Account / Sign In Menu */}
+            {currentUser ? (
+              <div
+                className="relative"
+                onMouseEnter={() => {
+                  setAccountOpen(true)
+                  setLangOpen(false)
+                }}
+                onMouseLeave={() => setAccountOpen(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setAccountOpen((prev) => !prev)}
+                  aria-expanded={accountOpen}
+                  aria-haspopup="menu"
+                  className="min-h-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 text-[12.5px] font-bold text-charcoal transition-colors cursor-pointer"
+                >
+                  <span className="w-6 h-6 rounded-full bg-action-red text-white text-[11px] font-black flex items-center justify-center shrink-0 overflow-hidden">
+                    {currentUser.avatar ? (
+                      <img
+                        src={currentUser.avatar}
+                        alt={currentUser.name || 'Profile'}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      firstUserName.charAt(0).toUpperCase()
+                    )}
+                  </span>
+                  <span className="max-w-[92px] truncate">{firstUserName}</span>
+                  <ChevronDownIcon className={`w-3.5 h-3.5 text-muted-text transition-transform ${accountOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                {accountOpen && (
+                  <div className="pcs-menu-enter absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-[60]">
+                    <div
+                      role="menu"
+                      className="w-52 rounded-2xl bg-white shadow-xl border border-slate-100 py-1.5 overflow-hidden"
+                    >
+                      <div className="px-4 py-2 border-b border-slate-100">
+                        <p className="text-[12.5px] font-bold text-charcoal truncate">{currentUser.name}</p>
+                        <p className="text-[11px] text-muted-text truncate">{currentUser.email}</p>
+                      </div>
+                      <Link
+                        href="/profile"
+                        onClick={() => setAccountOpen(false)}
+                        className="block px-4 py-2 text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
+                      >
+                        {isArabic ? 'حسابي' : 'My Profile'}
+                      </Link>
+                      <Link
+                        href="/profile?tab=orders"
+                        onClick={() => setAccountOpen(false)}
+                        className="block px-4 py-2 text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
+                      >
+                        {isArabic ? 'طلباتي' : 'My Orders'}
+                      </Link>
+                      <Link
+                        href="/profile?tab=addresses"
+                        onClick={() => setAccountOpen(false)}
+                        className="block px-4 py-2 text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
+                      >
+                        {isArabic ? 'العناوين المحفوظة' : 'Saved Addresses'}
+                      </Link>
+                      <Link
+                        href="/profile?tab=notifications"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex items-center justify-between px-4 py-2 text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
+                      >
+                        <span>{isArabic ? 'الإشعارات' : 'Notifications'}</span>
+                        {displayNotifications > 0 && (
+                          <span className="px-1.5 py-0.5 rounded-full bg-action-red text-white text-[10px] font-bold leading-none">
+                            {displayNotifications}
+                          </span>
+                        )}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAccountOpen(false)
+                          store.logout('/')
+                        }}
+                        className="w-full text-left rtl:text-right px-4 py-2 mt-1 border-t border-slate-100 text-[13px] font-bold text-action-red hover:bg-red-50 transition-colors cursor-pointer"
+                      >
+                        {isArabic ? 'تسجيل الخروج' : 'Sign Out'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="min-h-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 bg-white hover:border-action-red hover:text-action-red text-[12.5px] font-bold text-charcoal transition-colors whitespace-nowrap"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 shrink-0" aria-hidden="true">
+                  <path d="M20 21a8 8 0 1 0-16 0" />
+                  <circle cx="12" cy="8" r="4" />
+                </svg>
+                <span>{isArabic ? 'تسجيل الدخول' : 'Sign In'}</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -761,7 +930,7 @@ export default function Navbar({
       >
         <div className="max-w-[1450px] mx-auto px-4 lg:px-6 h-[54px] flex items-center gap-2 lg:gap-4">
           {/* MAIN MENU LINKS */}
-          <ul className="flex-1 flex items-center justify-start xl:justify-between gap-1 lg:gap-1.5 overflow-x-auto lg:overflow-visible no-scrollbar">
+          <ul className="w-full flex items-center justify-start lg:justify-center gap-1 lg:gap-2.5 xl:gap-3 overflow-x-auto lg:overflow-visible no-scrollbar">
             {MAIN_NAV_LINKS.map((link) => {
               const isOpen = openDropdownId === link.id
               const isCurrent = isNavLinkActive(link.href, pathname, queryString)
@@ -889,6 +1058,60 @@ export default function Navbar({
               </button>
             </div>
 
+            {/* Mobile Account / Track Order Quick Actions */}
+            {currentUser ? (
+              <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-2 bg-slate-50">
+                <Link
+                  href="/profile"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 min-w-0"
+                >
+                  <span className="w-9 h-9 rounded-full bg-action-red text-white text-sm font-black flex items-center justify-center shrink-0 overflow-hidden">
+                    {currentUser.avatar ? (
+                      <img
+                        src={currentUser.avatar}
+                        alt={currentUser.name || 'Profile'}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      firstUserName.charAt(0).toUpperCase()
+                    )}
+                  </span>
+                  <div className="min-w-0 leading-tight">
+                    <p className="text-[13px] font-bold text-charcoal truncate">{currentUser.name}</p>
+                    <p className="text-[11px] text-muted-text">{isArabic ? 'عرض الملف الشخصي' : 'View Profile & Orders'}</p>
+                  </div>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    store.logout('/')
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg bg-red-50 text-action-red text-[11.5px] font-bold shrink-0 cursor-pointer"
+                >
+                  {isArabic ? 'خروج' : 'Logout'}
+                </button>
+              </div>
+            ) : (
+              <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2 bg-slate-50">
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 min-h-9 rounded-lg bg-action-red text-white text-[12.5px] font-bold flex items-center justify-center"
+                >
+                  {isArabic ? 'تسجيل الدخول' : 'Sign In'}
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 min-h-9 rounded-lg bg-white border border-slate-200 text-charcoal text-[12.5px] font-bold flex items-center justify-center"
+                >
+                  {isArabic ? 'إنشاء حساب' : 'Register'}
+                </Link>
+              </div>
+            )}
+
             {/* Mobile Track Order CTA */}
             <Link
               href="/track-order"
@@ -941,9 +1164,9 @@ export default function Navbar({
                 )
               })}
               <Link
-                href="/cart"
+                href={currentUser ? '/profile?tab=cart' : '/register?next=%2Fprofile%3Ftab%3Dcart'}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${pathname === '/cart'
+                className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${pathname === '/profile'
                   ? 'bg-action-red/20 text-action-red'
                   : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
                   }`}

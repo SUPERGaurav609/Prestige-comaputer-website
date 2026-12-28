@@ -121,8 +121,9 @@ function PdfPageView({ pdfDoc, pageNumber, renderPageToDataUrl, getCachedPage })
 
   if (!src) {
     return (
-      <div className="w-full aspect-[3/4] max-h-[82vh] bg-[#F8F9FB] flex items-center justify-center">
-        <div className="w-6 h-6 rounded-full border-2 border-[#E2E8F0] border-t-action-red animate-spin" />
+      <div className="w-full aspect-[3/4] max-h-[82vh] bg-[#F8F9FB] p-4 sm:p-6 flex flex-col gap-3 animate-pulse">
+        <div className="w-full flex-1 rounded-xl bg-slate-200/75" />
+        <div className="h-3 w-1/3 mx-auto rounded bg-slate-200/70" />
       </div>
     )
   }
@@ -323,11 +324,11 @@ function PdfNotebookSection({ section, doc, isArabic }) {
             : 'No Offer PDF has been uploaded for this category yet.'}
         </div>
       ) : loadingPdf ? (
-        <div className="rounded-2xl bg-[#F8F9FB] p-16 flex flex-col items-center justify-center gap-3">
-          <div className="w-8 h-8 rounded-full border-3 border-[#E2E8F0] border-t-action-red animate-spin" />
-          <span className="text-xs font-semibold text-muted-text">
-            {isArabic ? 'جاري تحميل صفحات الكتالوج...' : 'Loading catalog pages...'}
-          </span>
+        <div className="rounded-2xl bg-[#F8F9FB] p-4 sm:p-6 animate-pulse">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="aspect-[3/4] rounded-xl bg-slate-200/75" />
+            <div className="hidden md:block aspect-[3/4] rounded-xl bg-slate-200/75" />
+          </div>
         </div>
       ) : pdfError ? (
         <div className="rounded-2xl bg-white p-4 shadow-md">
@@ -555,8 +556,16 @@ export default function OffersFlipbookView() {
 
         {/* Section-Wise Offer Notebooks */}
         {loading ? (
-          <div className="py-20 flex items-center justify-center">
-            <div className="w-8 h-8 rounded-full border-3 border-white border-t-action-red animate-spin" />
+          <div className="space-y-8 py-6 animate-pulse">
+            {[...Array(2)].map((_, i) => (
+              <div key={i} className="rounded-2xl bg-white p-6 space-y-4">
+                <div className="h-6 w-48 rounded bg-slate-200/80" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="h-72 rounded-xl bg-slate-200/70" />
+                  <div className="hidden md:block h-72 rounded-xl bg-slate-200/70" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           <div className="divide-y divide-[#D8E1EB]">

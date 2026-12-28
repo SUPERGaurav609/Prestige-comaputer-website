@@ -68,7 +68,7 @@ function matchesSelectedCategory(product, selectedCategory) {
   return pCatSlug === target || pCatName === target || pObjSlug === target || pObjName === target
 }
 
-export default function AllProductsView() {
+export default function AllProductsView({ initialProducts = [] }) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { isArabic, isRtl } = useLanguage()
@@ -79,8 +79,9 @@ export default function AllProductsView() {
   const urlSort = searchParams?.get('sort') || 'popularity'
   const [searchQuery, setSearchQuery] = useState(urlSearch)
 
-  const [products, setProducts] = useState([])
-  const [loading, setLoading] = useState(true)
+  const hasInitialProducts = Array.isArray(initialProducts) && initialProducts.length > 0
+  const [products, setProducts] = useState(() => (hasInitialProducts ? initialProducts : []))
+  const [loading, setLoading] = useState(() => !(hasInitialProducts && !urlSearch.trim()))
 
   const [selectedCategory, setSelectedCategory] = useState(urlCategory || 'all')
   const [selectedCondition, setSelectedCondition] = useState('all')
@@ -253,11 +254,17 @@ export default function AllProductsView() {
     setSelectedCondition('all')
   }, [urlCategory])
 
-  // Fetch live products from backend (with search query or full catalog)
+  // Fetch live products from backend only when search changes or SSR provided no initial list
   useEffect(() => {
+    if (hasInitialProducts && !urlSearch.trim()) {
+      setProducts(initialProducts)
+      setLoading(false)
+      return undefined
+    }
+
     let isMounted = true
     setLoading(true)
-    const fetchParams = { limit: 250 }
+    const fetchParams = { limit: 50 }
     if (urlSearch.trim()) {
       fetchParams.search = urlSearch.trim()
     }
@@ -276,7 +283,7 @@ export default function AllProductsView() {
     return () => {
       isMounted = false
     }
-  }, [urlSearch])
+  }, [urlSearch, hasInitialProducts, initialProducts])
 
   const toggleFilterValue = (setter) => (value) => {
     setter((prev) =>

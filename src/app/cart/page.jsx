@@ -1,23 +1,5 @@
-import CartView from '../../components/cart/CartView'
+import { redirect } from 'next/navigation'
 
-export const metadata = {
-  title: 'Shopping Cart | Prestige Computers (PCS)',
-  description:
-    'Review your saved cart items, customize quantities, apply coupon codes, and proceed to secure checkout with Prestige Computers.',
-  alternates: {
-    canonical: '/cart',
-  },
-  openGraph: {
-    title: 'Shopping Cart | Prestige Computers',
-    description:
-      'Review your shopping cart items, calculate delivery and discounts, and checkout securely with Prestige Computers.',
-    url: 'https://pcsdoha.net/cart',
-    siteName: 'Prestige Computers',
-    locale: 'en_QA',
-    type: 'website',
-  },
-}
-
-export default function CartPage() {
-  return <CartView />
+export default function CartRedirectPage() {
+  redirect('/profile?tab=cart')
 }

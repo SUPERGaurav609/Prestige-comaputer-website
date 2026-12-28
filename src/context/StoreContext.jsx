@@ -1,7 +1,9 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { getToken, removeToken, getWishlist, syncWishlistToDb, toggleWishlistItemApi } from '../services/authApi'
+import { useRouter } from 'next/navigation'
+import { getToken, removeToken, getWishlist, syncWishlistToDb, toggleWishlistItemApi, logoutUser } from '../services/authApi'
+import { getUnreadNotificationCount } from '../services/notificationApi'
 
 const DEFAULT_WISHLIST = []
 const DEFAULT_CART_ITEMS = []
@@ -10,7 +12,9 @@ const StoreContext = createContext({
   wishlistIds: DEFAULT_WISHLIST,
   cartCount: 0,
   cartItems: DEFAULT_CART_ITEMS,
+  unreadNotificationCount: 0,
   currentUser: null,
+  isLoggingOut: false,
   cartToast: { show: false, product: null, message: '' },
   undoToast: { show: false, type: null, label: '' },
   showCartToast: () => {},
@@ -29,20 +33,37 @@ const StoreContext = createContext({
   selectAllCartItems: () => {},
   moveAllToWishlist: () => {},
   setCurrentUser: () => {},
+  setUnreadNotificationCount: () => {},
+  refreshUnreadNotifications: async () => 0,
   logout: () => {},
 })
 
 export function StoreProvider({ children }) {
+  const router = useRouter()
   const [wishlistIds, setWishlistIds] = useState(DEFAULT_WISHLIST)
   const [cartItems, setCartItems] = useState(DEFAULT_CART_ITEMS)
   const [cartCount, setCartCount] = useState(0)
+  const [unreadNotificationCount, setUnreadNotificationCount] = useState(0)
   const [currentUser, setCurrentUser] = useState(null)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
   const [cartToast, setCartToast] = useState({ show: false, product: null, message: '' })
   const [undoToast, setUndoToast] = useState({ show: false, type: null, label: '', id: 0 })
   const lastAddTapRef = useRef(new Map())
   const undoPayloadRef = useRef(null)
   const cartItemsRef = useRef(DEFAULT_CART_ITEMS)
   const wishlistIdsRef = useRef(DEFAULT_WISHLIST)
+
+  const isAuthenticated = () => Boolean(currentUser || getToken())
+
+  const redirectToRegister = () => {
+    if (typeof window === 'undefined') return
+    const currentPath = `${window.location.pathname || '/'}${window.location.search || ''}`
+    const target =
+      currentPath && !currentPath.startsWith('/register') && !currentPath.startsWith('/login')
+        ? `/register?next=${encodeURIComponent(currentPath)}`
+        : '/register'
+    router.push(target)
+  }
 
   const commitWishlistIds = (nextIds) => {
     wishlistIdsRef.current = nextIds
@@ -62,6 +83,7 @@ export function StoreProvider({ children }) {
   }
 
   const showCartToast = (product, message = 'Product added to your cart!') => {
+    if (!isAuthenticated()) return
     setCartToast({
       show: true,
       product,
@@ -142,6 +164,11 @@ export function StoreProvider({ children }) {
 
   // ================= WISHLIST =================
   const toggleWishlist = async (productId) => {
+    if (!isAuthenticated()) {
+      redirectToRegister()
+      return false
+    }
+
     const idStr = String(productId)
     const prevIds = wishlistIdsRef.current
     const nextIds = prevIds.includes(idStr)
@@ -203,6 +230,10 @@ export function StoreProvider({ children }) {
   }
 
   const addToCart = (productOrId) => {
+    if (!isAuthenticated()) {
+      redirectToRegister()
+      return false
+    }
     if (!productOrId) return false
 
     const isObj = typeof productOrId === 'object' && productOrId !== null
@@ -268,6 +299,10 @@ export function StoreProvider({ children }) {
   }
 
   const buyNow = (product) => {
+    if (!isAuthenticated()) {
+      redirectToRegister()
+      return false
+    }
     if (!product || typeof product !== 'object') return false
     const id = product.id || product.slug || product._id
     if (!id) return false
@@ -407,6 +442,9 @@ export function StoreProvider({ children }) {
   }
 
   const handleSetCurrentUser = (user) => {
+    if (user) {
+      setIsLoggingOut(false)
+    }
     setCurrentUser(user)
     try {
       if (user) {
@@ -428,20 +466,64 @@ export function StoreProvider({ children }) {
     }
   }
 
-  const logout = () => {
+  const refreshUnreadNotifications = useCallback(async () => {
+    if (!getToken()) {
+      setUnreadNotificationCount(0)
+      return 0
+    }
+    try {
+      const count = await getUnreadNotificationCount()
+      setUnreadNotificationCount(count)
+      return count
+    } catch {
+      return 0
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!currentUser && !getToken()) {
+      setUnreadNotificationCount(0)
+      return undefined
+    }
+    refreshUnreadNotifications()
+    const timer = setInterval(refreshUnreadNotifications, 45000)
+    const onFocus = () => refreshUnreadNotifications()
+    window.addEventListener('focus', onFocus)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('focus', onFocus)
+    }
+  }, [currentUser, refreshUnreadNotifications])
+
+  const logout = (redirectPath = '/') => {
+    setIsLoggingOut(true)
     setCurrentUser(null)
+    cartItemsRef.current = []
+    wishlistIdsRef.current = []
+    lastAddTapRef.current.clear()
+    undoPayloadRef.current = null
     setCartItems([])
     setCartCount(0)
     setWishlistIds([])
+    setUnreadNotificationCount(0)
+    setCartToast({ show: false, product: null, message: '' })
+    setUndoToast({ show: false, type: null, label: '', id: 0 })
     try {
       localStorage.removeItem('pcs_website_user')
       localStorage.removeItem('pcs_website_cart_items')
       localStorage.removeItem('pcs_website_cart_count')
       localStorage.removeItem('pcs_website_wishlist')
+      sessionStorage.removeItem('pcs_applied_coupon')
+      sessionStorage.removeItem('pcs_checkout_idempotency')
       removeToken()
     } catch {
       // ignore
     }
+    logoutUser()
+    if (redirectPath) {
+      router.replace(redirectPath)
+    }
+    setTimeout(() => setIsLoggingOut(false), 400)
   }
 
   const contextValue = useMemo(
@@ -449,7 +531,9 @@ export function StoreProvider({ children }) {
       wishlistIds,
       cartCount,
       cartItems,
+      unreadNotificationCount,
       currentUser,
+      isLoggingOut,
       cartToast,
       undoToast,
       showCartToast,
@@ -468,6 +552,8 @@ export function StoreProvider({ children }) {
       selectAllCartItems,
       moveAllToWishlist,
       setCurrentUser: handleSetCurrentUser,
+      setUnreadNotificationCount,
+      refreshUnreadNotifications,
       logout,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -475,7 +561,9 @@ export function StoreProvider({ children }) {
       wishlistIds,
       cartCount,
       cartItems,
+      unreadNotificationCount,
       currentUser,
+      isLoggingOut,
       cartToast,
       undoToast,
     ]

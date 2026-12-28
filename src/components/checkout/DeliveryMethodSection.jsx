@@ -12,9 +12,9 @@ export default function DeliveryMethodSection({
     {
       id: 'standard',
       name: isArabic ? 'التوصيل العادي' : 'Standard Delivery',
-      desc: isArabic ? 'التوفر والموعد والرسوم حسب المنطقة' : 'Availability, delivery window and fee depend on your area',
-      price: isArabic ? 'حسب المنطقة' : 'Area quote',
-      badge: isArabic ? 'عرض السعر قبل الطلب' : 'Quote before order',
+      desc: isArabic ? 'يقوم فريق المتجر بترتيب التوصيل وتحديث حالة الطلب' : 'Store team arranges delivery to your saved address and updates status',
+      price: isArabic ? 'توصيل المتجر' : 'Store arranged',
+      badge: isArabic ? 'توصيل مباشر من المتجر' : 'Direct Store Delivery',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4.5 h-4.5">
           <rect x="1" y="3" width="15" height="13" />

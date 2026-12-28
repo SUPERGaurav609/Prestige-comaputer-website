@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useLanguage } from '../../../context/LanguageContext'
 import { companyInfo } from '../../../data/companyInfo'
+import { ReviewsSkeleton } from '../../common/SkeletonLoaders'
 
 export default function Testimonials() {
   const { isArabic } = useLanguage()
@@ -78,11 +79,13 @@ export default function Testimonials() {
               ))}
             </div>
           </>
+        ) : !loaded ? (
+          <ReviewsSkeleton />
         ) : (
           <p className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
-            {!loaded
-              ? (isArabic ? 'جارٍ تحميل تقييمات Google…' : 'Loading Google reviews…')
-              : (isArabic ? 'تعذر تحميل التقييمات المباشرة. يمكنك زيارة ملفنا على Google.' : 'Live review feed is unavailable. Visit our verified Google listing for current reviews.')}
+            {isArabic
+              ? 'تعذر تحميل التقييمات المباشرة. يمكنك زيارة ملفنا على Google.'
+              : 'Live review feed is unavailable. Visit our verified Google listing for current reviews.'}
           </p>
         )}
       </div>

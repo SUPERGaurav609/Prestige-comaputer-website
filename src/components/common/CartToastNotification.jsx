@@ -27,7 +27,7 @@ export default function CartToastNotification() {
 
   const handleGoToCart = () => {
     hideCartToast()
-    router.push('/cart')
+    router.push('/profile?tab=cart')
   }
 
   const handleCheckoutNow = () => {
