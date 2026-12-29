@@ -2110,7 +2110,7 @@ function matchesSelectedCategory(product, selectedCategory) {
     }
     return pCatSlug === target || pCatName === target || pObjSlug === target || pObjName === target;
 }
-function AllProductsView() {
+function AllProductsView({ initialProducts = [] }) {
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRouter"])();
     const searchParams = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useSearchParams"])();
     const { isArabic, isRtl } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$LanguageContext$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLanguage"])();
@@ -2119,8 +2119,9 @@ function AllProductsView() {
     const urlBrand = searchParams?.get('brand') || '';
     const urlSort = searchParams?.get('sort') || 'popularity';
     const [searchQuery, setSearchQuery] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(urlSearch);
-    const [products, setProducts] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])([]);
-    const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(true);
+    const hasInitialProducts = Array.isArray(initialProducts) && initialProducts.length > 0;
+    const [products, setProducts] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(()=>hasInitialProducts ? initialProducts : []);
+    const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(()=>!(hasInitialProducts && !urlSearch.trim()));
     const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(urlCategory || 'all');
     const [selectedCondition, setSelectedCondition] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('all');
     const [selectedBrands, setSelectedBrands] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(()=>urlBrand ? urlBrand.split(',').map((b)=>b.trim()).filter(Boolean) : []);
@@ -2226,12 +2227,17 @@ function AllProductsView() {
     }, [
         urlCategory
     ]);
-    // Fetch live products from backend (with search query or full catalog)
+    // Fetch live products from backend only when search changes or SSR provided no initial list
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (hasInitialProducts && !urlSearch.trim()) {
+            setProducts(initialProducts);
+            setLoading(false);
+            return undefined;
+        }
         let isMounted = true;
         setLoading(true);
         const fetchParams = {
-            limit: 250
+            limit: 50
         };
         if (urlSearch.trim()) {
             fetchParams.search = urlSearch.trim();
@@ -2249,7 +2255,9 @@ function AllProductsView() {
             isMounted = false;
         };
     }, [
-        urlSearch
+        urlSearch,
+        hasInitialProducts,
+        initialProducts
     ]);
     const toggleFilterValue = (setter)=>(value)=>{
             setter((prev)=>prev.includes(value) ? prev.filter((item)=>item !== value) : [
@@ -2476,7 +2484,7 @@ function AllProductsView() {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$products$2f$ProductsHeroBanner$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                lineNumber: 582,
+                lineNumber: 589,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$products$2f$CategoryFilterBar$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2484,7 +2492,7 @@ function AllProductsView() {
                 onSelectCategory: handleSelectCategory
             }, void 0, false, {
                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                lineNumber: 585,
+                lineNumber: 592,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2518,12 +2526,12 @@ function AllProductsView() {
                                 onClearAll: handleClearAll
                             }, void 0, false, {
                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                lineNumber: 595,
+                                lineNumber: 602,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                            lineNumber: 594,
+                            lineNumber: 601,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2549,7 +2557,7 @@ function AllProductsView() {
                                                                     value: filteredProducts.length
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 637,
+                                                                    lineNumber: 644,
                                                                     columnNumber: 22
                                                                 }, this),
                                                                 " ",
@@ -2558,13 +2566,13 @@ function AllProductsView() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 636,
+                                                            lineNumber: 643,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 626,
+                                                    lineNumber: 633,
                                                     columnNumber: 17
                                                 }, this),
                                                 searchQuery.trim() && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2583,13 +2591,13 @@ function AllProductsView() {
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 645,
+                                                                    lineNumber: 652,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 643,
+                                                            lineNumber: 650,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2607,29 +2615,29 @@ function AllProductsView() {
                                                                     d: "M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 655,
+                                                                    lineNumber: 662,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                lineNumber: 654,
+                                                                lineNumber: 661,
                                                                 columnNumber: 23
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 647,
+                                                            lineNumber: 654,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 642,
+                                                    lineNumber: 649,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 625,
+                                            lineNumber: 632,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2643,7 +2651,7 @@ function AllProductsView() {
                                                             children: isArabic ? 'الترتيب حسب:' : 'Sort By:'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 666,
+                                                            lineNumber: 673,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2656,7 +2664,7 @@ function AllProductsView() {
                                                                     children: isArabic ? 'الأكثر شيوعاً' : 'Popularity / Best Selling'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 672,
+                                                                    lineNumber: 679,
                                                                     columnNumber: 21
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2664,7 +2672,7 @@ function AllProductsView() {
                                                                     children: isArabic ? 'وصل حديثاً' : 'Newest First'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 673,
+                                                                    lineNumber: 680,
                                                                     columnNumber: 21
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2672,7 +2680,7 @@ function AllProductsView() {
                                                                     children: isArabic ? 'السعر: من الأعلى للأقل (الأغلى أولاً)' : 'Most Expensive First (Price: High to Low)'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 674,
+                                                                    lineNumber: 681,
                                                                     columnNumber: 21
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2680,7 +2688,7 @@ function AllProductsView() {
                                                                     children: isArabic ? 'السعر: من الأقل للأعلى' : 'Price: Low to High'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 675,
+                                                                    lineNumber: 682,
                                                                     columnNumber: 21
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2688,19 +2696,19 @@ function AllProductsView() {
                                                                     children: isArabic ? 'تقييم العملاء' : 'Customer Rating'
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 676,
+                                                                    lineNumber: 683,
                                                                     columnNumber: 21
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 667,
+                                                            lineNumber: 674,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 665,
+                                                    lineNumber: 672,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2725,7 +2733,7 @@ function AllProductsView() {
                                                                         rx: "1.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                        lineNumber: 693,
+                                                                        lineNumber: 700,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -2736,7 +2744,7 @@ function AllProductsView() {
                                                                         rx: "1.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                        lineNumber: 694,
+                                                                        lineNumber: 701,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -2747,7 +2755,7 @@ function AllProductsView() {
                                                                         rx: "1.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                        lineNumber: 695,
+                                                                        lineNumber: 702,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -2758,18 +2766,18 @@ function AllProductsView() {
                                                                         rx: "1.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                        lineNumber: 696,
+                                                                        lineNumber: 703,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                lineNumber: 692,
+                                                                lineNumber: 699,
                                                                 columnNumber: 21
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 682,
+                                                            lineNumber: 689,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2788,35 +2796,35 @@ function AllProductsView() {
                                                                     clipRule: "evenodd"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                    lineNumber: 711,
+                                                                    lineNumber: 718,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                                lineNumber: 710,
+                                                                lineNumber: 717,
                                                                 columnNumber: 21
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 700,
+                                                            lineNumber: 707,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 681,
+                                                    lineNumber: 688,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 663,
+                                            lineNumber: 670,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 623,
+                                    lineNumber: 630,
                                     columnNumber: 13
                                 }, this),
                                 loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$ProductCardSkeleton$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2824,7 +2832,7 @@ function AllProductsView() {
                                     gridClass: viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5' : 'flex flex-col gap-3.5'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 720,
+                                    lineNumber: 727,
                                     columnNumber: 15
                                 }, this) : filteredProducts.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "bg-white rounded-2xl border border-border p-12 text-center shadow-xs",
@@ -2847,14 +2855,14 @@ function AllProductsView() {
                                                         r: "8"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 732,
+                                                        lineNumber: 739,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                         d: "m21 21-4.35-4.35"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 733,
+                                                        lineNumber: 740,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
@@ -2864,18 +2872,18 @@ function AllProductsView() {
                                                         y2: "11"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 734,
+                                                        lineNumber: 741,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                lineNumber: 731,
+                                                lineNumber: 738,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 730,
+                                            lineNumber: 737,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2883,7 +2891,7 @@ function AllProductsView() {
                                             children: searchQuery.trim() ? isArabic ? `لا توجد منتجات تطابق "${searchQuery}"` : `No products found matching "${searchQuery}"` : isArabic ? 'لا توجد منتجات تطابق الفلاتر المحددة.' : 'No products found matching your filters.'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 737,
+                                            lineNumber: 744,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2891,7 +2899,7 @@ function AllProductsView() {
                                             children: searchQuery.trim() ? isArabic ? 'تحقق من الأخطاء الإملائية أو جرب كلمات بحث بديلة مثل HP، Dell، Gaming، أو RTX.' : 'Check for typos or try searching with alternative keywords like HP, Dell, Gaming, or RTX.' : isArabic ? 'جرب ضبط نطاق السعر أو إعادة تعيين الفلاتر المحددة.' : 'Try adjusting the price range or resetting selected filters.'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 742,
+                                            lineNumber: 749,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2904,7 +2912,7 @@ function AllProductsView() {
                                                     children: isArabic ? 'مسح البحث وعرض الكل' : 'Clear Search & View All'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 749,
+                                                    lineNumber: 756,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2914,19 +2922,19 @@ function AllProductsView() {
                                                     children: isArabic ? 'إعادة تعيين جميع الفلاتر' : 'Reset All Filters'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 757,
+                                                    lineNumber: 764,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 747,
+                                            lineNumber: 754,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 729,
+                                    lineNumber: 736,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5' : 'flex flex-col gap-3.5',
@@ -2943,18 +2951,18 @@ function AllProductsView() {
                                                 viewMode: viewMode
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                lineNumber: 785,
+                                                lineNumber: 792,
                                                 columnNumber: 23
                                             }, this)
                                         }, pid, false, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 777,
+                                            lineNumber: 784,
                                             columnNumber: 21
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 767,
+                                    lineNumber: 774,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2973,20 +2981,20 @@ function AllProductsView() {
                                                             className: "w-4 h-4 rounded border-border text-action-red focus:ring-action-red cursor-pointer accent-action-red"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 797,
+                                                            lineNumber: 804,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: isArabic ? 'مقارنة المحددة (0)' : 'Compare Selected (0)'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                            lineNumber: 804,
+                                                            lineNumber: 811,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 796,
+                                                    lineNumber: 803,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2994,13 +3002,13 @@ function AllProductsView() {
                                                     children: filteredProducts.length > 0 ? isArabic ? `عرض ${(safePage - 1) * PRODUCTS_PER_PAGE + 1} إلى ${Math.min(safePage * PRODUCTS_PER_PAGE, filteredProducts.length)} من أصل ${filteredProducts.length} منتج` : `Showing ${(safePage - 1) * PRODUCTS_PER_PAGE + 1} to ${Math.min(safePage * PRODUCTS_PER_PAGE, filteredProducts.length)} of ${filteredProducts.length} items` : isArabic ? 'عرض 0 منتج' : 'Showing 0 items'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 806,
+                                                    lineNumber: 813,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 795,
+                                            lineNumber: 802,
                                             columnNumber: 15
                                         }, this),
                                         totalPages > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3015,12 +3023,12 @@ function AllProductsView() {
                                                         children: isArabic ? 'السابق >' : '< Previous'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 833,
+                                                        lineNumber: 840,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 827,
+                                                    lineNumber: 834,
                                                     columnNumber: 19
                                                 }, this),
                                                 Array.from({
@@ -3034,7 +3042,7 @@ function AllProductsView() {
                                                         children: page
                                                     }, page, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 840,
+                                                        lineNumber: 847,
                                                         columnNumber: 23
                                                     }, this);
                                                 }),
@@ -3047,47 +3055,47 @@ function AllProductsView() {
                                                         children: isArabic ? '< التالي' : 'Next >'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                        lineNumber: 862,
+                                                        lineNumber: 869,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                                    lineNumber: 856,
+                                                    lineNumber: 863,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                            lineNumber: 825,
+                                            lineNumber: 832,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                                    lineNumber: 793,
+                                    lineNumber: 800,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/products/AllProductsView.jsx",
-                            lineNumber: 621,
+                            lineNumber: 628,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/products/AllProductsView.jsx",
-                    lineNumber: 592,
+                    lineNumber: 599,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/products/AllProductsView.jsx",
-                lineNumber: 591,
+                lineNumber: 598,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/products/AllProductsView.jsx",
-        lineNumber: 580,
+        lineNumber: 587,
         columnNumber: 5
     }, this);
 }

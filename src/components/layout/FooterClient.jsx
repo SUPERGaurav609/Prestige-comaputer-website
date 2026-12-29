@@ -358,83 +358,46 @@ export default function FooterClient() {
         </div>
       </div>
 
-      {/* Section 3: Sweeping Red & Black Wave Transition + Dark Bottom Copyright Bar */}
-      <div className="relative w-full overflow-hidden">
-        {/* Flowing Red + Black Wave SVG */}
-        <svg
-          viewBox="0 0 1440 70"
-          preserveAspectRatio="none"
-          className="block w-full h-10 sm:h-14"
-          aria-hidden="true"
-        >
-          {/* Red upper ribbon wave */}
-          <path
-            d="M0,12 C180,52 380,4 680,30 C980,56 1220,24 1440,2 L1440,70 L0,70 Z"
-            fill="#DC1414"
-          />
-          {/* Black base wave */}
-          <path
-            d="M0,48 C220,34 450,52 760,36 C1060,20 1260,34 1440,14 L1440,70 L0,70 Z"
-            fill="#0B0C0F"
-          />
-        </svg>
-
-        <div className="relative bg-[#0B0C0F] text-white">
-          {/* Subtle Doha Skyline Line-Art Silhouette on Right */}
-          <svg
-            viewBox="0 0 360 90"
-            fill="none"
-            className="pointer-events-none hidden lg:block absolute bottom-0 end-4 w-64 h-16 opacity-60"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,88 L22,88 L22,68 L36,68 L36,88 L46,88 L46,52 L54,44 L62,52 L62,88 L76,88 L76,34 L94,26 L94,88 L108,88 L108,48 L124,48 L124,88 L138,88 L138,22 C144,12 152,12 158,22 L158,88 L174,88 L174,40 L190,40 L190,88 L206,88 L206,28 C212,18 220,18 226,28 L226,88 L244,88 L244,54 L260,54 L260,88 L278,88 L284,18 L289,4 L294,18 L300,88 L316,88 L316,60 L336,60 L336,88 L360,88"
-              stroke="#DC1414"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-
-          <div className="relative z-10 max-w-[1450px] mx-auto px-4 lg:px-6 pt-1 pb-5 flex flex-col md:flex-row items-center justify-between gap-3 text-[12.5px] text-center md:text-start">
-            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2 sm:gap-3 text-slate-200">
-              <span className="inline-flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full border border-white/60 inline-flex items-center justify-center text-[10px] font-bold">
-                  C
-                </span>
-                <span>
-                  {isArabic
-                    ? '2026 برستيج كمبيوترز (PCS Doha). جميع الحقوق محفوظة.'
-                    : '2026 Prestige Computers (PCS Doha). All rights reserved.'}
-                </span>
+      {/* Section 3: Clean Dark Bottom Copyright Bar */}
+      <div className="w-full bg-[#0B0C0F] text-white border-t-[3px] border-[#DC1414]">
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6 py-4 sm:py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-[12.5px] text-center md:text-start">
+          <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2 sm:gap-3 text-slate-200">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full border border-white/60 inline-flex items-center justify-center text-[10px] font-bold">
+                C
               </span>
-              <span className="hidden sm:inline text-white/30">|</span>
               <span>
-                {isArabic ? 'تصميم' : 'Designed by'}{' '}
-                <a
-                  href="https://www.worknestconnect.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold text-[#EF4444] hover:underline"
-                >
-                  Worknest Connect
-                </a>
+                {isArabic
+                  ? '2026 برستيج كمبيوترز (PCS Doha). جميع الحقوق محفوظة.'
+                  : '2026 Prestige Computers (PCS Doha). All rights reserved.'}
               </span>
-            </div>
+            </span>
+            <span className="hidden sm:inline text-white/30">|</span>
+            <span>
+              {isArabic ? 'تصميم' : 'Designed by'}{' '}
+              <a
+                href="https://www.worknestconnect.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[#EF4444] hover:underline"
+              >
+                Worknest Connect
+              </a>
+            </span>
+          </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-semibold text-slate-200 lg:pe-56">
-              <Link href="/terms" className="hover:text-[#EF4444] transition-colors">
-                {isArabic ? 'الشروط' : 'Terms'}
-              </Link>
-              <span className="text-white/30">|</span>
-              <Link href="/privacy" className="hover:text-[#EF4444] transition-colors">
-                {isArabic ? 'الخصوصية' : 'Privacy'}
-              </Link>
-              <span className="text-white/30">|</span>
-              <Link href="/policies" className="hover:text-[#EF4444] transition-colors">
-                {isArabic ? 'السياسات' : 'Policies'}
-              </Link>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-semibold text-slate-200">
+            <Link href="/terms" className="hover:text-[#EF4444] transition-colors">
+              {isArabic ? 'الشروط' : 'Terms'}
+            </Link>
+            <span className="text-white/30">|</span>
+            <Link href="/privacy" className="hover:text-[#EF4444] transition-colors">
+              {isArabic ? 'الخصوصية' : 'Privacy'}
+            </Link>
+            <span className="text-white/30">|</span>
+            <Link href="/policies" className="hover:text-[#EF4444] transition-colors">
+              {isArabic ? 'السياسات' : 'Policies'}
+            </Link>
           </div>
         </div>
       </div>

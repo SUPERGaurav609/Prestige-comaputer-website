@@ -1098,30 +1098,6 @@
     left: calc(var(--spacing) * 3);
   }
 
-  .end-4:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-    right: calc(var(--spacing) * 4);
-  }
-
-  .end-4:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-    right: calc(var(--spacing) * 4);
-  }
-
-  .end-4:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-    right: calc(var(--spacing) * 4);
-  }
-
-  .end-4:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-    left: calc(var(--spacing) * 4);
-  }
-
-  .end-4:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-    left: calc(var(--spacing) * 4);
-  }
-
-  .end-4:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-    left: calc(var(--spacing) * 4);
-  }
-
   .-top-0\.5 {
     top: calc(var(--spacing) * -.5);
   }
@@ -3268,6 +3244,11 @@
   .border-t-2 {
     border-top-style: var(--tw-border-style);
     border-top-width: 2px;
+  }
+
+  .border-t-\[3px\] {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 3px;
   }
 
   .border-r {
@@ -5481,11 +5462,6 @@
     line-height: calc(var(--spacing) * 5);
   }
 
-  .leading-6 {
-    --tw-leading: calc(var(--spacing) * 6);
-    line-height: calc(var(--spacing) * 6);
-  }
-
   .leading-\[1\.2\] {
     --tw-leading: 1.2;
     line-height: 1.2;
@@ -5627,10 +5603,6 @@
     white-space: pre-line;
   }
 
-  .whitespace-pre-wrap {
-    white-space: pre-wrap;
-  }
-
   .text-\[\#0f766e\] {
     color: #0f766e;
   }
@@ -5677,10 +5649,6 @@
 
   .text-\[\#1877F2\] {
     color: #1877f2;
-  }
-
-  .text-\[\#1967d2\] {
-    color: #1967d2;
   }
 
   .text-\[\#15803D\], .text-\[\#15803d\] {
@@ -6019,11 +5987,6 @@
     text-decoration-line: underline;
   }
 
-  .decoration-transparent {
-    -webkit-text-decoration-color: rgba(0, 0, 0, 0);
-    text-decoration-color: rgba(0, 0, 0, 0);
-  }
-
   .antialiased {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -6047,10 +6010,6 @@
 
   .opacity-40 {
     opacity: .4;
-  }
-
-  .opacity-60 {
-    opacity: .6;
   }
 
   .opacity-65 {
@@ -7227,11 +7186,6 @@
       text-decoration-line: underline;
     }
 
-    .hover\:decoration-current:hover {
-      -webkit-text-decoration-color: currentColor;
-      text-decoration-color: currentColor;
-    }
-
     .hover\:opacity-80:hover {
       opacity: .8;
     }
@@ -7676,10 +7630,6 @@
       height: calc(var(--spacing) * 12);
     }
 
-    .sm\:h-14 {
-      height: calc(var(--spacing) * 14);
-    }
-
     .sm\:h-16 {
       height: calc(var(--spacing) * 16);
     }
@@ -7980,20 +7930,12 @@
       align-items: center;
     }
 
-    .sm\:items-end {
-      align-items: flex-end;
-    }
-
     .sm\:items-start {
       align-items: flex-start;
     }
 
     .sm\:items-stretch {
       align-items: stretch;
-    }
-
-    .sm\:justify-between {
-      justify-content: space-between;
     }
 
     .sm\:justify-center {
@@ -9086,30 +9028,6 @@
       padding-left: calc(var(--spacing) * 6);
     }
 
-    .lg\:pe-56:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-      padding-right: calc(var(--spacing) * 56);
-    }
-
-    .lg\:pe-56:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-      padding-right: calc(var(--spacing) * 56);
-    }
-
-    .lg\:pe-56:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
-      padding-right: calc(var(--spacing) * 56);
-    }
-
-    .lg\:pe-56:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-      padding-left: calc(var(--spacing) * 56);
-    }
-
-    .lg\:pe-56:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-      padding-left: calc(var(--spacing) * 56);
-    }
-
-    .lg\:pe-56:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
-      padding-left: calc(var(--spacing) * 56);
-    }
-
     .lg\:pb-0 {
       padding-bottom: 0;
     }
@@ -9230,10 +9148,6 @@
 
     .xl\:shrink-0 {
       flex-shrink: 0;
-    }
-
-    .xl\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .xl\:flex-row {
