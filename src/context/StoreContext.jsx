@@ -83,7 +83,6 @@ export function StoreProvider({ children }) {
   }
 
   const showCartToast = (product, message = 'Product added to your cart!') => {
-    if (!isAuthenticated()) return
     setCartToast({
       show: true,
       product,
@@ -164,11 +163,6 @@ export function StoreProvider({ children }) {
 
   // ================= WISHLIST =================
   const toggleWishlist = async (productId) => {
-    if (!isAuthenticated()) {
-      redirectToRegister()
-      return false
-    }
-
     const idStr = String(productId)
     const prevIds = wishlistIdsRef.current
     const nextIds = prevIds.includes(idStr)
@@ -230,10 +224,6 @@ export function StoreProvider({ children }) {
   }
 
   const addToCart = (productOrId) => {
-    if (!isAuthenticated()) {
-      redirectToRegister()
-      return false
-    }
     if (!productOrId) return false
 
     const isObj = typeof productOrId === 'object' && productOrId !== null
@@ -299,10 +289,6 @@ export function StoreProvider({ children }) {
   }
 
   const buyNow = (product) => {
-    if (!isAuthenticated()) {
-      redirectToRegister()
-      return false
-    }
     if (!product || typeof product !== 'object') return false
     const id = product.id || product.slug || product._id
     if (!id) return false

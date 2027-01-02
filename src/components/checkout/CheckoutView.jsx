@@ -24,16 +24,10 @@ export default function CheckoutView() {
     name: '', email: '', phone: '+974 ', area: '', zone: '', street: '', building: '', unit: '', instructions: '',
   })
 
-  // Require registered/logged-in account before booking/checkout
+  // Allow direct guest checkout without forcing login/registration
   useEffect(() => {
-    if (isLoggingOut) return
-    const token = getToken()
-    if (!currentUser && !token) {
-      router.replace('/register?next=/checkout')
-      return
-    }
     setAuthReady(true)
-  }, [currentUser, isLoggingOut, router])
+  }, [])
 
   // Prefill name, email, and phone automatically if signed in
   useEffect(() => {
@@ -68,11 +62,6 @@ export default function CheckoutView() {
   }
 
   const handlePlaceOrder = async (summaryData) => {
-    if (!currentUser && !getToken()) {
-      router.replace('/register?next=/checkout')
-      return
-    }
-
     // 1. Cart must contain items
     const itemsToOrder = summaryData?.items || []
     if (!itemsToOrder || itemsToOrder.length === 0) {

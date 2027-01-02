@@ -50,6 +50,21 @@ export function getFlyerImageUrl(imagePath) {
   return cleanPath;
 }
 
+const DEFAULT_FETCH_TIMEOUT_MS = 12000;
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = DEFAULT_FETCH_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Fetch active weekly flyers from backend REST API
  */
@@ -62,7 +77,8 @@ export async function getWeeklyFlyers(params = {}) {
       }
     });
 
-    const res = await fetch(`${API_URL}/flyers?${searchParams.toString()}`, {
+    const query = searchParams.toString();
+    const res = await fetchWithTimeout(`${API_URL}/flyers${query ? `?${query}` : ''}`, {
       cache: 'no-store',
     });
 
@@ -76,8 +92,9 @@ export async function getWeeklyFlyers(params = {}) {
   }
 }
 
-export async function getFlyerById(id) {
-  const res = await fetch(`${API_URL}/flyers/${encodeURIComponent(id)}`, {
+export async function getFlyerById(id, { includeProducts = false } = {}) {
+  const query = includeProducts ? '?includeProducts=true' : '';
+  const res = await fetchWithTimeout(`${API_URL}/flyers/${encodeURIComponent(id)}${query}`, {
     cache: 'no-store',
   })
   if (!res.ok) throw new Error(`Flyer request failed (${res.status})`)

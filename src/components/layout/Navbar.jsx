@@ -652,33 +652,7 @@ export default function Navbar({
 
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <Link
-              href={currentUser ? '/profile' : '/login'}
-              aria-label={currentUser ? (isArabic ? 'حسابي' : 'My Account') : (isArabic ? 'تسجيل الدخول' : 'Sign In')}
-              className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" className="w-[21px] h-[21px]" aria-hidden="true">
-                <path d="M20 21a8 8 0 1 0-16 0" />
-                <circle cx="12" cy="8" r="4" />
-              </svg>
-            </Link>
-
-            {currentUser && (
-              <Link
-                href="/profile?tab=notifications"
-                aria-label={isArabic ? 'الإشعارات' : 'Notifications'}
-                className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
-              >
-                <BellNavIcon className="w-[21px] h-[21px]" />
-                {displayNotifications > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-action-red text-white text-[10px] font-bold flex items-center justify-center leading-none border border-white">
-                    <AnimatedCounter value={displayNotifications} />
-                  </span>
-                )}
-              </Link>
-            )}
-
-            <Link
-              href={currentUser ? '/profile?tab=wishlist' : '/register?next=%2Fprofile%3Ftab%3Dwishlist'}
+              href="/wishlist"
               aria-label={isArabic ? 'المفضلة' : 'Wishlist'}
               className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
             >
@@ -691,7 +665,7 @@ export default function Navbar({
             </Link>
 
             <Link
-              href={currentUser ? '/profile?tab=cart' : '/register?next=%2Fprofile%3Ftab%3Dcart'}
+              href="/cart"
               aria-label={t('cart')}
               className="relative w-9 h-9 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
             >
@@ -769,7 +743,7 @@ export default function Navbar({
             </Link>
 
             <Link
-              href={currentUser ? '/profile?tab=wishlist' : '/register?next=%2Fprofile%3Ftab%3Dwishlist'}
+              href="/wishlist"
               aria-label={isArabic ? 'المفضلة' : 'Wishlist'}
               className="relative min-h-11 inline-flex items-center gap-2 text-charcoal hover:text-action-red transition-colors cursor-pointer group"
             >
@@ -787,7 +761,7 @@ export default function Navbar({
             </Link>
 
             <Link
-              href={currentUser ? '/profile?tab=cart' : '/register?next=%2Fprofile%3Ftab%3Dcart'}
+              href="/cart"
               aria-label={t('cart')}
               className="relative min-h-11 inline-flex items-center gap-2 text-charcoal hover:text-action-red transition-colors cursor-pointer group"
             >
@@ -801,124 +775,6 @@ export default function Navbar({
                 {t('cart')}
               </span>
             </Link>
-
-            {currentUser && (
-              <Link
-                href="/profile?tab=notifications"
-                aria-label={isArabic ? 'الإشعارات' : 'Notifications'}
-                title={isArabic ? 'الإشعارات' : 'Notifications'}
-                className="relative w-10 h-10 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-charcoal hover:text-action-red transition-colors"
-              >
-                <BellNavIcon className="w-[21px] h-[21px]" />
-                {displayNotifications > 0 && (
-                  <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-action-red text-white text-[10px] font-bold flex items-center justify-center leading-none shadow-xs border border-white">
-                    <AnimatedCounter value={displayNotifications} />
-                  </span>
-                )}
-              </Link>
-            )}
-
-            {/* Account / Sign In Menu */}
-            {currentUser ? (
-              <div
-                className="relative"
-                onMouseEnter={() => {
-                  setAccountOpen(true)
-                  setLangOpen(false)
-                }}
-                onMouseLeave={() => setAccountOpen(false)}
-              >
-                <button
-                  type="button"
-                  onClick={() => setAccountOpen((prev) => !prev)}
-                  aria-expanded={accountOpen}
-                  aria-haspopup="menu"
-                  className="min-h-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 text-[12.5px] font-bold text-charcoal transition-colors cursor-pointer"
-                >
-                  <span className="w-6 h-6 rounded-full bg-action-red text-white text-[11px] font-black flex items-center justify-center shrink-0 overflow-hidden">
-                    {currentUser.avatar ? (
-                      <img
-                        src={currentUser.avatar}
-                        alt={currentUser.name || 'Profile'}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      firstUserName.charAt(0).toUpperCase()
-                    )}
-                  </span>
-                  <span className="max-w-[92px] truncate">{firstUserName}</span>
-                  <ChevronDownIcon className={`w-3.5 h-3.5 text-muted-text transition-transform ${accountOpen ? 'rotate-180' : ''}`} />
-                </button>
-
-                {accountOpen && (
-                  <div className="pcs-menu-enter absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-[60]">
-                    <div
-                      role="menu"
-                      className="w-52 rounded-2xl bg-white shadow-xl border border-slate-100 py-1.5 overflow-hidden"
-                    >
-                      <div className="px-4 py-2 border-b border-slate-100">
-                        <p className="text-[12.5px] font-bold text-charcoal truncate">{currentUser.name}</p>
-                        <p className="text-[11px] text-muted-text truncate">{currentUser.email}</p>
-                      </div>
-                      <Link
-                        href="/profile"
-                        onClick={() => setAccountOpen(false)}
-                        className="block px-4 py-2 text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
-                      >
-                        {isArabic ? 'حسابي' : 'My Profile'}
-                      </Link>
-                      <Link
-                        href="/profile?tab=orders"
-                        onClick={() => setAccountOpen(false)}
-                        className="block px-4 py-2 text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
-                      >
-                        {isArabic ? 'طلباتي' : 'My Orders'}
-                      </Link>
-                      <Link
-                        href="/profile?tab=addresses"
-                        onClick={() => setAccountOpen(false)}
-                        className="block px-4 py-2 text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
-                      >
-                        {isArabic ? 'العناوين المحفوظة' : 'Saved Addresses'}
-                      </Link>
-                      <Link
-                        href="/profile?tab=notifications"
-                        onClick={() => setAccountOpen(false)}
-                        className="flex items-center justify-between px-4 py-2 text-[13px] font-semibold text-charcoal hover:bg-[#FEF2F2] hover:text-action-red transition-colors"
-                      >
-                        <span>{isArabic ? 'الإشعارات' : 'Notifications'}</span>
-                        {displayNotifications > 0 && (
-                          <span className="px-1.5 py-0.5 rounded-full bg-action-red text-white text-[10px] font-bold leading-none">
-                            {displayNotifications}
-                          </span>
-                        )}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAccountOpen(false)
-                          store.logout('/')
-                        }}
-                        className="w-full text-left rtl:text-right px-4 py-2 mt-1 border-t border-slate-100 text-[13px] font-bold text-action-red hover:bg-red-50 transition-colors cursor-pointer"
-                      >
-                        {isArabic ? 'تسجيل الخروج' : 'Sign Out'}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                href="/login"
-                className="min-h-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 bg-white hover:border-action-red hover:text-action-red text-[12.5px] font-bold text-charcoal transition-colors whitespace-nowrap"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 shrink-0" aria-hidden="true">
-                  <path d="M20 21a8 8 0 1 0-16 0" />
-                  <circle cx="12" cy="8" r="4" />
-                </svg>
-                <span>{isArabic ? 'تسجيل الدخول' : 'Sign In'}</span>
-              </Link>
-            )}
           </div>
         </div>
       </div>
@@ -1058,60 +914,6 @@ export default function Navbar({
               </button>
             </div>
 
-            {/* Mobile Account / Track Order Quick Actions */}
-            {currentUser ? (
-              <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-2 bg-slate-50">
-                <Link
-                  href="/profile"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 min-w-0"
-                >
-                  <span className="w-9 h-9 rounded-full bg-action-red text-white text-sm font-black flex items-center justify-center shrink-0 overflow-hidden">
-                    {currentUser.avatar ? (
-                      <img
-                        src={currentUser.avatar}
-                        alt={currentUser.name || 'Profile'}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      firstUserName.charAt(0).toUpperCase()
-                    )}
-                  </span>
-                  <div className="min-w-0 leading-tight">
-                    <p className="text-[13px] font-bold text-charcoal truncate">{currentUser.name}</p>
-                    <p className="text-[11px] text-muted-text">{isArabic ? 'عرض الملف الشخصي' : 'View Profile & Orders'}</p>
-                  </div>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    store.logout('/')
-                  }}
-                  className="px-2.5 py-1.5 rounded-lg bg-red-50 text-action-red text-[11.5px] font-bold shrink-0 cursor-pointer"
-                >
-                  {isArabic ? 'خروج' : 'Logout'}
-                </button>
-              </div>
-            ) : (
-              <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2 bg-slate-50">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 min-h-9 rounded-lg bg-action-red text-white text-[12.5px] font-bold flex items-center justify-center"
-                >
-                  {isArabic ? 'تسجيل الدخول' : 'Sign In'}
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 min-h-9 rounded-lg bg-white border border-slate-200 text-charcoal text-[12.5px] font-bold flex items-center justify-center"
-                >
-                  {isArabic ? 'إنشاء حساب' : 'Register'}
-                </Link>
-              </div>
-            )}
-
             {/* Mobile Track Order CTA */}
             <Link
               href="/track-order"
@@ -1164,9 +966,9 @@ export default function Navbar({
                 )
               })}
               <Link
-                href={currentUser ? '/profile?tab=cart' : '/register?next=%2Fprofile%3Ftab%3Dcart'}
+                href="/cart"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${pathname === '/profile'
+                className={`w-full px-3 py-2.5 rounded-lg flex items-center justify-between text-[13.5px] font-medium transition-colors ${pathname === '/cart'
                   ? 'bg-action-red/20 text-action-red'
                   : 'text-gray-800 hover:bg-gray-100 hover:text-action-red'
                   }`}

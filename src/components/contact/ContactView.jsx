@@ -1,416 +1,588 @@
 'use client'
 
-import Link from 'next/link'
-import ContactFormCard from './ContactFormCard'
-import ScrollReveal from '../common/ScrollReveal'
 import companyInfo from '../../data/companyInfo'
 import { useLanguage } from '../../context/LanguageContext'
 
 export default function ContactView() {
-  const { isRtl } = useLanguage()
+  const { isArabic } = useLanguage()
 
-  const directChannels = [
+  const heroFeatures = [
+    {
+      title: isArabic ? 'متجر موثوق' : 'Trusted Store',
+      desc: isArabic ? 'خدمة عملاء الدوحة' : 'Serving Doha customers',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      ),
+    },
+    {
+      title: isArabic ? 'دعم متخصص' : 'Expert Support',
+      desc: isArabic ? 'استشارات سريعة وعملية' : 'Quick, practical advice',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <path d="M4 13a8 8 0 0 1 16 0" />
+          <rect x="3" y="13" width="3.2" height="5.5" rx="1.4" />
+          <rect x="17.8" y="13" width="3.2" height="5.5" rx="1.4" />
+        </svg>
+      ),
+    },
+    {
+      title: isArabic ? 'جاهز للأعمال' : 'Business Ready',
+      desc: isArabic ? 'توريد الجملة والتأجير' : 'Bulk supply and leasing',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        </svg>
+      ),
+    },
+  ]
+
+  const getInTouchCards = [
+    {
+      id: 'address',
+      title: isArabic ? 'عنوان المتجر' : 'Store Address',
+      line1: isArabic
+        ? 'البرج 1، الطابق الثاني، مكتب 201، مول المرقاب، شارع المرقاب الجديد، الدوحة'
+        : 'Tower 1, 2nd Floor, Office No 201 Al-Mirqab Mall, Al Mirqab Al Jadeed St, Doha',
+      cta: isArabic ? 'احصل على الاتجاهات' : 'Get Directions',
+      href: companyInfo.location.googleMapsUrl,
+      external: true,
+      iconBg: 'bg-rose-50 text-action-red',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      ),
+    },
     {
       id: 'phone',
-      label: isRtl ? 'الهاتف المباشر' : 'Call Directly',
-      primary: companyInfo.phones.primary,
-      secondary: companyInfo.phones.additionalPhone,
+      title: isArabic ? 'الهاتف' : 'Phone',
+      line1: companyInfo.phones.whatsapp,
+      line2: companyInfo.phones.primary,
+      cta: isArabic ? 'اتصل بنا' : 'Call Us',
       href: companyInfo.phones.callUrl,
       external: false,
-      accentBg: 'bg-rose-50',
-      accentText: 'text-action-red',
       ltr: true,
+      iconBg: 'bg-rose-50 text-action-red',
       icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
         </svg>
       ),
     },
     {
       id: 'whatsapp',
-      label: isRtl ? 'واتساب الرسمي' : 'Official WhatsApp',
-      primary: companyInfo.phones.whatsapp,
-      secondary: isRtl ? 'رد فوري على الاستفسارات والطلبات' : 'Fast response for stock & enquiries',
+      title: isArabic ? 'واتساب' : 'WhatsApp',
+      line1: companyInfo.phones.whatsapp,
+      line2: isArabic ? 'تحدث معنا عبر واتساب' : 'Chat with us on WhatsApp',
+      cta: isArabic ? 'ابدأ المحادثة' : 'Chat Now',
       href: companyInfo.phones.whatsappUrl,
       external: true,
-      accentBg: 'bg-emerald-50',
-      accentText: 'text-[#15803D]',
       ltr: true,
+      iconBg: 'bg-emerald-50 text-[#15803D]',
       icon: (
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
           <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
         </svg>
       ),
     },
     {
-      id: 'general-email',
-      label: isRtl ? 'الاستفسارات العامة' : 'General Enquiries',
-      primary: companyInfo.emails.general,
-      secondary: isRtl ? 'توافر المنتجات والطلبات' : 'Product availability & support',
-      href: `mailto:${companyInfo.emails.general}`,
+      id: 'b2b',
+      title: isArabic ? 'مبيعات الشركات / B2B' : 'Business Sales / B2B',
+      line1: companyInfo.emails.b2b,
+      line2: isArabic
+        ? 'عروض الأسعار، التأجير، طلبات الجملة، والمشتريات'
+        : 'Quotes, leasing, bulk orders, and procurement',
+      cta: isArabic ? 'مراسلة مبيعات الشركات' : 'Email Business Sales',
+      href: `mailto:${companyInfo.emails.b2b}`,
       external: false,
-      accentBg: 'bg-blue-50',
-      accentText: 'text-[#1D4ED8]',
       ltr: true,
+      iconBg: 'bg-rose-50 text-action-red',
       icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
           <rect width="20" height="16" x="2" y="4" rx="2" />
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
         </svg>
       ),
     },
     {
-      id: 'b2b-email',
-      label: isRtl ? 'مبيعات الشركات B2B' : 'Business & Corporate',
-      primary: companyInfo.emails.b2b,
-      secondary: isRtl ? 'عروض الأسعار وطلبات الجملة' : 'Bulk procurement & quotations',
-      href: `mailto:${companyInfo.emails.b2b}`,
+      id: 'general',
+      fullSpan: true,
+      title: isArabic ? 'الاستفسارات العامة' : 'General Enquiries',
+      line1: companyInfo.emails.general,
+      line2: isArabic
+        ? 'المنتجات، التوفر، والمساعدة العامة'
+        : 'Products, availability, and general assistance',
+      cta: isArabic ? 'إرسال بريد إلكتروني' : 'Send Email',
+      href: `mailto:${companyInfo.emails.general}`,
       external: false,
-      accentBg: 'bg-amber-50',
-      accentText: 'text-[#B45309]',
       ltr: true,
+      iconBg: 'bg-rose-50 text-action-red',
       icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      ),
+    },
+  ]
+
+  const businessSolutions = [
+    {
+      title: isArabic ? 'توريد الجملة' : 'Bulk Supply',
+      desc: isArabic ? 'تسعير الكميات' : 'Volume pricing',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+          <path d="m3.3 7 8.7 5 8.7-5" />
+          <path d="M12 22V12" />
+        </svg>
+      ),
+    },
+    {
+      title: isArabic ? 'تأجير الأجهزة' : 'IT Leasing',
+      desc: isArabic ? 'حلول مرنة' : 'Flexible solutions',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
           <rect x="2" y="7" width="20" height="14" rx="2" />
           <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
         </svg>
       ),
     },
     {
-      id: 'qc-email',
-      label: isRtl ? 'الضمان ومراقبة الجودة' : 'Warranty & Service Desk',
-      primary: companyInfo.emails.qc,
-      secondary: isRtl ? 'الأحد–الخميس 10:00 ص – 5:00 م' : 'Sun–Thu 10:00 am – 5:00 pm',
-      href: `mailto:${companyInfo.emails.qc}`,
-      external: false,
-      accentBg: 'bg-slate-100',
-      accentText: 'text-charcoal',
-      ltr: true,
+      title: isArabic ? 'طلبات عروض الأسعار' : 'Quote Requests',
+      desc: isArabic ? 'عروض أسعار سريعة' : 'Fast quotations',
       icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      ),
+    },
+    {
+      title: isArabic ? 'المشتريات' : 'Procurement',
+      desc: isArabic ? 'دعم متكامل' : 'End-to-end support',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
           <path d="m9 12 2 2 4-4" />
         </svg>
       ),
     },
   ]
 
-  const b2bHighlights = [
-    {
-      title: isRtl ? 'توريد الكميات' : 'Bulk Supply',
-      desc: isRtl ? 'تسعير مخصص للشركات والمؤسسات' : 'Competitive volume pricing',
-    },
-    {
-      title: isRtl ? 'تجهيز حسب الطلب' : 'Custom Systems',
-      desc: isRtl ? 'محطات عمل وأجهزة مهيأة لاحتياجك' : 'Tailored workstation builds',
-    },
-    {
-      title: isRtl ? 'عروض أسعار سريعة' : 'Fast Quotations',
-      desc: isRtl ? 'عروض رسمية واضحة خلال وقت قصير' : 'Official formal quotes fast',
-    },
-    {
-      title: isRtl ? 'دعم المشتريات' : 'End-to-End Support',
-      desc: isRtl ? 'تنسيق التوريد والتسليم بالدوحة' : 'Smooth Doha procurement',
-    },
-  ]
-
   return (
-    <div className="w-full bg-white min-h-screen overflow-x-clip">
-      {/* BAND 1: ABOUT-US STYLE FULL-WIDTH BLENDED HERO BANNER */}
-      <section
-        aria-label="Contact Prestige Computers Banner"
-        className="relative w-full overflow-hidden bg-charcoal text-white min-h-[260px] sm:min-h-[290px] lg:min-h-[320px] flex items-stretch"
-      >
-        {/* Right Showroom Background Photo with Smooth Gradient Edge Blend */}
-        <div
-          className={`absolute top-0 ${isRtl ? 'left-0' : 'right-0'} w-full sm:w-[62%] lg:w-[58%] h-full`}
-        >
-          <img
-            src="/contact-showroom.jpg"
-            alt="Prestige Computers Showroom at Al Mirqab Mall, Doha"
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className={`absolute inset-0 bg-gradient-to-t ${
-              isRtl ? 'sm:bg-gradient-to-l' : 'sm:bg-gradient-to-r'
-            } from-charcoal via-charcoal/70 sm:via-charcoal/20 to-transparent`}
-          />
-        </div>
+    <div className="w-full bg-[#F8FAFC] min-h-screen text-charcoal" dir={isArabic ? 'rtl' : 'ltr'}>
+      <div className="max-w-[1450px] mx-auto px-4 lg:px-6 py-6 sm:py-8 space-y-6">
+        {/* 1. Hero Split Card */}
+        <section className="rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-8 shadow-2xs grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="lg:col-span-6 space-y-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-action-red">
+              {isArabic ? 'اتصل بنا' : 'CONTACT US'}
+            </p>
+            <h1 className="text-3xl sm:text-[46px] font-black leading-[1.08] tracking-tight">
+              <span className="block text-charcoal">{isArabic ? 'نحن هنا' : "We're Here"}</span>
+              <span className="block text-action-red">{isArabic ? 'لمساعدتك دائماً' : 'To Help You'}</span>
+            </h1>
+            <p className="max-w-lg text-sm sm:text-[15px] leading-relaxed text-slate-600">
+              {isArabic
+                ? 'هل لديك أسئلة حول عروضنا الأسبوعية أو منتجاتنا أو تحتاج إلى استشارة متخصصة؟ فريقنا جاهز لمساعدتك.'
+                : 'Have questions about our weekly flyers, products, or need expert advice? Our team is ready to assist you.'}
+            </p>
 
-        {/* Left Dark Angled Backdrop + Content Aligned to Container */}
-        <div className="relative z-10 w-full flex items-stretch">
-          <div
-            className={`w-full ${
-              isRtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r'
-            } from-charcoal via-charcoal/95 sm:via-charcoal/85 to-charcoal/35 sm:to-transparent`}
-          >
-            <div className="max-w-[1450px] mx-auto px-4 lg:px-6 h-full flex flex-col justify-center py-8 sm:py-10 lg:py-12">
-              <div className="max-w-[540px]">
-                {/* Eyebrow with red accent bar (matches About Us) */}
-                <div className="flex items-center gap-2 mb-2.5 sm:mb-3">
-                  <span className="w-5 sm:w-6 h-[2px] bg-action-red" />
-                  <span className="text-[11px] sm:text-[12px] font-bold text-[#e5e7eb] uppercase tracking-[0.14em]">
-                    {isRtl ? 'تواصل مع بريستيج للكمبيوتر' : 'Contact Prestige Computers'}
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {heroFeatures.map((feat) => (
+                <div
+                  key={feat.title}
+                  className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3 flex items-start gap-2.5"
+                >
+                  <span className="w-8 h-8 rounded-full bg-rose-50 text-action-red flex items-center justify-center shrink-0">
+                    {feat.icon}
                   </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold text-charcoal">{feat.title}</p>
+                    <p className="text-[11px] text-muted-text leading-snug mt-0.5">{feat.desc}</p>
+                  </div>
                 </div>
+              ))}
+            </div>
+          </div>
 
-                {/* Bold Italic Heading */}
-                <h1 className="text-[34px] sm:text-[44px] lg:text-[52px] font-bold italic tracking-[-0.03em] leading-[1.08] text-white">
-                  {isRtl ? (
-                    <>تواصل <span className="text-action-red">معنا</span></>
-                  ) : (
-                    <>Contact <span className="text-action-red">Us</span></>
-                  )}
-                </h1>
-
-                {/* Clean Subtitle */}
-                <p className="mt-3 sm:mt-4 text-[13px] sm:text-[14.5px] lg:text-[15.5px] text-[#d1d5db] font-normal leading-relaxed max-w-[460px]">
-                  {isRtl
-                    ? 'هل لديك استفسار حول الأجهزة المتوفرة، المواصفات، الطلبات، أو عروض الشركات؟ تواصل مع فريقنا في الدوحة مباشرة.'
-                    : 'Questions about in-stock systems, specifications, order tracking, or business quotes? Reach our Doha team directly.'}
-                </p>
-
-                {/* Direct Action Buttons */}
-                <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
-                  <a
-                    href={companyInfo.phones.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-10 px-5 py-2.5 rounded-xl bg-action-red hover:bg-[#a81228] text-white text-[13px] font-bold transition-colors inline-flex items-center gap-2 shadow-xs"
-                  >
-                    <span>{isRtl ? 'محادثة واتساب' : 'Chat on WhatsApp'}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a
-                    href={companyInfo.phones.callUrl}
-                    className="min-h-10 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[13px] font-semibold transition-colors inline-flex items-center gap-2 border border-white/15"
-                  >
-                    <bdi dir="ltr">{companyInfo.phones.primary}</bdi>
-                  </a>
+          <div className="lg:col-span-6">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 shadow-md aspect-[16/10] bg-charcoal">
+              <img
+                src="/contact-showroom.jpg"
+                alt="Prestige Computers Showroom at Al Mirqab Mall, Doha"
+                className="w-full h-full object-cover"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex flex-wrap items-end justify-between gap-3 text-white">
+                <div>
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-white/80">
+                    PRESTIGE COMPUTERS
+                  </p>
+                  <p className="text-lg sm:text-xl font-black text-white">
+                    {isArabic ? 'مول المرقاب، الدوحة' : 'Al Mirqab Mall, Doha'}
+                  </p>
                 </div>
+                <a
+                  href="#our-location"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-white/25 bg-black/55 hover:bg-action-red px-4 text-xs font-bold text-white backdrop-blur-xs transition-colors"
+                >
+                  <span>{isArabic ? 'زيارة متجرنا' : 'Visit Our Store'}</span>
+                  <span aria-hidden="true">{isArabic ? '←' : '→'}</span>
+                </a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* BAND 2: MESSAGE FORM + DIRECT CHANNELS & WORKING HOURS */}
-      <section aria-label="Message Form and Direct Contact Channels" className="w-full bg-[#F8FAFC] py-10 sm:py-14 border-y border-slate-200/80">
-        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
-          <ScrollReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-              {/* Left: Clean Enquiry Form */}
-              <div className="lg:col-span-7">
-                <ContactFormCard />
+        {/* 2. Get In Touch + Talk To Our Team */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left: Get In Touch */}
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-7 shadow-2xs space-y-5">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black text-charcoal">
+                {isArabic ? 'تواصل معنا' : 'Get In Touch'}
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-slate-600">
+                {isArabic ? 'جميع الطرق المباشرة للتواصل مع فريقنا.' : 'All the direct ways to reach our team.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {getInTouchCards.map((card) => (
+                <div
+                  key={card.id}
+                  className={`rounded-xl border border-slate-200/90 bg-white p-4 flex flex-col justify-between gap-3 ${
+                    card.fullSpan ? 'sm:col-span-2' : ''
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${card.iconBg}`}>
+                      {card.icon}
+                    </span>
+                    <div className="min-w-0 space-y-0.5">
+                      <h3 className="text-sm font-extrabold text-charcoal">{card.title}</h3>
+                      <p className="text-xs text-slate-600 break-words" dir={card.ltr ? 'ltr' : undefined}>
+                        {card.line1}
+                      </p>
+                      {card.line2 && (
+                        <p className="text-xs text-slate-600 break-words" dir={card.ltr ? 'ltr' : undefined}>
+                          {card.line2}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <a
+                    href={card.href}
+                    target={card.external ? '_blank' : undefined}
+                    rel={card.external ? 'noopener noreferrer' : undefined}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-action-red hover:underline self-start ps-12"
+                  >
+                    <span>{card.cta}</span>
+                    <span aria-hidden="true">{isArabic ? '←' : '→'}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Dark Talk To Our Team Card */}
+          <div className="lg:col-span-5 rounded-2xl bg-[#101318] text-white p-5 sm:p-7 shadow-md flex flex-col justify-between gap-5">
+            <div className="space-y-4">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-action-red">
+                  {isArabic ? 'تحدث مع فريقنا' : 'TALK TO OUR TEAM'}
+                </p>
+                <h2 className="mt-1 text-2xl sm:text-[28px] font-black text-white leading-tight">
+                  {isArabic ? 'اختر ما يناسبك' : 'Choose what suits you'}
+                </h2>
+                <p className="mt-1.5 text-xs sm:text-[13px] text-white/75">
+                  {isArabic
+                    ? 'المبيعات والدعم والاتجاهات واستفسارات الشركات.'
+                    : 'Sales, support, directions, and business enquiries.'}
+                </p>
               </div>
 
-              {/* Right: Consolidated Direct Contact Card + Store Hours */}
-              <div className="lg:col-span-5 flex flex-col justify-between gap-5">
-                <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-[0_12px_32px_rgba(15,23,42,0.05)] flex-1 flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+              <div className="space-y-2.5">
+                <a
+                  href={companyInfo.phones.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full rounded-xl bg-action-red hover:bg-[#a81228] px-4 py-3 flex items-center justify-between gap-3 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0">
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
+                      </svg>
+                    </span>
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-action-red">
-                        {isRtl ? 'قنوات التواصل المباشرة' : 'Direct Channels'}
-                      </span>
-                      <h2 className="mt-0.5 text-[21px] sm:text-[23px] font-extrabold text-charcoal tracking-tight">
-                        {isRtl ? 'تواصل معنا فوراً' : 'Get In Touch'}
-                      </h2>
+                      <p className="text-sm font-bold text-white">{isArabic ? 'تحدث عبر واتساب' : 'Chat on WhatsApp'}</p>
+                      <p className="text-[11px] text-white/85">{isArabic ? 'احصل على إجابات سريعة' : 'Get quick answers'}</p>
                     </div>
-                    <span className="w-9 h-9 rounded-2xl bg-[#FEF2F2] text-action-red inline-flex items-center justify-center shrink-0">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5" aria-hidden="true">
+                  </div>
+                  <span aria-hidden="true" className="text-white">{isArabic ? '←' : '→'}</span>
+                </a>
+
+                <a
+                  href={companyInfo.phones.callUrl}
+                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] px-4 py-3 flex items-center justify-between gap-3 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-white/10 text-white/85 flex items-center justify-center shrink-0">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                       </svg>
                     </span>
-                  </div>
-
-                  <div className="space-y-2.5 flex-1 flex flex-col justify-center">
-                    {directChannels.map((ch) => (
-                      <a
-                        key={ch.id}
-                        href={ch.href}
-                        target={ch.external ? '_blank' : undefined}
-                        rel={ch.external ? 'noopener noreferrer' : undefined}
-                        className="rounded-2xl bg-[#F8FAFC] hover:bg-white border border-slate-200/75 hover:border-action-red/35 hover:shadow-[0_6px_16px_rgba(15,23,42,0.06)] px-3.5 py-3 flex items-center gap-3.5 group transition-all"
-                      >
-                        <div className={`w-10 h-10 rounded-xl ${ch.accentBg} ${ch.accentText} flex items-center justify-center shrink-0`}>
-                          {ch.icon}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
-                            {ch.label}
-                          </div>
-                          <div className="text-[14px] font-extrabold text-charcoal group-hover:text-action-red transition-colors truncate mt-0.5">
-                            {ch.ltr ? <bdi dir="ltr">{ch.primary}</bdi> : ch.primary}
-                          </div>
-                          <div className="text-[11.5px] text-slate-500 truncate">
-                            {ch.secondary}
-                          </div>
-                        </div>
-                        <span className="w-7 h-7 rounded-full bg-white border border-slate-200/80 text-slate-400 group-hover:bg-action-red group-hover:border-action-red group-hover:text-white inline-flex items-center justify-center transition-all shrink-0 text-xs font-bold rtl:rotate-180">
-                          →
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Store Hours Card */}
-                <div className="relative overflow-hidden bg-gradient-to-br from-[#101318] via-[#151922] to-[#1D222D] text-white rounded-3xl p-6 shadow-[0_12px_30px_rgba(16,19,24,0.16)] border border-white/10">
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-action-red/20 border border-action-red/30 text-rose-300 flex items-center justify-center shrink-0">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5" aria-hidden="true">
-                          <circle cx="12" cy="12" r="10" />
-                          <polyline points="12 6 12 12 16 14" />
-                        </svg>
-                      </div>
-                      <div>
-                        <h3 className="text-[16.5px] font-extrabold leading-tight">
-                          {isRtl ? 'ساعات العمل' : 'Showroom Hours'}
-                        </h3>
-                        <p className="text-[11.5px] text-slate-300 mt-0.5">
-                          {isRtl ? 'توقيت الدوحة (GMT+3)' : 'Al-Mirqab Mall · GMT+3'}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300">
-                      {isRtl ? 'مفتوح يومياً' : 'Open Daily'}
-                    </span>
-                  </div>
-
-                  <div className="space-y-2 text-[13px]">
-                    <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5">
-                      <span className="text-slate-300 font-medium">{isRtl ? 'السبت – الخميس' : 'Saturday – Thursday'}</span>
-                      <span className="font-bold text-white">{isRtl ? '10:00 ص – 10:00 م' : '10:00 AM – 10:00 PM'}</span>
-                    </div>
-                    <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5">
-                      <span className="text-slate-300 font-medium">{isRtl ? 'الجمعة' : 'Friday'}</span>
-                      <span className="font-bold text-white">{isRtl ? '2:30 م – 10:30 م' : '2:30 PM – 10:30 PM'}</span>
+                    <div>
+                      <p className="text-sm font-bold text-white">{isArabic ? 'اتصل الآن' : 'Call Now'}</p>
+                      <p className="text-[11px] text-white/70" dir="ltr">
+                        {companyInfo.phones.whatsapp} / {companyInfo.phones.primary}
+                      </p>
                     </div>
                   </div>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* BAND 3: SOLUTIONS BUILT FOR YOUR BUSINESS */}
-      <section className="w-full bg-white py-10 sm:py-14">
-        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
-          <ScrollReveal>
-            <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2E5E9] overflow-hidden shadow-xs">
-              <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[320px]">
-                  <img
-                    src="/contact-b2b.jpg"
-                    alt="Prestige Computers Business and Enterprise IT Procurement"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
-                  <span className="text-[11.5px] font-bold uppercase tracking-wider text-action-red">
-                    {isRtl ? 'الشركات والمؤسسات' : 'Business & Enterprise'}
-                  </span>
-                  <h2 className="mt-1.5 text-[24px] sm:text-[28px] font-extrabold text-charcoal tracking-tight">
-                    {isRtl ? 'حلول تقنية مصممة لأعمالك' : 'Solutions Built for Your Business'}
-                  </h2>
-                  <p className="mt-2 text-[14px] text-muted-text max-w-xl">
-                    {isRtl
-                      ? 'تجهيز مكتبي موثوق ودعم عملي لطلبات الشركات والمدارس والمؤسسات في قطر.'
-                      : 'Reliable IT equipment, workstations, and practical procurement support for Qatar organizations.'}
-                  </p>
-
-                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {b2bHighlights.map((item) => (
-                      <div key={item.title} className="rounded-xl bg-[#F6F7F9] border border-[#EBEEF2] p-4">
-                        <div className="text-[14.5px] font-bold text-charcoal">{item.title}</div>
-                        <div className="text-[12.5px] text-muted-text mt-1">{item.desc}</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6">
-                    <a
-                      href={`mailto:${companyInfo.emails.b2b}?subject=Corporate%20Quote%20Request`}
-                      className="min-h-11 px-5 py-2.5 rounded-xl bg-charcoal hover:bg-action-red text-white text-[13.5px] font-bold transition-colors inline-flex items-center gap-2"
-                    >
-                      <span>{isRtl ? 'اطلب عرض سعر للشركات' : 'Request Business Quote'}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* BAND 4: SHOWROOM LOCATION & EMBEDDED MAP */}
-      <section className="w-full bg-[#F6F7F9] py-10 sm:py-14 border-t border-[#E6E9EE]">
-        <div className="max-w-[1450px] mx-auto px-4 lg:px-6">
-          <ScrollReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-              <div className="lg:col-span-5 space-y-5">
-                <div>
-                  <span className="text-[11.5px] font-bold uppercase tracking-wider text-action-red">
-                    {isRtl ? 'موقع المعرض' : 'Our Location'}
-                  </span>
-                  <h2 className="mt-1.5 text-[24px] sm:text-[30px] font-extrabold text-charcoal tracking-tight">
-                    {isRtl ? 'تفضل بزيارة برستيج كمبيوترز' : 'Visit Prestige Computers'}
-                  </h2>
-                </div>
-
-                <div className="rounded-2xl bg-white border border-[#E2E5E9] p-5 sm:p-6 space-y-3 shadow-xs">
-                  <div className="text-[16.5px] font-extrabold text-charcoal">
-                    {isRtl ? 'مول المرقاب، الدوحة' : companyInfo.location.mall}
-                  </div>
-                  <p className="text-[13.5px] text-muted-text leading-relaxed">
-                    {isRtl
-                      ? 'البرج 1، الطابق الثاني، مكتب 201، مول المرقاب، شارع المرقاب الجديد، الدوحة، قطر'
-                      : companyInfo.location.fullAddress}
-                  </p>
-                  <div className="pt-1 flex flex-wrap gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[#E2E5E9] text-[12px] font-semibold text-charcoal">
-                      {isRtl ? 'وصول سهل' : 'Easy Access'}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[#E2E5E9] text-[12px] font-semibold text-charcoal">
-                      {isRtl ? 'مواقف للعملاء' : 'Customer Parking'}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[#E2E5E9] text-[12px] font-semibold text-charcoal">
-                      {isRtl ? 'استلام وفحص بالمعرض' : 'In-Store Pickup'}
-                    </span>
-                  </div>
-                </div>
+                  <span aria-hidden="true" className="text-white/80">{isArabic ? '←' : '→'}</span>
+                </a>
 
                 <a
-                  href={companyInfo.location.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center px-6 py-3 rounded-xl bg-action-red hover:bg-[#a81228] text-white text-[14px] font-bold transition-colors shadow-xs"
+                  href={`mailto:${companyInfo.emails.b2b}`}
+                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] px-4 py-3 flex items-center justify-between gap-3 transition-colors"
                 >
-                  {isRtl ? 'فتح الاتجاهات على خرائط جوجل' : 'Open Directions'} ↗
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-white/10 text-white/85 flex items-center justify-center shrink-0">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-white">{isArabic ? 'راسل مبيعات الشركات' : 'Email B2B Sales'}</p>
+                      <p className="text-[11px] text-white/70" dir="ltr">{companyInfo.emails.b2b}</p>
+                    </div>
+                  </div>
+                  <span aria-hidden="true" className="text-white/80">{isArabic ? '←' : '→'}</span>
+                </a>
+
+                <a
+                  href="#our-location"
+                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] px-4 py-3 flex items-center justify-between gap-3 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-white/10 text-white/85 flex items-center justify-center shrink-0">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+                        <path d="M3 9l2.4-4.8A2 2 0 0 1 7.2 3h9.6a2 2 0 0 1 1.8 1.2L21 9" />
+                        <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-white">{isArabic ? 'زيارة المعرض' : 'Visit Store'}</p>
+                      <p className="text-[11px] text-white/70">
+                        {isArabic ? 'مول المرقاب، الدوحة' : 'Al Mirqab Mall, Doha'}
+                      </p>
+                    </div>
+                  </div>
+                  <span aria-hidden="true" className="text-white/80">{isArabic ? '←' : '→'}</span>
                 </a>
               </div>
+            </div>
 
-              <div className="lg:col-span-7">
-                <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E2E5E9] shadow-sm h-[280px] sm:h-[380px] bg-white">
-                  <iframe
-                    title={isRtl ? 'خريطة برستيج كمبيوترز في مول المرقاب الدوحة' : 'Prestige Computers Al Mirqab Mall Doha Map'}
-                    src={companyInfo.location.googleMapsEmbed}
-                    className="w-full h-full border-0"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
+            <div className="pt-4 border-t border-white/10 flex items-start gap-3">
+              <span className="w-8 h-8 rounded-full bg-white/10 text-action-red flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+              <div className="text-xs">
+                <p className="font-bold text-white">{isArabic ? 'ساعات العمل' : 'Store Hours'}</p>
+                <p className="text-white/75 mt-0.5">
+                  {isArabic
+                    ? 'السبت إلى الخميس 10:00 ص - 10:00 م. الجمعة 2:30 م - 10:30 م.'
+                    : 'Saturday to Thursday 10:00 AM - 10:00 PM. Friday 2:30 PM - 10:30 PM.'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Solutions Built for Your Business Strip */}
+        <section className="rounded-2xl bg-white border border-slate-200/80 px-5 py-5 sm:px-7 shadow-2xs grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div className="lg:col-span-3">
+            <h2 className="text-base font-extrabold text-charcoal">
+              {isArabic ? 'حلول مصممة لأعمالك' : 'Solutions Built for Your Business'}
+            </h2>
+            <p className="mt-1 text-xs text-slate-600">
+              {isArabic
+                ? 'معدات تقنية موثوقة ودعم مشتريات عملي.'
+                : 'Reliable IT equipment and practical procurement support.'}
+            </p>
+          </div>
+
+          <div className="lg:col-span-9 grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {businessSolutions.map((sol) => (
+              <div key={sol.title} className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-full bg-rose-50 text-action-red flex items-center justify-center shrink-0">
+                  {sol.icon}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold text-charcoal">{sol.title}</p>
+                  <p className="text-[11px] text-muted-text truncate">{sol.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Our Location / Visit Prestige Computers */}
+        <section
+          id="our-location"
+          className="rounded-2xl bg-white border border-slate-200/80 overflow-hidden shadow-2xs"
+        >
+          <div className="px-5 py-5 sm:px-7 flex flex-wrap items-center justify-between gap-4 border-b border-slate-100">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-action-red">
+                {isArabic ? 'موقعنا' : 'OUR LOCATION'}
+              </p>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-charcoal">
+                {isArabic ? 'تفضل بزيارة برستيج كمبيوترز' : 'Visit Prestige Computers'}
+              </h2>
+              <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
+                {isArabic ? 'تجدنا داخل مول المرقاب في الدوحة.' : 'Find us inside Al Mirqab Mall in Doha.'}
+              </p>
+            </div>
+
+            <a
+              href={companyInfo.location.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white hover:border-action-red hover:text-action-red px-4 text-xs font-bold text-charcoal transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>{isArabic ? 'فتح الاتجاهات' : 'Open Directions'}</span>
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 flex flex-col justify-between bg-white">
+              <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                <img
+                  src="/banner/storefront.png"
+                  alt="Al Mirqab Mall Exterior"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-5 sm:p-6 space-y-3">
+                <h3 className="text-lg font-extrabold text-charcoal">
+                  {isArabic ? 'مول المرقاب' : 'Al Mirqab Mall'}
+                </h3>
+                <p className="text-xs sm:text-[13px] text-slate-600">
+                  {isArabic
+                    ? 'البرج 1، الطابق الثاني، مكتب 201، مول المرقاب، شارع المرقاب الجديد، الدوحة'
+                    : 'Tower 1, 2nd Floor, Office No 201 Al-Mirqab Mall, Al Mirqab Al Jadeed St, Doha'}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {[
+                    isArabic ? 'وصول سهل' : 'Easy access',
+                    isArabic ? 'مواقف للعملاء' : 'Customer parking',
+                    isArabic ? 'فريق متخصص' : 'Expert staff',
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full bg-[#F8FAFC] border border-slate-200/80 text-[11px] font-semibold text-charcoal"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+
+            <div className="lg:col-span-7 min-h-[300px] sm:min-h-[380px] bg-slate-100">
+              <iframe
+                title={isArabic ? 'خريطة برستيج كمبيوترز في مول المرقاب الدوحة' : 'Prestige Computers Al Mirqab Mall Doha Map'}
+                src={companyInfo.location.googleMapsEmbed}
+                className="w-full h-full min-h-[300px] border-0"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* 5. Bottom Dark Info Bar */}
+      <div className="w-full bg-[#101318] text-white border-t border-white/10">
+        <div className="max-w-[1450px] mx-auto px-4 lg:px-6 py-5 grid grid-cols-1 md:grid-cols-3 gap-5 divide-y md:divide-y-0 md:divide-x divide-white/10">
+          <div className="flex items-start gap-3 pt-2 md:pt-0">
+            <span className="w-9 h-9 rounded-full bg-action-red text-white flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div className="text-xs">
+              <p className="font-bold uppercase tracking-wider text-white/60">
+                {isArabic ? 'زيارة متجرنا' : 'VISIT OUR STORE'}
+              </p>
+              <p className="mt-0.5 text-white/90 leading-relaxed">
+                {isArabic
+                  ? 'البرج 1، الطابق الثاني، مكتب 201، مول المرقاب، شارع المرقاب الجديد، الدوحة'
+                  : 'Tower 1, 2nd Floor, Office No 201 Al-Mirqab Mall, Al Mirqab Al Jadeed St, Doha'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 pt-4 md:pt-0 md:ps-6">
+            <span className="w-9 h-9 rounded-full bg-action-red text-white flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <div className="text-xs">
+              <p className="font-bold uppercase tracking-wider text-white/60">
+                {isArabic ? 'الاتصال وواتساب' : 'CALL & WHATSAPP'}
+              </p>
+              <p className="mt-0.5 text-white/90" dir="ltr">
+                {companyInfo.phones.whatsapp} / {companyInfo.phones.primary}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 pt-4 md:pt-0 md:ps-6">
+            <span className="w-9 h-9 rounded-full bg-action-red text-white flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <div className="text-xs">
+              <p className="font-bold uppercase tracking-wider text-white/60">
+                {isArabic ? 'ساعات العمل' : 'STORE HOURS'}
+              </p>
+              <p className="mt-0.5 text-white/90 leading-relaxed">
+                {isArabic
+                  ? 'السبت إلى الخميس 10:00 ص - 10:00 م. الجمعة 2:30 م - 10:30 م.'
+                  : 'Saturday to Thursday 10:00 AM - 10:00 PM. Friday 2:30 PM - 10:30 PM.'}
+              </p>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
     </div>
   )
 }

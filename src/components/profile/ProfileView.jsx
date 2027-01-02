@@ -31,8 +31,7 @@ export default function ProfileView() {
     if (isLoggingOut) return
     const token = getToken()
     if (!token && !currentUser) {
-      const target = VALID_TABS.includes(tabParam) ? `/profile?tab=${tabParam}` : '/profile'
-      router.replace(`/register?next=${encodeURIComponent(target)}`)
+      router.replace('/track-order')
       return
     }
     setAuthChecked(true)

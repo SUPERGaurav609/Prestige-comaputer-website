@@ -2,17 +2,13 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { isProductReadyForSale } from '../../services/productApi'
 import { useStore } from '../../context/StoreContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { useQuickView } from '../../context/QuickViewContext'
 import { formatCurrency } from '../../utils/formatCurrency'
 import {
-  extractCardQuickSpecs,
   extractProductCardImages,
-  getPreOwnedBadgeText,
-  isPreOwnedProduct,
 } from '../../utils/productCardHelpers'
 import { CartAddMorphIcon, MorphHeartIcon } from '../common/MorphIcons'
 
@@ -36,7 +32,6 @@ export default function ProductCard({
 }) {
   const { isArabic } = useLanguage()
   const store = useStore()
-  const router = useRouter()
   const { openQuickView } = useQuickView()
 
   const prodId = product.slug || product.id || product._id
@@ -45,9 +40,6 @@ export default function ProductCard({
   const images = extractProductCardImages(product)
   const resolvedImageUrl = images[0] || ''
   const secondaryImageUrl = images[1] || ''
-  const quickSpecs = extractCardQuickSpecs(product, isArabic)
-  const isPreOwned = isPreOwnedProduct(product)
-  const preOwnedNote = getPreOwnedBadgeText(product, isArabic)
 
   // Stock
   const stock = typeof product.stock === 'number' ? product.stock : 0
@@ -74,13 +66,6 @@ export default function ProductCard({
     }
   }
 
-  const handleBuyNow = () => {
-    if (!canPurchase) return
-    if (store.buyNow({ ...product, id: prodId, quantity: 1 })) {
-      router.push('/checkout')
-    }
-  }
-
   const handleWishlist = () => {
     if (onToggleWishlist) onToggleWishlist(prodId)
     else store.toggleWishlist?.(prodId)
@@ -90,13 +75,13 @@ export default function ProductCard({
     <article
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="h-full w-full group bg-white rounded-[15px] border border-slate-200/90 p-3.5 sm:p-4 flex flex-col justify-between shadow-[0_6px_20px_-4px_rgba(16,19,24,0.08),0_2px_6px_-2px_rgba(16,19,24,0.04)] hover:shadow-[0_18px_38px_-8px_rgba(16,19,24,0.14),0_6px_14px_-4px_rgba(16,19,24,0.06)] hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
+      className="h-full w-full group bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col justify-between shadow-[0_6px_20px_-4px_rgba(16,19,24,0.07),0_2px_6px_-2px_rgba(16,19,24,0.03)] hover:shadow-[0_18px_38px_-8px_rgba(16,19,24,0.14),0_6px_14px_-4px_rgba(16,19,24,0.06)] hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
     >
-      <div className="relative z-10">
-        {/* Clean Product Image Stage (Wishlist button overlaid in top-right corner) */}
-        <div className="relative rounded-[12px] bg-white mb-2.5 overflow-hidden">
+      <div className="relative z-10 flex flex-col h-full">
+        {/* Large Prominent Product Image Stage */}
+        <div className="relative rounded-xl bg-[#F8FAFC] mb-3.5 overflow-hidden">
           {isOutOfStock && (
-            <span className="absolute top-2 left-2 rtl:left-auto rtl:right-2 z-20 inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
+            <span className="absolute top-2.5 left-2.5 rtl:left-auto rtl:right-2.5 z-20 inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
               {isArabic ? 'غير متوفر' : 'Out of Stock'}
             </span>
           )}
@@ -105,7 +90,7 @@ export default function ProductCard({
             type="button"
             onClick={handleWishlist}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className={`absolute top-1.5 right-1.5 rtl:right-auto rtl:left-1.5 z-20 min-h-9 min-w-9 inline-flex items-center justify-center rounded-full bg-[#F8FAFC]/90 hover:bg-white border border-slate-200/80 shadow-xs backdrop-blur-xs transition-colors cursor-pointer ${
+            className={`absolute top-2 right-2 rtl:right-auto rtl:left-2 z-20 min-h-9 min-w-9 inline-flex items-center justify-center rounded-full bg-white/95 hover:bg-white border border-slate-200/80 shadow-xs backdrop-blur-xs transition-colors cursor-pointer ${
               isWishlisted
                 ? 'text-action-red'
                 : 'text-slate-500 hover:text-action-red'
@@ -116,7 +101,7 @@ export default function ProductCard({
 
           <Link
             href={`/products/${prodId}`}
-            className="relative py-1 transition-transform duration-300 group-hover:scale-[1.03] cursor-pointer h-[195px] sm:h-[210px] flex items-center justify-center overflow-hidden"
+            className="relative p-3 sm:p-4 transition-transform duration-300 group-hover:scale-[1.04] cursor-pointer h-[235px] sm:h-[260px] lg:h-[275px] flex items-center justify-center overflow-hidden"
           >
             {resolvedImageUrl ? (
               <>
@@ -126,7 +111,7 @@ export default function ProductCard({
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                   }}
-                  className={`w-full h-full object-contain px-2 transition-opacity duration-300 ${
+                  className={`w-full h-full object-contain transition-opacity duration-300 ${
                     isHovered && secondaryImageUrl && activePhotoIdx === 0 ? 'opacity-0' : 'opacity-100'
                   }`}
                   loading="lazy"
@@ -136,7 +121,7 @@ export default function ProductCard({
                     src={secondaryImageUrl}
                     alt=""
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 m-auto w-full h-full object-contain px-2 transition-opacity duration-300 ${
+                    className={`pointer-events-none absolute inset-0 m-auto w-full h-full object-contain p-3 sm:p-4 transition-opacity duration-300 ${
                       isHovered ? 'opacity-100' : 'opacity-0'
                     }`}
                     loading="lazy"
@@ -213,110 +198,32 @@ export default function ProductCard({
           </div>
         </div>
 
-        {/* Clean Brand, Title & Key Specs */}
-        <div className="px-0.5">
-          {product.brand && (
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              {product.brand}
-            </p>
-          )}
+        {/* Strictly 3 Details Below Image: Brand Name, Model Name, Price */}
+        <div className="px-1 flex-1 flex flex-col justify-between gap-2">
+          <div>
+            {product.brand && (
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 truncate">
+                {product.brand}
+              </p>
+            )}
 
-          <Link href={`/products/${prodId}`} className="block mt-1">
-            <h3 className="min-h-[42px] text-[15px] sm:text-[15.5px] font-extrabold leading-[1.35] text-charcoal line-clamp-2 group-hover:text-action-red transition-colors">
-              {prodName}
-            </h3>
-          </Link>
+            <Link href={`/products/${prodId}`} className="block mt-1">
+              <h3 className="text-[15px] sm:text-[16px] font-extrabold leading-[1.35] text-charcoal line-clamp-2 group-hover:text-action-red transition-colors">
+                {prodName}
+              </h3>
+            </Link>
+          </div>
 
-          {quickSpecs.length > 0 && (
-            <dl className="mt-2.5 grid grid-cols-1 gap-y-1 text-[11.5px] leading-snug text-slate-600 border-t border-slate-100 pt-2">
-              {quickSpecs.map((spec) => (
-                <div key={spec.key} className="flex items-baseline gap-1.5 min-w-0">
-                  <dt className="font-semibold text-charcoal/85 shrink-0">{spec.label}:</dt>
-                  <dd className="min-w-0 truncate" dir="auto">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
-      </div>
-
-      {/* Clean Bottom Block: Price, Stock & Action Buttons */}
-      <div className="mt-3 pt-2.5 border-t border-slate-100">
-        <div className="flex items-center justify-between gap-2 flex-wrap mb-2.5">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-[19px] sm:text-[20px] font-black text-action-red tracking-tight">
+          <div className="pt-1 flex items-baseline gap-2 flex-wrap">
+            <span className="text-[19px] sm:text-[21px] font-black text-action-red tracking-tight">
               {formatCurrency(displayPrice, isArabic)}
             </span>
             {hasDiscount && (
-              <span className="text-[12px] font-medium text-muted-text line-through">
+              <span className="text-[12.5px] font-medium text-muted-text line-through">
                 {formatCurrency(originalPrice, isArabic)}
               </span>
             )}
           </div>
-
-          {!isOutOfStock && canPurchase ? (
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-emerald-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-              {isArabic ? 'متوفر' : 'In Stock'}
-            </span>
-          ) : !isOutOfStock ? (
-            <span className="text-[11px] text-muted-text">
-              {isArabic ? 'قيد التحقق' : 'Verifying'}
-            </span>
-          ) : null}
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          {canPurchase ? (<>
-            <button
-              type="button"
-              disabled={!canPurchase}
-              onClick={handleBuy}
-              className={`min-h-10 min-w-0 w-full rounded-xl px-2 py-2 text-[12px] font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap overflow-hidden transition-all cursor-pointer ${isOutOfStock
-                ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                : isAdded
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : 'bg-slate-50 hover:bg-charcoal text-charcoal hover:text-white border border-slate-200 hover:border-charcoal'
-                }`}
-            >
-              {isAdded ? (
-                <span className="inline-flex items-center gap-1 truncate">
-                  <CartAddMorphIcon added className="w-3.5 h-3.5 shrink-0" />
-                  <span>{isArabic ? 'تمت الإضافة' : 'Added'}</span>
-                </span>
-              ) : (
-                <span className="truncate">{isOutOfStock ? (isArabic ? 'غير متوفر' : 'Out of Stock') : (isArabic ? 'أضف للسلة' : 'Add to Cart')}</span>
-              )}
-            </button>
-            <button
-              type="button"
-              disabled={!canPurchase}
-              onClick={handleBuyNow}
-              className="min-h-10 min-w-0 w-full rounded-xl bg-action-red hover:bg-[#a81228] px-2 py-2 text-[12px] font-semibold text-white whitespace-nowrap overflow-hidden shadow-xs hover:shadow-md active:scale-[0.98] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
-            >
-              <span className="truncate">{isArabic ? 'اشترِ الآن' : 'Buy Now'}</span>
-            </button>
-          </>) : (
-            <>
-              <Link
-                href={`/products/${prodId}`}
-                className="min-h-10 min-w-0 w-full rounded-xl bg-charcoal hover:bg-action-red px-2 py-2 text-[11.5px] font-semibold inline-flex items-center justify-center text-white whitespace-nowrap overflow-hidden transition-colors"
-              >
-                <span className="truncate">{isArabic ? 'عرض التفاصيل' : 'View Details'}</span>
-              </Link>
-              <button
-                type="button"
-                disabled
-                className="min-h-10 min-w-0 w-full rounded-xl bg-slate-100 px-2 py-2 text-[11.5px] font-medium text-slate-500 whitespace-nowrap overflow-hidden cursor-not-allowed"
-              >
-                <span className="truncate">
-                  {isOutOfStock
-                    ? (isArabic ? 'غير متوفر' : 'Out of Stock')
-                    : (isArabic ? 'التفاصيل مطلوبة' : 'Details Needed')}
-                </span>
-              </button>
-            </>
-          )}
         </div>
       </div>
     </article>

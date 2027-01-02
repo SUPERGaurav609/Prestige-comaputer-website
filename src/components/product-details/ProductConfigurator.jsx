@@ -425,6 +425,16 @@ export default function ProductConfigurator({ product = {} }) {
       ? 'لم يتوفر وصف موثق لهذا المنتج. يرجى التواصل مع المتجر لتأكيد مدى ملاءمته ومعلوماته قبل الطلب.'
       : 'A verified description is not available for this item. Contact the store to confirm its suitability and product details before ordering.')
 
+  const numericPrice = Number(price) || 0
+  const totalPriceForQty = numericPrice * quantity
+  const installmentAmount = totalPriceForQty / 4
+  const formattedInstallment = Number.isInteger(installmentAmount)
+    ? installmentAmount.toLocaleString()
+    : installmentAmount.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+
   return (
     <div className="flex flex-col gap-4" dir={isArabic ? 'rtl' : 'ltr'}>
       {/* 1. Brand Pill + Title + Circular Wishlist Button */}
@@ -469,6 +479,48 @@ export default function ProductConfigurator({ product = {} }) {
           </span>
         )}
       </div>
+
+      {/* 2b. Buy Now, Pay Later (4 Equal Installments) */}
+      {numericPrice > 0 && (
+        <div className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-3.5 sm:p-4 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-charcoal text-white text-[10.5px] font-bold uppercase tracking-wider">
+                {isArabic ? 'اشترِ الآن وادفع لاحقاً' : 'Buy Now, Pay Later'}
+              </span>
+              <span className="text-xs font-semibold text-slate-600">
+                {isArabic ? '4 دفعات متساوية' : '4 equal installments'}
+              </span>
+            </div>
+            <p className="text-sm sm:text-[15px] font-extrabold text-charcoal" dir="ltr">
+              4 × {isArabic ? `${formattedInstallment} ر.ق` : `QAR ${formattedInstallment}`}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {[
+              isArabic ? 'الدفعة 1 (اليوم)' : '1st (Today)',
+              isArabic ? 'الدفعة 2' : '2nd Payment',
+              isArabic ? 'الدفعة 3' : '3rd Payment',
+              isArabic ? 'الدفعة 4' : '4th Payment',
+            ].map((label, idx) => (
+              <div
+                key={label}
+                className={`rounded-xl border px-2.5 py-2 text-center ${
+                  idx === 0
+                    ? 'bg-white border-action-red/40 shadow-2xs'
+                    : 'bg-white/80 border-slate-200/80'
+                }`}
+              >
+                <span className="block text-[10.5px] font-semibold text-slate-500">{label}</span>
+                <span className="mt-0.5 block text-xs sm:text-[13px] font-extrabold text-charcoal tabular-nums" dir="ltr">
+                  {isArabic ? `${formattedInstallment} ر.ق` : `QAR ${formattedInstallment}`}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 3. Warranty / Condition Info + Item Code Badge */}
       <div className="flex flex-wrap items-center gap-2.5">

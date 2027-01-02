@@ -51,13 +51,6 @@ export const MAIN_NAV_LINKS = [
     hasDropdown: false,
   },
   {
-    id: 'components',
-    label: 'Components',
-    labelAr: 'مكونات',
-    href: '/products?category=components',
-    hasDropdown: false,
-  },
-  {
     id: 'blog',
     label: 'Blog',
     labelAr: 'المدونة',

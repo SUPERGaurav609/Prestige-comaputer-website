@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
 import { getDeliveryQuote } from '../../services/deliveryApi'
-import { addUserAddress, getUserAddresses } from '../../services/authApi'
+import { addUserAddress, getToken, getUserAddresses } from '../../services/authApi'
 
 const EMPTY_ADDRESS = {
   name: '',
@@ -69,8 +69,14 @@ export default function DeliveryAddressSection({
     onSelectAddress((prev) => ({ ...(prev || EMPTY_ADDRESS), [key]: event.target.value }))
   }
 
-  // Auto-fetch saved addresses from user's database profile and pre-select default address
+  // Auto-fetch saved addresses only if a user session token exists; otherwise open guest form directly
   useEffect(() => {
+    if (!getToken()) {
+      setSavedAddresses([])
+      setIsAddingNew(true)
+      setLoadingAddresses(false)
+      return
+    }
     let active = true
     setLoadingAddresses(true)
     getUserAddresses()

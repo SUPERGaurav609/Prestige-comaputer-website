@@ -6,39 +6,36 @@ import { useLanguage } from '../../context/LanguageContext'
 import { getFlyerById, getFlyerImageUrl } from '../../services/flyerApi'
 import { getProducts } from '../../services/productApi'
 import ProductGridItem from '../products/ProductGridItem'
+import FlyerZoomModal from './FlyerZoomModal'
 
 export default function FlyerLandingView({ flyerId }) {
   const { isArabic } = useLanguage()
   const [flyer, setFlyer] = useState(null)
   const [products, setProducts] = useState([])
   const [status, setStatus] = useState('loading')
+  const [isZoomOpen, setIsZoomOpen] = useState(false)
 
   useEffect(() => {
     let active = true
 
     async function loadCampaign() {
       try {
-        const campaign = await getFlyerById(flyerId)
-        if (!campaign || !active) return
+        const campaign = await getFlyerById(flyerId, { includeProducts: true })
+        if (!active) return
+        if (!campaign) {
+          setStatus('unavailable')
+          return
+        }
 
         let currentProducts
-        if (campaign.productSkus?.length) {
-          const results = await Promise.all(
-            campaign.productSkus.map((sku) => getProducts({ search: sku, limit: 200 }))
+        if (Array.isArray(campaign.products)) {
+          currentProducts = campaign.products.filter(
+            (product) => product.stock > 0 && product.status === 'Active'
           )
-          const bySku = new Map(
-            results
-              .flatMap((result) => result.products || [])
-              .filter((product) => product.stock > 0 && product.status === 'Active')
-              .map((product) => [product.sku, product])
-          )
-          currentProducts = campaign.productSkus
-            .map((sku) => bySku.get(sku))
-            .filter(Boolean)
         } else {
           const result = await getProducts({
             categorySlug: campaign.categorySlug,
-            limit: 100,
+            limit: 48,
           })
           currentProducts = (result.products || []).filter(
             (product) => product.stock > 0 && product.status === 'Active'
@@ -116,12 +113,36 @@ export default function FlyerLandingView({ flyerId }) {
             </a>
           )}
         </div>
-        <img
-          src={getFlyerImageUrl(cover)}
-          alt={title}
-          className="max-h-72 w-full rounded-xl border border-border bg-white object-contain p-2"
-        />
+        <button
+          type="button"
+          onClick={() => setIsZoomOpen(true)}
+          aria-label={isArabic ? 'عرض النشرة بحجم كامل مع التكبير' : 'Open full-screen flyer with zoom'}
+          className="group relative block w-full overflow-hidden rounded-xl border border-border bg-white p-2 text-start transition hover:border-action-red/60 hover:shadow-md cursor-zoom-in"
+        >
+          <img
+            src={getFlyerImageUrl(cover)}
+            alt={title}
+            className="max-h-72 w-full rounded-lg object-contain transition duration-200 group-hover:scale-[1.02]"
+          />
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-charcoal/85 px-3 py-1 text-xs font-semibold text-white transition group-hover:bg-action-red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            {isArabic ? 'اضغط للتكبير وقراءة التفاصيل' : 'Click to zoom & read specs'}
+          </span>
+        </button>
       </header>
+
+      <FlyerZoomModal
+        isOpen={isZoomOpen}
+        imageUrl={getFlyerImageUrl(cover)}
+        title={title}
+        isArabic={isArabic}
+        onClose={() => setIsZoomOpen(false)}
+      />
 
       <section aria-labelledby="campaign-products-heading">
         <h2 id="campaign-products-heading" className="mb-5 text-2xl font-bold text-charcoal">

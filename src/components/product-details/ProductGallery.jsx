@@ -1,16 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import { getProductImageUrl } from '../../services/productApi'
-import { getWhatsAppInquiryUrl } from '../../utils/whatsapp'
 
 export default function ProductGallery({ product }) {
   const { isArabic } = useLanguage()
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [isHoverZoom, setIsHoverZoom] = useState(false)
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 })
-  const [productLink, setProductLink] = useState('')
 
   const handleImagePointerMove = (e) => {
     if (e.pointerType && e.pointerType !== 'mouse') return
@@ -20,10 +18,6 @@ export default function ProductGallery({ product }) {
     const y = Math.min(100, Math.max(0, ((e.clientY - rect.top) / rect.height) * 100))
     setZoomOrigin({ x, y })
   }
-
-  useEffect(() => {
-    setProductLink(`${window.location.origin}/products/${encodeURIComponent(product?.slug || product?.id || '')}`)
-  }, [product?.slug, product?.id])
 
   const rawList = product?.images?.length
     ? product.images
@@ -52,7 +46,6 @@ export default function ProductGallery({ product }) {
   }
 
   const productName = product?.name || product?.title || 'Product'
-  const stockCode = product?.stockCode || product?.sku || product?.reference || ''
 
   return (
     <div className="flex flex-col gap-3.5 sm:gap-4">
@@ -158,19 +151,6 @@ export default function ProductGallery({ product }) {
           )}
         </div>
       </div>
-
-      {/* Full-Width Brand Charcoal CTA Below Gallery */}
-      <a
-        href={getWhatsAppInquiryUrl({ ...product, stockCode, productLink })}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group w-full min-h-11 rounded-full bg-charcoal hover:bg-action-red text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-[0_6px_16px_-4px_rgba(16,19,24,0.3)] hover:shadow-[0_10px_22px_-4px_rgba(197,22,48,0.4)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200"
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-[#25D366] group-hover:text-white transition-colors shrink-0" aria-hidden="true">
-          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29" />
-        </svg>
-        <span>{isArabic ? 'استفسر عبر واتساب عن هذا المنتج' : 'Ask on WhatsApp about this stock code'}</span>
-      </a>
 
       {/* Store Highlights Card (Brand Palette: Soft Grey + Charcoal + Action Red) */}
       <div className="rounded-[15px] bg-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_14px_-4px_rgba(16,19,24,0.05)] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">

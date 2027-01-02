@@ -1,6 +1,8 @@
 {
   "app": {
-    "[project]/src/app/page": []
+    "[project]/src/app/page": [],
+    "[project]/src/app/products/page": [],
+    "[project]/src/app/store-locator/page": []
   },
   "appUsingSizeAdjust": true,
   "pages": {},

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { API_URL, BACKEND_URL } from '../../services/categoryApi'
 import { useLanguage } from '../../context/LanguageContext'
+import FlyerZoomModal from '../flyers/FlyerZoomModal'
 
 const OFFER_SECTIONS = [
   {
@@ -38,22 +39,22 @@ function usePdfPageRenderer(pdfDoc) {
     inFlightRef.current.clear()
   }, [pdfDoc])
 
-  const renderPageToDataUrl = (pageNumber) => {
+  const renderPageToDataUrl = (pageNumber, targetWidth = 760) => {
     if (!pdfDoc || !pageNumber || pageNumber < 1 || pageNumber > pdfDoc.numPages) {
       return Promise.resolve(null)
     }
 
-    const cached = cacheRef.current.get(pageNumber)
+    const cacheKey = `${pageNumber}:${targetWidth}`
+    const cached = cacheRef.current.get(cacheKey)
     if (cached) return Promise.resolve(cached)
 
-    const existingPromise = inFlightRef.current.get(pageNumber)
+    const existingPromise = inFlightRef.current.get(cacheKey)
     if (existingPromise) return existingPromise
 
     const promise = (async () => {
       try {
         const page = await pdfDoc.getPage(pageNumber)
         const unscaledViewport = page.getViewport({ scale: 1 })
-        const targetWidth = 760
         const scale = targetWidth / unscaledViewport.width
         const viewport = page.getViewport({ scale })
 
@@ -68,25 +69,26 @@ function usePdfPageRenderer(pdfDoc) {
 
         await page.render({ canvasContext: ctx, viewport }).promise
         const dataUrl = offscreen.toDataURL('image/webp', 0.9)
-        cacheRef.current.set(pageNumber, dataUrl)
+        cacheRef.current.set(cacheKey, dataUrl)
         return dataUrl
       } catch {
         return null
       } finally {
-        inFlightRef.current.delete(pageNumber)
+        inFlightRef.current.delete(cacheKey)
       }
     })()
 
-    inFlightRef.current.set(pageNumber, promise)
+    inFlightRef.current.set(cacheKey, promise)
     return promise
   }
 
-  const getCachedPage = (pageNumber) => cacheRef.current.get(pageNumber) || null
+  const getCachedPage = (pageNumber, targetWidth = 760) =>
+    cacheRef.current.get(`${pageNumber}:${targetWidth}`) || null
 
   return { renderPageToDataUrl, getCachedPage }
 }
 
-function PdfPageView({ pdfDoc, pageNumber, renderPageToDataUrl, getCachedPage }) {
+function PdfPageView({ pdfDoc, pageNumber, renderPageToDataUrl, getCachedPage, onZoomPage, isArabic }) {
   const [src, setSrc] = useState(() => getCachedPage(pageNumber))
 
   useEffect(() => {
@@ -129,13 +131,23 @@ function PdfPageView({ pdfDoc, pageNumber, renderPageToDataUrl, getCachedPage })
   }
 
   return (
-    <img
-      src={src}
-      alt={`Catalog page ${pageNumber}`}
-      decoding="sync"
-      className="block w-full h-auto max-h-[82vh] object-contain mx-auto bg-white select-none"
-      draggable={false}
-    />
+    <button
+      type="button"
+      onClick={() => onZoomPage?.(pageNumber, src)}
+      aria-label={isArabic ? `تكبير صفحة ${pageNumber}` : `Zoom catalog page ${pageNumber}`}
+      className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg bg-white text-start"
+    >
+      <img
+        src={src}
+        alt={`Catalog page ${pageNumber}`}
+        decoding="sync"
+        className="block w-full h-auto max-h-[82vh] object-contain mx-auto bg-white select-none transition duration-200 group-hover:scale-[1.01]"
+        draggable={false}
+      />
+      <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-charcoal/80 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 shadow-sm transition group-hover:opacity-100">
+        {isArabic ? 'تكبير' : 'Click to zoom'}
+      </span>
+    </button>
   )
 }
 
@@ -148,8 +160,24 @@ function PdfNotebookSection({ section, doc, isArabic }) {
   const [loadingPdf, setLoadingPdf] = useState(false)
   const [pdfError, setPdfError] = useState('')
   const [flipState, setFlipState] = useState(null)
+  const [zoomState, setZoomState] = useState({ isOpen: false, imageUrl: '', pageNumber: null })
   const flipTimerRef = useRef(null)
   const { renderPageToDataUrl, getCachedPage } = usePdfPageRenderer(pdfDoc)
+
+  const handleOpenZoomPage = (pageNumber, fallbackSrc) => {
+    setZoomState({
+      isOpen: true,
+      imageUrl: getCachedPage(pageNumber, 1440) || fallbackSrc,
+      pageNumber,
+    })
+    renderPageToDataUrl(pageNumber, 1440).then((hiResUrl) => {
+      if (hiResUrl) {
+        setZoomState((prev) =>
+          prev.isOpen && prev.pageNumber === pageNumber ? { ...prev, imageUrl: hiResUrl } : prev
+        )
+      }
+    })
+  }
 
   const pdfUrl = doc?.pdfUrl
     ? doc.pdfUrl.startsWith('http')
@@ -180,18 +208,27 @@ function PdfNotebookSection({ section, doc, isArabic }) {
     setLoadingPdf(true)
     setPdfError('')
 
+    const timeoutId = setTimeout(() => {
+      if (active) {
+        setPdfError('PDF took too long to load')
+        setLoadingPdf(false)
+        loadingTask?.destroy?.().catch(() => {})
+      }
+    }, 15000)
+
     import('pdfjs-dist/legacy/build/pdf.mjs')
       .then(async (pdfjsLib) => {
         if (!active) return
         pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
         loadingTask = pdfjsLib.getDocument({
           url: pdfUrl,
-          rangeChunkSize: 524288,
-          disableAutoFetch: true,
+          rangeChunkSize: 1048576,
+          disableAutoFetch: false,
           disableStream: false,
         })
         const loaded = await loadingTask.promise
         if (!active) return
+        clearTimeout(timeoutId)
         setPdfDoc(loaded)
         setNumPages(loaded.numPages || 0)
         setSpreadIndex(0)
@@ -200,11 +237,13 @@ function PdfNotebookSection({ section, doc, isArabic }) {
         if (active) setPdfError(err?.message || 'Unable to render PDF pages')
       })
       .finally(() => {
+        clearTimeout(timeoutId)
         if (active) setLoadingPdf(false)
       })
 
     return () => {
       active = false
+      clearTimeout(timeoutId)
       loadingTask?.destroy?.().catch(() => {})
     }
   }, [pdfUrl, shouldLoad])
@@ -406,6 +445,8 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                 pageNumber={displayLeftPage}
                 renderPageToDataUrl={renderPageToDataUrl}
                 getCachedPage={getCachedPage}
+                onZoomPage={handleOpenZoomPage}
+                isArabic={isArabic}
               />
             </div>
 
@@ -426,6 +467,8 @@ function PdfNotebookSection({ section, doc, isArabic }) {
                 pageNumber={displayRightPage}
                 renderPageToDataUrl={renderPageToDataUrl}
                 getCachedPage={getCachedPage}
+                onZoomPage={handleOpenZoomPage}
+                isArabic={isArabic}
               />
             </div>
 
@@ -497,6 +540,13 @@ function PdfNotebookSection({ section, doc, isArabic }) {
           )}
         </div>
       )}
+      <FlyerZoomModal
+        isOpen={zoomState.isOpen}
+        imageUrl={zoomState.imageUrl}
+        title={`${isArabic ? section.titleAr : section.title}${zoomState.pageNumber ? ` — ${isArabic ? 'صفحة' : 'Page'} ${zoomState.pageNumber}` : ''}`}
+        isArabic={isArabic}
+        onClose={() => setZoomState({ isOpen: false, imageUrl: '', pageNumber: null })}
+      />
     </section>
   )
 }
