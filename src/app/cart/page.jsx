@@ -1,5 +1,10 @@
-import { redirect } from 'next/navigation'
+import CartView from '../../components/cart/CartView'
 
-export default function CartRedirectPage() {
-  redirect('/profile?tab=cart')
+export const metadata = {
+  title: 'Shopping Cart',
+  description: 'Review items in your shopping cart and proceed to checkout.',
+}
+
+export default function CartPage() {
+  return <CartView />
 }

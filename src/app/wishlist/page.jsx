@@ -1,5 +1,10 @@
-import { redirect } from 'next/navigation'
+import WishlistView from '../../components/wishlist/WishlistView'
 
-export default function WishlistRedirectPage() {
-  redirect('/profile?tab=wishlist')
+export const metadata = {
+  title: 'Wishlist',
+  description: 'View and manage your saved products.',
+}
+
+export default function WishlistPage() {
+  return <WishlistView />
 }

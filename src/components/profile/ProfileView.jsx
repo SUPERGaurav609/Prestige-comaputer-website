@@ -31,7 +31,13 @@ export default function ProfileView() {
     if (isLoggingOut) return
     const token = getToken()
     if (!token && !currentUser) {
-      router.replace('/track-order')
+      if (tabParam === 'cart') {
+        router.replace('/cart')
+      } else if (tabParam === 'wishlist') {
+        router.replace('/wishlist')
+      } else {
+        router.replace('/track-order')
+      }
       return
     }
     setAuthChecked(true)
