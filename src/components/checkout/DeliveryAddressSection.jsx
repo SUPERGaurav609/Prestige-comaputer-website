@@ -6,6 +6,8 @@ import { useStore } from '../../context/StoreContext'
 import { getDeliveryQuote } from '../../services/deliveryApi'
 import { addUserAddress, getToken, getUserAddresses } from '../../services/authApi'
 
+const GUEST_ADDRESS_STORAGE_KEY = 'pcs_guest_checkout_address'
+
 const EMPTY_ADDRESS = {
   name: '',
   email: '',
@@ -69,12 +71,28 @@ export default function DeliveryAddressSection({
     onSelectAddress((prev) => ({ ...(prev || EMPTY_ADDRESS), [key]: event.target.value }))
   }
 
-  // Auto-fetch saved addresses only if a user session token exists; otherwise open guest form directly
+  // Auto-fetch saved addresses only if a user session token exists; otherwise load guest address from localStorage
   useEffect(() => {
     if (!getToken()) {
       setSavedAddresses([])
       setIsAddingNew(true)
       setLoadingAddresses(false)
+      try {
+        const savedGuest = localStorage.getItem(GUEST_ADDRESS_STORAGE_KEY)
+        if (savedGuest) {
+          const parsed = JSON.parse(savedGuest)
+          if (parsed && typeof parsed === 'object') {
+            onSelectAddress((prev) => ({
+              ...EMPTY_ADDRESS,
+              ...parsed,
+              ...(prev?.name ? { name: prev.name } : {}),
+              deliveryQuote: null,
+            }))
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
       return
     }
     let active = true
@@ -109,7 +127,20 @@ export default function DeliveryAddressSection({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser?._id, currentUser?.email])
 
-  // Fetch Qatar delivery quote whenever Area & Zone change
+  // Persist guest address locally so returning customers don't have to retype
+  useEffect(() => {
+    if (getToken()) return
+    try {
+      const { deliveryQuote: _ignored, ...rest } = address
+      if (rest.name || rest.phone || rest.email || rest.area || rest.street) {
+        localStorage.setItem(GUEST_ADDRESS_STORAGE_KEY, JSON.stringify(rest))
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [address])
+
+  // Fetch Qatar delivery quote whenever Area & Zone change (debounced for fast typing)
   useEffect(() => {
     if (isPickup || !address.area?.trim() || !address.zone?.trim()) {
       setDeliveryQuote(null)
@@ -119,24 +150,28 @@ export default function DeliveryAddressSection({
     }
 
     let active = true
-    setQuoteLoading(true)
-    setDeliveryQuote(null)
-    setQuoteError('')
-    onSelectAddress((previous) => ({ ...previous, deliveryQuote: null }))
-    getDeliveryQuote(address.area, address.zone)
-      .then((quote) => {
-        if (!active) return
-        setDeliveryQuote(quote)
-        onSelectAddress((previous) => ({ ...previous, deliveryQuote: quote }))
-      })
-      .catch((error) => {
-        if (active) setQuoteError(error.message)
-      })
-      .finally(() => {
-        if (active) setQuoteLoading(false)
-      })
+    const timer = setTimeout(() => {
+      setQuoteLoading(true)
+      setDeliveryQuote(null)
+      setQuoteError('')
+      onSelectAddress((previous) => ({ ...previous, deliveryQuote: null }))
+      getDeliveryQuote(address.area, address.zone)
+        .then((quote) => {
+          if (!active) return
+          setDeliveryQuote(quote)
+          onSelectAddress((previous) => ({ ...previous, deliveryQuote: quote }))
+        })
+        .catch((error) => {
+          if (active) setQuoteError(error.message)
+        })
+        .finally(() => {
+          if (active) setQuoteLoading(false)
+        })
+    }, 250)
+
     return () => {
       active = false
+      clearTimeout(timer)
     }
   }, [address.area, address.zone, isPickup, onSelectAddress])
 
@@ -373,7 +408,7 @@ export default function DeliveryAddressSection({
         )}
       </div>
 
-      {/* Save New Address Button when entering a new address */}
+      {/* Address label selector (and Save button only for signed-in legacy accounts) */}
       {!isPickup && isAddingNew && (
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
           <div className="flex items-center gap-2">
@@ -397,17 +432,19 @@ export default function DeliveryAddressSection({
             ))}
           </div>
 
-          <button
-            type="button"
-            disabled={savingNewAddress}
-            onClick={handleSaveNewAddressToAccount}
-            style={{ minHeight: '36px', minWidth: 'auto' }}
-            className="px-4 py-1.5 rounded-lg bg-charcoal hover:bg-action-red text-white text-[12px] font-bold transition-colors cursor-pointer disabled:opacity-60"
-          >
-            {savingNewAddress
-              ? (isArabic ? 'جاري الحفظ...' : 'Saving Address...')
-              : (isArabic ? 'حفظ واستخدام هذا العنوان' : 'Save & Use This Address')}
-          </button>
+          {Boolean(getToken()) && (
+            <button
+              type="button"
+              disabled={savingNewAddress}
+              onClick={handleSaveNewAddressToAccount}
+              style={{ minHeight: '36px', minWidth: 'auto' }}
+              className="px-4 py-1.5 rounded-lg bg-charcoal hover:bg-action-red text-white text-[12px] font-bold transition-colors cursor-pointer disabled:opacity-60"
+            >
+              {savingNewAddress
+                ? (isArabic ? 'جاري الحفظ...' : 'Saving Address...')
+                : (isArabic ? 'حفظ واستخدام هذا العنوان' : 'Save & Use This Address')}
+            </button>
+          )}
         </div>
       )}
 
